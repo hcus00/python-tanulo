@@ -25,6 +25,7 @@ print(len(tabla[0]))       # 4 oszlop
 tabla[0][0] = 100          # módosítás
 print(tabla[0])
 ```
+@abra tabla_index
 
 ## Bejárás egymásba ágyazott ciklussal
 A tábla minden elemét két ciklussal járod be: a külső ciklus a sorokon, a belső az adott sor elemein halad végig. Ez az egymásba ágyazott ciklusok már ismert szerkezete.
@@ -44,6 +45,20 @@ for i in range(len(tabla)):
     for j in range(len(tabla[0])):
         print("a(", i, ",", j, ") =", tabla[i][j])
 ```
+
+## Bejárás enumerate-tel
+Ha az indexre és az elemre is szükséged van, az <code>enumerate</code> mindkettőt egyszerre adja: minden körben egy (index, elem) párt kapsz, amelyet a ciklusfejben két változóba bontasz szét. Így nem kell <code>range(len(...))</code>, és nem kell a <code>lista[i]</code> indexelés. Táblánál a külső ciklus az <code>(i, sor)</code>, a belső a <code>(j, elem)</code> párokat adja. A számozás alapértelmezetten 0-tól indul, a második argumentummal (<code>enumerate(lista, 1)</code>) 1-től is kérheted.
+```python
+tabla = [[1, 2, 3], [4, 5, 6]]
+for i, sor in enumerate(tabla):
+    for j, elem in enumerate(sor):
+        print("a(", i, ",", j, ") =", elem)
+
+nevek = ["Anna", "Bence", "Cili"]
+for sorszam, nev in enumerate(nevek, 1):
+    print(sorszam, nev)
+```
+@abra enumerate_par
 
 ## Tábla létrehozása
 Ha a méret előre ismert, a tábla soronként építhető fel: a belső ciklus egy sort készít, a külső pedig a sorokat fűzi egymás után. Az <code>i * j</code> csak példa az elemek értékére.
@@ -82,6 +97,7 @@ jo = [[0] * 3 for i in range(3)]
 jo[0][0] = 9
 print(jo)         # csak az első sor első eleme 9
 ```
+@abra tabla_ref
 
 ## Táblázat beolvasása
 Adatbekérésnél először a méretet, majd soronként a számokat szokás megadni. Az <code>input().split()</code> szöveges darabokat ad, ezeket egyenként kell számmá alakítani.
@@ -281,3 +297,88 @@ tesztek:
 - 3\n3
 - 1\n5
 segitseg: A belső ciklus az oszlopokon (m), a külső a sorokon (n) fut. Az elem értéke a két index összege.
+
+### teszt
+kerdes: Mit ad az <code>enumerate</code>, ha így járod be: <code>for i, x in enumerate(["a", "b"]):</code>?
+valaszok:
+- előbb i = 0, x = "a", majd i = 1, x = "b"
+- előbb i = "a", x = 0, majd i = "b", x = 1
+- csak az elemeket, indexek nélkül
+jo: 0
+magyarazat: Az enumerate (index, elem) párokat ad, az index alapértelmezetten 0-tól indul.
+
+### mikiir
+kod: |
+  print(list(enumerate([10, 20, 30]))[2])
+segitseg: Az enumerate az indexet és az elemet párban adja. A lista harmadik eleme a (2, 30) pár.
+
+### mikiir
+kod: |
+  szavak = ["alma", "fa", "körte"]
+  for i, szo in enumerate(szavak, 1):
+      if len(szo) == 2:
+          print(i)
+segitseg: A számozás itt 1-től indul, és csak egy szó kétbetűs.
+
+### kod
+kerdes: Az első sorban <code>n</code> áll, utána <code>n</code> sorban egy-egy név. Írd ki a neveket számozva, <code>1. Anna</code> alakban (a számozás 1-től indul).
+kezdokod: |
+  n = int(input())
+  nevek = []
+  for i in range(n):
+      nevek.append(input())
+megoldas: |
+  n = int(input())
+  nevek = []
+  for i in range(n):
+      nevek.append(input())
+  for sorszam, nev in enumerate(nevek, 1):
+      print(str(sorszam) + ". " + nev)
+tesztek:
+- 3\nAnna\nBence\nCili
+- 1\nZoli
+- 2\nÁgi\nÉva
+segitseg: Az enumerate második argumentuma a kezdő sorszám. A sorszámot szöveggé kell alakítani az összefűzéshez.
+
+### kod
+kerdes: Az első sorban a sorok száma (<code>n</code>) áll, utána <code>n</code> sorban szóközzel elválasztott egész számok (egyforma hosszú sorok). Írd ki egy sorba a legnagyobb elem sorának és oszlopának indexét (0-tól), majd az értékét. Több legnagyobbnál az első számít.
+kezdokod: |
+  n = int(input())
+  tabla = []
+  for i in range(n):
+      tabla.append([int(x) for x in input().split()])
+megoldas: |
+  n = int(input())
+  tabla = []
+  for i in range(n):
+      tabla.append([int(x) for x in input().split()])
+  legnagyobb = tabla[0][0]
+  hely_i = 0
+  hely_j = 0
+  for i, sor in enumerate(tabla):
+      for j, elem in enumerate(sor):
+          if elem > legnagyobb:
+              legnagyobb = elem
+              hely_i = i
+              hely_j = j
+  print(hely_i, hely_j, legnagyobb)
+tesztek:
+- 2\n4 8 15\n16 23 42
+- 2\n9 1\n9 9
+- 1\n5
+segitseg: A külső ciklus (i, sor), a belső (j, elem) párokat ad. Csak szigorúan nagyobb elemnél frissíts.
+
+### hiba
+kerdes: A program a szavakat az indexükkel együtt írná ki (<code>0 alma</code> alakban), de a sorrend fordított. Javítsd ki!
+kezdokod: |
+  szavak = input().split()
+  for szo, i in enumerate(szavak):
+      print(i, szo)
+megoldas: |
+  szavak = input().split()
+  for i, szo in enumerate(szavak):
+      print(i, szo)
+tesztek:
+- alma körte
+- x
+segitseg: Az enumerate először az indexet, utána az elemet adja. A ciklusfejben is ebben a sorrendben kell a két változó.

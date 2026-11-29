@@ -45,6 +45,7 @@ for bemenet, varhato in tesztek:
     else:
         print("HIBA", bemenet, "várt:", varhato, "kapott:", kapott)
 ```
+@abra teszt_esetek
 
 ## Tipikus peremeset-hibák
 A hibák nagy része a határokon bújik meg. Három klasszikus:

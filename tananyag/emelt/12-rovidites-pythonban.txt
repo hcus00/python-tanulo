@@ -1,0 +1,402 @@
+# Rövidítések az emelt szint tételeihez
+
+## Mire jók a rövidítések?
+A Python sok gyakori lépést egyetlen kifejezéssel is megold. A rövid megoldás gyorsabban megírható, kevesebb benne a hibalehetőség, és az érettségi megoldásokban is gyakran találkozol vele. Ez a fejezet az emelt szint minden eddigi leckéjéhez összegyűjti a legfontosabb rövidítéseket. A hosszú, ciklusos változatot is ismerned kell, mert abból érted meg, mit csinál a rövid. Ha egy feladat kifejezetten az algoritmus lépéseit kéri, a ciklusos megoldás a biztos választás.
+
+## Rövid kifejezések
+Néhány apró rövidítés szinte mindenhol jól jön. A <code>+=</code> és társai a változó módosítását rövidítik. A <code>0 <= x < 10</code> a két feltétel egyidejű vizsgálata, ezt láncolt összehasonlításnak hívjuk. A <code>divmod(a, b)</code> egyszerre adja az egész hányadost és a maradékot, az <code>a, b = b, a</code> pedig kicseréli két változó értékét.
+```python
+db = 0
+db += 1
+db *= 5
+x = 7
+print(db)
+print(0 <= x < 10)
+hanyados, maradek = divmod(17, 5)
+print(hanyados, maradek)
+a, b = 3, 8
+a, b = b, a
+print(a, b)
+```
+
+## Feltételes kifejezés
+Ha egy <b>érték</b> a feltételtől függ, nem kell négysoros <code>if</code>–<code>else</code>: a feltételes kifejezés <code>érték1 if feltétel else érték2</code> alakú. Értéke az <code>érték1</code>, ha a feltétel igaz, különben az <code>érték2</code>. Bárhol használható, ahol értéket várunk: értékadásban, <code>print</code>-ben, <code>return</code> után. Több kifejezés egymásba is zárójelezhető, de ha olvashatatlanná válik, használj hagyományos <code>if</code>-et.
+```python
+x = 7
+if x > 5:
+    nagyobb = x
+else:
+    nagyobb = 5
+
+nagyobb = x if x > 5 else 5
+print(nagyobb)
+print("páros" if x % 2 == 0 else "páratlan")
+
+def elojel(n):
+    return 1 if n > 0 else (-1 if n < 0 else 0)
+
+print(elojel(-4), elojel(0), elojel(9))
+```
+
+## Listaértelmezés: másolás és kiválogatás
+A listaértelmezés három része: a kifejezés (mi kerül az új listába), a forrás (<code>for</code>) és az elhagyható szűrő (<code>if</code>). Szűrő nélkül másolást, szűrővel kiválogatást végez. A szétválogatás két listaértelmezéssel is leírható, de ilyenkor az adatokat kétszer járjuk be.
+```python
+szamok = [3, -1, 4, -5, 2]
+negyzet = [x * x for x in szamok]
+poz = [x for x in szamok if x > 0]
+poz_negyzet = [x * x for x in szamok if x > 0]
+nempoz = [x for x in szamok if x <= 0]
+print(negyzet)
+print(poz)
+print(poz_negyzet)
+print(nempoz)
+```
+@abra comprehension
+
+## Összegzés, megszámlálás és szélsőérték egy sorban
+Ha a szögletes zárójelet elhagyod, a kifejezés nem készít listát, hanem egyenként adja át az értékeket a függvénynek. Így a <code>sum</code> egyszerre összegez és szűr. A megszámlálás összegzés, ahol minden megfelelő elem 1-et ad. A <code>max</code> és a <code>min</code> az elemekre kiszámolt értékek közül is választhat. Üres adatra a <code>max</code> és a <code>min</code> hibát (<code>ValueError</code>) ad, a <code>sum</code> viszont 0-t.
+```python
+szamok = [3, -1, 4, -5, 2]
+print(sum(szamok))
+print(sum(x for x in szamok if x > 0))
+print(sum(1 for x in szamok if x > 0))
+print(len([x for x in szamok if x > 0]))
+print(max(szamok), min(szamok))
+print(max(x * x for x in szamok))
+```
+
+## Keresés és eldöntés
+Az <code>in</code> megmondja, benne van-e egy érték a listában, az <code>index</code> az első előfordulás helyét adja (0-tól számolva, és hiba, ha nincs), a <code>count</code> az előfordulások számát. Az <code>any</code> az eldöntés tétele: igaz, ha <b>van</b> megfelelő elem. Az <code>all</code> a kiválasztás ellentétét ellenőrzi: igaz, ha <b>minden</b> elem megfelelő.
+```python
+szamok = [3, -1, 4, -5, 2]
+print(4 in szamok)
+print(szamok.index(4))
+print(szamok.count(2))
+print(any(x < 0 for x in szamok))
+print(all(x < 0 for x in szamok))
+```
+
+## Kétdimenziós listák rövidítései
+Egy sor önmagában lista, ezért a <code>sum</code>, a <code>max</code> és a <code>len</code> közvetlenül működik rajta. Egy oszlop a sorokon végigmenő listaértelmezéssel kapható meg. Egy sor másolata a <code>sor[:]</code>, a teljes táblázat másolata pedig ezek listája.
+```python
+tabla = [[4, 8, 15], [16, 23, 42], [1, 2, 3]]
+print(sum(tabla[1]))
+print(max(tabla[0]))
+oszlop = [sor[1] for sor in tabla]
+print(oszlop)
+print(sum(sum(sor) for sor in tabla))
+masolat = [sor[:] for sor in tabla]
+print(len(tabla), len(tabla[0]))
+```
+
+## Szótárak rövidítései
+A <code>get(kulcs, 0)</code> a hiányzó kulcsra 0-t ad, ezért a gyakoriság számolása egy sorban is leírható a ciklusban. A <code>values()</code> az értékeket, az <code>items()</code> a (kulcs, érték) párokat adja. A szótárértelmezés a listaértelmezés társa: <code>{kulcs: érték for ...}</code>. A <code>sorted(szótár)</code> a kulcsokat rendezi.
+```python
+szavak = "alma körte alma szilva alma".split()
+gyak = {}
+for szo in szavak:
+    gyak[szo] = gyak.get(szo, 0) + 1
+print(gyak)
+print(sum(gyak.values()), max(gyak.values()))
+negyzetek = {x: x * x for x in range(1, 5)}
+print(negyzetek)
+print(sorted(gyak))
+print("alma" in gyak, gyak.get("barack", 0))
+```
+
+## Halmazok és az ismétlődések
+A <code>set</code> az ismétlődéseket eldobja, ezért a különböző elemek száma a <code>len(set(lista))</code>. A <code>&</code> a metszetet, a <code>|</code> az uniót, a <code>-</code> a különbséget adja. Az eredmény halmaz, a sorrendje nem előre meghatározott, ezért kiíráskor érdemes rendezni.
+```python
+a = [1, 2, 3, 4, 3]
+b = [3, 4, 5, 6]
+print(len(set(a)))
+print(sorted(set(a) & set(b)))
+print(sorted(set(a) | set(b)))
+print(sorted(set(a) - set(b)))
+```
+
+## Fájlok rövidítései
+A fájl sorait is bejárhatja a listaértelmezés, így a beolvasás és a számmá alakítás egy sor. A <code>read().split()</code> az egész fájlt szavakra bontja, a sortörés is elválasztónak számít. Kiíráskor a <code>print(*lista, sep="\n", file=ki)</code> a lista minden elemét külön sorba írja.
+```python
+with open("szamok.txt", "w", encoding="utf-8") as f:
+    f.write("4\n8\n15\n16\n")
+
+with open("szamok.txt", encoding="utf-8") as f:
+    szamok = [int(sor) for sor in f]
+print(szamok)
+
+with open("ki.txt", "w", encoding="utf-8") as ki:
+    print(*szamok, sep="\n", file=ki)
+
+with open("ki.txt", encoding="utf-8") as f:
+    szavak = f.read().split()
+print(szavak)
+```
+
+## Rendezés és toplista
+A <code>sorted</code> és a szelet együtt adja a toplistát. A <code>reverse=True</code> csökkenő sorrendet kér, a <code>[::-1]</code> megfordítja a listát. A <code>sorted(set(lista))</code> a különböző elemeket rendezi, így a második legnagyobb érték (az ismétlődéseket nem számolva) a <code>[-2]</code> indexű elem. A <code>key=len</code> a szavakat hossz szerint rendezi.
+```python
+pontok = [12, 19, 7, 15, 19]
+print(sorted(pontok, reverse=True)[:3])
+print(sorted(set(pontok)))
+print(sorted(set(pontok))[-2])
+print(pontok[::-1])
+print(sorted(["körte", "fa", "alma"], key=len))
+```
+
+## Függvények és tesztelés rövidítései
+Egyszerű függvény törzse egyetlen <code>return</code> is lehet. A feltételes kifejezés kényelmes a kétféle visszatérési értékhez. Ha a függvény több értéket ad vissza, azok n-esként együtt térnek vissza, és a hívásnál szétbonthatók. Az <code>assert</code> a tesztelés legrövidebb módja: csak akkor szól, ha az állítás hamis.
+```python
+def nagyobb(a, b):
+    return a if a > b else b
+
+def paros(x):
+    return x % 2 == 0
+
+def min_max(lista):
+    return min(lista), max(lista)
+
+assert nagyobb(3, 8) == 8
+assert paros(4)
+assert not paros(7)
+legkisebb, legnagyobb = min_max([4, 9, 2])
+print(legkisebb, legnagyobb)
+```
+
+## Mikor ne rövidíts?
+- Ha a feladat kifejezetten az algoritmus (például egy rendezés vagy egy tétel) megírását kéri, a ciklusos megoldás mutatja meg, hogy értesz hozzá.
+- Ha egy bejárás közben több eredményt is számolsz (összeg, darabszám, maximum), egy ciklus gyorsabb és áttekinthetőbb, mint három rövid kifejezés három bejárással.
+- Ha a rövid kifejezés már nehezen olvasható (túl hosszú, vagy listaértelmezés a listaértelmezésben), bontsd szét. A cél a helyes és érthető megoldás, nem a legrövidebb.
+- Üres adatra a <code>max</code> és a <code>min</code> hibát ad, ezt a szélső esetet külön kezeld.
+
+## Összefoglalás
+Rövid kifejezések: <code>+=</code>, láncolt összehasonlítás, feltételes kifejezés, <code>divmod</code>, értékcsere. Listák: listaértelmezés a másoláshoz és kiválogatáshoz, <code>sum</code>, <code>max</code>, <code>min</code>, <code>in</code>, <code>index</code>, <code>count</code>, <code>any</code>, <code>all</code> a tételekhez. Táblák: <code>sum(sor)</code>, oszlop listaértelmezéssel, <code>sor[:]</code> a másoláshoz. Szótár: <code>get</code>, <code>values</code>, <code>items</code>, szótárértelmezés. Halmaz: <code>set</code>, <code>&</code>, <code>|</code>, <code>-</code>. Fájl: listaértelmezés a beolvasáshoz, <code>read().split()</code>, <code>print(..., sep="\n", file=ki)</code>. Rendezés: <code>sorted</code>, <code>reverse=True</code>, szelet a toplistához. Teszt: <code>assert</code>.
+
+### teszt
+kerdes: Melyik kifejezés adja meg, hány pozitív elem van az <code>l</code> listában?
+valaszok:
+- sum(1 for x in l if x > 0)
+- sum(x for x in l if x > 0)
+- len(l) > 0
+jo: 0
+magyarazat: Minden pozitív elem 1-et ad az összeghez, így az összeg a pozitív elemek száma. A második kifejezés a pozitív elemek összegét adja.
+
+### teszt
+kerdes: Mit ad az <code>any(x < 0 for x in l)</code>?
+valaszok:
+- igaz, ha van negatív elem a listában
+- igaz, ha minden elem negatív
+- a negatív elemek számát
+jo: 0
+magyarazat: Az any az eldöntés tétele: igaz, ha legalább egy elemre teljesül a feltétel. Az all lenne igaz, ha mindegyikre.
+
+### teszt
+kerdes: Melyik összetett tételnek felel meg a <code>[x for x in l if x % 2 == 0]</code>?
+valaszok:
+- kiválogatás
+- szétválogatás
+- másolás szűrő nélkül
+jo: 0
+magyarazat: A szűrő (if) miatt csak a feltételnek megfelelő elemek kerülnek az új listába: ez a kiválogatás.
+
+### teszt
+kerdes: Mikor érdemesebb a rövid kifejezés helyett hagyományos ciklust használni?
+valaszok:
+- ha egy bejárás közben többféle eredményt is számolsz, vagy a feladat a lépések megírását kéri
+- soha, a rövid kifejezés mindig jobb
+- csak akkor, ha a lista üres
+jo: 0
+magyarazat: Egy ciklusban egy menetben kiszámolható több érték is, és ha az algoritmus lépéseit kell megmutatni, a ciklus az egyértelmű. A rövid írásmód nem mindig jobb.
+
+### mikiir
+kod: |
+  l = [3, -1, 4, -5, 2]
+  print(sum(x for x in l if x > 0))
+segitseg: Csak a pozitív elemeket kell összeadni: 3, 4 és 2.
+
+### mikiir
+kod: |
+  print(sorted(set([5, 3, 5, 1, 3])))
+segitseg: A set eldobja az ismétlődéseket, a sorted pedig rendezett listát készít.
+
+### mikiir
+kod: |
+  a, b = 3, 8
+  a, b = b, a
+  print(a - b)
+segitseg: Csere után az a értéke 8, a b értéke 3.
+
+### beiros
+kerdes: Mennyi lesz a <code>db</code> értéke a végén? (A számot írd be.)
+kod: |
+  db = 4
+  db += 3
+  db *= 2
+elfogad:
+- 14
+segitseg: Előbb 7 lesz, aztán azt megszorozzuk 2-vel.
+
+### sorrend
+kerdes: Állítsd sorba a programot, amely a <code>szamok.txt</code> fájlból kiírja a két legnagyobb számot (előbb a legnagyobbat).
+fajlok:
+- szamok.txt || 4\n15\n8\n23
+sorok: |
+  with open("szamok.txt", encoding="utf-8") as f:
+      szamok = [int(sor) for sor in f]
+  rendezett = sorted(szamok, reverse=True)
+  print(rendezett[0])
+  print(rendezett[1])
+tesztek:
+-
+- || files: szamok.txt=1\n9\n5
+segitseg: Először be kell olvasni a számokat, utána rendezni, végül kiírni az első két elemet.
+
+### kod
+kerdes: Egy sorban szóközzel elválasztva egész számokat kapsz. Írd ki egymás alá a <b>pozitív</b> számok összegét és a pozitív számok darabszámát. Próbáld meg rövid kifejezésekkel!
+kezdokod: |
+  a = [int(x) for x in input().split()]
+megoldas: |
+  a = [int(x) for x in input().split()]
+  print(sum(x for x in a if x > 0))
+  print(sum(1 for x in a if x > 0))
+tesztek:
+- 3 -1 4 -5 2
+- -1 -2
+- 7
+segitseg: Mindkettő összegzés a pozitív elemeken. A darabszámnál minden elem 1-et ér.
+
+### kod
+kerdes: Az első sorban <code>n</code> áll, utána <code>n</code> sorban egy-egy szóközzel elválasztott számsor (a sorok egyforma hosszúak). Írd ki az első sorba az összes szám összegét, a másodikba soronként az összegeket szóközzel elválasztva.
+kezdokod: |
+  n = int(input())
+  tabla = []
+  for i in range(n):
+      tabla.append([int(x) for x in input().split()])
+megoldas: |
+  n = int(input())
+  tabla = []
+  for i in range(n):
+      tabla.append([int(x) for x in input().split()])
+  print(sum(sum(sor) for sor in tabla))
+  print(*[sum(sor) for sor in tabla])
+tesztek:
+- 2\n1 2 3\n4 5 6
+- 1\n7
+- 3\n1 1\n2 2\n3 3
+segitseg: Egy sor összege sum(sor). Az összes szám összege a soronkénti összegek összege.
+
+### kod
+kerdes: Egy sorban szóközzel elválasztva szavakat kapsz. Írd ki egymás alá, hány <b>különböző</b> szó van, és hányszor szerepel a leggyakoribb szó.
+kezdokod: |
+  szavak = input().split()
+megoldas: |
+  szavak = input().split()
+  gyak = {}
+  for szo in szavak:
+      gyak[szo] = gyak.get(szo, 0) + 1
+  print(len(gyak))
+  print(max(gyak.values()))
+tesztek:
+- alma körte alma szilva alma
+- a a a
+- x y z
+segitseg: A gyakorisági szótár kulcsainak száma a különböző szavak száma, az értékek maximuma a leggyakoribb szó előfordulása.
+
+### kod
+kerdes: Két sorban szóközzel elválasztva egész számokat kapsz. Írd ki az első sorba a két lista közös elemeit növekvő sorrendben (szóközzel elválasztva), a másodikba az összes különböző szám darabszámát (a két listát együtt nézve).
+kezdokod: |
+  a = [int(x) for x in input().split()]
+  b = [int(x) for x in input().split()]
+megoldas: |
+  a = [int(x) for x in input().split()]
+  b = [int(x) for x in input().split()]
+  print(*sorted(set(a) & set(b)))
+  print(len(set(a) | set(b)))
+tesztek:
+- 1 2 3 4\n3 4 5
+- 5 5 6\n6 7
+- 1 2\n2 3
+segitseg: A közös elemek a halmazok metszete, a különböző számok pedig az unió elemei.
+
+### kod
+kerdes: A <code>szamok.txt</code> fájl soronként egy egész számot tartalmaz. Írd ki egy sorban, szóközzel elválasztva a három legnagyobb számot csökkenő sorrendben. Ha kevesebb mint három szám van, az összeset írd ki.
+fajlok:
+- szamok.txt || 5\n12\n7\n12\n1
+kezdokod: |
+  # Írd ide a programot
+megoldas: |
+  with open("szamok.txt", encoding="utf-8") as f:
+      szamok = [int(sor) for sor in f]
+  print(*sorted(szamok, reverse=True)[:3])
+tesztek:
+-
+- || files: szamok.txt=4
+- || files: szamok.txt=9\n8\n7\n6
+segitseg: Olvasd be a számokat listaértelmezéssel, rendezd csökkenően, és vedd az első hármat (szelet).
+
+### kod
+kerdes: Két külön sorban két pozitív egész számot kapsz. Osszd el a nagyobbat a kisebbel, és írd ki egy sorban az egész hányadost és a maradékot, szóközzel elválasztva. Használj feltételes kifejezést és <code>divmod</code>-ot!
+kezdokod: |
+  a = int(input())
+  b = int(input())
+megoldas: |
+  a = int(input())
+  b = int(input())
+  nagy = a if a > b else b
+  kicsi = b if a > b else a
+  h, m = divmod(nagy, kicsi)
+  print(h, m)
+tesztek:
+- 17\n5
+- 4\n20
+- 9\n9
+segitseg: Előbb válaszd ki a nagyobbat és a kisebbet egy-egy feltételes kifejezéssel, utána egyetlen divmod hívás elég.
+
+### hiba
+kerdes: A program a bemeneti számok közül a páros számok <b>darabszámát</b> szeretné kiírni, de az eredmény rossz. Javítsd ki!
+kezdokod: |
+  a = [int(x) for x in input().split()]
+  print(sum(x for x in a if x % 2 == 0))
+megoldas: |
+  a = [int(x) for x in input().split()]
+  print(sum(1 for x in a if x % 2 == 0))
+tesztek:
+- 2 4 5
+- 1 3
+- 10
+segitseg: A megszámlálásnál minden megfelelő elem 1-et ad az összeghez, nem a saját értékét.
+
+### hiba
+kerdes: A program a számokat növekvő sorrendben szeretné kiírni, de hibaüzenetet ad. Javítsd ki!
+kezdokod: |
+  a = [int(x) for x in input().split()]
+  rendezett = a.sort()
+  print(*rendezett)
+megoldas: |
+  a = [int(x) for x in input().split()]
+  rendezett = sorted(a)
+  print(*rendezett)
+tesztek:
+- 5 3 8
+- 1
+- 2 1
+segitseg: A sort() metódus helyben rendez, és None-t ad vissza. Melyik függvény ad új, rendezett listát?
+
+### mikiir
+kod: |
+  x = 7
+  print("páros" if x % 2 == 0 else "páratlan")
+segitseg: A 7 páratlan, ezért a feltételes kifejezés az else utáni értéket adja.
+
+### kod
+kerdes: Olvass be egy egész számot, és írd ki, hogy <code>negatív</code>, <code>nulla</code> vagy <code>pozitív</code>. Egyetlen <code>print</code>-ben, feltételes kifejezésekkel oldd meg!
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  print("negatív" if n < 0 else ("nulla" if n == 0 else "pozitív"))
+tesztek:
+- -5
+- 0
+- 8
+segitseg: Az else ágba újabb feltételes kifejezést zárójelezhetsz.

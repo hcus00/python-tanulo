@@ -71,6 +71,7 @@ with open("pontok.csv", encoding="utf-8") as f:
         print(mezok[0], int(mezok[1]) * 2)
 ```
 Az első <code>readline()</code> elolvassa a fejlécet, ezért a <code>for</code> már csak az adatsorokon fut.
+@abra fajl_olvasas
 
 ## Eredmény kiírása fájlba
 Az eredményt is írhatod fájlba. A <code>write</code> csak szöveget fogad, számot előbb át kell alakítanod: <code>str()</code>. Kényelmesebb a <code>print</code>, amely a <code>file=</code> paraméterrel fájlba ír, és a sortörést is megteszi helyetted.

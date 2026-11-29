@@ -10,6 +10,7 @@ import random
 kocka = random.randint(1, 6)
 print("Dobás:", kocka)
 ```
+@abra randint
 
 ## Gyakori használat
 Több véletlen szám is kérhető egymás után, mindegyik független a többitől. Ha kell egy adott alakú szám (például páros), a véletlen számot átalakíthatod egy művelettel.

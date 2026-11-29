@@ -32,6 +32,7 @@ for i in range(len(t) - 1):
     t[i], t[m] = t[m], t[i]
 print(t)
 ```
+@abra rendezes_min
 
 ## Buborékrendezés
 A buborékrendezés <b>szomszédos</b> elemeket hasonlít össze, és ha rossz a sorrendjük, felcseréli őket. Egy teljes menet végére a legnagyobb elem a lista végére „felbuborékol”. Ezért a következő menetnek már eggyel kevesebb elemet kell vizsgálnia.
@@ -44,6 +45,7 @@ for i in range(len(t) - 1):
 print(t)
 ```
 A belső ciklus határa azért <code>len(t) - 1 - i</code>, mert a <code>j + 1</code> index nem lehet a lista hosszánál nagyobb vagy azzal egyenlő.
+@abra buborek
 
 ## Beszúró rendezés
 A beszúró rendezés úgy működik, mint a kártyák rendezése a kezünkben: az elején az első elem már „rendezett” szakasz. Minden további elemet kiveszünk, és <b>beszúrjuk</b> a rendezett szakasz megfelelő helyére: az nála nagyobb elemeket eggyel jobbra toljuk, aztán beírjuk az elemet.
@@ -101,6 +103,23 @@ parok.sort()
 for negpont, nev in parok:
     print(nev, -negpont)
 ```
+
+## A rendezés ellentéte: keverés és véletlen választás
+A <code>random</code> modul <code>shuffle(lista)</code> függvénye véletlenszerűvé teszi a lista elemeinek sorrendjét. <b>Helyben</b> dolgozik: magát a listát változtatja, és <code>None</code>-t ad vissza, ezért a <code>lista = random.shuffle(lista)</code> hibás. Ha az eredeti sorrendre is szükséged van, előbb másold le a listát (<code>lista[:]</code>). A <code>choice(lista)</code> egyetlen véletlen elemet választ, az elem a listában marad (üres listára IndexError a hiba). Együtt jók például kártyapakli, véletlen sorrendű kérdések vagy sorsolás megvalósításához. A megkevert lista rendezése visszaadja az eredeti rendezett sorrendet, így a keverést ellenőrizni is lehet.
+```python
+import random
+pakli = [1, 2, 3, 4, 5]
+random.shuffle(pakli)
+print(pakli)
+print(sorted(pakli))
+huzott = random.choice(pakli)
+print(huzott, huzott in pakli)
+eredeti = [1, 2, 3, 4, 5]
+masolat = eredeti[:]
+random.shuffle(masolat)
+print(eredeti)
+```
+@abra shuffle_choice
 
 ## Összefoglalás
 A rendezés alapművelete a csere (<code>t[i], t[j] = t[j], t[i]</code>). A minimumkiválasztásos rendezés a hátralévő rész legkisebb elemét teszi előre, a buborékrendezés a szomszédokat cseréli, a beszúró rendezés minden elemet a rendezett szakasz helyére illeszt. Mindhárom lépésszáma <i>n</i>² nagyságrendű. Csökkenő sorrendhez az összehasonlítás irányát fordítjuk meg. Gyakorlatban a <code>sort()</code> és a <code>sorted()</code> a <code>reverse</code> és a <code>key</code> paraméterrel használható.
@@ -371,3 +390,81 @@ tesztek:
 - 5 3 8 1
 - 2 1
 segitseg: A j + 1 index nem lehet a lista hosszával egyenlő. Mekkora lehet a j legnagyobb értéke?
+
+### teszt
+kerdes: Mit ad vissza a <code>random.shuffle(lista)</code>?
+valaszok:
+- None, mert a listát helyben keveri meg
+- a megkevert új listát
+- egy véletlen elemet a listából
+jo: 0
+magyarazat: A shuffle magát a listát változtatja meg, és nem ad vissza értéket (None). Új, megkevert listát a lista másolatából készíthetsz.
+
+### mikiir
+kod: |
+  import random
+  l = [3, 1, 2]
+  random.shuffle(l)
+  print(sorted(l))
+segitseg: A keverés csak a sorrendet változtatja, az elemeket nem. A rendezett lista mindig ugyanaz.
+
+### mikiir
+kod: |
+  import random
+  print(len(random.choice([[1, 2], [3, 4]])))
+segitseg: A choice egy belső listát választ, mindkettő két elemű.
+
+### kod
+kerdes: Egy sorban szóközzel elválasztva egész számokat kapsz. Keverd meg a számokat a <code>random</code> modullal, majd írd ki egymás alá a megkevert lista hosszát, utána a rendezett tartalmát (szóközzel elválasztva).
+kezdokod: |
+  import random
+  a = [int(x) for x in input().split()]
+megoldas: |
+  import random
+  a = [int(x) for x in input().split()]
+  random.shuffle(a)
+  print(len(a))
+  print(*sorted(a))
+tesztek:
+- 5 3 8 1 9
+- 4
+- 2 2 1
+segitseg: A shuffle helyben keveri a listát. A kiíráshoz rendezd vissza.
+
+### kod
+kerdes: Egy sorban szóközzel elválasztva szavakat kapsz. Keverd meg a szavakat <b>saját módszerrel</b>: addig válassz egy véletlen szót a <code>random.choice</code>-szal, tedd az új listába, és vedd ki az eredetiből (<code>remove</code>), amíg el nem fogy. Írd ki az új lista hosszát, majd a szavakat rendezve, szóközzel elválasztva.
+kezdokod: |
+  import random
+  szavak = input().split()
+megoldas: |
+  import random
+  szavak = input().split()
+  uj = []
+  while len(szavak) > 0:
+      szo = random.choice(szavak)
+      uj.append(szo)
+      szavak.remove(szo)
+  print(len(uj))
+  print(*sorted(uj))
+tesztek:
+- alma körte fa
+- x
+- a b a b
+segitseg: A while ciklus addig fut, amíg van szó az eredeti listában. A remove az első egyező elemet törli, ezért az ismétlődő szavak sem vesznek el.
+
+### hiba
+kerdes: A program megkeveri a szavak listáját, majd rendezve kiírja, de hibaüzenetet ad. Javítsd ki!
+kezdokod: |
+  import random
+  lista = input().split()
+  lista = random.shuffle(lista)
+  print(*sorted(lista))
+megoldas: |
+  import random
+  lista = input().split()
+  random.shuffle(lista)
+  print(*sorted(lista))
+tesztek:
+- c a b
+- x
+segitseg: A random.shuffle a listát helyben módosítja, és None-t ad vissza. Mi történik, ha ezt a listának adod értékül?

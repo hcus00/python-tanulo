@@ -76,7 +76,10 @@ const section = (s) => console.log('\n== ' + s);
       want: { done: ['9-2', '9-5', '10-0'], t: ['9-12-4', '9-12-11', '9-1-5', '9-2-0', '9-5-2', '10-0-1'], w: ['9-12-6', '9-3-1'], wc: ['9-12-6', 2] } },
     { nev: 'mv=1 mentés', old: { xp: 50, mv: 1, done: { '9-1': 1, '9-2': 1, '9-3': 1, '9-13': 1, '11-0': 1 },
         t: { '9-2-4': 1, '9-3-0': 1, '9-12-1': 1, '9-13-2': 1, '9-1-5': 1 }, w: { '9-2-6': 2 } },
-      want: { done: ['9-1', '9-12', '9-2', '9-13', '11-0'], t: ['9-12-4', '9-2-0', '9-11-1', '9-13-2', '9-1-5'], w: ['9-12-6'], wc: ['9-12-6', 2] } }
+      want: { done: ['9-1', '9-12', '9-2', '9-13', '11-0'], t: ['9-12-4', '9-2-0', '9-11-1', '9-13-2', '9-1-5'], w: ['9-12-6'], wc: ['9-12-6', 2] } },
+    { nev: 'mv=2 mentés (emelt)', old: { xp: 20, mv: 2, done: { '9-2': 1, '12-0': 1, '12-12': 1 },
+        t: { '12-0-1': 1, '12-11-2': 1, '12-12-3': 1, '12-12-0': 1 }, w: { '12-12-4': 3, '12-5-1': 1 } },
+      want: { done: ['9-2', '12-0', '12-13'], t: ['12-0-1', '12-11-2', '12-13-3', '12-13-0'], w: ['12-13-4', '12-5-1'], wc: ['12-13-4', 3] } }
   ];
   for (const c of cases) {
     const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
@@ -90,7 +93,7 @@ const section = (s) => console.log('\n== ' + s);
       if (got !== exp) bad('haladás-átírás (' + c.nev + '): S.' + k + ' = [' + got + '], várt: [' + exp + ']');
     }
     if (ms.w[want2.wc[0]] !== want2.wc[1]) bad('haladás-átírás (' + c.nev + '): a hibaszámláló nem maradt meg');
-    if (ms.mv !== 2) bad('haladás-átírás (' + c.nev + '): S.mv nem 2');
+    if (ms.mv !== 3) bad('haladás-átírás (' + c.nev + '): S.mv nem 3');
     await mp.reload();
     const ms2 = await mp.evaluate(() => JSON.stringify(S.t) + JSON.stringify(S.done));
     if (ms2 !== JSON.stringify(ms.t) + JSON.stringify(ms.done)) bad('haladás-átírás (' + c.nev + '): újratöltés után másodszor is átírta');
@@ -404,6 +407,58 @@ const section = (s) => console.log('\n== ' + s);
       }
     }
     await page.setViewportSize({ width: 390, height: 844 });
+  }
+
+  /* ---------- ugrás a leckén belül, keresés alcímre, .py mentés ---------- */
+  if (want('navigacio')) {
+  section('Ugrás a leckén belül, keresés, mentés');
+  const inView = (sel) => page.evaluate((q) => { const el = document.querySelector(q); if (!el) return null; const r = el.getBoundingClientRect(); return r.top > -5 && r.top < innerHeight * 0.6; }, sel);
+  /* telefon: lenyíló ugrólista */
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(base);
+  await page.evaluate(() => { Y = 12; lesson(2); });
+  const nj = await page.evaluate(() => document.querySelectorAll('.ji').length);
+  const ns = await page.evaluate(() => R['12-2'].s.length);
+  if (nj !== ns + 2) bad('ugrás: a lenyíló lista elemeinek száma ' + nj + ', várt ' + (ns + 2));
+  await page.click('details.jump summary');
+  await page.click('.ji >> text=Gyakorló feladatok');
+  await page.waitForTimeout(900);
+  if (!(await inView('#gyak'))) bad('ugrás: a Gyakorló feladatok szakaszhoz nem görgetett');
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.click('details.jump summary');
+  await page.click('.ji >> text=Programozz!');
+  await page.waitForTimeout(900);
+  if (!(await inView('#progr'))) bad('ugrás: a Programozz! szakaszhoz nem görgetett');
+  /* asztali: oldalsáv alcímekkel */
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.evaluate(() => { Y = 12; lesson(2); });
+  const nsi = await page.evaluate(() => document.querySelectorAll('.toc .si').length);
+  if (nsi !== ns + 2) bad('ugrás: az oldalsáv ugrópontjainak száma ' + nsi + ', várt ' + (ns + 2));
+  await page.click('.toc .si >> nth=4');
+  await page.waitForTimeout(900);
+  if (!(await inView('#sec-4'))) bad('ugrás: az oldalsáv alcímére nem görgetett');
+  const cur = await page.evaluate(() => (document.querySelector('.si.cur') || {}).dataset && document.querySelector('.si.cur').dataset.t);
+  if (cur !== 'sec-4') bad('ugrás: az oldalsáv nem jelzi az aktuális részt: ' + cur);
+  /* keresés: a találat az alcímhez ugrik */
+  await page.evaluate(() => home());
+  await page.fill('#sq', 'continue');
+  await page.waitForTimeout(300);
+  await page.click('#sr .tp >> nth=0');
+  await page.waitForTimeout(700);
+  const hit = await page.evaluate(() => { const f = document.querySelector('.flash'); return f ? { t: f.textContent.slice(0, 60), top: Math.round(f.getBoundingClientRect().top) } : null; });
+  if (!hit || !/continue/i.test(hit.t)) bad('keresés: nem a keresett alcímhez ugrott: ' + JSON.stringify(hit));
+  else if (hit.top < -5 || hit.top > 400) bad('keresés: az alcím nincs a látható részen: ' + hit.top);
+  /* az évfolyamgombokon nincs „évf.” felirat */
+  await page.evaluate(() => home());
+  const tabs = await page.evaluate(() => Array.from(document.querySelectorAll('.tabs button')).map(b => b.textContent + '|' + b.getAttribute('aria-label')).join(','));
+  if (/évf/.test(tabs.split(',').map(x => x.split('|')[0]).join(','))) bad('az évfolyamgombokon még szerepel az „évf.” felirat: ' + tabs);
+  /* .py mentése */
+  await page.evaluate(() => play());
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('text=Mentés .py fájlba')]);
+  if (dl.suggestedFilename() !== 'program.py') bad('mentés: a fájl neve ' + dl.suggestedFilename());
+  const txt = fs.readFileSync(await dl.path(), 'utf8');
+  if (!/input\(/.test(txt) || !txt.endsWith('\n')) bad('mentés: a letöltött fájl tartalma hibás: ' + JSON.stringify(txt.slice(0, 60)));
+  await page.setViewportSize({ width: 390, height: 844 });
   }
 
   if (errs.length) errs.forEach(e => bad('konzolhiba:', e));

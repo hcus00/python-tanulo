@@ -29,6 +29,7 @@ nevek = ["Anna", "Bence", "Csilla"]
 vegyes = ["Dani", 16, True]
 ures = []
 ```
+@abra lista_egyben
 
 ## A lista tulajdonságai
 Ezeket érdemes megjegyezned:

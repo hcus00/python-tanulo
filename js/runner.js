@@ -240,8 +240,21 @@ function rnHtml(code, opt) {
     (opt.check ? '<button class="btn ck" onclick="rnCheck(\'' + id + '\')">✔ Ellenőrzés</button>' : "") +
     '<button class="btn gh" onclick="rnTrace(\'' + id + '\')">🔍 Lépésenként</button>' +
     '<button class="btn gh" onclick="rnReset(\'' + id + '\')">↺ Eredeti kód</button>' +
+    '<button class="btn gh" onclick="rnSave(\'' + id + '\')">💾 Mentés .py fájlba</button>' +
     (opt.file ? '<label class="btn gh fl">📎 .py betöltése<input type="file" accept=".py,.txt,text/plain" onchange="rnFile(event,\'' + id + '\')" hidden></label>' : "") +
     '</div><pre class="rout" aria-live="polite"></pre><div class="rres"></div><div class="rtr"></div></div>';
+}
+
+/* A szerkesztő tartalmának letöltése .py fájlként. */
+function rnSave(id) {
+  var st = RN[id], t = $(id).querySelector("textarea");
+  var name = st.task ? "feladat_" + st.task[0] + "_" + (+st.task[1] + 1) + ".py" : "program.py";
+  var blob = new Blob([t.value.replace(/\n$/, "") + "\n"], { type: "text/x-python;charset=utf-8" });
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  rnMsg($(id), "Mentve: " + name);
 }
 
 /* A színezett réteg szinkronja a szövegmezővel. */

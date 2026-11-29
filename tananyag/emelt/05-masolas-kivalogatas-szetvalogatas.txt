@@ -74,6 +74,7 @@ print(paros)
 print(paratlan)
 print(len(paros) + len(paratlan) == len(szamok))
 ```
+@abra szetvalogatas
 
 ## Szétválogatás több csoportba
 Három vagy több csoportnál listák listája használható: a csoport sorszámát az elemből számoljuk ki, és abba a listába fűzzük az elemet. Itt a hárommal való osztás maradéka dönti el, melyik csoportba kerül.

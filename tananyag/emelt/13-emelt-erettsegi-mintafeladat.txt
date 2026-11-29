@@ -1,0 +1,393 @@
+# Emelt szintű érettségi mintafeladat
+
+## Milyen egy emelt szintű gyakorlati feladat?
+Az emelt szintű gyakorlati programozási feladat nem egyetlen kérdés, hanem egy <b>hosszabb, egymásra épülő feladatsor</b>. Van egy történet (például egy verseny, egy áruház, egy időjárás-állomás), egy forrásfájl, amelyben az adatok vannak, és több részfeladat. Az első részfeladatok általában a beolvasásról és egyszerű számolásról szólnak, a későbbiek összetettebbek: kiválogatás, rendezés, gyakoriság, kimeneti fájl írása. Az utolsó feladatok gyakran önállóbb gondolkodást kérnek.
+
+Ez a fejezet egy ilyen feladatot vezet végig lépésről lépésre. Nem a vizsga pontos mása, de ugyanazokat a képességeket gyakoroltatja, amelyeket az előző fejezetek megtanítottak. A vizsgán mindig az adott feladat szövege és előírásai az irányadók.
+
+## Hogyan dolgozz a vizsgán?
+Egy hosszabb feladat megoldását érdemes módszeresen szervezni:
+- <b>Olvasd végig az egészet</b>, mielőtt írni kezdenél. A későbbi részek elárulják, milyen adatszerkezet lesz kényelmes.
+- <b>Olvasd be az adatokat egyszer</b>, és tárold jól kezelhető szerkezetben. A rekordokból álló lista (rekord = szótár) szinte mindig jó választás.
+- <b>Haladj részfeladatonként</b>: egy részfeladat kész, kipróbálod, utána jön a következő. Egy működő, de hiányos megoldás többet ér, mint egy kész, de egyszer sem futtatott program.
+- <b>Használj függvényeket</b>, ha egy számítást többször is el kell végezni.
+- <b>Pontosan azt írd ki, amit kérnek</b>: a szöveget, a sorrendet, a kerekítést, a fájl nevét.
+- Ha elakadsz, <b>ugord át</b>, és folytasd a következővel.
+@abra munkafolyamat
+
+## A mintafeladat: Tanulmányi verseny
+Egy iskolák közötti tanulmányi versenyen minden versenyző három fordulóban szerezhet legfeljebb 20-20 pontot. Az adatok a <code>verseny.csv</code> fájlban vannak: az első sor a fejléc, a további sorokban pontosvesszővel elválasztva a versenyző neve, iskolája, kategóriája (A vagy B) és a három forduló pontszáma szerepel. A versenyző <b>összpontszáma</b> a három pont összege.
+
+A gyakorlásban minden feladathoz hozzá van adva a fájl, a következő részekben pedig ugyanezt az adathalmazt használjuk.
+```python
+with open("verseny.csv", "w", encoding="utf-8") as f:
+    f.write("nev;iskola;kat;p1;p2;p3\nAnna;Kossuth;A;18;15;20\nBence;Petőfi;B;12;17;9\nCili;Kossuth;A;20;20;14\n")
+
+with open("verseny.csv", encoding="utf-8") as f:
+    print(f.read())
+```
+
+## 1. lépés: beolvasás rekordokba
+Az első lépés mindig a beolvasás. Minden sorból egy szótárat készítünk, benne az összpontszámmal is, hogy később ne kelljen újra összeadni. A fejlécet külön olvassuk el, hogy ne kerüljön az adatok közé.
+```python
+with open("verseny.csv", "w", encoding="utf-8") as f:
+    f.write("nev;iskola;kat;p1;p2;p3\nAnna;Kossuth;A;18;15;20\nBence;Petőfi;B;12;17;9\nCili;Kossuth;A;20;20;14\n")
+
+versenyzok = []
+with open("verseny.csv", encoding="utf-8") as f:
+    fejlec = f.readline()
+    for sor in f:
+        m = sor.strip().split(";")
+        osszes = int(m[3]) + int(m[4]) + int(m[5])
+        versenyzok.append({"nev": m[0], "iskola": m[1], "kat": m[2], "ossz": osszes})
+
+print(len(versenyzok))
+print(versenyzok[0])
+```
+
+## 2. lépés: tételek a rekordokon
+Ha megvan a lista, a részfeladatok többsége már ismert tétel. A „ki a legjobb?” a maximumkiválasztás, a „hányan vannak?” a megszámlálás, az „iskolánként” a szótárral végzett gyűjtés. Itt a legjobb versenyzőt keressük. A szigorú <code>></code> miatt döntetlennél az első marad.
+```python
+versenyzok = [
+    {"nev": "Anna", "ossz": 53},
+    {"nev": "Bence", "ossz": 38},
+    {"nev": "Cili", "ossz": 54},
+]
+legjobb = versenyzok[0]
+for v in versenyzok:
+    if v["ossz"] > legjobb["ossz"]:
+        legjobb = v
+print(legjobb["nev"], legjobb["ossz"])
+```
+
+## 3. lépés: csoportosítás szótárral
+Az „iskolánként” típusú kérdésekhez szótárt használunk: a kulcs az iskola, az érték a gyűjtött adat. Itt iskolánként összeadjuk az összpontszámokat és számoljuk a versenyzőket, az átlag ezekből számolható. A kiírás ábécésorrendben történik.
+```python
+versenyzok = [
+    {"iskola": "Kossuth", "ossz": 53},
+    {"iskola": "Petőfi", "ossz": 38},
+    {"iskola": "Kossuth", "ossz": 54},
+]
+osszeg = {}
+darab = {}
+for v in versenyzok:
+    i = v["iskola"]
+    osszeg[i] = osszeg.get(i, 0) + v["ossz"]
+    darab[i] = darab.get(i, 0) + 1
+for i in sorted(osszeg):
+    print(i + ":", round(osszeg[i] / darab[i], 1))
+```
+
+## 4. lépés: rendezés két szempont szerint
+Gyakori kérés a ranglista: az összpontszám szerint csökkenő sorrend, azonos pontszámnál a név szerint növekő. Ezt úgy oldjuk meg, hogy a rendezés alapját a pár elejére tesszük: (összpont ellentettje, név). A csökkenő sorrendhez a pontszámot negatívan tároljuk.
+```python
+versenyzok = [
+    {"nev": "Anna", "ossz": 52},
+    {"nev": "Bence", "ossz": 54},
+    {"nev": "Cili", "ossz": 52},
+]
+rangsor = []
+for v in versenyzok:
+    rangsor.append([-v["ossz"], v["nev"]])
+rangsor.sort()
+for negossz, nev in rangsor:
+    print(nev, -negossz)
+```
+
+## 5. lépés: eredmény fájlba
+Az eredményt gyakran kimeneti fájlba kell írni. Ilyenkor a feladat pontosan megadja a fájl nevét és a formátumot. Írás után érdemes visszaolvasni, és megnézni, hogy tényleg jó lett.
+```python
+dobogo = ["Cili", "Anna", "Eszter"]
+with open("dobogo.txt", "w", encoding="utf-8") as f:
+    for nev in dobogo:
+        f.write(nev + "\n")
+
+with open("dobogo.txt", encoding="utf-8") as f:
+    print(f.read())
+```
+
+## Mire figyelj még?
+- <b>Szélső esetek</b>: mi történik, ha egy kategóriában nincs versenyző, ha két versenyzőnek ugyanannyi a pontja, vagy ha a fájlban csak egy sor van?
+- <b>Kerekítés és kiírás</b>: az átlagot a feladat által kért pontossággal írd ki, a szöveget pontosan úgy, ahogyan kérik.
+- <b>Kódolás</b>: a fájlt mindig <code>encoding="utf-8"</code> megadással nyisd meg, különben az ékezetes nevek elromolhatnak.
+- <b>Tesztelés</b>: próbáld ki a megoldást a mintaadatoktól eltérő, kicsi adatsorral is. Az érettségin nincs rejtett teszt, de a pontozó a kimenetet ellenőrzi.
+- <b>Kommentek</b>: egy-két rövid megjegyzés segít neked is, amikor visszatérsz egy részfeladathoz.
+
+## Összefoglalás
+Egy emelt szintű feladat részfeladatokból áll, amelyek ugyanarra az adatra épülnek. A jó munkamenet: elolvasod az egészet, beolvasod az adatokat rekordok listájába, részfeladatonként haladsz, a kiírást a feladat szövege szerint végzed, és kisebb, saját adatsorral is kipróbálod a megoldást. Ha a feladat mondatszerű leírást ad, nyugodtan kövesd végig egy példán, és írd át Pythonra. Az alábbi feladatok ugyanazt a versenyadatot használják, mint a lecke, és fokozatosan nehezednek.
+
+### teszt
+kerdes: A versenyzők összpontszám szerinti ranglistáját szeretnéd előállítani. Mi a megfelelő lépéssorrend?
+valaszok:
+- beolvasás rekordokba, majd rendezés az összpontszám szerint
+- rendezés a beolvasás előtt, a fájlon belül
+- előbb kiírás, majd beolvasás
+jo: 0
+magyarazat: Először be kell olvasni az adatokat egy rendezhető szerkezetbe, utána rendezünk, majd kiírjuk az eredményt.
+
+### teszt
+kerdes: Melyik tétel kell ahhoz, hogy megtudd, hány versenyző van az A kategóriában?
+valaszok:
+- megszámlálás
+- maximumkiválasztás
+- rendezés
+jo: 0
+magyarazat: A kategória szerinti feltétellel számlálunk: ez a megszámlálás tétele.
+
+### teszt
+kerdes: Mit ír ki ez a kód? (A párok első eleme a pontszám ellentettje: Anna 52, Bence 54, Cili 52.)
+kod: |
+  rangsor = [[-52, "Anna"], [-54, "Bence"], [-52, "Cili"]]
+  rangsor.sort()
+  print(rangsor[0][1], rangsor[1][1], rangsor[2][1])
+valaszok:
+- Bence Anna Cili
+- Anna Cili Bence
+- Bence Cili Anna
+jo: 0
+magyarazat: A legkisebb szám a −54 (Bence). A két döntetlen (−52) esetén a név szerinti növekvő sorrend dönt: Anna, majd Cili.
+
+### sorrend
+kerdes: Állítsd sorba a programot, amely kategóriánként megszámolja a versenyzőket, és ábécésorrendben kiírja az eredményt.
+fajlok:
+- verseny.csv || nev;iskola;kat;p1;p2;p3\nAnna;Kossuth;A;18;15;20\nBence;Petőfi;B;12;17;9\nCili;Kossuth;A;20;20;14\nDávid;Arany;B;8;11;13\nEszter;Petőfi;A;16;19;17\nFlóra;Arany;A;10;14;12\nGergő;Kossuth;B;19;13;15\nHanna;Petőfi;B;14;14;14
+sorok: |
+  szamlalo = {}
+  with open("verseny.csv", encoding="utf-8") as f:
+      fejlec = f.readline()
+      for sor in f:
+          m = sor.strip().split(";")
+          szamlalo[m[2]] = szamlalo.get(m[2], 0) + 1
+  for k in sorted(szamlalo):
+      print(k, szamlalo[k])
+tesztek:
+-
+- || files: verseny.csv=nev;iskola;kat;p1;p2;p3\nZoli;X;A;1;2;3\nÉva;Y;B;5;5;5
+segitseg: A fejlécet a sorok bejárása előtt kell elolvasni. A kiírás a with blokk után jön.
+
+### kod
+kerdes: A <code>verseny.csv</code> fájl a verseny adatait tartalmazza. Írd ki az első sorba a versenyzők számát, a másodikba a legmagasabb összpontszámú versenyző nevét és az összpontszámát szóközzel elválasztva. Döntetlennél a fájlban előbb szereplő versenyző legyen az eredmény.
+fajlok:
+- verseny.csv || nev;iskola;kat;p1;p2;p3\nAnna;Kossuth;A;18;15;20\nBence;Petőfi;B;12;17;9\nCili;Kossuth;A;20;20;14\nDávid;Arany;B;8;11;13\nEszter;Petőfi;A;16;19;17\nFlóra;Arany;A;10;14;12\nGergő;Kossuth;B;19;13;15\nHanna;Petőfi;B;14;14;14
+kezdokod: |
+  # Írd ide a programot
+megoldas: |
+  db = 0
+  legjobb_nev = ""
+  legjobb_pont = -1
+  with open("verseny.csv", encoding="utf-8") as f:
+      fejlec = f.readline()
+      for sor in f:
+          m = sor.strip().split(";")
+          ossz = int(m[3]) + int(m[4]) + int(m[5])
+          db += 1
+          if ossz > legjobb_pont:
+              legjobb_pont = ossz
+              legjobb_nev = m[0]
+  print(db)
+  print(legjobb_nev, legjobb_pont)
+tesztek:
+-
+- || files: verseny.csv=nev;iskola;kat;p1;p2;p3\nZoli;X;A;1;2;3\nÉva;Y;B;5;5;5
+- || files: verseny.csv=nev;iskola;kat;p1;p2;p3\nPéter;Z;B;4;4;4\nLili;Z;A;9;1;2\nMarci;W;A;2;3;4\nNóra;W;B;7;7;7
+segitseg: A fejlécet külön olvasd el. Egy bejárással megszámolhatsz és maximumot is kereshetsz. A kezdő legjobb pont legyen kisebb bármilyen valódi pontszámnál.
+
+### kod
+kerdes: Számítsd ki iskolánként a versenyzők összpontszámának átlagát! Az iskolák ábécésorrendjében írd ki soronként az iskola nevét, kettőspontot, szóközt és az átlagot egy tizedesre kerekítve (például <code>Arany: 34.0</code>).
+fajlok:
+- verseny.csv || nev;iskola;kat;p1;p2;p3\nAnna;Kossuth;A;18;15;20\nBence;Petőfi;B;12;17;9\nCili;Kossuth;A;20;20;14\nDávid;Arany;B;8;11;13\nEszter;Petőfi;A;16;19;17\nFlóra;Arany;A;10;14;12\nGergő;Kossuth;B;19;13;15\nHanna;Petőfi;B;14;14;14
+kezdokod: |
+  # Írd ide a programot
+megoldas: |
+  osszeg = {}
+  darab = {}
+  with open("verseny.csv", encoding="utf-8") as f:
+      fejlec = f.readline()
+      for sor in f:
+          m = sor.strip().split(";")
+          ossz = int(m[3]) + int(m[4]) + int(m[5])
+          osszeg[m[1]] = osszeg.get(m[1], 0) + ossz
+          darab[m[1]] = darab.get(m[1], 0) + 1
+  for iskola in sorted(osszeg):
+      print(iskola + ":", format(osszeg[iskola] / darab[iskola], ".1f"))
+tesztek:
+-
+- || files: verseny.csv=nev;iskola;kat;p1;p2;p3\nZoli;X;A;1;2;3\nÉva;Y;B;5;5;5
+- || files: verseny.csv=nev;iskola;kat;p1;p2;p3\nPéter;Z;B;4;4;4\nLili;Z;A;9;1;2\nMarci;W;A;2;3;4\nNóra;W;B;7;7;7
+segitseg: Két szótárra van szükség: az egyikben az összegek, a másikban a darabszámok. A kiíráshoz járd be a kulcsokat rendezve.
+
+### kod
+kerdes: Készíts ranglistát az <b>A kategória</b> versenyzőiből! Az összpontszám szerint csökkenő sorrendben írd ki soronként a nevet és az összpontszámot szóközzel elválasztva. Azonos pontszámnál a nevek ábécésorrendje döntsön.
+fajlok:
+- verseny.csv || nev;iskola;kat;p1;p2;p3\nAnna;Kossuth;A;18;15;20\nBence;Petőfi;B;12;17;9\nCili;Kossuth;A;20;20;14\nDávid;Arany;B;8;11;13\nEszter;Petőfi;A;16;19;17\nFlóra;Arany;A;10;14;12\nGergő;Kossuth;B;19;13;15\nHanna;Petőfi;B;14;14;14
+kezdokod: |
+  # Írd ide a programot
+megoldas: |
+  lista = []
+  with open("verseny.csv", encoding="utf-8") as f:
+      fejlec = f.readline()
+      for sor in f:
+          m = sor.strip().split(";")
+          if m[2] == "A":
+              ossz = int(m[3]) + int(m[4]) + int(m[5])
+              lista.append([-ossz, m[0]])
+  lista.sort()
+  for negossz, nev in lista:
+      print(nev, -negossz)
+tesztek:
+-
+- || files: verseny.csv=nev;iskola;kat;p1;p2;p3\nZoli;X;A;1;2;3\nÉva;Y;B;5;5;5
+- || files: verseny.csv=nev;iskola;kat;p1;p2;p3\nVili;X;A;5;5;5\nAndi;X;A;5;5;5\nGizi;X;B;9;9;9\nBéla;X;A;10;0;0
+segitseg: Előbb válogass (kategória A), utána rendezz. A rendezendő pár: [-összpont, név].
+
+### kod
+kerdes: Írd a három legjobb összpontszámú versenyző nevét a <code>dobogo.txt</code> fájlba, soronként egyet, a legjobbtól kezdve (döntetlennél a név ábécésorrendje döntsön). Ezután olvasd vissza a fájlt, és a tartalmát írd ki a képernyőre.
+fajlok:
+- verseny.csv || nev;iskola;kat;p1;p2;p3\nAnna;Kossuth;A;18;15;20\nBence;Petőfi;B;12;17;9\nCili;Kossuth;A;20;20;14\nDávid;Arany;B;8;11;13\nEszter;Petőfi;A;16;19;17\nFlóra;Arany;A;10;14;12\nGergő;Kossuth;B;19;13;15\nHanna;Petőfi;B;14;14;14
+kezdokod: |
+  # Írd ide a programot
+megoldas: |
+  lista = []
+  with open("verseny.csv", encoding="utf-8") as f:
+      fejlec = f.readline()
+      for sor in f:
+          m = sor.strip().split(";")
+          ossz = int(m[3]) + int(m[4]) + int(m[5])
+          lista.append([-ossz, m[0]])
+  lista.sort()
+  with open("dobogo.txt", "w", encoding="utf-8") as f:
+      for negossz, nev in lista[:3]:
+          f.write(nev + "\n")
+  with open("dobogo.txt", encoding="utf-8") as f:
+      print(f.read(), end="")
+tesztek:
+-
+- || files: verseny.csv=nev;iskola;kat;p1;p2;p3\nPéter;Z;B;4;4;4\nLili;Z;A;9;1;2\nMarci;W;A;2;3;4\nNóra;W;B;7;7;7
+segitseg: Rendezd a rekordokat, a lista első három elemét írd ki a fájlba. Az írás után külön nyisd meg a fájlt olvasásra.
+
+### kod
+kerdes: A mondatszerű leírás azt számolja meg, hány versenyzőnek <b>nagyobb</b> az összpontszáma az összes versenyző átlagánál. Az <code>O</code> tömb az összpontszámokat tartalmazza (1-től <code>N</code>-ig). Kódold le a leírást úgy, hogy az <code>O</code> értékeit a <code>verseny.csv</code> fájlból számolod ki!
+kod: |
+  Algoritmus Felette:
+    S := 0
+    Ciklus i := 1-től N-ig
+      S := S + O[i]
+    Ciklus vége
+    D := 0
+    Ciklus i := 1-től N-ig
+      Ha O[i] > S / N akkor
+        D := D + 1
+      Elágazás vége
+    Ciklus vége
+    Ki: D
+  Algoritmus vége
+fajlok:
+- verseny.csv || nev;iskola;kat;p1;p2;p3\nAnna;Kossuth;A;18;15;20\nBence;Petőfi;B;12;17;9\nCili;Kossuth;A;20;20;14\nDávid;Arany;B;8;11;13\nEszter;Petőfi;A;16;19;17\nFlóra;Arany;A;10;14;12\nGergő;Kossuth;B;19;13;15\nHanna;Petőfi;B;14;14;14
+kezdokod: |
+  # Írd ide a programot
+megoldas: |
+  o = []
+  with open("verseny.csv", encoding="utf-8") as f:
+      fejlec = f.readline()
+      for sor in f:
+          m = sor.strip().split(";")
+          o.append(int(m[3]) + int(m[4]) + int(m[5]))
+  n = len(o)
+  s = 0
+  for i in range(1, n + 1):
+      s = s + o[i - 1]
+  d = 0
+  for i in range(1, n + 1):
+      if o[i - 1] > s / n:
+          d = d + 1
+  print(d)
+tesztek:
+-
+- || files: verseny.csv=nev;iskola;kat;p1;p2;p3\nZoli;X;A;1;2;3\nÉva;Y;B;5;5;5
+- || files: verseny.csv=nev;iskola;kat;p1;p2;p3\nPéter;Z;B;4;4;4\nLili;Z;A;9;1;2\nMarci;W;A;2;3;4\nNóra;W;B;7;7;7
+segitseg: Előbb tedd listába az összpontszámokat. A leírás kétszer járja be a tömböt: összegez, majd megszámol. Az indexnél ne feledd a -1-et.
+
+### kod
+kerdes: Írd ki kategóriánként (ábécésorrendben) a legjobb versenyző nevét és összpontszámát, soronként egy kategóriát, a következő formában: <code>A Cili 54</code>. Azonos pontszámnál a fájlban előbb szereplő versenyző a legjobb.
+fajlok:
+- verseny.csv || nev;iskola;kat;p1;p2;p3\nAnna;Kossuth;A;18;15;20\nBence;Petőfi;B;12;17;9\nCili;Kossuth;A;20;20;14\nDávid;Arany;B;8;11;13\nEszter;Petőfi;A;16;19;17\nFlóra;Arany;A;10;14;12\nGergő;Kossuth;B;19;13;15\nHanna;Petőfi;B;14;14;14
+kezdokod: |
+  # Írd ide a programot
+megoldas: |
+  legjobb = {}
+  with open("verseny.csv", encoding="utf-8") as f:
+      fejlec = f.readline()
+      for sor in f:
+          m = sor.strip().split(";")
+          ossz = int(m[3]) + int(m[4]) + int(m[5])
+          if m[2] not in legjobb or ossz > legjobb[m[2]][1]:
+              legjobb[m[2]] = (m[0], ossz)
+  for kat in sorted(legjobb):
+      print(kat, legjobb[kat][0], legjobb[kat][1])
+tesztek:
+-
+- || files: verseny.csv=nev;iskola;kat;p1;p2;p3\nZoli;X;A;1;2;3\nÉva;Y;B;5;5;5
+- || files: verseny.csv=nev;iskola;kat;p1;p2;p3\nPéter;Z;B;4;4;4\nLili;Z;A;9;1;2\nMarci;W;A;2;3;4\nNóra;W;B;7;7;7
+- || files: verseny.csv=nev;iskola;kat;p1;p2;p3\nGyuri;X;B;3;3;3\nHajni;X;B;4;2;3
+segitseg: Szótárba gyűjtsd kategóriánként az eddigi legjobb versenyző nevét és pontszámát. Az első versenyző az adott kategóriában automatikusan a legjobb.
+
+### hiba
+kerdes: A program a legmagasabb összpontszámot szeretné kiírni, de hibaüzenet jelenik meg. Javítsd ki!
+fajlok:
+- verseny.csv || nev;iskola;kat;p1;p2;p3\nAnna;Kossuth;A;18;15;20\nBence;Petőfi;B;12;17;9\nCili;Kossuth;A;20;20;14\nDávid;Arany;B;8;11;13\nEszter;Petőfi;A;16;19;17\nFlóra;Arany;A;10;14;12\nGergő;Kossuth;B;19;13;15\nHanna;Petőfi;B;14;14;14
+kezdokod: |
+  legjobb = 0
+  with open("verseny.csv", encoding="utf-8") as f:
+      for sor in f:
+          m = sor.strip().split(";")
+          ossz = int(m[3]) + int(m[4]) + int(m[5])
+          if ossz > legjobb:
+              legjobb = ossz
+  print(legjobb)
+megoldas: |
+  legjobb = 0
+  with open("verseny.csv", encoding="utf-8") as f:
+      fejlec = f.readline()
+      for sor in f:
+          m = sor.strip().split(";")
+          ossz = int(m[3]) + int(m[4]) + int(m[5])
+          if ossz > legjobb:
+              legjobb = ossz
+  print(legjobb)
+tesztek:
+-
+- || files: verseny.csv=nev;iskola;kat;p1;p2;p3\nZoli;X;A;1;2;3\nÉva;Y;B;5;5;5
+segitseg: A fájl első sora a fejléc: a p1 szöveget nem lehet számmá alakítani. Olvasd el külön az első sort a ciklus előtt.
+
+### hiba
+kerdes: A program az iskolák átlagpontját szeretné kiírni, de az eredmény rossz: csak az utolsó versenyző adata számít iskolánként. Javítsd ki!
+fajlok:
+- verseny.csv || nev;iskola;kat;p1;p2;p3\nAnna;Kossuth;A;18;15;20\nBence;Petőfi;B;12;17;9\nCili;Kossuth;A;20;20;14\nDávid;Arany;B;8;11;13\nEszter;Petőfi;A;16;19;17\nFlóra;Arany;A;10;14;12\nGergő;Kossuth;B;19;13;15\nHanna;Petőfi;B;14;14;14
+kezdokod: |
+  osszeg = {}
+  darab = {}
+  with open("verseny.csv", encoding="utf-8") as f:
+      fejlec = f.readline()
+      for sor in f:
+          m = sor.strip().split(";")
+          ossz = int(m[3]) + int(m[4]) + int(m[5])
+          osszeg[m[1]] = ossz
+          darab[m[1]] = darab.get(m[1], 0) + 1
+  for iskola in sorted(osszeg):
+      print(iskola + ":", format(osszeg[iskola] / darab[iskola], ".1f"))
+megoldas: |
+  osszeg = {}
+  darab = {}
+  with open("verseny.csv", encoding="utf-8") as f:
+      fejlec = f.readline()
+      for sor in f:
+          m = sor.strip().split(";")
+          ossz = int(m[3]) + int(m[4]) + int(m[5])
+          osszeg[m[1]] = osszeg.get(m[1], 0) + ossz
+          darab[m[1]] = darab.get(m[1], 0) + 1
+  for iskola in sorted(osszeg):
+      print(iskola + ":", format(osszeg[iskola] / darab[iskola], ".1f"))
+tesztek:
+-
+- || files: verseny.csv=nev;iskola;kat;p1;p2;p3\nPéter;Z;B;4;4;4\nLili;Z;A;9;1;2\nMarci;W;A;2;3;4\nNóra;W;B;7;7;7
+segitseg: Az összegző szótárnál hozzá kell adni az új értéket a régihez, nem felülírni.

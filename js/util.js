@@ -11,7 +11,7 @@ var dp = function (p) { return p.replace(/<code>([^<]*)<\/code>/g, function (m, 
 /* Python-kód színezése (kulcsszavak, szövegek, számok, megjegyzések, függvények). */
 var hl = function (c) {
   if (/^(START|\d\.|Be:|Ki:|Algoritmus|Eljárás|Függvény|Ciklus |Elágazás|\w*Error:|Mintakimenet)/m.test(c)) return esc(c);
-  return c.replace(/(#.*$)|(f?"(?:[^"\\\n]|\\.)*"?)|(\b\d+(?:\.\d+)?\b)|(\b(?:if|elif|else|for|while|in|and|or|not|import|True|False|break|del|def|return|with|as|try|except|finally|continue|pass|None|assert|raise|from|is|lambda|global)\b)|(\b(?:print|input|int|float|str|len|range|abs|round|min|max|sum|type|randint|sorted|list|ord|chr|bool|open|dict|set|tuple|enumerate|zip|reversed|any|all)\b)|([^#"\d\w]+|\w+)/gm,
+  return c.replace(/(#.*$)|(f?"(?:[^"\\\n]|\\.)*"?)|(\b\d+(?:\.\d+)?\b)|(\b(?:if|elif|else|for|while|in|and|or|not|import|True|False|break|del|def|return|with|as|try|except|finally|continue|pass|None|assert|raise|from|is|lambda|global|match|case)\b)|(\b(?:print|input|int|float|str|len|range|abs|round|min|max|sum|type|randint|sorted|list|ord|chr|bool|open|dict|set|tuple|enumerate|zip|reversed|any|all)\b)|([^#"\d\w]+|\w+)/gm,
     function (m, a, b, d, k, f) {
       var e = esc(m);
       return a ? '<span class="c">' + e + "</span>" : b ? '<span class="s">' + e + "</span>" : d ? '<span class="n">' + e + "</span>" : k ? '<span class="k">' + e + "</span>" : f ? '<span class="f">' + e + "</span>" : e;

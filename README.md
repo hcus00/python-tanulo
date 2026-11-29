@@ -35,14 +35,14 @@ tests/                automatikus tesztek (Playwright)
 
 ## A tananyag szerkesztése
 
-A tananyag a `tananyag/` mappában van, évfolyamonként egy mappa (`9`, `10`, `11`), témánként egy szöveges fájl. Az **emelt szintű fakultáció** a `tananyag/emelt/` mappában van: nem külön évfolyam, hanem a 11. évfolyamra épülő plusz anyag (kétdimenziós listák, szótárak, fájlkezelés, összetett tételek, rendezések, függvények, tesztelés, mondatszerű leírás, mintafeladat). Belül a 12-es azonosítót kapja (`12-3` a fejezet, `12-3-2` a feladat azonosítója, a generált fájl a `js/data/grade12.js`). A `js/app.js` elején a `GR` (évfolyamok listája), a `GN` (rövid név a fülön) és a `GL` (hosszú név a fejlécben) határozza meg a megjelenítést. A fájlnév sorszámmal (`00-`, `01-`, …) kezdődik, ez adja a témák sorrendjét. Szerkesztés után a projekt gyökeréből:
+A tananyag a `tananyag/` mappában van, évfolyamonként egy mappa (`9`, `10`, `11`), témánként egy szöveges fájl. Az **emelt szintű fakultáció** a `tananyag/emelt/` mappában van: nem külön évfolyam, hanem a 11. évfolyamra épülő plusz anyag (kétdimenziós listák és enumerate, szótárak és n-esek, fájlkezelés, összetett tételek break/continue/for-else-szel, halmazok, rendezések és keverés, függvények és match-case, tesztelés, mondatszerű leírás, rövidítések (köztük a feltételes kifejezés), mintafeladat). Belül a 12-es azonosítót kapja (`12-3` a fejezet, `12-3-2` a feladat azonosítója, a generált fájl a `js/data/grade12.js`). A `js/app.js` elején a `GR` (évfolyamok listája), a `GN` (rövid név a fülön) és a `GL` (hosszú név a fejlécben) határozza meg a megjelenítést. A fájlnév sorszámmal (`00-`, `01-`, …) kezdődik, ez adja a témák sorrendjét. Szerkesztés után a projekt gyökeréből:
 
 ```
 python3 tools/build.py            # legenerálja a js/data/*.js fájlokat (és ellenőrzi a feladatokat)
 python3 tools/build.py --check    # csak azt ellenőrzi, hogy a js/data/ egyezik-e a forrásfájlokkal
 ```
 
-**Fejezet beszúrása vagy átrendezése.** A számok nem lehetnek hézagosak (`00-`, `01-`, …). A mentett haladás a fejezet sorszámára (`9-3`) és a feladat sorszámára (`9-3-2`) épül, ezért ha egy meglévő fejezet elé új kerül, vagy feladatok vándorolnak, a böngészőben mentett adatot át kell írni. Erre való a `js/app.js` elején a `migrate()` függvény (a `pyt` kulcs `mv` mezője a migrációs verzió). A 9. évfolyamnál a hibaüzenetek külön fejezetbe kerültek (`02-hibauzenetek-es-hibakereses.txt`), a későbbi fejezetek eggyel eltolódtak. Ezt a `migrate()` az első betöltéskor automatikusan átvezeti (a hibaüzenetek fejezete később a 9. évfolyam végére, a 12. helyre került: ez a migráció 2. lépése, `mv` = 2). Újabb átrendezésnél növeld a verziót, és adj hozzá egy új leképezést.
+**Fejezet beszúrása vagy átrendezése.** A számok nem lehetnek hézagosak (`00-`, `01-`, …). A mentett haladás a fejezet sorszámára (`9-3`) és a feladat sorszámára (`9-3-2`) épül, ezért ha egy meglévő fejezet elé új kerül, vagy feladatok vándorolnak, a böngészőben mentett adatot át kell írni. Erre való a `js/app.js` elején a `migrate()` függvény (a `pyt` kulcs `mv` mezője a migrációs verzió). A 9. évfolyamnál a hibaüzenetek külön fejezetbe kerültek (`02-hibauzenetek-es-hibakereses.txt`), a későbbi fejezetek eggyel eltolódtak. Ezt a `migrate()` az első betöltéskor automatikusan átvezeti (a hibaüzenetek fejezete később a 9. évfolyam végére, a 12. helyre került: ez a migráció 2. lépése, `mv` = 2). A 3. lépés (`mv` = 3): az emelt szint új 12. fejezete (Rövidítések) a mintafeladat elé került, a mintafeladat 13. lett. Újabb átrendezésnél növeld a verziót, és adj hozzá egy új leképezést.
 
 A generált `js/data/*.js` fájlokat is fel kell tölteni a repóba (a GitHub Pages nem futtat buildet). Ha elfelejted újragenerálni, a GitHub Actions ellenőrzése hibát jelez.
 
@@ -200,7 +200,7 @@ tesztek:
 
 ## Új folyamatábra
 
-A `js/flowchart.js` fájlban vegyél fel egy új kulcsot az `FCD` objektumba. Az `fcBuild(magasság, leírás, rajzoló függvény)` segédeszközei: `term` (START/STOP), `io` (be/ki), `proc` (tevékenység), `dec` (elágazás), `arr` (nyíl), `lab` / `labv` (igen–nem felirat), `text`, valamint a szemléltető ábrákhoz `box` (négyzet), `circ` (kör), `t` (középre igazított szöveg), `ln` (vonal). A `fcCells(értékek, leírás, felirat)` kész indexes cellasort rajzol (szöveg és lista indexelésének bemutatására). A kész ábrát a szakasz `@abra kulcs` sora vagy a feladat `abra` mezője hívja elő:
+A `js/flowchart.js` fájlban vegyél fel egy új kulcsot az `FCD` objektumba. Az `fcBuild(magasság, leírás, rajzoló függvény)` segédeszközei: `term` (START/STOP), `io` (be/ki), `proc` (tevékenység), `dec` (elágazás), `arr` (nyíl), `lab` / `labv` (igen–nem felirat), `text`, valamint a szemléltető ábrákhoz `box` (négyzet), `circ` (kör), `t` (középre igazított szöveg), `tl` (balra igazított szöveg), `ln` (vonal), `raw` (nyers SVG, például áttetsző körökhöz). A `fcRows(leírás, sorok, felirat)` négyelemes sorokat rajzol (a rendezés lépéseihez). A `fcCells(értékek, leírás, felirat)` kész indexes cellasort rajzol (szöveg és lista indexelésének bemutatására). A kész ábrát a szakasz `@abra kulcs` sora vagy a feladat `abra` mezője hívja elő:
 
 ```js
 FCD.sajat = function () {
@@ -228,7 +228,9 @@ Az ábrák inline SVG-ként készülnek, ezért a világos/sötét témaváltás
 
 - **Napi sorozat** (🔥) a fejlécben, **20 jelvény** (köztük az érettségi jelvények), **Eredmények** oldal.
 - **🔁 Ismétlő**: a tanuló által elrontott feladatokat gyűjti. Hibátlan megoldásukért 5 XP jár, és kikerülnek a listából.
-- **Keresés** a témalista tetején: ékezetfüggetlenül keres a témák és szakaszok szövegében.
+- **Keresés** a témalista tetején: ékezetfüggetlenül keres a témák és szakaszok szövegében. Egy találatra kattintva a lecke megnyílik, és rögtön a keresett alcímhez ugrik (`openL(év, lecke, szakasz)`).
+- **Ugrás a leckén belül**: asztali nézetben az aktív lecke alatt az oldalsávban megjelenik az alcímek listája (`.toc .sub`, a görgetést követi: `spy()`), mobilon a lecke tetején egy lenyitható „☰ Ugrás a lecke részeihez” lista (`details.jump`). Az utolsó két elem a „Gyakorló feladatok” és a „💻 Programozz!” blokkra ugrik. A szakaszok azonosítója `sec-<sorszám>`, az ugrást a `jump(id)` végzi, a `lesson(i, goto)` függvény második paramétere pedig egy szakaszra ugrik betöltéskor.
+- **💾 Mentés .py fájlba**: minden szerkesztő eszköztárában van (`rnSave(id)`), a fájl neve `program.py`, feladatnál `feladat_<téma>_<sorszám>.py`.
 
 ## Offline használat és telepítés
 

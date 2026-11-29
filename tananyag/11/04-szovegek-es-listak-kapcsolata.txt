@@ -75,6 +75,7 @@ for szam in szamok:
     szovegek.append(str(szam))
 print(", ".join(szovegek))   # 3, 5, 8
 ```
+@abra split_join
 
 ## Adatsor feldolgozása
 A programozási feladatokban az adatok sokszor egyetlen szövegsorban, elválasztó jellel (például pontosvesszővel) érkeznek. A feldolgozás menete: <code>split</code>, majd az elemek átalakítása a megfelelő típusra.

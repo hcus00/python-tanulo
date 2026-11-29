@@ -17,6 +17,7 @@ print(l)          # [10, 15, 20, 30, 40]
 l.extend([50, 60])
 print(l)          # [10, 15, 20, 30, 40, 50, 60]
 ```
+@abra lista_muveletek
 
 ## Elem törlése
 Törlésre több módszer van:

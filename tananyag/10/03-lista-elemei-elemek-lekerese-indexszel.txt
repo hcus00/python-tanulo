@@ -42,6 +42,23 @@ szamok[0] = szamok[1] + 1
 print(szamok)     # [10, 9, 2]
 ```
 
+## Kicsomagolás: a lista elemei külön változókba
+Ha tudod, hány eleme van a listának, az elemeit egyetlen értékadással szétoszthatod külön változókba: <code>a, b, c = lista</code>. Ezt <b>kicsomagolásnak</b> nevezzük. Az első változó az első elemet kapja, a második a másodikat, és így tovább, ezért pontosan annyi változó kell, ahány elem van, különben <code>ValueError</code> keletkezik. Kiíratásnál is kicsomagolhatod a listát: a <code>print(*lista)</code> a csillag miatt nem a szögletes zárójeles listát írja ki, hanem az elemeit egymás után, szóközzel elválasztva, mintha mindegyiket külön adtad volna meg a <code>print</code>-nek. A <code>sep</code> paraméterrel más elválasztót is választhatsz.
+```python
+pont = [3, 8]
+x, y = pont
+print(x, y)               # 3 8
+
+nevek = ["Anna", "Bence", "Csilla"]
+elso, masodik, harmadik = nevek
+print(masodik)            # Bence
+
+print(nevek)              # ['Anna', 'Bence', 'Csilla']
+print(*nevek)             # Anna Bence Csilla
+print(*nevek, sep=", ")   # Anna, Bence, Csilla
+```
+@abra kicsomagolas
+
 ## A tipikus hiba: IndexError
 Ha olyan indexet adsz meg, amilyen elem nincs a listában, a Python <code>IndexError: list index out of range</code> hibát jelez. Ez azt jelenti, hogy az index kívül esik a lista határain. Leggyakoribb oka az, hogy a 0-tól indulást elfelejted, és az utolsó elem indexének a <code>len(lista)</code>-ot gondolod. Üres listának nincs egyetlen érvényes indexe sem.
 ```python
@@ -53,7 +70,7 @@ print(ures[0]) # IndexError: nincs elem
 ```
 
 ## Összefoglalás
-Az index 0-tól indul, a negatív index hátulról számol. Az érvényes indexek 0-tól len(lista) - 1-ig tartanak. Az elem a lista[index] alakkal kérhető le és írható át. Érvénytelen indexnél IndexError keletkezik.
+Az index 0-tól indul, a negatív index hátulról számol. Az érvényes indexek 0-tól len(lista) - 1-ig tartanak. Az elem a lista[index] alakkal kérhető le és írható át. A lista elemeit a <code>a, b = lista</code> alakkal külön változókba csomagolhatod ki, a <code>print(*lista)</code> pedig az elemeket szögletes zárójel nélkül írja ki. Érvénytelen indexnél IndexError keletkezik.
 
 ### teszt
 kerdes: Mit ír ki a program?
@@ -166,3 +183,74 @@ kod: |
   l = [10, 20, 30, 40]
   l[1] = l[-1]
   print(l)
+
+### teszt
+kerdes: Mit ír ki a program?
+kod: |
+  l = [5, 6, 7]
+  a, b, c = l
+  print(b)
+valaszok:
+- 5
+- 6
+- 7
+jo: 1
+magyarazat: A kicsomagolás sorban osztja ki az elemeket: a = 5, b = 6, c = 7.
+
+### mikiir
+kod: |
+  l = [2, 4, 6]
+  print(*l)
+segitseg: A csillag miatt az elemek kerülnek kiírásra, szóközzel elválasztva, szögletes zárójel nélkül.
+
+### beiros
+kerdes: Mit ír ki? (A kimenetet írd be.)
+kod: |
+  nevek = ["Anna", "Bence", "Csilla"]
+  print(*nevek, sep="-")
+elfogad:
+- Anna-Bence-Csilla
+segitseg: A sep adja meg, mi kerüljön az elemek közé.
+
+### teszt
+kerdes: Melyik hibát okozza ez a kód?
+kod: |
+  l = [1, 2, 3]
+  a, b = l
+valaszok:
+- ValueError
+- IndexError
+- NameError
+jo: 0
+magyarazat: Három elemet nem lehet két változóba kicsomagolni, ezért ValueError keletkezik (túl sok érték a kicsomagoláshoz).
+
+### kod
+kerdes: Három egész számot kapsz, három külön sorban. A program már beolvassa őket az <code>l</code> listába. Csomagold ki a listát három változóba (<code>a</code>, <code>b</code>, <code>c</code>), majd írd ki őket fordított sorrendben (<code>c b a</code>), szóközzel elválasztva.
+kezdokod: |
+  l = [int(input()), int(input()), int(input())]
+megoldas: |
+  l = [int(input()), int(input()), int(input())]
+  a, b, c = l
+  print(c, b, a)
+tesztek:
+- 1\n2\n3
+- 10\n20\n30
+- 7\n7\n5
+segitseg: Az <code>a, b, c = l</code> sorban osztja szét az elemeket. A kiíratásnál a változók sorrendjét cseréld meg.
+
+### kod
+kerdes: Olvass be egy listát: az első sorban az elemek száma (<code>n</code>), utána soronként egy egész szám. Írd ki a számokat egy sorban, vesszővel és szóközzel elválasztva (például <code>4, 9, 2</code>), a lista kiírása (szögletes zárójelek) nélkül.
+kezdokod: |
+  n = int(input())
+  l = []
+megoldas: |
+  n = int(input())
+  l = []
+  for i in range(n):
+      l.append(int(input()))
+  print(*l, sep=", ")
+tesztek:
+- 3\n4\n9\n2
+- 1\n5
+- 5\n1\n2\n3\n4\n5
+segitseg: Építsd fel a listát <code>append</code>-del, majd a <code>print(*l, sep=", ")</code> kiírja az elemeket a megadott elválasztóval.

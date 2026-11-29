@@ -6,7 +6,7 @@ var S = { xp: 0, done: {}, t: {}, w: {}, b: {}, st: 0, sd: "", best: 0, rc: 0, p
 var Y = 9;      /* a kiválasztott évfolyam */
 /* A tananyag „évfolyamai”: a 12-es azonosító az emelt szintű fakultáció (nem külön évfolyam). */
 var GR = [9, 10, 11, 12];
-var GN = { 9: "9. évf.", 10: "10. évf.", 11: "11. évf.", 12: "Emelt" };
+var GN = { 9: "9.", 10: "10.", 11: "11.", 12: "Emelt" };
 var GL = { 9: "9. évfolyam", 10: "10. évfolyam", 11: "11. évfolyam", 12: "Emelt szintű fakultáció" };
 var REV = false; /* igaz, ha az Ismétlő oldal van nyitva */
 
@@ -20,7 +20,7 @@ var save = function () { try { localStorage.setItem("pyt", JSON.stringify(S)); }
    2. lépés: a hibaüzenetes fejezet a 9. évfolyam végére (12. fejezet, a vegyes gyakorlók elé) került. */
 function migrate() {
   var v = S.mv || 0;
-  if (v >= 2) return;
+  if (v >= 3) return;
   var MAP1 = { "9-1-0": "9-1-5", "9-1-1": "9-1-6", "9-1-2": "9-1-7", "9-1-6": "9-1-8", "9-1-8": "9-1-9",
                "9-1-3": "9-2-4", "9-1-4": "9-2-6", "9-1-9": "9-2-7", "9-1-5": "9-2-8", "9-1-7": "9-2-11" };
   var step1 = function (k, m) { return MAP1[k] ? MAP1[k] : +m[1] >= 2 ? "9-" + (+m[1] + 1) + (m[2] || "") : k; };
@@ -29,10 +29,12 @@ function migrate() {
     var r = {}, k, m, q;
     for (k in o) {
       q = k;
-      if ((m = /^9-(\d+)(-\d+)?$/.exec(k))) {
+      if (v < 2 && (m = /^9-(\d+)(-\d+)?$/.exec(k))) {
         if (v < 1) { q = step1(q, m); m = /^9-(\d+)(-\d+)?$/.exec(q); }
         q = step2(q, m);
       }
+      /* 3. lépés: az emelt szint új 12. fejezete (Rövidítések) a mintafeladat elé került, a mintafeladat 13. lett */
+      if (v < 3 && (m = /^12-12(-\d+)?$/.exec(k))) q = "12-13" + (m[1] || "");
       r[q] = o[k];
     }
     return r;
@@ -45,7 +47,7 @@ function migrate() {
       S.done["9-" + c] = e.t.every(function (t, x) { return t.k || S.t["9-" + c + "-" + x]; }) ? 1 : 0;
     if (!S.done["9-" + c]) delete S.done["9-" + c];
   });
-  S.mv = 2;
+  S.mv = 3;
   save();
 }
 migrate();
@@ -154,11 +156,11 @@ function code(c) {
   return b;
 }
 
-function sec(s) {
+function sec(s, k) {
   var b = '<div class="tx">' + dl(s[1]) + "</div>" + (s[2] ? code(s[2]) : "") + (s[3] ? fig(s[3]) : "");
   return /^Megoldás/.test(s[0])
-    ? "<details><summary>" + s[0] + " (kattints a megnyitáshoz)</summary>" + b + "</details>"
-    : "<h3>" + s[0] + "</h3>" + b;
+    ? '<details id="sec-' + k + '"><summary>' + s[0] + " (kattints a megnyitáshoz)</summary>" + b + "</details>"
+    : '<h3 id="sec-' + k + '">' + s[0] + "</h3>" + b;
 }
 
 /* ---- keresés ---- */
@@ -168,7 +170,7 @@ function buildIdx() {
   IDX = [];
   GR.forEach(function (y) {
     topics(y).forEach(function (e, i) {
-      IDX.push({ y: y, i: i, n: e.n, fn: fold(e.n), s: e.s.map(function (s) { return { t: s[0], f: fold(s[0] + " " + s[1].replace(/<[^>]*>/g, "") + " " + (s[2] || "")) }; }) });
+      IDX.push({ y: y, i: i, n: e.n, fn: fold(e.n), s: e.s.map(function (s, k) { return { k: k, t: s[0], ft: fold(s[0]), f: fold(s[0] + " " + s[1].replace(/<[^>]*>/g, "") + " " + (s[2] || "")) }; }) });
     });
   });
 }
@@ -182,15 +184,17 @@ function srch(q) {
   IDX.forEach(function (e) {
     var tt = T.every(function (w) { return e.fn.indexOf(w) >= 0; });
     var hit = e.s.filter(function (s) { return T.every(function (w) { return s.f.indexOf(w) >= 0 || e.fn.indexOf(w) >= 0; }); });
-    if (tt || hit.length) res.push({ e: e, sc: (tt ? 0 : 1), h: hit[0] });
+    /* a találati alcím: előbb az, amelynek a címében szerepelnek a szavak */
+    var best = hit.filter(function (s) { return T.every(function (w) { return s.ft.indexOf(w) >= 0; }); })[0] || hit[0];
+    if (tt || hit.length) res.push({ e: e, sc: (tt ? 0 : 1), h: best });
   });
   res.sort(function (a, b) { return a.sc - b.sc; });
   tl.style.display = "none";
   sr.innerHTML = res.length ? '<div class="tgrid">' + res.slice(0, 20).map(function (r) {
-    return '<button class="tp" onclick="openL(' + r.e.y + "," + r.e.i + ')"><b>' + (r.e.y === 12 ? "E" : r.e.y + ".") + '</b><span>' + esc(r.e.n) + (r.h ? '<br><small class="mut">' + esc(r.h.t) + "</small>" : "") + "</span></button>";
+    return '<button class="tp" onclick="openL(' + r.e.y + "," + r.e.i + (r.h ? "," + r.h.k : "") + ')"><b>' + (r.e.y === 12 ? "E" : r.e.y + ".") + '</b><span>' + esc(r.e.n) + (r.h ? '<br><small class="mut">' + esc(r.h.t) + "</small>" : "") + "</span></button>";
   }).join("") + "</div>" : '<p class="mut">Nincs találat.</p>';
 }
-function openL(y, i) { Y = y; lesson(i); }
+function openL(y, i, k) { Y = y; lesson(i, k); }
 
 /* ---- témalista ---- */
 function mistakes() { return Object.keys(S.w).filter(function (k) { var m = /^(\d+-\d+)-(\d+)$/.exec(k); return m && R[m[1]] && R[m[1]].t[m[2]] && !R[m[1]].t[m[2]].k; }); }
@@ -203,7 +207,7 @@ function home() {
   L.forEach(function (_, i) { if (nx < 0 && !S.done[Y + "-" + i]) nx = i; });
   setV('<div class="layout"><aside class="side" id="side" aria-label="Keresés, évfolyamok és eszközök">' +
     '<input id="sq" class="o sq" type="search" aria-label="Keresés a tananyagban" placeholder="🔎 Keresés a tananyagban…" oninput="srch(this.value)" autocomplete="off">' +
-    '<div class="sx"><div class="tabs">' + GR.map(function (y) { return '<button class="' + (y == Y ? "on" : "") + '" aria-pressed="' + (y == Y) + '" onclick="Y=' + y + ';home()">' + GN[y] + "</button>"; }).join("") + "</div>" +
+    '<div class="sx"><div class="tabs">' + GR.map(function (y) { return '<button class="' + (y == Y ? "on" : "") + '" aria-label="' + GL[y] + '" aria-pressed="' + (y == Y) + '" onclick="Y=' + y + ';home()">' + GN[y] + "</button>"; }).join("") + "</div>" +
     '<div class="prog"><span>' + GL[Y] + "</span><span>" + n + "/" + L.length + " téma kész</span></div>" +
     '<div class="bar"><i style="width:' + n / L.length * 100 + '%"></i></div>' +
     (nx >= 0 ? '<button class="btn go" onclick="lesson(' + nx + ')">▶ ' + (n ? "Folytatás" : "Kezdés") + ": " + (nx + 1) + ". " + L[nx].n + "</button>" : "") +
@@ -315,21 +319,54 @@ function taskHtml(q, p, j, n) {
     '<div class="fb" id="f_' + fid(p, j) + '" aria-live="polite"></div></div>';
 }
 
-function lesson(i) {
+/* Ugrás a lecke egy részéhez (alcím, gyakorló feladatok, Programozz!). */
+function jump(id, instant) {
+  var el = $(id);
+  if (!el) return;
+  if (el.tagName === "DETAILS") el.open = true;
+  var d = document.querySelector("details.jump");
+  if (d) d.open = false;
+  var calm = instant || matchMedia("(prefers-reduced-motion:reduce)").matches || Math.abs(el.getBoundingClientRect().top) > innerHeight * 3;  /* nagy távolságnál a lassú, hosszú animáció zavaró */
+  el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+  el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+  el.setAttribute("tabindex", "-1");
+  try { el.focus({ preventScroll: true }); } catch (x) {}
+}
+/* az oldalsáv kiemeli, melyik résznél tartasz */
+var spyT = 0;
+function spy() {
+  spyT = 0;
+  var L = document.querySelectorAll(".si");
+  if (!L.length) return;
+  var cur = null;
+  L.forEach(function (b) { var el = $(b.dataset.t); if (el && el.getBoundingClientRect().top <= 140) cur = b; });
+  L.forEach(function (b) { b.classList.toggle("cur", b === cur); });
+}
+addEventListener("scroll", function () { if (!spyT) spyT = requestAnimationFrame(spy); }, { passive: true });
+
+function lesson(i, goto) {
   REV = false;
   scrollTo(0, 0);
   TRY = [];
   var p = Y + "-" + i, e = R[p], A = "", B = "", a = 0, b = 0;
   e.t.forEach(function (q, j) { if (q.k) B += taskHtml(q, p, j, ++b); else A += taskHtml(q, p, j, ++a); });
-  var toc = '<nav class="side toc" aria-label="' + GL[Y] + ' témái"><div class="tochd"><b>' + GL[Y] + '</b><button class="back" onclick="home()">← Összes téma</button></div>' +
+  /* az ugrópontok: alcímek, gyakorló feladatok, Programozz! */
+  var J = e.s.map(function (x, k) { return ["sec-" + k, x[0]]; });
+  J.push(["gyak", "Gyakorló feladatok"]);
+  if (B) J.push(["progr", "💻 Programozz!"]);
+  var jb = function (cls) { return J.map(function (x) { return '<button class="' + cls + '" data-t="' + x[0] + '" onclick="jump(\'' + x[0] + '\')">' + esc(x[1]) + "</button>"; }).join(""); };
+  var toc = '<nav class="side toc" aria-label="' + GL[Y] + ' témái"><div class="tochd"><button class="back" onclick="home()"><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span>Összes téma</button><b class="tocgr">' + GL[Y] + '</b></div>' +
     '<div class="tocl" tabindex="0" role="region" aria-label="Témák listája">' + topics(Y).map(function (t, k) {
-      return '<button class="ti' + (k === i ? " on" : "") + (S.done[Y + "-" + k] ? " d" : "") + '"' + (k === i ? ' aria-current="page"' : "") + ' onclick="lesson(' + k + ')"><b aria-hidden="true">' + (S.done[Y + "-" + k] ? "✓" : k + 1) + "</b>" + (S.done[Y + "-" + k] ? '<span class="sr">Kész: </span>' : "") + "<span>" + t.n + "</span></button>";
+      return '<button class="ti' + (k === i ? " on" : "") + (S.done[Y + "-" + k] ? " d" : "") + '"' + (k === i ? ' aria-current="page"' : "") + ' onclick="lesson(' + k + ')"><b aria-hidden="true">' + (S.done[Y + "-" + k] ? "✓" : k + 1) + "</b>" + (S.done[Y + "-" + k] ? '<span class="sr">Kész: </span>' : "") + "<span>" + t.n + "</span></button>" + (k === i ? '<div class="sub" role="group" aria-label="A lecke részei">' + jb("si") + "</div>" : "");
     }).join("") + "</div></nav>";
   setV('<div class="layout">' + toc + '<div class="mn">' + nav(i) +
+    '<details class="jump"><summary>☰ Ugrás a lecke részeihez</summary><div class="jl">' + jb("ji") + "</div></details>" +
     '<div class="card"><h2 style="margin-top:0">' + e.n + "</h2>" + e.s.map(sec).join("") + "</div>" +
-    '<div class="card"><h3 style="margin-top:0">Gyakorló feladatok</h3>' + A + '<div id="fb" aria-live="polite"></div></div>' +
-    (B ? '<div class="card"><h3 style="margin-top:0">💻 Programozz!</h3><div class="tx"><p>Írd meg a programot a szerkesztőben, és az <b>Ellenőrzés</b> gomb több tesztadattal is kipróbálja. ' + (e.t.some(function (q) { return q.bug; }) ? 'A 🐞 jelű feladatokban egy hibás programot kell kijavítanod. ' : '') + (e.t.some(function (q) { return q.fl; }) ? 'A fájlt használó feladatoknál a fájl tartalma a feladat leírásában látható, a futtató a program indulásakor létrehozza a fájlt a program mappájában. ' : '') + 'Ezek a feladatok nem kötelezők a téma teljesítéséhez, de mindegyik 15 XP-t ér. Ha elakadsz, a <b>🔍 Lépésenként</b> gomb megmutatja, mit csinál a program. Saját gépen írt <code>.py</code> fájlt is betölthetsz.</p></div>' + B + "</div>" : "") + nav(i) + "</div></div>");
+    '<div class="card" id="gyak"><h3 style="margin-top:0">Gyakorló feladatok</h3>' + A + '<div id="fb" aria-live="polite"></div></div>' +
+    (B ? '<div class="card" id="progr"><h3 style="margin-top:0">💻 Programozz!</h3><div class="tx"><p>Írd meg a programot a szerkesztőben, és az <b>Ellenőrzés</b> gomb több tesztadattal is kipróbálja. ' + (e.t.some(function (q) { return q.bug; }) ? 'A 🐞 jelű feladatokban egy hibás programot kell kijavítanod. ' : '') + (e.t.some(function (q) { return q.fl; }) ? 'A fájlt használó feladatoknál a fájl tartalma a feladat leírásában látható, a futtató a program indulásakor létrehozza a fájlt a program mappájában. ' : '') + 'Ezek a feladatok nem kötelezők a téma teljesítéséhez, de mindegyik 15 XP-t ér. Ha elakadsz, a <b>🔍 Lépésenként</b> gomb megmutatja, mit csinál a program. Saját gépen írt <code>.py</code> fájlt is betölthetsz.</p></div>' + B + "</div>" : "") + nav(i) + "</div></div>");
   rnInit();
+  if (goto != null) requestAnimationFrame(function () { jump("sec-" + goto, true); });
+  spy();
 }
 
 /* ---- ismétlő: a korábban elrontott feladatok ---- */

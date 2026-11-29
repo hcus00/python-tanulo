@@ -65,7 +65,7 @@ print(db)
 ```
 
 ## Eldöntés: van-e ilyen elem?
-Az eldöntésnél nem érdemes tovább keresni, ha már megtaláltuk az elemet. A <code>break</code> csak a belső ciklust szakítja meg, ezért két <code>while</code> ciklust használunk, amelyek feltételében a <code>van</code> változó is szerepel: ha igaz lett, mindkét ciklus leáll.
+Az eldöntésnél nem érdemes tovább keresni, ha már megtaláltuk az elemet. A <code>break</code> csak a belső ciklust szakítja meg (erről a következő szakaszokban lesz részletesebben szó), ezért itt két <code>while</code> ciklust használunk, amelyek feltételében a <code>van</code> változó is szerepel: ha igaz lett, mindkét ciklus leáll.
 ```python
 tabla = [[4, 8, 15], [16, -23, 42]]
 van = False
@@ -106,6 +106,43 @@ if van:
 else:
     print("Nincs ilyen elem")
 ```
+
+## Kilépés a ciklusból: break
+A <code>break</code> azonnal befejezi a <b>legbelsőbb</b> ciklust, a program a ciklus utáni sorral folytatódik. Keresésnél és eldöntésnél ezzel spórolsz: ha megtaláltad, amit kerestél, nem kell tovább menni. Táblánál vigyázz: a belső ciklusban kiadott <code>break</code> a külső ciklust nem állítja meg.
+```python
+szamok = [4, 8, -3, 15, -7]
+for i in range(len(szamok)):
+    if szamok[i] < 0:
+        print("Az első negatív szám helye:", i)
+        break
+print("Kész")
+```
+
+## Ugrás a következő elemre: continue
+A <code>continue</code> a ciklustörzs hátralévő részét kihagyja, és a ciklus a <b>következő elemmel</b> folytatódik. Akkor hasznos, ha bizonyos elemeket ki kell hagyni: így nem kell az egész törzset egy <code>if</code> blokkba tenned. Vigyázz <code>while</code> ciklusban: ha a <code>continue</code> előtt nem lépteted a ciklusváltozót, a ciklus soha nem ér véget.
+```python
+szamok = [4, -8, 3, -1, 7]
+osszeg = 0
+for x in szamok:
+    if x < 0:
+        continue
+    osszeg += x
+print(osszeg)
+```
+@abra break_continue
+
+## A for-else szerkezet
+A <code>for</code> ciklusnak lehet <code>else</code> ága is. Ez <b>akkor fut le, ha a ciklus nem break miatt ért véget</b>, vagyis végigment az összes elemen. Keresésnél és eldöntésnél ez kényelmes: a <code>break</code> jelzi, hogy megtaláltad, az <code>else</code> ág pedig azt, hogy nincs ilyen elem. Nem kell hozzá külön <code>van</code> változó. Az <code>else</code> a <code>for</code>-ral egy szinten áll, nem az <code>if</code>-fel!
+```python
+szamok = [4, 8, 15, 16]
+for x in szamok:
+    if x < 0:
+        print("Van negatív szám")
+        break
+else:
+    print("Nincs negatív szám")
+```
+@abra for_else
 
 ## Maximumkiválasztás a helyével
 A maximum kezdőértéke a tábla <b>első eleme</b>, nem a 0, mert a tábla csupa negatív számot is tartalmazhat. Ha egy elem nagyobb a legnagyobbnál, a helyét is eltároljuk. Mivel szigorúan nagyobbat keresünk, az <b>első</b> előfordulás marad meg.
@@ -465,3 +502,164 @@ tesztek:
 - 2 2\n3 5\n1 2
 - 2 2\n-3 -5\n-1 -2
 segitseg: Mi történik, ha minden elem 0-nál kisebb? Honnan érdemes indítani a maximumot?
+
+### teszt
+kerdes: Mikor fut le egy <code>for</code> ciklus <code>else</code> ága?
+valaszok:
+- ha a ciklus végigment az elemeken, és nem volt break
+- ha a ciklus break miatt állt le
+- mindig, a ciklus után
+jo: 0
+magyarazat: Az else ág azt jelenti: a ciklus break nélkül ért véget. Keresésnél ez azt jelzi, hogy nem találtuk meg az elemet.
+
+### teszt
+kerdes: Mit csinál a <code>continue</code> egy ciklusban?
+valaszok:
+- a ciklustörzs hátralévő részét kihagyja, és a következő elemmel folytatja
+- teljesen befejezi a ciklust
+- újra kezdi a ciklust az első elemtől
+jo: 0
+magyarazat: A continue csak az aktuális kört szakítja meg, a break viszont az egész ciklust.
+
+### mikiir
+kod: |
+  osszeg = 0
+  for x in [5, -2, 3, -1, 4]:
+      if x < 0:
+          continue
+      osszeg += x
+  print(osszeg)
+segitseg: A negatív elemeket a continue kihagyja, a többit összeadjuk.
+
+### mikiir
+kod: |
+  for x in [3, 8, 5, 12]:
+      if x > 6:
+          print(x)
+          break
+segitseg: A break az első találatnál leállítja a ciklust.
+
+### mikiir
+kod: |
+  for x in [2, 4, 6]:
+      if x % 2 == 1:
+          print("van páratlan")
+          break
+  else:
+      print("nincs páratlan")
+segitseg: Nincs páratlan elem, ezért a ciklus break nélkül ér véget.
+
+### kod
+kerdes: Egy sorban szóközzel elválasztva egész számokat kapsz. Írd ki az <b>első negatív szám helyét</b> (0-tól számolva), vagy <code>-1</code>-et, ha nincs negatív szám. Használj <code>break</code>-et!
+kezdokod: |
+  a = [int(x) for x in input().split()]
+megoldas: |
+  a = [int(x) for x in input().split()]
+  hely = -1
+  for i in range(len(a)):
+      if a[i] < 0:
+          hely = i
+          break
+  print(hely)
+tesztek:
+- 4 8 -3 15 -7
+- 1 2 3
+- -5
+segitseg: Kezdetben a hely -1. Az első negatív elemnél jegyezd meg az indexet, és lépj ki a ciklusból.
+
+### kod
+kerdes: Egy sorban szóközzel elválasztva egész számokat kapsz. Add össze a számokat úgy, hogy a negatívakat kihagyod (<code>continue</code>), és ha <b>0</b>-t találsz, az összegzés ott véget ér (<code>break</code>). Írd ki az összeget.
+kezdokod: |
+  a = [int(x) for x in input().split()]
+megoldas: |
+  a = [int(x) for x in input().split()]
+  osszeg = 0
+  for x in a:
+      if x == 0:
+          break
+      if x < 0:
+          continue
+      osszeg += x
+  print(osszeg)
+tesztek:
+- 3 -1 4 0 9
+- -5 -2
+- 0 1 2
+- 7 8 9
+segitseg: A 0 vizsgálata és a negatív szám kihagyása két külön feltétel. A break a ciklust, a continue csak az adott kört érinti.
+
+### kod
+kerdes: Olvass be egy egész számot, és írd ki, hogy <code>prím</code> vagy <code>nem prím</code>. A prímszám 1-nél nagyobb, és csak önmagával és 1-gyel osztható. Oldd meg for-else szerkezettel!
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  if n < 2:
+      print("nem prím")
+  else:
+      for d in range(2, n):
+          if n % d == 0:
+              print("nem prím")
+              break
+      else:
+          print("prím")
+tesztek:
+- 2
+- 15
+- 17
+- 1
+- 9
+segitseg: Ha találsz osztót 2 és n-1 között, a szám nem prím, és a break kiléphet. Az else ág akkor fut le, ha nem volt osztó.
+
+### kod
+kerdes: Az első sorban a sorok száma (<code>n</code>) áll, utána <code>n</code> sorban szóközzel elválasztott egész számok. Keresd meg az <b>első negatív</b> számot sorfolytonos bejárással, és írd ki a sorának és oszlopának indexét (0-tól) egy sorba. Ha nincs negatív szám, írd ki: <code>nincs</code>.
+kezdokod: |
+  n = int(input())
+  tabla = []
+  for i in range(n):
+      tabla.append([int(x) for x in input().split()])
+megoldas: |
+  n = int(input())
+  tabla = []
+  for i in range(n):
+      tabla.append([int(x) for x in input().split()])
+  talalt = False
+  for i in range(n):
+      for j in range(len(tabla[i])):
+          if tabla[i][j] < 0:
+              print(i, j)
+              talalt = True
+              break
+      if talalt:
+          break
+  if not talalt:
+      print("nincs")
+tesztek:
+- 2\n4 8 15\n16 -23 42
+- 2\n1 2\n3 4
+- 3\n1 2\n-1 2\n-5 -6
+segitseg: A belső break csak a belső ciklust állítja meg, ezért a külső ciklusban is ellenőrizd a talalt jelzőt.
+
+### hiba
+kerdes: A program azt szeretné kiírni, hogy van-e negatív szám a listában, de a <code>nincs negatív szám</code> felirat többször is megjelenik. Javítsd ki!
+kezdokod: |
+  a = [int(x) for x in input().split()]
+  for x in a:
+      if x < 0:
+          print("van negatív szám")
+          break
+      else:
+          print("nincs negatív szám")
+megoldas: |
+  a = [int(x) for x in input().split()]
+  for x in a:
+      if x < 0:
+          print("van negatív szám")
+          break
+  else:
+      print("nincs negatív szám")
+tesztek:
+- 1 2 -3
+- 1 2
+- -4
+segitseg: A for-else szerkezetben az else a for-ral egy szinten áll. Most az if-hez tartozik, ezért minden elemnél lefut.

@@ -19,6 +19,7 @@ for x in a:
         kozos.append(x)
 print(kozos)
 ```
+@abra venn
 
 ## Unió
 Az unió az első lista minden elemével indul. A második listából csak azokat tesszük hozzá, amelyek még nincsenek benne, így nem lesz ismétlődés.
@@ -58,6 +59,24 @@ print(len(a | b))
 ```
 Az algoritmusok megértéséhez érdemes az <code>in</code> alapú megoldásokat is ismerned, mert az emelt szintű feladat gyakran kifejezetten egy algoritmus megírását kéri.
 
+## A halmaz használata
+A <b>halmaz</b> olyan gyűjtemény, amelyben minden érték legfeljebb egyszer szerepel, és nincs sorrendje (nem indexelhető). Üres halmazt a <code>set()</code> készít, mert a <code>{}</code> üres szótárat jelent! Az <code>add</code> új elemet tesz be, a <code>discard</code> kivesz egy elemet (nem hibázik, ha nincs benne, a <code>remove</code> viszont KeyError hibát ad). Az <code>in</code> halmazon nagyon gyors, ezért a „láttam már?” kérdéshez ideális. Listából vagy szövegből készített halmaz kiszűri az ismétlődéseket, így a <code>len(set(lista))</code> a különböző elemek száma. A <code>&lt;=</code> a részhalmaz-vizsgálat.
+```python
+latott = set()
+latott.add(4)
+latott.add(7)
+latott.add(4)
+print(len(latott), 4 in latott)
+latott.discard(7)
+latott.discard(99)
+print(sorted(latott))
+betuk = set("abrakadabra")
+print(sorted(betuk))
+print(len(set([3, 1, 3, 2, 1])))
+print({1, 2} <= {1, 2, 3})
+```
+@abra halmaz_egyedi
+
 ## Összefuttatás
 Ha mindkét lista <b>rendezett</b>, egyetlen menetben egyesíthető egy rendezett listává. Két indexet használunk: <code>i</code> az első, <code>j</code> a második lista következő feldolgozatlan elemére mutat. Mindig a kisebbik elemet tesszük az eredménybe, és csak annak a listának az indexét léptetjük.
 ```python
@@ -76,6 +95,7 @@ while i < len(a) and j < len(b):
 print(ossz)
 ```
 Futtasd le! Észreveheted, hogy a <code>10</code> és a <code>11</code> hiányzik az eredményből.
+@abra osszefuttatas
 
 ## A maradék elemek
 A ciklus akkor áll le, ha valamelyik lista elfogyott. A másik listából ilyenkor még lehetnek hátralévő elemek, és azok mind nagyobbak, mint az eddig kiválasztottak, ezért a sorrendjük tartva a végére másolhatók. Ehhez a szeletelés a legegyszerűbb: <code>a[i:]</code> az <code>i</code>. elemtől a lista végéig tartó rész.
@@ -392,3 +412,81 @@ tesztek:
 - 1 4 6 9\n2 3 7 10 11
 - 1 2\n3 4
 segitseg: A ciklus akkor áll le, ha valamelyik lista elfogyott. Mi van a másik listával?
+
+### teszt
+kerdes: Mit készít a <code>{}</code> a Pythonban?
+valaszok:
+- üres szótárat
+- üres halmazt
+- üres listát
+jo: 0
+magyarazat: Az üres halmazt a set() adja, mert a kapcsos zárójel pár az üres szótár jele.
+
+### mikiir
+kod: |
+  print(len(set("abrakadabra")))
+segitseg: A halmaz minden betűt csak egyszer tárol: a, b, r, k, d.
+
+### mikiir
+kod: |
+  print(sorted({3, 1, 2} | {2, 5})[-1])
+segitseg: Az unió elemei 1, 2, 3, 5. A rendezett lista utolsó eleme a legnagyobb.
+
+### kod
+kerdes: Egy sorban szóközzel elválasztva értékeket kapsz. Írd ki az <b>első olyan értéket</b>, amely már korábban is szerepelt a sorban. Ha nincs ismétlődés, írd ki: <code>nincs</code>.
+kezdokod: |
+  a = input().split()
+megoldas: |
+  a = input().split()
+  latott = set()
+  for x in a:
+      if x in latott:
+          print(x)
+          break
+      latott.add(x)
+  else:
+      print("nincs")
+tesztek:
+- 3 1 4 1 5
+- 1 2 3
+- 7 7
+- 9 8 9 8
+segitseg: Tárold a már látott értékeket halmazban. Ha az aktuális érték benne van, ez az első ismétlődés.
+
+### kod
+kerdes: Egy sorban szóközzel elválasztva szavakat kapsz. Írd ki a szavakat <b>az első előfordulásuk sorrendjében</b>, minden szót csak egyszer, egy sorba, szóközzel elválasztva.
+kezdokod: |
+  szavak = input().split()
+megoldas: |
+  szavak = input().split()
+  latott = set()
+  eredmeny = []
+  for szo in szavak:
+      if szo not in latott:
+          latott.add(szo)
+          eredmeny.append(szo)
+  print(*eredmeny)
+tesztek:
+- alma körte alma fa körte
+- a a a
+- x y
+segitseg: A halmaz sorrendet nem őriz, ezért a szavakat külön listába is gyűjtsd, a halmaz csak a „láttam már?” kérdésre kell.
+
+### hiba
+kerdes: A program a különböző szavak számát szeretné kiírni, de hibaüzenetet ad. Javítsd ki!
+kezdokod: |
+  szavak = input().split()
+  latott = {}
+  for szo in szavak:
+      latott.add(szo)
+  print(len(latott))
+megoldas: |
+  szavak = input().split()
+  latott = set()
+  for szo in szavak:
+      latott.add(szo)
+  print(len(latott))
+tesztek:
+- alma körte alma
+- x
+segitseg: A {} üres szótár, annak nincs add metódusa. Üres halmazhoz a set() kell.

@@ -14,6 +14,7 @@ A forráskódot valakinek le kell fordítania a processzor nyelvére. Erre két 
 - A <b>fordítóprogram</b> (compiler) az egész forráskódot előre gépi kóddá alakítja. Az eredmény egy önállóan futtatható program (például egy <code>.exe</code> fájl). A C és a C++ nyelvet így használják.
 - Az <b>értelmező</b> (interpreter) a forráskódot beolvassa, és <b>soronként végrehajtja</b>. Nincs külön fordítási lépés, ezért a programot gyorsan ki lehet próbálni. A Python értelmezővel működik.
 A Python futtatás előtt az egész programot átolvassa, és ellenőrzi a leírás helyességét, ezért a nyelvtani hibát azonnal jelzi, és a program el sem indul. Ha ez rendben van, fentről lefelé, soronként hajtja végre az utasításokat. (A háttérben egy közbülső kódra is lefordítja a programot, de ezzel neked nem kell foglalkoznod.)
+@abra py_futas
 
 ## A Python röviden
 A Pythont Guido van Rossum alkotta meg, és 1991-ben jelent meg. A neve nem a kígyóra utal, hanem a <i>Monty Python's Flying Circus</i> című angol humorsorozatra, bár a logója mégis két kígyó. A Python egy olvasmányos, az angol nyelvhez közel álló nyelv, ezért gyorsan lehet vele eredményt elérni. Használják adatelemzésre, mesterséges intelligenciához, weboldalak működtetéséhez, feladatok automatizálására és oktatásra is. Mi a <b>Python 3</b> változatot tanuljuk, a régebbi Python 2-t már nem használják. Az érettségi gyakorlati vizsgán a programozási nyelvet az iskola által megadott szoftverek közül választhatod, és a korábbi érettségi feladatokhoz Python megoldások is készültek.

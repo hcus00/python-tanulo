@@ -18,6 +18,7 @@ print(negyzet(5))
 a = negyzet(3) + negyzet(4)
 print(a)
 ```
+@abra fuggveny
 
 ## Több paraméter, alapértelmezett érték
 A függvénynek több paramétere is lehet, a hívásnál ugyanabban a sorrendben kell megadni az értékeket (vagy névvel: <code>nev=ertek</code>). Ha egy paraméternek <b>alapértelmezett értéket</b> adsz, a hívásnál el is hagyhatod.
@@ -46,6 +47,26 @@ def min_max(lista):
 legkisebb, legnagyobb = min_max([4, 9, 2, 7])
 print(legkisebb, legnagyobb)
 ```
+
+## Többágú elágazás: match-case
+A <code>match</code> egy értéket sorban összevet a <code>case</code> ágak mintáival, és <b>az első egyezőt</b> hajtja végre (a többit kihagyja, nincs „átcsúszás”). A minta lehet konkrét érték (szám, szöveg), több érték a <code>|</code> jellel, és a <code>_</code> minden mást elfog, ez az alapértelmezett ág. Egy <code>case</code> kaphat őrfeltételt is: <code>case n if n > 100:</code>. A <code>match</code> a Python 3.10-es változatától létezik. Sok egyenlőségvizsgálatot tartalmazó <code>elif</code> láncot egyszerűbben, olvashatóbban írhatsz vele. Ha nincs egyező ág, és nincs <code>_</code> ág sem, nem történik semmi (a függvény <code>None</code>-t ad vissza).
+```python
+def jegy_szoveg(jegy):
+    match jegy:
+        case 4 | 5:
+            return "jó eredmény"
+        case 2 | 3:
+            return "közepes"
+        case 1:
+            return "elégtelen"
+        case _:
+            return "érvénytelen jegy"
+
+print(jegy_szoveg(5))
+print(jegy_szoveg(3))
+print(jegy_szoveg(9))
+```
+@abra match_case
 
 ## Függvény és eljárás
 Az informatikában két fajta alprogramot szokás megkülönböztetni:
@@ -461,3 +482,104 @@ tesztek:
 - 5
 - 1
 segitseg: A rekurziónak kell egy alapesete, ahol már nincs további hívás.
+
+### teszt
+kerdes: Mit jelent a <code>case _:</code> ág a <code>match</code> szerkezetben?
+valaszok:
+- minden olyan értékre illeszkedik, amelyre korábbi ág nem, ez az alapértelmezett ág
+- csak a szóköz karakterre illeszkedik
+- hibát jelez, ha egyik korábbi ág sem illeszkedik
+jo: 0
+magyarazat: A _ minta mindenre illeszkedik, ezért az utolsó ágként az alapértelmezett viselkedést adja meg.
+
+### mikiir
+kod: |
+  def f(n):
+      match n:
+          case 1 | 2:
+              return "kicsi"
+          case _:
+              return "nagy"
+  print(f(2))
+segitseg: A 2 illeszkedik az első ágra (1 | 2).
+
+### kod
+kerdes: Olvass be egy jegyet (egész szám), és írd ki szövegesen: 5: <code>jeles</code>, 4: <code>jó</code>, 3: <code>közepes</code>, 2: <code>elégséges</code>, 1: <code>elégtelen</code>. Más értékre <code>érvénytelen</code> legyen a kimenet. Használj <code>match</code>-et!
+kezdokod: |
+  jegy = int(input())
+megoldas: |
+  jegy = int(input())
+  match jegy:
+      case 5:
+          print("jeles")
+      case 4:
+          print("jó")
+      case 3:
+          print("közepes")
+      case 2:
+          print("elégséges")
+      case 1:
+          print("elégtelen")
+      case _:
+          print("érvénytelen")
+tesztek:
+- 5
+- 3
+- 1
+- 9
+- 2
+segitseg: Minden jegyhez egy case ág tartozik, az utolsó ág a _.
+
+### kod
+kerdes: Egy robot az origóból (0, 0) indul. Az első sorban a parancsok száma (<code>n</code>) áll, utána soronként egy parancs: <code>fel</code> (y nő 1-gyel), <code>le</code> (y csökken), <code>jobbra</code> (x nő), <code>balra</code> (x csökken). Írd ki a robot végső helyzetét <code>x y</code> alakban. Használj <code>match</code>-et!
+kezdokod: |
+  n = int(input())
+  x = 0
+  y = 0
+megoldas: |
+  n = int(input())
+  x = 0
+  y = 0
+  for i in range(n):
+      parancs = input()
+      match parancs:
+          case "fel":
+              y += 1
+          case "le":
+              y -= 1
+          case "jobbra":
+              x += 1
+          case "balra":
+              x -= 1
+  print(x, y)
+tesztek:
+- 4\nfel\nfel\njobbra\nle
+- 1\nbalra
+- 3\nle\nle\nbalra
+segitseg: Minden parancs egy-egy case ág. A ciklus n-szer beolvas egy parancsot, a match pedig eldönti, mit tegyen vele.
+
+### hiba
+kerdes: A függvény a nap sorszámából a nap nevét adná meg, de más értékre <code>None</code> jelenik meg. Javítsd ki úgy, hogy ismeretlen sorszámra <code>ismeretlen</code> legyen az eredmény!
+kezdokod: |
+  def nap(n):
+      match n:
+          case 1:
+              return "hétfő"
+          case 2:
+              return "kedd"
+  print(nap(int(input())))
+megoldas: |
+  def nap(n):
+      match n:
+          case 1:
+              return "hétfő"
+          case 2:
+              return "kedd"
+          case _:
+              return "ismeretlen"
+  print(nap(int(input())))
+tesztek:
+- 1
+- 2
+- 5
+segitseg: Ha egyik case sem illeszkedik, a függvény None-t ad. Kell egy alapértelmezett ág.

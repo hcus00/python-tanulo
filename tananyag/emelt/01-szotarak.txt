@@ -10,6 +10,7 @@ pont = {"Anna": 12, "Bence": 9, "Cili": 15}
 print(pont["Anna"])    # 12
 print(len(pont))       # 3: a párok száma
 ```
+@abra szotar
 
 ## Elem hozzáadása, módosítása, törlése
 Ha a kulcs még nincs a szótárban, az értékadás <b>új párt</b> hoz létre. Ha már van, az értékadás <b>módosítja</b> az értéket. A <code>del</code> a párt törli.
@@ -47,8 +48,25 @@ for p in pont.values():
 ```
 A szótár a kulcsokat abban a sorrendben tartja, ahogyan beírtad őket. Ha ábécé- vagy érték szerinti sorrend kell, azt külön elő kell állítanod (a rendezésekről később lesz szó).
 
+## Az n-es (tuple)
+Az <b>n-es</b> (angolul <code>tuple</code>) összetartozó értékek rögzített csoportja. Kerek zárójellel írod, az elemeit vesszővel választod el. Indexelni, a hosszát lekérdezni és bejárni ugyanúgy lehet, mint a listát. A különbség az, hogy az n-es <b>nem módosítható</b>: az elemét nem írhatod felül (a <code>pont[0] = 9</code> TypeError hibát ad). Ha változtatni kell rajta, új n-est készítesz. Az n-es szétbontható több változóba, ezt <b>kicsomagolásnak</b> hívjuk. Az egyelemű n-esnél a vessző kötelező: <code>(5,)</code>. Az n-es kiváló egy rekord (például egy tanuló adatai) vagy egy koordináta tárolására, és szótárkulcs is lehet.
+```python
+pont = (3, 4)
+print(pont[0], len(pont))
+x, y = pont
+print(x + y)
+rekord = ("Anna", 9, "A")
+nev, evfolyam, kat = rekord
+print(nev, evfolyam)
+print(len((5,)))
+# pont[0] = 9    <- ez TypeError lenne
+pont = (pont[0] + 1, pont[1])
+print(pont)
+```
+@abra tuple_lista
+
 ## Mi lehet kulcs?
-A kulcs csak <b>nem módosítható</b> típusú érték lehet: szám, szöveg vagy <b>n-es</b> (<code>tuple</code>). Az n-es olyan, mint a lista, de kerek zárójellel írod, és nem módosítható. A lista nem lehet kulcs, mert megváltozhatna. Az n-es kulcs jól jön, ha két adat együtt azonosít valamit, például egy mező sor- és oszlopszáma.
+A kulcs csak <b>nem módosítható</b> típusú érték lehet: szám, szöveg vagy <b>n-es</b> (az előző szakaszban tanultad). A lista nem lehet kulcs, mert megváltozhatna. Az n-es kulcs jól jön, ha két adat együtt azonosít valamit, például egy mező sor- és oszlopszáma.
 ```python
 terkep = {(1, 2): "kincs", (0, 0): "start"}
 print(terkep[(1, 2)])
@@ -234,3 +252,78 @@ megoldas: |
 tesztek:
 -
 segitseg: A lista módosítható, ezért nem lehet kulcs. Melyik típus fér meg ugyanilyen formában, de nem módosítható?
+
+### teszt
+kerdes: Melyik állítás igaz az n-esre (tuple)?
+valaszok:
+- nem módosítható, de lehet szótár kulcsa
+- módosítható, és lehet szótár kulcsa
+- nem módosítható, ezért nem lehet szótár kulcsa
+jo: 0
+magyarazat: Az n-es az elemei felülírását nem engedi, ezért szótárkulcsként használható. A lista módosítható, ezért kulcsnak nem jó.
+
+### mikiir
+kod: |
+  a, b = (3, 4)
+  print(a * b)
+segitseg: A kicsomagolás az n-es elemeit sorban a két változóba teszi.
+
+### kod
+kerdes: Az első sorban <code>n</code> áll, utána <code>n</code> sorban egy-egy pont <code>x y</code> alakban (egész számok). Írd ki annak a pontnak a koordinátáit <code>x y</code> alakban, amelyik az origótól a legmesszebb van (a távolság négyzete <code>x*x + y*y</code>). Döntetlennél az előbb megadott pont számít.
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  legtavolabb = (0, 0)
+  legnagyobb = -1
+  for i in range(n):
+      x, y = input().split()
+      p = (int(x), int(y))
+      tav = p[0] * p[0] + p[1] * p[1]
+      if tav > legnagyobb:
+          legnagyobb = tav
+          legtavolabb = p
+  print(legtavolabb[0], legtavolabb[1])
+tesztek:
+- 3\n1 1\n3 4\n-5 0
+- 1\n2 2
+- 2\n0 5\n3 4
+segitseg: Tárold a pontokat n-esként. A maximumkiválasztásnál a kezdő legnagyobb érték legyen kisebb bármely távolságnégyzetnél.
+
+### kod
+kerdes: Az első sorban <code>n</code> áll, utána <code>n</code> sorban egy-egy kincs helye <code>sor oszlop</code> alakban. Az utolsó sorban egy mező koordinátái szerepelnek. Írd ki, hogy <code>van</code> vagy <code>nincs</code> ott kincs.
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  kincsek = {}
+  for i in range(n):
+      s, o = input().split()
+      kincsek[(int(s), int(o))] = "kincs"
+  s, o = input().split()
+  if (int(s), int(o)) in kincsek:
+      print("van")
+  else:
+      print("nincs")
+tesztek:
+- 2\n1 2\n0 0\n1 2
+- 1\n5 5\n5 6
+- 3\n0 0\n0 1\n0 2\n0 2
+segitseg: A szótár kulcsa lehet a (sor, oszlop) n-es. A számokat előbb alakítsd egésszé, különben a "1" és az 1 különböző kulcs.
+
+### hiba
+kerdes: A program az (x, y) pontot egy egységgel jobbra szeretné mozgatni, de hibaüzenetet ad. Javítsd ki!
+kezdokod: |
+  x, y = input().split()
+  pont = (int(x), int(y))
+  pont[0] = pont[0] + 1
+  print(pont[0], pont[1])
+megoldas: |
+  x, y = input().split()
+  pont = (int(x), int(y))
+  pont = (pont[0] + 1, pont[1])
+  print(pont[0], pont[1])
+tesztek:
+- 3 4
+- 0 0
+segitseg: Az n-es nem módosítható. Készíts helyette új n-est az új koordinátákkal.

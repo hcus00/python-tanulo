@@ -74,6 +74,10 @@ function fcBuild(H, alt, draw) {
     },
     /* szabad szöveg, középre igazítva (cls: sm, mu, bd, mn) */
     t: function (x, y, s, cls) { el.push(txt(x, y, s, "ft " + (cls || ""))); },
+    /* balra igazított szöveg (cls: sm, mu, bd, mn) */
+    tl: function (x, y, s, cls) { el.push(txt(x, y, s, "ft st " + (cls || ""), "start")); },
+    /* nyers SVG */
+    raw: function (s) { el.push(s); },
     /* vonal nyílhegy nélkül */
     ln: function (x1, y1, x2, y2, cls) { el.push('<line class="ar ' + (cls || "") + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>'); }
   };
@@ -451,6 +455,430 @@ FCD.maximum_nyom = function () {
     }
     f.t(180, 150, "eddigi legnagyobb", "sm mu");
     f.t(180, 204, "a kiemelt oszlopoknál cserélődik a legnagyobb", "sm mu");
+  });
+};
+
+
+/* ---- további szemléltető ábrák ---- */
+
+/* négyelemes sorok (rendezés lépései): rows = [{l: címke, v: [értékek], c: [osztályok], n: megjegyzés}] */
+function fcRows(alt, rows, caption) {
+  var H = 26 + (rows.length - 1) * 46 + 24 + (caption ? 24 : 0);
+  return fcBuild(H, alt, function (f) {
+    rows.forEach(function (r, i) {
+      var y = 26 + i * 46;
+      f.tl(6, y, r.l, "sm bd");
+      for (var k = 0; k < r.v.length; k++) f.box(118 + k * 50, y, 44, 34, String(r.v[k]), r.c[k] || "", "mn");
+      if (r.n) f.tl(296, y, r.n, "sm mu");
+    });
+    if (caption) f.t(180, H - 10, caption, "sm mu");
+  });
+}
+
+FCD.py_futas = function () {
+  return fcBuild(152, "A program futása: a program.py fájlt a Python értelmező sorról sorra végrehajtja, az eredmény a kimenet, hiba esetén hibaüzenet", function (f) {
+    f.t(52, 22, "te írod", "sm mu"); f.t(180, 20, "sorról sorra\nvégrehajtja", "sm mu"); f.t(308, 22, "képernyő", "sm mu");
+    f.box(50, 66, 92, 44, "program.py", "", "sm mn");
+    f.box(180, 66, 100, 44, "Python\nértelmező", "hl");
+    f.box(308, 66, 84, 44, "kimenet", "hl2");
+    f.arr([[96, 66], [128, 66]]); f.arr([[230, 66], [264, 66]]);
+    f.arr([[180, 88], [180, 114]]);
+    f.box(180, 130, 170, 26, "hiba: hibaüzenet", "hl3", "sm");
+  });
+};
+
+FCD.adatfolyam = function () {
+  return fcBuild(112, "Szám beolvasása: a billentyűzeten beírt 12 az input() után szöveg, az int() után egész szám", function (f) {
+    var X = [30, 102, 174, 246, 318];
+    f.t(X[0], 20, "beírod", "sm bd"); f.t(X[2], 20, "str", "sm bd"); f.t(X[4], 20, "int", "sm bd");
+    f.box(X[0], 52, 54, 36, "12", "", "mn");
+    f.box(X[1], 52, 54, 36, "input()", "hl", "sm mn");
+    f.box(X[2], 52, 54, 36, "\"12\"", "", "mn");
+    f.box(X[3], 52, 54, 36, "int()", "hl", "sm mn");
+    f.box(X[4], 52, 54, 36, "12", "hl2", "mn");
+    for (var i = 0; i < 4; i++) f.arr([[X[i] + 28, 52], [X[i + 1] - 28, 52]]);
+    f.t(X[0], 86, "billentyűzet", "sm mu"); f.t(X[2], 86, "szöveg", "sm mu"); f.t(X[4], 86, "egész szám", "sm mu");
+  });
+};
+
+FCD.randint = function () {
+  return fcBuild(182, "A randint(1, 6) a határokat is tartalmazza, a range(1, 6) viszont a 6-ot már nem", function (f) {
+    f.t(180, 14, "randint(1, 6)", "bd mn");
+    f.t(180, 102, "range(1, 6)", "bd mn");
+    for (var i = 0; i < 6; i++) {
+      f.circ(40 + i * 56, 46, 17, String(i + 1), "hl");
+      f.circ(40 + i * 56, 134, 17, String(i + 1), i < 5 ? "hl" : "hl3");
+    }
+    f.t(180, 76, "mindkét határ benne van", "sm mu");
+    f.t(180, 166, "a felső határ (6) már nem tartozik bele", "sm mu");
+  });
+};
+
+FCD.traceback = function () {
+  return fcBuild(212, "Egy hibaüzenet részei: 1. hol történt, 2. melyik sor okozta, 3. a hiba fajtája és magyarázata", function (f) {
+    f.box(180, 62, 340, 92, "", "");
+    f.tl(22, 34, "Traceback (most recent call last):", "sm mn mu");
+    f.tl(44, 54, "File \"program.py\", line 2", "sm mn");
+    f.tl(62, 74, "szam = int(input())", "sm mn");
+    f.tl(44, 94, "ValueError: invalid literal for int()...", "sm mn");
+    f.circ(26, 54, 9, "1", "hl"); f.circ(26, 74, 9, "2", "hl"); f.circ(26, 94, 9, "3", "hl");
+    var L = ["hol történt: melyik fájlban, melyik sorban", "a hibát okozó sor", "a hiba fajtája és magyarázata"];
+    for (var i = 0; i < 3; i++) { f.circ(26, 142 + i * 26, 9, String(i + 1), "hl"); f.tl(44, 142 + i * 26, L[i], ""); }
+  });
+};
+
+FCD.lista_egyben = function () {
+  var J = [4, 5, 3, 5, 4], i;
+  return fcBuild(206, "Öt külön változó helyett egyetlen lista: egy név, öt egymás melletti hely", function (f) {
+    f.t(180, 14, "külön változók", "bd");
+    for (i = 0; i < 5; i++) {
+      f.t(36 + i * 72, 36, "j" + (i + 1), "sm mn mu");
+      f.box(36 + i * 72, 62, 54, 34, String(J[i]), "", "mn");
+    }
+    f.t(180, 94, "5 név, 5 külön doboz", "sm mu");
+    f.t(180, 124, "egy lista", "bd");
+    f.tl(6, 154, "jegyek", "sm bd mn");
+    for (i = 0; i < 5; i++) f.box(84 + i * 48, 154, 48, 34, String(J[i]), "hl", "mn");
+    f.t(180, 190, "1 név, 5 egymás melletti hely", "sm mu");
+  });
+};
+
+FCD.parhuzamos = function () {
+  var N = ["Anna", "Bence", "Cili", "Dani"], P = [12, 9, 15, 7];
+  return fcBuild(146, "Két párhuzamos lista: az azonos indexű név és pont összetartozik", function (f) {
+    f.tl(6, 48, "nevek", "sm bd mn"); f.tl(6, 100, "pontok", "sm bd mn");
+    for (var i = 0; i < 4; i++) {
+      var x = 118 + i * 62;
+      f.t(x, 18, String(i), "sm bd");
+      f.box(x, 48, 56, 34, N[i], i === 2 ? "hl" : "", "sm mn");
+      f.box(x, 100, 56, 34, String(P[i]), i === 2 ? "hl" : "", "mn");
+      f.ln(x, 65, x, 83, i === 2 ? "" : "mu");
+    }
+    f.t(180, 134, "az i. név és az i. pont összetartozik", "sm mu");
+  });
+};
+
+FCD.lista_muveletek = function () {
+  var R = [["l", [4, 8, 15], []], ["append(16)", [4, 8, 15, 16], ["", "", "", "hl2"]], ["insert(1, 99)", [4, 99, 8, 15], ["", "hl2", "", ""]], ["pop()", [4, 8, 15], ["", "", "hl3"]]];
+  return fcBuild(198, "Listaműveletek: az append a végére teszi, az insert a megadott helyre szúrja az elemet, a pop a legutolsót kiveszi", function (f) {
+    R.forEach(function (r, i) {
+      var y = 28 + i * 48;
+      f.tl(6, y, r[0], "sm bd mn");
+      for (var k = 0; k < r[1].length; k++) f.box(150 + k * 50, y, 46, 34, String(r[1][k]), r[2][k] || "", "mn");
+    });
+    f.tl(278, 172, "kikerül", "sm mu");
+  });
+};
+
+FCD.split_join = function () {
+  return fcBuild(224, "A split a szöveget szavak listájává bontja, a join a lista elemeit egy szöveggé fűzi", function (f) {
+    f.tl(6, 34, "szöveg", "sm mu"); f.tl(6, 112, "lista", "sm mu"); f.tl(6, 194, "szöveg", "sm mu");
+    f.box(190, 34, 260, 36, "alma körte szilva", "", "mn");
+    f.arr([[190, 52], [190, 94]]); f.labv(212, 73, "split()");
+    var W = ["\"alma\"", "\"körte\"", "\"szilva\""];
+    for (var i = 0; i < 3; i++) f.box(110 + i * 90, 112, 84, 34, W[i], "hl", "sm mn");
+    f.arr([[190, 130], [190, 176]]); f.labv(212, 153, "\"-\".join(lista)");
+    f.box(190, 194, 260, 36, "\"alma-körte-szilva\"", "hl2", "mn");
+  });
+};
+
+FCD.tabla_index = function () {
+  var V = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]];
+  return fcBuild(208, "Kétdimenziós lista: a tabla[1][2] az 1. sor 2. oszlopának eleme, a 7", function (f) {
+    for (var j = 0; j < 4; j++) f.t(100 + j * 56, 20, "j = " + j, "sm bd");
+    for (var i = 0; i < 3; i++) {
+      f.t(40, 56 + i * 40, "i = " + i, "sm bd");
+      for (j = 0; j < 4; j++) f.box(100 + j * 56, 56 + i * 40, 52, 34, String(V[i][j]), i === 1 ? (j === 2 ? "hl" : "hl2") : "", "mn");
+    }
+    f.t(180, 168, "tabla[1][2]  →  7", "bd mn");
+    f.t(180, 190, "előbb a sor, utána az oszlop indexe", "sm mu");
+  });
+};
+
+FCD.tabla_ref = function () {
+  return fcBuild(194, "Két módszer a 3 soros tábla létrehozására: a szorzás három hivatkozást ad ugyanarra a sorra, a listaértelmezés három külön sort", function (f) {
+    f.t(86, 22, "rossz:\n[[0] * 3] * 3", "sm bd mn"); f.t(262, 22, "jó:\nlistaértelmezéssel", "sm bd");
+    for (var i = 0; i < 3; i++) {
+      var y = 72 + i * 38;
+      f.box(26, y, 34, 26, "[" + i + "]", "", "sm mn");
+      f.arr([[44, y], [92, 110]]);
+      f.box(206, y, 34, 26, "[" + i + "]", "", "sm mn");
+      f.box(306, y, 76, 28, "[0, 0, 0]", "hl2", "sm mn");
+      f.arr([[224, y], [266, y]]);
+    }
+    f.box(130, 110, 76, 34, "[0, 0, 0]", "hl3", "sm mn");
+    f.t(86, 174, "egyetlen közös sor", "sm mu"); f.t(262, 174, "három külön sor", "sm mu");
+  });
+};
+
+FCD.szotar = function () {
+  var K = ["\"Anna\"", "\"Bence\"", "\"Cili\""], V = [12, 9, 15];
+  return fcBuild(208, "Szótár: a kulcs alapján találjuk meg az értéket, a tanulo[\"Cili\"] értéke 15", function (f) {
+    f.t(96, 18, "kulcs", "bd"); f.t(262, 18, "érték", "bd");
+    for (var i = 0; i < 3; i++) {
+      var y = 50 + i * 40;
+      f.box(96, y, 110, 30, K[i], i === 2 ? "hl" : "", "mn");
+      f.arr([[154, y], [224, y]]);
+      f.box(262, y, 70, 30, String(V[i]), i === 2 ? "hl" : "", "mn");
+    }
+    f.t(180, 174, "tanulo[\"Cili\"]  →  15", "bd mn");
+    f.t(180, 194, "az indexet a kulcs helyettesíti", "sm mu");
+  });
+};
+
+FCD.fajl_olvasas = function () {
+  return fcBuild(292, "Egy CSV fájl egy sorának feldolgozása: a sorvég levágása, szétvágás pontosvesszőnél, számmá alakítás", function (f) {
+    f.tl(8, 14, "verseny.csv", "sm bd mn");
+    var L = ["nev;pont", "Anna;12", "Bence;9", "Cili;15"];
+    for (var i = 0; i < 4; i++) f.box(66, 44 + i * 32, 116, 28, L[i], i === 1 ? "hl" : "", i === 0 ? "sm mn mu" : "sm mn");
+    f.tl(8, 180, "a fejléc első sor,\nkülön olvassuk el", "sm mu");
+    var S = ["\"Anna;12\\n\"", "\"Anna;12\"", "[\"Anna\", \"12\"]", "12"];
+    for (i = 0; i < 4; i++) f.box(262, 76 + i * 60, 170, 32, S[i], i === 3 ? "hl2" : "hl", "sm mn");
+    f.arr([[124, 76], [177, 76]]);
+    var A = ["strip()", "split(\";\")", "int(m[1])"];
+    for (i = 0; i < 3; i++) { f.arr([[262, 92 + i * 60], [262, 120 + i * 60]]); f.labv(282, 106 + i * 60, A[i]); }
+  });
+};
+
+FCD.szetvalogatas = function () {
+  var V = [3, 8, 5, 12, 7, 10], i;
+  return fcBuild(178, "Szétválogatás: a számok egyszer végigjárva két listába kerülnek, a páros és a páratlan számok külön", function (f) {
+    for (i = 0; i < 6; i++) f.box(60 + i * 48, 32, 42, 34, String(V[i]), V[i] % 2 ? "hl2" : "hl", "mn");
+    f.arr([[160, 52], [96, 106]]); f.arr([[200, 52], [264, 106]]);
+    [8, 12, 10].forEach(function (v, k) { f.box(44 + k * 46, 134, 42, 34, String(v), "hl", "mn"); });
+    [3, 5, 7].forEach(function (v, k) { f.box(224 + k * 46, 134, 42, 34, String(v), "hl2", "mn"); });
+    f.t(90, 164, "páros", "sm bd"); f.t(270, 164, "páratlan", "sm bd");
+  });
+};
+
+FCD.venn = function () {
+  return fcBuild(200, "Két halmaz: az A = {1, 2, 3, 4} és a B = {3, 4, 5, 6} metszete a 3 és 4, uniója az 1-től 6-ig minden szám", function (f) {
+    f.raw('<circle class="sh cl hl" cx="140" cy="68" r="56" fill-opacity="0.55"/><circle class="sh cl hl2" cx="220" cy="68" r="56" fill-opacity="0.55"/>');
+    f.t(108, 38, "A", "bd"); f.t(252, 38, "B", "bd");
+    f.t(114, 68, "1  2", "bd mn"); f.t(180, 68, "3\n4", "bd mn"); f.t(246, 68, "5  6", "bd mn");
+    f.t(180, 146, "metszet: 3, 4 (mindkettőben benne van)", "sm");
+    f.t(180, 166, "unió: 1, 2, 3, 4, 5, 6 (bármelyikben)", "sm");
+    f.t(180, 186, "különbség (A − B): 1, 2", "sm");
+  });
+};
+
+FCD.osszefuttatas = function () {
+  var A = [2, 5, 9], B = [3, 4, 10], C = [2, 3, 4, 5];
+  return fcBuild(264, "Összefuttatás: két rendezett listából mindig a kisebbik aktuális elem kerül át az eredménybe", function (f) {
+    var X = function (i) { return 84 + i * 48; }, i;
+    f.tl(8, 36, "A", "bd mn"); f.tl(8, 124, "B", "bd mn"); f.tl(8, 212, "C", "bd mn");
+    for (i = 0; i < 3; i++) {
+      f.box(X(i), 36, 42, 34, String(A[i]), i === 2 ? "hl" : "", i === 2 ? "mn" : "mn mu");
+      f.box(X(i), 124, 42, 34, String(B[i]), i === 2 ? "hl" : "", i === 2 ? "mn" : "mn mu");
+    }
+    f.arr([[X(2), 78], [X(2), 56]]); f.t(X(2), 90, "i", "bd mn");
+    f.arr([[X(2), 166], [X(2), 144]]); f.t(X(2), 178, "j", "bd mn");
+    for (i = 0; i < 6; i++) f.box(X(i), 212, 42, 34, i < 4 ? String(C[i]) : (i === 4 ? "9" : ""), i < 4 ? "hl2" : (i === 4 ? "hl3" : ""), "mn");
+    f.t(180, 252, "9 < 10: a kisebbik kerül át (szaggatott: a következő)", "sm mu");
+  });
+};
+
+FCD.rendezes_min = function () {
+  return fcRows("Minimumkiválasztásos rendezés az 5, 3, 8, 1 számokon: minden körben a hátralévő legkisebb elem kerül előre", [
+    { l: "kezdet", v: [5, 3, 8, 1], c: [] },
+    { l: "1. kör", v: [1, 3, 8, 5], c: ["hl2", "", "", "hl"], n: "5 ↔ 1" },
+    { l: "2. kör", v: [1, 3, 8, 5], c: ["hl2", "hl2", "", ""], n: "marad" },
+    { l: "3. kör", v: [1, 3, 5, 8], c: ["hl2", "hl2", "hl2", "hl2"], n: "8 ↔ 5" }
+  ], "zöld: már a végleges helyén áll");
+};
+
+FCD.buborek = function () {
+  return fcRows("Buborékrendezés első menete az 5, 3, 8, 1 számokon: a szomszédos párokat összehasonlítjuk, a legnagyobb elem a végére kerül", [
+    { l: "kezdet", v: [5, 3, 8, 1], c: [] },
+    { l: "1. pár", v: [3, 5, 8, 1], c: ["hl", "hl", "", ""], n: "csere" },
+    { l: "2. pár", v: [3, 5, 8, 1], c: ["", "hl", "hl", ""], n: "marad" },
+    { l: "3. pár", v: [3, 5, 1, 8], c: ["", "", "hl", "hl2"], n: "csere" }
+  ], "kék: éppen összehasonlított pár · zöld: a helyére került");
+};
+
+FCD.fuggveny = function () {
+  return fcBuild(152, "A függvény bemenetet kap, abból eredményt számol: a negyzet(5) értéke 25", function (f) {
+    f.t(44, 34, "bemenet", "sm mu"); f.t(180, 26, "függvény", "sm mu"); f.t(316, 34, "eredmény", "sm mu");
+    f.box(44, 68, 62, 36, "5", "hl", "mn");
+    f.box(180, 68, 134, 56, "negyzet(x)\nreturn x * x", "", "sm mn");
+    f.box(316, 68, 62, 36, "25", "hl2", "mn");
+    f.arr([[75, 68], [112, 68]]); f.arr([[248, 68], [284, 68]]);
+    f.t(44, 98, "x = 5", "sm mn mu");
+    f.t(180, 130, "print(negyzet(5))  →  25", "bd mn");
+  });
+};
+
+FCD.teszt_esetek = function () {
+  var R = [["[3, 9, 2]", "9", "9", 1], ["[5]", "5", "5", 1], ["[-4, -1, -7]", "-1", "0", 0], ["[0]", "0", "0", 1]];
+  return fcBuild(212, "Tesztesetek táblázata a maximum függvényhez: a negatív számokat tartalmazó eset hibát mutat", function (f) {
+    f.t(66, 18, "bemenet", "sm bd"); f.t(156, 18, "várt", "sm bd"); f.t(222, 18, "kapott", "sm bd"); f.t(300, 18, "jó?", "sm bd");
+    R.forEach(function (r, i) {
+      var y = 50 + i * 38, c = r[3] ? "" : "hl3";
+      f.box(66, y, 116, 30, r[0], "", "sm mn");
+      f.box(156, y, 56, 30, r[1], "", "mn");
+      f.box(222, y, 56, 30, r[2], c, "mn");
+      f.box(300, y, 60, 30, r[3] ? "OK" : "HIBA", r[3] ? "hl2" : "hl3", "sm bd");
+    });
+    f.t(180, 200, "a 3. eset leleplezi: a kezdőérték 0 volt", "sm mu");
+  });
+};
+
+FCD.mondat_python = function () {
+  var R = [["Be: n", "n = int(input())"], ["S := 0", "s = 0"], ["Ciklus i := 1..n", "for i in range(1, n + 1):"], ["Ha i mod 2 = 0 akkor", "if i % 2 == 0:"], ["S := S + i", "s = s + i"], ["Ki: S", "print(s)"]];
+  return fcBuild(252, "Mondatszerű leírás és a Python megfelelője soronként", function (f) {
+    f.t(82, 16, "mondatszerű leírás", "sm bd"); f.t(266, 16, "Python", "sm bd");
+    R.forEach(function (r, i) {
+      var y = 44 + i * 36;
+      f.box(82, y, 150, 28, r[0], "", "sm mn");
+      f.arr([[160, y], [173, y]]);
+      f.box(266, y, 184, 28, r[1], "hl", "sm mn");
+    });
+  });
+};
+
+FCD.munkafolyamat = function () {
+  var S = ["1. Olvasd el az egész feladatot", "2. Olvasd be az adatokat", "3. Oldd meg részfeladatonként", "4. Írd ki a kért formában", "5. Próbáld ki kis adatsorral"];
+  var N = ["", "rekordok\nlistája", "tételek,\nfüggvények", "szöveg,\nfájl", "szélső\nesetek"];
+  return fcBuild(292, "A hosszabb gyakorlati feladat megoldásának menete öt lépésben", function (f) {
+    S.forEach(function (t, i) {
+      var y = 30 + i * 58;
+      f.box(130, y, 224, 36, t, i === 4 ? "hl2" : "hl", "");
+      if (i) f.arr([[130, y - 40], [130, y - 18]]);
+      if (N[i]) f.tl(260, y, N[i], "sm mu");
+    });
+  });
+};
+
+FCD.comprehension = function () {
+  var x0 = 47, cw = 8.7;
+  return fcBuild(188, "A listaértelmezés részei: kifejezés, forrás és az elhagyható szűrő; a [3, -1, 4] listából a pozitív elemek négyzete: [9, 16]", function (f) {
+    var c1 = x0 + 1 * cw + 5 * cw / 2, c2 = x0 + 7 * cw + 14 * cw / 2, c3 = x0 + 22 * cw + 8 * cw / 2;
+    f.box(c1, 40, 5 * cw + 2, 28, "x * x", "hl", "mn");
+    f.box(c2, 40, 14 * cw + 2, 28, "for x in lista", "hl2", "mn");
+    f.box(c3, 40, 8 * cw + 2, 28, "if x > 0", "", "mn");
+    f.t(x0 - 4, 40, "[", "bd mn"); f.t(x0 + 31 * cw + 4, 40, "]", "bd mn");
+    f.ln(c1, 56, 70, 78); f.ln(c2, 56, 172, 78); f.ln(c3, 56, 270, 78);
+    f.t(70, 100, "kifejezés:\nmi kerül\naz új listába", "sm");
+    f.t(172, 100, "forrás:\nmelyik listából,\nmilyen néven", "sm");
+    f.t(270, 100, "szűrő:\nelhagyható", "sm");
+    f.t(180, 152, "[3, -1, 4]  →  [9, 16]", "bd mn");
+    f.t(180, 172, "csak a pozitív elemek négyzete", "sm mu");
+  });
+};
+
+
+FCD.tuple_lista = function () {
+  return fcBuild(188, "A lista elemét felül lehet írni, az n-esét nem: a t[0] = 9 TypeError hibát ad", function (f) {
+    f.t(90, 16, "lista  [ ]", "bd mn"); f.t(270, 16, "n-es  ( )", "bd mn");
+    f.box(60, 56, 56, 36, "3", "", "mn"); f.box(120, 56, 56, 36, "4", "", "mn");
+    f.box(240, 56, 56, 36, "3", "", "mn"); f.box(300, 56, 56, 36, "4", "", "mn");
+    f.arr([[90, 78], [90, 108]]); f.labv(108, 94, "l[0] = 9");
+    f.arr([[270, 78], [270, 108]]); f.labv(288, 94, "t[0] = 9");
+    f.box(60, 130, 56, 36, "9", "hl2", "mn"); f.box(120, 130, 56, 36, "4", "", "mn");
+    f.box(270, 130, 124, 36, "TypeError", "hl3", "sm mn");
+    f.t(90, 174, "módosítható", "sm mu"); f.t(270, 174, "nem módosítható", "sm mu");
+  });
+};
+
+FCD.enumerate_par = function () {
+  var N = ["Anna", "Bence", "Cili"];
+  return fcBuild(176, "Az enumerate minden elemhez az indexét is megadja: (0, Anna), (1, Bence), (2, Cili)", function (f) {
+    f.t(180, 14, "nevek", "sm mu");
+    for (var i = 0; i < 3; i++) {
+      var x = 66 + i * 114;
+      f.box(x, 42, 96, 32, "\"" + N[i] + "\"", "", "sm mn");
+      f.arr([[x, 60], [x, 90]]);
+      f.box(x, 108, 104, 32, "(" + i + ", \"" + N[i] + "\")", "hl", "sm mn");
+    }
+    f.t(180, 152, "for i, nev in enumerate(nevek):", "bd mn sm");
+    f.t(180, 170, "az i az index, a nev az elem", "sm mu");
+  });
+};
+
+FCD.kicsomagolas = function () {
+  var N = ["Anna", "Bence", "Csilla"], V = ["elso", "masodik", "harmadik"];
+  return fcBuild(180, "A kicsomagolás a lista elemeit sorban külön változókba teszi: az első elem az elso, a második a masodik, a harmadik a harmadik változóba kerül", function (f) {
+    f.t(180, 14, "nevek", "sm mu");
+    for (var i = 0; i < 3; i++) {
+      var x = 66 + i * 114;
+      f.box(x, 42, 96, 32, "\"" + N[i] + "\"", "", "sm mn");
+      f.arr([[x, 60], [x, 90]]);
+      f.box(x, 108, 96, 32, V[i], "hl2", "sm mn");
+    }
+    f.t(180, 152, "elso, masodik, harmadik = nevek", "bd mn sm");
+    f.t(180, 170, "minden elem a saját változójába kerül", "sm mu");
+  });
+};
+
+FCD.break_continue = function () {
+  var V = [4, 8, -3, 15, 7];
+  return fcBuild(214, "A break a negatív elemnél leállítja a ciklust, a continue csak az adott elemet hagyja ki", function (f) {
+    var x = function (i) { return 52 + i * 64; }, i;
+    f.t(180, 16, "break", "bd mn");
+    f.t(180, 108, "continue", "bd mn");
+    var A = ["hl2", "hl2", "hl", "hl3", "hl3"], B = ["hl2", "hl2", "hl3", "hl2", "hl2"];
+    for (i = 0; i < 5; i++) {
+      f.box(x(i), 46, 52, 34, String(V[i]), A[i], "mn");
+      f.box(x(i), 138, 52, 34, String(V[i]), B[i], "mn");
+    }
+    f.t(180, 78, "a ciklus itt véget ér", "sm mu");
+    f.t(180, 170, "csak ez az elem marad ki, a ciklus megy tovább", "sm mu");
+    f.t(180, 200, "zöld: feldolgozva · kék: itt lép ki · szaggatott: kimarad", "sm mu");
+  });
+};
+
+FCD.for_else = function () {
+  return fcBuild(180, "A for-else: ha a ciklus break miatt áll le, az else ág kimarad; ha végigér, az else lefut", function (f) {
+    f.tl(8, 14, "1. van negatív elem", "sm bd"); f.tl(8, 98, "2. nincs negatív elem", "sm bd");
+    var A = [4, 8, -3, 15], B = [4, 8, 15, 16], i;
+    for (i = 0; i < 4; i++) {
+      f.box(36 + i * 46, 46, 40, 34, String(A[i]), ["hl2", "hl2", "hl", "hl3"][i], "mn");
+      f.box(36 + i * 46, 130, 40, 34, String(B[i]), "hl2", "mn");
+    }
+    f.tl(206, 46, "break: kilép,\nelse nem fut le", "sm bd");
+    f.arr([[200, 130], [224, 130]]);
+    f.box(254, 130, 58, 30, "else", "hl", "mn");
+    f.tl(290, 130, "lefut", "sm bd");
+  });
+};
+
+FCD.match_case = function () {
+  return fcBuild(194, "A match az értéket sorban összeveti az ágakkal, az első egyező ág fut le: a 3-as jegy a case 2 | 3 ágra illik", function (f) {
+    f.box(46, 88, 70, 44, "jegy\n= 3", "hl", "sm mn");
+    var C = [["case 4 | 5:", "\"jó\"", ""], ["case 2 | 3:", "\"közepes\"", "hl"], ["case _:", "\"érvénytelen\"", ""]];
+    C.forEach(function (c, i) {
+      var y = 36 + i * 52;
+      f.arr([[84, 88], [120, y]]);
+      f.box(170, y, 100, 34, c[0], c[2], "sm mn");
+      f.arr([[222, y], [254, y]]);
+      f.box(308, y, 96, 40, c[1], c[2] === "hl" ? "hl2" : "", "sm mn");
+    });
+    f.t(180, 178, "az első egyező ág fut le, a többit kihagyja", "sm mu");
+  });
+};
+
+FCD.shuffle_choice = function () {
+  var X = function (i) { return 60 + i * 60; }, i, A = [1, 2, 3, 4, 5], B = [3, 5, 1, 4, 2];
+  return fcBuild(214, "A shuffle megkeveri a lista sorrendjét, a choice véletlenszerűen kiválaszt belőle egy elemet", function (f) {
+    for (i = 0; i < 5; i++) {
+      f.box(X(i), 30, 48, 32, String(A[i]), "", "mn");
+      f.box(X(i), 112, 48, 32, String(B[i]), i === 3 ? "hl" : "hl2", "mn");
+    }
+    f.arr([[180, 50], [180, 94]]); f.labv(198, 72, "random.shuffle(lista)");
+    f.arr([[X(3), 132], [X(3), 164]]); f.lab(X(3) - 76, 148, "random.choice(lista)");
+    f.box(X(3), 184, 48, 30, "4", "hl", "mn");
+    f.tl(8, 184, "egy véletlen\nelem", "sm mu");
+  });
+};
+
+FCD.halmaz_egyedi = function () {
+  var V = [3, 1, 3, 2, 1], C = ["hl", "hl", "hl3", "hl", "hl3"];
+  return fcBuild(178, "A set az ismétlődéseket eldobja: a [3, 1, 3, 2, 1] listából a {1, 2, 3} halmaz lesz", function (f) {
+    for (var i = 0; i < 5; i++) f.box(60 + i * 60, 30, 48, 32, String(V[i]), C[i], "mn");
+    f.arr([[180, 50], [180, 94]]); f.labv(198, 72, "set(lista)");
+    f.box(180, 112, 130, 34, "{1, 2, 3}", "hl2", "mn");
+    f.t(180, 152, "len(set(lista))  →  3", "bd mn sm");
+    f.t(180, 170, "szaggatott: ismétlődés, kiesik", "sm mu");
   });
 };
 

@@ -47,6 +47,7 @@ A fordításhoz érdemes táblázatot készíteni. A leggyakoribb megfelelések:
 - <code>Ki: x</code> ⟶ <code>print(x)</code>, <code>Be: x</code> ⟶ <code>x = int(input())</code> (ha szám)
 - <code>A[i]</code> ⟶ <code>a[i - 1]</code>, ha a leírás 1-től indexel
 Az utolsó sor azért fontos, mert a leírások a tömb elemeit általában <b>1-től</b> számozzák, a Python viszont <b>0-tól</b>.
+@abra mondat_python
 
 ## Az 1-től és a 0-tól számozás
 Ha a leírás szerint egy tömb <code>A[1..n]</code>, az első elem <code>A[1]</code>. A Pythonban ugyanaz a lista a <code>t</code>, az első eleme <code>t[0]</code>. A leírásbeli <code>A[i]</code> tehát a <code>t[i - 1]</code>. A legegyszerűbb, ha a ciklusváltozót a leírásbeli módon (<code>i</code> 1-től <code>n</code>-ig) futtatod, és az indexelésnél vonsz le 1-et. Ha a ciklust 0-tól futtatod, az eredményben ügyelj arra, hogy mi kell: a sorszám (1-től) vagy az index (0-tól).

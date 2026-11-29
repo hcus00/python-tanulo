@@ -32,6 +32,7 @@ Ha számmal akarsz számolni, át kell alakítanod: <code>int(input())</code> eg
 kor = int(input("Hány éves vagy? "))
 print("Jövőre", kor + 1, "éves leszel.")
 ```
+@abra adatfolyam
 
 ## Bemenet, feldolgozás, kimenet
 Az első fejezetben tanult három lépés itt jelenik meg programként: beolvasod az adatokat, kiszámolod az eredményt, kiírod. Így néz ki két szám összeadása:
