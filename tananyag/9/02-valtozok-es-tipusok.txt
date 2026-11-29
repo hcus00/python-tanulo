@@ -33,6 +33,13 @@ print(type(db)) # <class 'int'>
 ## Gyakori hibák
 A tizedestört Pythonban <b>tizedesponttal</b> íródik: 2.5, nem 2,5. A <code>3</code> és a <code>'3'</code> különböző dolog: az első szám, a második szöveg. A változó értékét az utolsó értékadás határozza meg, a korábbi érték elvész.
 
+## Tipikus hiba: NameError
+Ha olyan változót használsz, amelynek még nem adtál értéket (vagy elírtad a nevét), a Python <code>NameError</code> hibát jelez: a név nem létezik. Próbáld ki, majd javítsd ki: add meg az értéket a használat előtt!
+```python
+pont = 7
+print(pontt)   # elírtuk a nevet: NameError
+```
+
 ## Összefoglalás
 A változó névvel ellátott tárolóhely. Az = értékadás: jobbról balra olvasd. A típusok: int, float, str, bool. A változónév betűvel vagy aláhúzással kezdődik.
 

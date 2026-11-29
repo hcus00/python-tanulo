@@ -1,0 +1,283 @@
+# Kétdimenziós listák
+
+## Mikor kell több dimenzió?
+Eddig egy lista egy sornyi adatot tárolt: például egy tanuló jegyeit. Mi van, ha egy egész osztály jegyeit szeretnéd tárolni, tanulónként egy sort? Vagy egy játéktábla mezőit, egy moziterem székeit, egy tabló pontszámait? Az ilyen <b>táblázatos</b> adatokat <b>kétdimenziós listában</b> (mátrixban) tároljuk. Pythonban ez nem új típus, hanem egyszerűen <b>lista, amelynek az elemei maguk is listák</b>: minden belső lista a táblázat egy sora.
+
+## Lista a listában
+Az alábbi tábla 3 sorból és 4 oszlopból áll. Figyeld meg, hogy a külső lista három elemet tartalmaz, és mindegyik elem egy négyelemű lista.
+```python
+tabla = [[1, 2, 3, 4],
+         [5, 6, 7, 8],
+         [9, 10, 11, 12]]
+print(tabla[0])      # az első sor: [1, 2, 3, 4]
+print(len(tabla))    # a sorok száma: 3
+```
+
+## Sor és oszlop: két index
+Egy elemet két indexszel érsz el: először a <b>sor</b> indexét, utána az <b>oszlop</b> indexét adod meg: <code>tabla[sor][oszlop]</code>. Mint a listáknál, az indexelés itt is <b>0-tól</b> indul. A sorok száma <code>len(tabla)</code>, az oszlopok száma egy sor hossza, például <code>len(tabla[0])</code>.
+```python
+tabla = [[1, 2, 3, 4],
+         [5, 6, 7, 8],
+         [9, 10, 11, 12]]
+print(tabla[1][2])         # 7: a 2. sor 3. eleme
+print(tabla[2][0])         # 9: a 3. sor első eleme
+print(len(tabla[0]))       # 4 oszlop
+tabla[0][0] = 100          # módosítás
+print(tabla[0])
+```
+
+## Bejárás egymásba ágyazott ciklussal
+A tábla minden elemét két ciklussal járod be: a külső ciklus a sorokon, a belső az adott sor elemein halad végig. Ez az egymásba ágyazott ciklusok már ismert szerkezete.
+```python
+tabla = [[1, 2, 3], [4, 5, 6]]
+for sor in tabla:
+    for elem in sor:
+        print(elem, end=" ")
+    print()
+```
+
+## Bejárás indexekkel
+Ha az indexekre is szükséged van (például a sor vagy oszlop sorszámára), a ciklusváltozó az index legyen. A külső ciklus a sorok, a belső az oszlopok indexein fut végig. Az oszlopok számához egy sor hosszát használd, ne a sorok számát!
+```python
+tabla = [[1, 2, 3], [4, 5, 6]]
+for i in range(len(tabla)):
+    for j in range(len(tabla[0])):
+        print("a(", i, ",", j, ") =", tabla[i][j])
+```
+
+## Tábla létrehozása
+Ha a méret előre ismert, a tábla soronként építhető fel: a belső ciklus egy sort készít, a külső pedig a sorokat fűzi egymás után. Az <code>i * j</code> csak példa az elemek értékére.
+```python
+sorok = 3
+oszlopok = 4
+tabla = []
+for i in range(sorok):
+    sor = []
+    for j in range(oszlopok):
+        sor.append(i * j)
+    tabla.append(sor)
+for sor in tabla:
+    print(*sor)
+```
+A <code>print(*sor)</code> a lista elemeit szóközzel elválasztva, egy sorba írja ki: a csillag szétbontja a listát külön értékekre.
+
+## Rövid írásmód: listaértelmezés
+Az egyforma elemekből álló listát egyetlen sorban is megadhatod, ezt hívják <b>listaértelmezésnek</b>. A <code>[0] * 4</code> négy nullát tartalmazó lista, a <code>for</code> pedig ezt ismétli meg sorokonként.
+```python
+sorok = 3
+oszlopok = 4
+nullak = [[0] * oszlopok for i in range(sorok)]
+nullak[1][2] = 5
+for sor in nullak:
+    print(*sor)
+```
+
+## Gyakori hiba: a sorok ugyanazok
+Az alábbi írásmód csalóka: a <code>[[0] * 3] * 3</code> nem három külön sort készít, hanem <b>ugyanazt a sort háromszor</b> hivatkozza. Ezért az egyik elem átírása mindhárom sorban látszik. Mindig külön listákat készíts, például a ciklusos vagy a listaértelmezéses módszerrel.
+```python
+rossz = [[0] * 3] * 3
+rossz[0][0] = 9
+print(rossz)      # mindhárom sor első eleme 9 lett
+jo = [[0] * 3 for i in range(3)]
+jo[0][0] = 9
+print(jo)         # csak az első sor első eleme 9
+```
+
+## Táblázat beolvasása
+Adatbekérésnél először a méretet, majd soronként a számokat szokás megadni. Az <code>input().split()</code> szöveges darabokat ad, ezeket egyenként kell számmá alakítani.
+```python
+n = int(input())
+tabla = []
+for i in range(n):
+    sor = []
+    for szo in input().split():
+        sor.append(int(szo))
+    tabla.append(sor)
+print(tabla)
+```
+
+## Összefoglalás
+A kétdimenziós lista olyan lista, amelynek elemei sorok, vagyis listák. Az elemet <code>tabla[sor][oszlop]</code> adja meg, a sorok száma <code>len(tabla)</code>, az oszlopoké <code>len(tabla[0])</code>. A bejáráshoz két egymásba ágyazott ciklus kell. Új táblát soronként építs, a <code>[[0] * 3] * 3</code> forma hibás, mert a sorok megegyeznek.
+
+### teszt
+kerdes: Mit ad a <code>tabla[1][2]</code> az alábbi táblán?
+kod: |
+  tabla = [[1, 2, 3],
+           [4, 5, 6],
+           [7, 8, 9]]
+valaszok:
+- 2
+- 6
+- 8
+jo: 1
+magyarazat: Az első index a sor (1 = második sor: 4, 5, 6), a második az oszlop (2 = harmadik elem), tehát 6.
+
+### teszt
+kerdes: Hány oszlopa van a <code>tabla</code> változónak? Melyik kifejezés adja meg?
+kod: |
+  tabla = [[1, 2, 3, 4], [5, 6, 7, 8]]
+valaszok:
+- len(tabla), mert az a belső listák számát adja
+- len(tabla[0]), mert az egy sor hossza
+- len(tabla) * 2
+jo: 1
+magyarazat: A len(tabla) a sorok számát adja (2). Az oszlopok száma egy sor hossza: len(tabla[0]) = 4.
+
+### mikiir
+kod: |
+  t = [[4, 8], [15, 16], [23, 42]]
+  print(t[2][1])
+segitseg: A harmadik sor (index: 2) második eleme (index: 1).
+
+### beiros
+kerdes: Egy tábla 5 sorból és 6 oszlopból áll. Hány elemet tartalmaz összesen? (A számot írd be.)
+elfogad:
+- 30
+segitseg: Az elemek száma a sorok és az oszlopok számának szorzata.
+
+### mikiir
+kod: |
+  t = [[1, 2, 3], [4, 5, 6]]
+  print(t[-1][-1])
+segitseg: A -1 index az utolsó elemet jelenti, a külső és a belső listában is.
+
+### teszt
+kerdes: Mit csinál ez a program?
+kod: |
+  t = [[1, 2], [3, 4]]
+  for sor in t:
+      for elem in sor:
+          print(elem)
+valaszok:
+- az 1, 2, 3, 4 számokat írja ki külön sorokba
+- az 1, 3, 2, 4 számokat írja ki külön sorokba
+- csak az első sort írja ki
+jo: 0
+magyarazat: A külső ciklus a sorokon halad, a belső az adott sor elemein. A bejárás soronként, balról jobbra történik.
+
+### teszt
+kerdes: Mi történik a <code>rossz = [[0] * 3] * 3</code> után a <code>rossz[0][0] = 9</code> utasítással?
+valaszok:
+- csak az első sor első eleme lesz 9
+- mindhárom sor első eleme 9 lesz, mert a sorok ugyanazok a listák
+- hibaüzenetet kapunk
+jo: 1
+magyarazat: A szorzás nem másolja a belső listát, csak háromszor hivatkozza ugyanazt. Egyetlen sort módosítasz, de az mindhárom helyen látszik.
+
+### nyomkovetes
+kerdes: Töltsd ki a táblázatot: az <code>s += tabla[sor][oszlop]</code> sor minden végrehajtása előtt mi az értéke a változóknak?
+kod: |
+  tabla = [[1, 2], [3, 4]]
+  s = 0
+  for sor in range(2):
+      for oszlop in range(2):
+          s += tabla[sor][oszlop]
+sor: 5
+valtozok: sor, oszlop, s
+segitseg: A külső ciklus a sort, a belső az oszlopot változtatja. Az s a már hozzáadott elemek összege.
+
+### sorrend
+kerdes: Állítsd sorba a programot, amely egy n × n-es egységmátrixot ír ki (az átlóban 1, máshol 0), a mátrix méretét a bemenetről olvassa.
+sorok: |
+  n = int(input())
+  for i in range(n):
+      sor = []
+      for j in range(n):
+          if i == j:
+              sor.append(1)
+          else:
+              sor.append(0)
+      print(*sor)
+tesztek:
+- 3
+- 4
+segitseg: Előbb a méretet kell beolvasni, aztán jön a sorok ciklusa. Minden sor végén kiírjuk a megépített sort.
+
+### kod
+kerdes: Írj programot, amely beolvas egy <code>n</code> számot, és kiírja az <code>n × n</code>-es szorzótáblát: az <code>i</code>. sor <code>j</code>. eleme <code>i * j</code>, a számokkal 1-től kezdve. Egy sorba az elemek szóközzel elválasztva kerüljenek.
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  tabla = []
+  for i in range(1, n + 1):
+      sor = []
+      for j in range(1, n + 1):
+          sor.append(i * j)
+      tabla.append(sor)
+  for sor in tabla:
+      print(*sor)
+tesztek:
+- 3
+- 4
+- 1
+segitseg: Építsd fel a táblát soronként, utána járd be, és írd ki a sorokat a print(*sor) használatával.
+
+### kod
+kerdes: Egy 3 × 3-as játéktábla minden mezője <code>.</code>. Hozd létre a táblát, tedd a középső mezőre az <code>X</code> jelet, majd írd ki a táblát soronként, a jeleket szóköz nélkül egymás mellé.
+kezdokod: |
+  # Írd ide a programot
+megoldas: |
+  tabla = [["."] * 3 for i in range(3)]
+  tabla[1][1] = "X"
+  for sor in tabla:
+      print("".join(sor))
+tesztek:
+-
+segitseg: A középső mező indexei 1 és 1. A join a szöveges elemeket fűzi össze, itt az elválasztó üres szöveg.
+
+### hiba
+kerdes: A program egy 3 × 3-as nullákból álló tábla középső elemét szeretné 1-re állítani, de egy másik elem is megváltozik. Javítsd ki!
+kezdokod: |
+  tabla = [[0] * 3] * 3
+  tabla[1][1] = 1
+  for sor in tabla:
+      print(*sor)
+megoldas: |
+  tabla = [[0] * 3 for i in range(3)]
+  tabla[1][1] = 1
+  for sor in tabla:
+      print(*sor)
+tesztek:
+-
+segitseg: A sorok ugyanazt a listát jelentik. Külön listát kell készítened minden sorhoz.
+
+### hiba
+kerdes: A program egy 2 × 3-as tábla minden elemét ki szeretné írni, de nem mindet írja ki. Javítsd ki!
+kezdokod: |
+  tabla = [[1, 2, 3], [4, 5, 6]]
+  for i in range(len(tabla)):
+      for j in range(len(tabla)):
+          print(tabla[i][j], end=" ")
+      print()
+megoldas: |
+  tabla = [[1, 2, 3], [4, 5, 6]]
+  for i in range(len(tabla)):
+      for j in range(len(tabla[0])):
+          print(tabla[i][j], end=" ")
+      print()
+tesztek:
+-
+segitseg: A belső ciklus az oszlopokon megy végig. Hány oszlop van, és melyik kifejezés adja meg?
+
+### kod
+kerdes: Olvass be két számot: a sorok számát (<code>n</code>) és az oszlopok számát (<code>m</code>), külön sorban. Készíts egy <code>n × m</code>-es táblát, amelynek az <code>i</code>. sor <code>j</code>. eleme <code>i + j</code> (a sorok és oszlopok számozása 0-tól indul), és írd ki soronként.
+kezdokod: |
+  n = int(input())
+  m = int(input())
+megoldas: |
+  n = int(input())
+  m = int(input())
+  tabla = []
+  for i in range(n):
+      sor = []
+      for j in range(m):
+          sor.append(i + j)
+      tabla.append(sor)
+  for sor in tabla:
+      print(*sor)
+tesztek:
+- 2\n3
+- 3\n3
+- 1\n5
+segitseg: A belső ciklus az oszlopokon (m), a külső a sorokon (n) fut. Az elem értéke a két index összege.

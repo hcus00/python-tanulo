@@ -1,7 +1,36 @@
-# A Python alapjai: első program, hibaüzenetek
+# A Python alapjai: programozási nyelvek, első program
 
-## Miért a Python?
-A Python egy olvasmányos, az angol nyelvhez közel álló programozási nyelv, ezért gyorsan lehet vele eredményt elérni. Az érettségi gyakorlati vizsgán a programozási nyelvet az iskola által megadott szoftverek közül választhatod, és a korábbi érettségi feladatokhoz Python megoldások is készültek. A programot a Python <b>soronként, fentről lefelé</b> hajtja végre.
+## Mi a programozás?
+Az előző fejezetben megtanultad, hogy az <b>algoritmus</b> egyértelmű lépések sorozata. A számítógép azonban nem érti a magyar mondatokat, ezért az algoritmust olyan nyelven kell leírnunk, amelyet ő is megért. Ezt a leírást nevezzük <b>programnak</b>, a megírását pedig <b>programozásnak</b>. A program tehát utasítások sorozata, amelyet a számítógép egyenként, pontosan végrehajt.
+
+## Programozási nyelvek
+A processzor valójában csak <b>gépi kódot</b> ért, ami nullák és egyesek hosszú sorozata. Ezt embernek nagyon nehéz olvasni és írni, ezért találták ki a <b>programozási nyelveket</b>: ezek emberi szavakra emlékeztető, de szigorú szabályok szerint működő nyelvek. A programozási nyelv a gép és az ember közötti közvetítő.
+- <b>Alacsony szintű nyelvek</b> (gépi kód, assembly): a processzorhoz állnak közel, gyors programot lehet velük írni, de nehézkesek.
+- <b>Magas szintű nyelvek</b> (Python, Java, C#, JavaScript): az emberi gondolkodáshoz állnak közel, gyorsan lehet bennük programozni. A Python is ilyen.
+A programozási nyelven megírt programszöveget <b>forráskódnak</b> nevezzük. A forráskód egyszerű szöveg, így bármilyen szövegszerkesztővel megírható, a számítógép pedig a nyelv szabályai szerint értelmezi.
+
+## Fordítóprogram és értelmező
+A forráskódot valakinek le kell fordítania a processzor nyelvére. Erre két módszer van:
+- A <b>fordítóprogram</b> (compiler) az egész forráskódot előre gépi kóddá alakítja. Az eredmény egy önállóan futtatható program (például egy <code>.exe</code> fájl). A C és a C++ nyelvet így használják.
+- Az <b>értelmező</b> (interpreter) a forráskódot beolvassa, és <b>soronként végrehajtja</b>. Nincs külön fordítási lépés, ezért a programot gyorsan ki lehet próbálni. A Python értelmezővel működik.
+A Python futtatás előtt az egész programot átolvassa, és ellenőrzi a leírás helyességét, ezért a nyelvtani hibát azonnal jelzi, és a program el sem indul. Ha ez rendben van, fentről lefelé, soronként hajtja végre az utasításokat. (A háttérben egy közbülső kódra is lefordítja a programot, de ezzel neked nem kell foglalkoznod.)
+
+## A Python röviden
+A Pythont Guido van Rossum alkotta meg, és 1991-ben jelent meg. A neve nem a kígyóra utal, hanem a <i>Monty Python's Flying Circus</i> című angol humorsorozatra, bár a logója mégis két kígyó. A Python egy olvasmányos, az angol nyelvhez közel álló nyelv, ezért gyorsan lehet vele eredményt elérni. Használják adatelemzésre, mesterséges intelligenciához, weboldalak működtetéséhez, feladatok automatizálására és oktatásra is. Mi a <b>Python 3</b> változatot tanuljuk, a régebbi Python 2-t már nem használják. Az érettségi gyakorlati vizsgán a programozási nyelvet az iskola által megadott szoftverek közül választhatod, és a korábbi érettségi feladatokhoz Python megoldások is készültek.
+
+## Hogyan futtathatsz Python programot?
+Többféleképpen is:
+- <b>Fejlesztői környezetben</b>: a szerkesztő és a futtató egyetlen programban van. Kezdőknek jó választás a <b>Thonny</b>, a Python telepítésével az <b>IDLE</b> is megérkezik, a haladóbbak a <b>Visual Studio Code</b>-ot vagy a <b>PyCharm</b>ot használják.
+- <b>Parancssorból</b>: a programot egy <code>.py</code> kiterjesztésű szöveges fájlba mented, és a <code>python program.py</code> paranccsal futtatod.
+- <b>Online</b>, a böngészőben, telepítés nélkül. A mi oldalunk is így működik: a Python a te böngésződben fut, a <b>▶ Futtatás</b> gomb (vagy a <b>Ctrl+Enter</b>) elindítja a programot. Ha a program adatot kér, azt a szerkesztő alatti <b>Bemenet</b> mezőbe kell beírni, soronként egyet. Ha a program túl sokáig fut (például végtelen ciklus miatt), az oldal néhány másodperc után leállítja.
+- <b>Interaktív módban</b>: ha a <code>python</code> parancsot paraméter nélkül indítod el, a <code>&gt;&gt;&gt;</code> jel után egyesével begépelhetsz utasításokat, és azokat a Python azonnal végrehajtja. Egy-egy ötlet kipróbálására kiváló, de a beírt sorok nem maradnak meg programként.
+```python
+>>> print("Szia")
+Szia
+>>> 2 + 3
+5
+```
+Az interaktív módban egy kifejezés értékét a Python <code>print</code> nélkül is kiírja, a programfájlokban viszont mindig a <code>print</code>-re van szükség.
 
 ## Az első program
 A <code>print()</code> függvény kiír valamit a képernyőre. A szöveget idézőjel közé kell tenni, ez jelzi, hogy nem utasítás, hanem szöveg. Az idézőjel lehet szimpla vagy dupla, de a nyitó és a záró ugyanolyan legyen.
@@ -10,14 +39,14 @@ print('Helló, világ!')
 ```
 
 ## Szintaktika: a nyelv helyesírása
-A <b>szintaktika</b> azt mondja meg, hogyan kell leírni az utasításokat. Néhány alapszabály: a nagy és a kis betű számít, tehát a <code>Print</code> már hibás; a zárójelnek és az idézőjelnek mindig van párja; a sor elején ne legyen véletlenül szóköz, mert a Python a <b>behúzást</b> is jelentésként értelmezi (ezt az elágazásoknál és a ciklusoknál fogjuk használni).
+A <b>szintaktika</b> azt mondja meg, hogyan kell leírni az utasításokat. Néhány alapszabály: a nagy és a kis betű számít, tehát a <code>Print</code> már hibás; a zárójelnek és az idézőjelnek mindig van párja; a sor elején ne legyen véletlenül szóköz, mert a Python a <b>behúzást</b> is jelentésként értelmezi. A gép nem találgat: ha valami eltér a szabálytól, hibaüzenetet ír. A hibaüzenetek olvasásáról a 9. évfolyam végén, a <i>Hibaüzenetek és hibakeresés</i> fejezetben tanulsz részletesen, addig minden fejezetben megmutatjuk az adott témához tartozó tipikus hibát.
 ```python
 Print('Szia')   # hibás: nagy P
 print('Szia)    # hibás: hiányzik a záró idézőjel
 ```
 
 ## Behúzás
-A Python nem kapcsos zárójellel, hanem <b>behúzással</b> jelöli, hogy mely utasítások tartoznak össze egy blokkba. A behúzás a sor elején álló üres hely. Egy behúzási szint <b>4 szóköz</b> vagy <b>1 tabulátor</b> (a Tab billentyű). Egy programon belül mindig ugyanazt használd, mert a kettő keverése hibához vezet (<code>TabError</code> vagy <code>IndentationError</code>): szemre ugyanolyan a két behúzás, a Python mégis másnak látja. A mi szerkesztőnkben a Tab 4 szóközt ír be. Ahol nincs blokk, ott nem szabad behúzni: a sor elején véletlenül hagyott szóköz is hibát okoz.
+A Python nem kapcsos zárójellel, hanem <b>behúzással</b> jelöli, hogy mely utasítások tartoznak össze egy blokkba. A behúzás a sor elején álló üres hely. Egy behúzási szint <b>4 szóköz</b> vagy <b>1 tabulátor</b> (a Tab billentyű). Egy programon belül mindig ugyanazt használd, mert a kettő keverése hibához vezet: szemre ugyanolyan a két behúzás, a Python mégis másnak látja. A mi szerkesztőnkben a Tab 4 szóközt ír be. Ahol nincs blokk, ott nem szabad behúzni: a sor elején véletlenül hagyott szóköz is hibát okoz.
 ```python
 print("Ez a sor nincs behúzva")
 if 5 > 3:
@@ -26,38 +55,6 @@ if 5 > 3:
 print("Ez megint a blokkon kívül van")
 ```
 A beljebb húzott két sor akkor fut le, ha az <code>if</code> feltétele igaz. Az elágazást később tanuljuk meg, most csak a behúzás kinézetére figyelj.
-
-## A hibaüzenet a barátod
-Ha hibázol, a Python hibaüzenetet ír, például SyntaxError. Ez nem büntetés, hanem segítség, mert megmondja, melyik sorban és milyen jellegű a hiba. Mindig olvasd el, és az utolsó sorától kezdd!
-
-## Hibaüzenetek típusai és értelmezésük
-Három nagy hibacsoport van:
-- <b>Szintaktikai hiba</b>: a leírás hibás, ezért a program el sem indul
-- <b>Futásidejű hiba</b>: a program elindul, de menet közben megáll, és hibaüzenetet kapsz
-- <b>Logikai hiba</b>: nincs hibaüzenet, de az eredmény rossz, ezt csak te veheted észre tesztelés közben.
-Az üzenet utolsó sora a hiba típusát és rövid leírását adja, fölötte látod, hányadik sorban történt. A leggyakoribb üzenetek és jelentésük:
-```python
-SyntaxError: unterminated string literal
-  → hibás leírás, például hiányzó záró idézőjel vagy zárójel
-
-IndentationError: unexpected indent
-  → rossz behúzás, például véletlen szóköz a sor elején
-
-NameError: name 'szam' is not defined
-  → olyan nevet használtál, amit még nem hoztál létre (elírás, vagy hiányzó értékadás)
-
-TypeError: can only concatenate str (not "int") to str
-  → nem illő típusokat kapcsoltál össze, például "a" + 5
-
-ValueError: invalid literal for int() with base 10
-  → a típus jó, de az érték nem alakítható át, például int("abc")
-
-ZeroDivisionError: division by zero
-  → nullával osztottál
-```
-
-## Hogyan keresd meg a hibát?
-Olvasd el az üzenet utolsó sorát, és nézd meg a sorszámot. Ha ott nem látsz hibát, nézd az előző sort is, mert a hiányzó zárójel vagy idézőjel a következő sornál jelentkezhet. Ellenőrizd, hogy minden nyitó jelnek van-e párja, nem írtál-e el egy nevet, és jó-e a behúzás. Egyszerre mindig csak egy dolgot javíts. Logikai hibánál próbáld ki kis példán a programot, és íratsd ki a közbülső értékeket.
 
 ## Megjegyzés és több kiírás
 A <code>#</code> jel utáni részt a Python nem hajtja végre, ez a megjegyzés, amellyel magyarázhatod a kódot. Több <code>print</code> külön sorba ír. Ha egy <code>print</code>-ben vesszővel több dolgot adsz meg, azokat szóközzel választja el.
@@ -69,7 +66,49 @@ print('Tíz', 'év')   # Tíz év
 ```
 
 ## Összefoglalás
-A print kiír, a # megjegyzést jelöl, a szöveg idézőjelben áll, a kis- és nagybetű számít, a hibaüzenet segít a javításban.
+A programozási nyelv a gép és az ember közötti közvetítő. A magas szintű nyelven írt forráskódot fordító vagy értelmező alakítja a gép számára érthetővé, a Python értelmezős nyelv. A Python programot fejlesztői környezetben, parancssorból vagy online is futtathatod. A <code>print</code> kiír, a <code>#</code> megjegyzést jelöl, a szöveg idézőjelben áll, a kis- és nagybetű számít, a behúzás jelentéssel bír.
+
+### teszt
+kerdes: Melyik nyelvet érti közvetlenül a processzor?
+valaszok:
+- a Pythont
+- a gépi kódot
+- a magyar nyelvet
+jo: 1
+magyarazat: A processzor csak a gépi kódot (nullák és egyesek sorozatát) érti. Minden programot ilyenné kell alakítani, mielőtt a gép végrehajtja.
+
+### teszt
+kerdes: Melyik állítás igaz az értelmezőre (interpreter)?
+valaszok:
+- az egész programot előre gépi kóddá alakítja, és csak utána indul el
+- a programot soronként végrehajtja
+- a programot törli futtatás után
+jo: 1
+magyarazat: Az értelmező beolvassa a forráskódot, és soronként végrehajtja. A Python ilyen nyelv.
+
+### teszt
+kerdes: Melyik a magas szintű programozási nyelv?
+valaszok:
+- a gépi kód
+- az assembly
+- a Python
+jo: 2
+magyarazat: A Python magas szintű nyelv, az emberi gondolkodáshoz áll közel. A gépi kód és az assembly alacsony szintű.
+
+### beiros
+kerdes: Milyen kiterjesztéssel mentjük a Python forráskódot tartalmazó fájlt? (Írd be a pontot is.)
+elfogad:
+- .py
+segitseg: A kiterjesztés két betű, a „python” szó rövidítése.
+
+### teszt
+kerdes: Mit jelent a <code>&gt;&gt;&gt;</code> jel a Python parancssorában?
+valaszok:
+- hibaüzenetet
+- hogy a Python utasításra vár (interaktív mód)
+- hogy a program véget ért
+jo: 1
+magyarazat: A <code>&gt;&gt;&gt;</code> jel után egyesével begépelhetsz utasításokat, amelyeket a Python azonnal végrehajt. Ez az interaktív mód.
 
 ### teszt
 kerdes: Melyik sor helyes?
@@ -96,54 +135,15 @@ magyarazat: Az első sor megjegyzés, azt a Python nem hajtja végre.
 kod: print('ez', 'jó')
 segitseg: A vesszővel elválasztott részek közé szóköz kerül.
 
-### teszt
-kerdes: Mi a hiba oka, ha a Python ezt írja: NameError: name "atlag" is not defined?
-valaszok:
-- Az atlag nevet használtuk, de még nem kapott értéket
-- Az atlag értéke szöveg
-- Nullával osztottunk
-jo: 0
-magyarazat: A NameError azt jelenti, hogy a név nem létezik: elírtuk, vagy hiányzik az értékadás.
-
-### teszt
-kerdes: Melyik hibát okozza az int("szia")?
-valaszok:
-- SyntaxError
-- ValueError
-- ZeroDivisionError
-jo: 1
-magyarazat: A típus (szöveg) megfelelő, de az érték nem alakítható számmá, ez ValueError.
-
-### teszt
-kerdes: Miért hasznos a hibaüzenet?
-valaszok:
-- megmutatja, hol és milyen hiba van
-- kitörli a hibás sort
-- nem hasznos
-jo: 0
-
 ### kod
 kerdes: Írj programot, amely két sorba kiírja: <code>Szia, Python!</code> és <code>Ez az első programom.</code>
 kezdokod: |
   # Írd ide a programot
-
 megoldas: |
   print("Szia, Python!")
   print("Ez az első programom.")
 tesztek:
 -
-
-### kod
-kerdes: A program hibás. Javítsd ki úgy, hogy az első sorba <code>Jó reggelt!</code>, a másodikba <code>Mai nap: hétfő</code> kerüljön. Két hiba van benne.
-kezdokod: |
-  print("Jó reggelt!)
-  Print("Mai nap: hétfő")
-megoldas: |
-  print("Jó reggelt!")
-  print("Mai nap: hétfő")
-tesztek:
--
-segitseg: Nézd meg a hibaüzenetet: melyik sorra mutat? Az idézőjelek párban vannak? A <code>print</code> csupa kisbetű?
 
 ### teszt
 kerdes: Mekkora egy behúzási szint Pythonban?
@@ -153,12 +153,3 @@ valaszok:
 - 10 szóköz
 jo: 1
 magyarazat: A szokásos behúzás 4 szóköz (vagy 1 tabulátor). Egy programban ne keverd a kettőt.
-
-### teszt
-kerdes: Mi történik, ha egy sor elejére véletlenül egy szóközt írsz, ott, ahol nem kellene behúzni?
-valaszok:
-- semmi, a szóköz nem számít
-- IndentationError hibaüzenetet kapsz
-- NameError hibaüzenetet kapsz
-jo: 1
-magyarazat: A Python a behúzást jelentésként értelmezi, ezért a váratlan behúzás IndentationError.

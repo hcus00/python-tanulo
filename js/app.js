@@ -4,11 +4,51 @@ var S = { xp: 0, done: {}, t: {}, w: {}, b: {}, st: 0, sd: "", best: 0, rc: 0, p
    S.st / S.sd / S.best: napi sorozat, S.rc: sikeresen ismételt feladatok, S.pl: járt a játszótéren,
    S.ex: érettségi feladatsorok eredményei {id: {b: legjobb pont, tot: összpont, n: próbák}} */
 var Y = 9;      /* a kiválasztott évfolyam */
+/* A tananyag „évfolyamai”: a 12-es azonosító az emelt szintű fakultáció (nem külön évfolyam). */
+var GR = [9, 10, 11, 12];
+var GN = { 9: "9. évf.", 10: "10. évf.", 11: "11. évf.", 12: "Emelt" };
+var GL = { 9: "9. évfolyam", 10: "10. évfolyam", 11: "11. évfolyam", 12: "Emelt szintű fakultáció" };
 var REV = false; /* igaz, ha az Ismétlő oldal van nyitva */
 
 try { var saved = JSON.parse(localStorage.getItem("pyt")); if (saved) for (var sk in saved) S[sk] = saved[sk]; } catch (e) {}
 try { var th = localStorage.getItem("pyt-th"); if (th) document.documentElement.dataset.theme = th; } catch (e) {}
 var save = function () { try { localStorage.setItem("pyt", JSON.stringify(S)); } catch (e) {} };
+
+/* Tananyag-átrendezések: a mentett haladás (S.done, S.t, S.w) kulcsait átírjuk, hogy a megoldott feladatok megoldottak maradjanak.
+   S.mv a már elvégzett átírások száma. Ha újra átrendezed a tananyagot, adj hozzá új lépést (a régieket ne töröld).
+   1. lépés: a 9. évfolyam 2. fejezetéből kivált a „Hibaüzenetek és hibakeresés” fejezet, a Python alapjai feladatai átrendeződtek.
+   2. lépés: a hibaüzenetes fejezet a 9. évfolyam végére (12. fejezet, a vegyes gyakorlók elé) került. */
+function migrate() {
+  var v = S.mv || 0;
+  if (v >= 2) return;
+  var MAP1 = { "9-1-0": "9-1-5", "9-1-1": "9-1-6", "9-1-2": "9-1-7", "9-1-6": "9-1-8", "9-1-8": "9-1-9",
+               "9-1-3": "9-2-4", "9-1-4": "9-2-6", "9-1-9": "9-2-7", "9-1-5": "9-2-8", "9-1-7": "9-2-11" };
+  var step1 = function (k, m) { return MAP1[k] ? MAP1[k] : +m[1] >= 2 ? "9-" + (+m[1] + 1) + (m[2] || "") : k; };
+  var step2 = function (k, m) { var n = +m[1]; return n === 2 ? "9-12" + (m[2] || "") : n >= 3 && n <= 12 ? "9-" + (n - 1) + (m[2] || "") : k; };
+  function mk(o) {
+    var r = {}, k, m, q;
+    for (k in o) {
+      q = k;
+      if ((m = /^9-(\d+)(-\d+)?$/.exec(k))) {
+        if (v < 1) { q = step1(q, m); m = /^9-(\d+)(-\d+)?$/.exec(q); }
+        q = step2(q, m);
+      }
+      r[q] = o[k];
+    }
+    return r;
+  }
+  var had = S.done["9-1"];
+  S.t = mk(S.t); S.w = mk(S.w); S.done = mk(S.done);
+  if (v < 1) [1, 12].forEach(function (c) {
+    var e = R["9-" + c];
+    if (e && (c === 1 ? had : e.t.some(function (t, x) { return S.t["9-" + c + "-" + x]; })))
+      S.done["9-" + c] = e.t.every(function (t, x) { return t.k || S.t["9-" + c + "-" + x]; }) ? 1 : 0;
+    if (!S.done["9-" + c]) delete S.done["9-" + c];
+  });
+  S.mv = 2;
+  save();
+}
+migrate();
 
 /* A témák címei és sorrendje a R kulcsaiból jön: R["<évfolyam>-<sorszám>"]. */
 function topics(y) {
@@ -79,6 +119,7 @@ var BADGES = [
   { id: "g9", i: "🎓", n: "9. évfolyam kész", d: "Teljesítsd az összes 9. évfolyamos témát.", f: function () { return gradeDone(9); } },
   { id: "g10", i: "🎓", n: "10. évfolyam kész", d: "Teljesítsd az összes 10. évfolyamos témát.", f: function () { return gradeDone(10); } },
   { id: "g11", i: "🏆", n: "11. évfolyam kész", d: "Teljesítsd az összes 11. évfolyamos témát.", f: function () { return gradeDone(11); } },
+  { id: "g12", i: "🚀", n: "Emelt szint kész", d: "Teljesítsd az emelt szintű fakultáció összes témáját.", f: function () { return gradeDone(12); } },
   { id: "ex1", i: "🎓", n: "Érettségiző", d: "Adj be egy érettségi feladatsort.", f: function () { return exCount() >= 1; } },
   { id: "ex80", i: "📈", n: "Jeles érettségi", d: "Érj el legalább 80%-ot egy érettségi feladatsoron.", f: function () { return exBest(0.8); } },
   { id: "ex100", i: "💎", n: "Hibátlan érettségi", d: "Szerezd meg a teljes pontszámot egy érettségi feladatsoron.", f: function () { return exBest(1); } }
@@ -125,7 +166,7 @@ var IDX = null;
 var fold = function (s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); };
 function buildIdx() {
   IDX = [];
-  [9, 10, 11].forEach(function (y) {
+  GR.forEach(function (y) {
     topics(y).forEach(function (e, i) {
       IDX.push({ y: y, i: i, n: e.n, fn: fold(e.n), s: e.s.map(function (s) { return { t: s[0], f: fold(s[0] + " " + s[1].replace(/<[^>]*>/g, "") + " " + (s[2] || "")) }; }) });
     });
@@ -146,7 +187,7 @@ function srch(q) {
   res.sort(function (a, b) { return a.sc - b.sc; });
   tl.style.display = "none";
   sr.innerHTML = res.length ? '<div class="tgrid">' + res.slice(0, 20).map(function (r) {
-    return '<button class="tp" onclick="openL(' + r.e.y + "," + r.e.i + ')"><b>' + r.e.y + '.</b><span>' + esc(r.e.n) + (r.h ? '<br><small class="mut">' + esc(r.h.t) + "</small>" : "") + "</span></button>";
+    return '<button class="tp" onclick="openL(' + r.e.y + "," + r.e.i + ')"><b>' + (r.e.y === 12 ? "E" : r.e.y + ".") + '</b><span>' + esc(r.e.n) + (r.h ? '<br><small class="mut">' + esc(r.h.t) + "</small>" : "") + "</span></button>";
   }).join("") + "</div>" : '<p class="mut">Nincs találat.</p>';
 }
 function openL(y, i) { Y = y; lesson(i); }
@@ -162,13 +203,13 @@ function home() {
   L.forEach(function (_, i) { if (nx < 0 && !S.done[Y + "-" + i]) nx = i; });
   setV('<div class="layout"><aside class="side" id="side" aria-label="Keresés, évfolyamok és eszközök">' +
     '<input id="sq" class="o sq" type="search" aria-label="Keresés a tananyagban" placeholder="🔎 Keresés a tananyagban…" oninput="srch(this.value)" autocomplete="off">' +
-    '<div class="sx"><div class="tabs">' + [9, 10, 11].map(function (y) { return '<button class="' + (y == Y ? "on" : "") + '" aria-pressed="' + (y == Y) + '" onclick="Y=' + y + ';home()">' + y + ". évf.</button>"; }).join("") + "</div>" +
-    '<div class="prog"><span>' + Y + ". évfolyam</span><span>" + n + "/" + L.length + " téma kész</span></div>" +
+    '<div class="sx"><div class="tabs">' + GR.map(function (y) { return '<button class="' + (y == Y ? "on" : "") + '" aria-pressed="' + (y == Y) + '" onclick="Y=' + y + ';home()">' + GN[y] + "</button>"; }).join("") + "</div>" +
+    '<div class="prog"><span>' + GL[Y] + "</span><span>" + n + "/" + L.length + " téma kész</span></div>" +
     '<div class="bar"><i style="width:' + n / L.length * 100 + '%"></i></div>' +
     (nx >= 0 ? '<button class="btn go" onclick="lesson(' + nx + ')">▶ ' + (n ? "Folytatás" : "Kezdés") + ": " + (nx + 1) + ". " + L[nx].n + "</button>" : "") +
     '<div class="tools"><button class="btn gh" onclick="play()">🧪 Játszótér</button><button class="btn gh" onclick="awards()">🏅 Eredmények</button><button class="btn gh" onclick="exams()">🎓 Érettségi mód</button>' + offBtn() +
     (mk ? '<button class="btn gh" onclick="review()">🔁 Ismétlő (' + mk + ")</button>" : "") + "</div></div></aside>" +
-    '<div class="mn"><h2 class="mh">' + Y + ". évfolyam</h2>" + '<div id="sr"></div><div id="tl"><div class="tgrid col" style="--rows:' + Math.ceil(L.length / 2) + '">' +
+    '<div class="mn"><h2 class="mh">' + GL[Y] + "</h2>" + '<div id="sr"></div><div id="tl"><div class="tgrid col" style="--rows:' + Math.ceil(L.length / 2) + '">' +
     L.map(function (e, i) { var d = S.done[Y + "-" + i]; return '<button class="tp' + (d ? " d" : "") + '" onclick="lesson(' + i + ')"><b aria-hidden="true">' + (d ? "✓" : i + 1) + "</b>" + (d ? '<span class="sr">Kész: </span>' : "") + "<span>" + e.n + "</span></button>"; }).join("") + "</div></div></div></div>");
 }
 
@@ -176,11 +217,15 @@ function home() {
 var fid = function (p, j) { return p + "-" + j; };
 
 /* Kódolós / hibakereső feladat: szerkesztő + tesztek. */
+function flHtml(fl) {
+  return fl ? fl.map(function (f) { return "<p><b>A(z) <code>" + esc(f[0]) + "</code> fájl tartalma</b></p><pre>" + esc(f[1]) + "</pre>"; }).join("") : "";
+}
 function codeTask(q, p, j) {
   var t0 = q.ts[0];
-  return (t0[0] !== "" ? "<p><b>Példa bemenet</b></p><pre>" + esc(t0[0]) + "</pre>" : "") +
+  return flHtml(q.fl) +
+    (t0[0] !== "" ? "<p><b>Példa bemenet</b></p><pre>" + esc(t0[0]) + "</pre>" : "") +
     "<p><b>Példa kimenet</b></p><pre>" + esc(t0[1]) + "</pre>" +
-    rnHtml(q.st, { task: [p, j], tests: q.ts, check: true, file: true, input: /input\(/.test(q.st) || t0[0] !== "", sin: t0[0] }) +
+    rnHtml(q.st, { task: [p, j], tests: q.ts, check: true, file: true, input: /input\(/.test(q.st) || t0[0] !== "", sin: t0[0], files: q.fl || null }) +
     (q.m ? "<details><summary>Mintamegoldás (előbb próbálkozz magad!)</summary><pre>" + hl(dq(q.m)) + "</pre></details>" : "");
 }
 
@@ -212,7 +257,7 @@ function pzCheck(p, j) {
     var T = q.ts, k = 0, code = tx.join("\n");
     (function next() {
       if (k >= T.length) return rok(p, j);
-      pyRun(code, T[k][0], T[k][3]).then(function (x) {
+      pyRun(code, T[k][0], T[k][3], false, false, T[k][4] || q.fl).then(function (x) {
         if (!x.err && rnNorm(x.out) === rnNorm(T[k][1])) { k++; next(); } else pzBad(p, j, good, tx.length);
       }).catch(function () { pzBad(p, j, good, tx.length); });
     })();
@@ -266,7 +311,7 @@ function taskHtml(q, p, j, n) {
   else body = '<input id="in_' + fid(p, j) + '" class="o" placeholder="Írd be a választ"><button class="btn" onclick="rin(\'' + p + "'," + j + ')">Ellenőrzés</button>';
   return '<div style="margin-bottom:20px"><p><b>' + n + ". " + (q.bug ? "🐞 " : q.pz ? "🧩 " : q.tr ? "🔍 " : "") + q.q + "</b></p>" +
     (q.g ? '<div class="task-fig">' + fig(q.g) + "</div>" : "") +
-    (q.c ? "<pre>" + hl(dq(q.c)) + "</pre>" : "") + body +
+    (q.c ? "<pre>" + hl(dq(q.c)) + "</pre>" : "") + (q.k ? "" : flHtml(q.fl)) + body +
     '<div class="fb" id="f_' + fid(p, j) + '" aria-live="polite"></div></div>';
 }
 
@@ -276,14 +321,14 @@ function lesson(i) {
   TRY = [];
   var p = Y + "-" + i, e = R[p], A = "", B = "", a = 0, b = 0;
   e.t.forEach(function (q, j) { if (q.k) B += taskHtml(q, p, j, ++b); else A += taskHtml(q, p, j, ++a); });
-  var toc = '<nav class="side toc" aria-label="' + Y + '. évfolyam témái"><div class="tochd"><b>' + Y + '. évfolyam</b><button class="back" onclick="home()">← Összes téma</button></div>' +
+  var toc = '<nav class="side toc" aria-label="' + GL[Y] + ' témái"><div class="tochd"><b>' + GL[Y] + '</b><button class="back" onclick="home()">← Összes téma</button></div>' +
     '<div class="tocl" tabindex="0" role="region" aria-label="Témák listája">' + topics(Y).map(function (t, k) {
       return '<button class="ti' + (k === i ? " on" : "") + (S.done[Y + "-" + k] ? " d" : "") + '"' + (k === i ? ' aria-current="page"' : "") + ' onclick="lesson(' + k + ')"><b aria-hidden="true">' + (S.done[Y + "-" + k] ? "✓" : k + 1) + "</b>" + (S.done[Y + "-" + k] ? '<span class="sr">Kész: </span>' : "") + "<span>" + t.n + "</span></button>";
     }).join("") + "</div></nav>";
   setV('<div class="layout">' + toc + '<div class="mn">' + nav(i) +
     '<div class="card"><h2 style="margin-top:0">' + e.n + "</h2>" + e.s.map(sec).join("") + "</div>" +
     '<div class="card"><h3 style="margin-top:0">Gyakorló feladatok</h3>' + A + '<div id="fb" aria-live="polite"></div></div>' +
-    (B ? '<div class="card"><h3 style="margin-top:0">💻 Programozz!</h3><div class="tx"><p>Írd meg a programot a szerkesztőben, és az <b>Ellenőrzés</b> gomb több tesztadattal is kipróbálja. ' + (e.t.some(function (q) { return q.bug; }) ? 'A 🐞 jelű feladatokban egy hibás programot kell kijavítanod. ' : '') + 'Ezek a feladatok nem kötelezők a téma teljesítéséhez, de mindegyik 15 XP-t ér. Ha elakadsz, a <b>🔍 Lépésenként</b> gomb megmutatja, mit csinál a program. Saját gépen írt <code>.py</code> fájlt is betölthetsz.</p></div>' + B + "</div>" : "") + nav(i) + "</div></div>");
+    (B ? '<div class="card"><h3 style="margin-top:0">💻 Programozz!</h3><div class="tx"><p>Írd meg a programot a szerkesztőben, és az <b>Ellenőrzés</b> gomb több tesztadattal is kipróbálja. ' + (e.t.some(function (q) { return q.bug; }) ? 'A 🐞 jelű feladatokban egy hibás programot kell kijavítanod. ' : '') + (e.t.some(function (q) { return q.fl; }) ? 'A fájlt használó feladatoknál a fájl tartalma a feladat leírásában látható, a futtató a program indulásakor létrehozza a fájlt a program mappájában. ' : '') + 'Ezek a feladatok nem kötelezők a téma teljesítéséhez, de mindegyik 15 XP-t ér. Ha elakadsz, a <b>🔍 Lépésenként</b> gomb megmutatja, mit csinál a program. Saját gépen írt <code>.py</code> fájlt is betölthetsz.</p></div>' + B + "</div>" : "") + nav(i) + "</div></div>");
   rnInit();
 }
 
@@ -306,7 +351,7 @@ function awards() {
   REV = false;
   scrollTo(0, 0);
   var solved = cnt(function () { return 1; }), total = 0;
-  [9, 10, 11].forEach(function (y) { topics(y).forEach(function (e) { total += e.t.length; }); });
+  GR.forEach(function (y) { topics(y).forEach(function (e) { total += e.t.length; }); });
   var n = BADGES.filter(function (b) { return S.b[b.id]; }).length;
   setV('<div class="card"><h2 style="margin-top:0">🏅 Eredmények</h2><div class="stats">' +
     '<div><b>' + S.xp + '</b><span>XP</span></div><div><b>' + (Math.floor(S.xp / 50) + 1) + '</b><span>szint</span></div>' +

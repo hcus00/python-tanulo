@@ -105,8 +105,9 @@ figure.fc figcaption{margin-top:6px;font-size:14px;color:var(--mut)}
 .trg tr.ch td{background:color-mix(in srgb,var(--ok) 20%,transparent);font-weight:700}
 .trg pre{margin:4px 0 0;min-height:40px;max-height:180px;overflow:auto;white-space:pre-wrap}
 /* eszközsor, keresés */
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.tools .btn{margin-top:0;padding:8px 12px;font-size:14px}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.tools .btn{margin-top:0;padding:8px 10px;font-size:14px;width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.25}
+.tools .btn:last-child:nth-child(odd){grid-column:1/-1}
 .sq{margin:12px 0 0;text-align:left}
 .tp span{flex:1}
 .tp small{font-weight:400}
@@ -218,8 +219,8 @@ ul.exl pre{margin:4px 0 8px;white-space:pre-wrap}
   .side .sq{margin-top:0}
   .side .tabs{flex-wrap:wrap}
   .side .tabs button{padding:8px 4px;font-size:14px}
-  .side .tools{flex-direction:column;margin:14px 0 0}
-  .side .tools .btn{width:100%;text-align:left}
+  .side .tools{margin:14px 0 0}
+  .side .tools .btn{font-size:13px;padding:8px 6px}
   .toc{display:block}
   .layout>.mn>.card:first-child,.layout>.mn>.nv+.card{margin-top:12px}
 }

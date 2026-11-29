@@ -11,7 +11,20 @@ var RN = {};      /* a szerkesztők állapota: azonosító -> {orig, task, tests
 var RN_N = 0;
 
 var PY_HARNESS = [
-  "import sys, io, time, traceback",
+  "import sys, io, time, traceback, os, json",
+  "def _fs_in(files):",
+  "    before = set(os.listdir('.'))",
+  "    for n, c in (json.loads(files) if files else []):",
+  "        with open(n, 'w', encoding='utf-8', newline='\\n') as fh:",
+  "            fh.write(c)",
+  "    return before",
+  "def _fs_out(before):",
+  "    import shutil",
+  "    for n in set(os.listdir('.')) - before:",
+  "        try:",
+  "            shutil.rmtree(n) if os.path.isdir(n) else os.remove(n)",
+  "        except Exception:",
+  "            pass",
   "class _Stop(BaseException):",
   "    pass",
   "class _Out:",
@@ -28,7 +41,7 @@ var PY_HARNESS = [
   "        pass",
   "    def getvalue(self):",
   "        return ''.join(self.p)",
-  "def _run(code, stdin_text, limit, seed=None, echo=False, sep=False):",
+  "def _run(code, stdin_text, limit, seed=None, echo=False, sep=False, files=None):",
   "    out = _Out()",
   "    prompts = []",
   "    data = iter(stdin_text.split('\\n') if stdin_text != '' else [])",
@@ -58,6 +71,7 @@ var PY_HARNESS = [
   "    err = ''",
   "    old = sys.stdout",
   "    sys.stdout = out",
+  "    before = _fs_in(files)",
   "    try:",
   "        c = compile(code, 'program.py', 'exec')",
   "        sys.settrace(tracer)",
@@ -79,6 +93,7 @@ var PY_HARNESS = [
   "        err += ''.join(traceback.format_exception_only(type(e), e)).rstrip()",
   "    finally:",
   "        sys.stdout = old",
+  "        _fs_out(before)",
   "    return (out.getvalue(), err, '\\n'.join(prompts))",
   "import json, types",
   "def _rp(v):",
@@ -90,7 +105,7 @@ var PY_HARNESS = [
   "    except Exception:",
   "        s = '?'",
   "    return s if len(s) <= 70 else s[:67] + '...'",
-  "def _trace(code, stdin_text, limit):",
+  "def _trace(code, stdin_text, limit, files=None):",
   "    out = _Out()",
   "    data = iter(stdin_text.split('\\n') if stdin_text != '' else [])",
   "    def fake_input(prompt=''):",
@@ -128,6 +143,7 @@ var PY_HARNESS = [
   "    trunc = False",
   "    old = sys.stdout",
   "    sys.stdout = out",
+  "    before = _fs_in(files)",
   "    try:",
   "        c = compile(code, 'program.py', 'exec')",
   "        sys.settrace(tracer)",
@@ -152,6 +168,7 @@ var PY_HARNESS = [
   "        err += ''.join(traceback.format_exception_only(type(e), e)).rstrip()",
   "    finally:",
   "        sys.stdout = old",
+  "        _fs_out(before)",
   "    return json.dumps({'steps': steps, 'out': out.getvalue(), 'err': err, 'trunc': trunc, 'end': snap(g)})"
 ].join("\n");
 
@@ -177,10 +194,11 @@ function pyLoad() {
 
 /* Egy program futtatása: {out, err}. */
 /* echo: a beolvasott értéket is kiírja a kérdés után (mint egy valódi konzolon); az ellenőrzések echo nélkül futnak.
+   files: [[név, tartalom], ...] a futás idejére létrehozott szövegfájlok (a futás végén törlődnek, a program által készítettek is).
    sep: az input() kérdéseit nem a kimenetbe írja, hanem külön gyűjti (a pontozáshoz: prompts). */
-function pyRun(code, stdin, seed, echo, sep) {
+function pyRun(code, stdin, seed, echo, sep, files) {
   return pyLoad().then(function (fn) {
-    var r = fn(code, stdin || "", 5, seed == null ? null : seed, !!echo, !!sep), a = r.toJs();
+    var r = fn(code, stdin || "", 5, seed == null ? null : seed, !!echo, !!sep, files && files.length ? JSON.stringify(files) : null), a = r.toJs();
     r.destroy();
     return { out: a[0], err: a[1], prompts: a[2] || "" };
   });
@@ -207,7 +225,7 @@ var QK = [
 function rnHtml(code, opt) {
   opt = opt || {};
   var id = "rn" + (++RN_N);
-  RN[id] = { orig: code, task: opt.task || null, tests: opt.tests || null };
+  RN[id] = { orig: code, task: opt.task || null, tests: opt.tests || null, files: opt.files || null };
   var inp = opt.input !== false;
   return '<div class="rn" id="' + id + '">' +
     '<div class="ed"><pre class="hlp" aria-hidden="true"></pre>' +
@@ -305,7 +323,7 @@ function rnRun(id) {
   rnMsg(r, first ? "A Python betöltődik… (az első alkalommal pár másodpercig tart)" : "Fut…");
   r.querySelector(".rres").innerHTML = "";
   r.querySelector(".rtr").innerHTML = "";
-  pyRun(code, i ? i.value : "", null, true).then(function (x) {
+  pyRun(code, i ? i.value : "", null, true, false, RN[id].files).then(function (x) {
     r.querySelector(".rout").textContent = x.out + (x.err ? (x.out && !/\n$/.test(x.out) ? "\n" : "") + x.err : "") || "(a program nem írt ki semmit)";
     r.querySelector(".rout").classList.toggle("er", !!x.err);
     r.querySelector(".rres").innerHTML = x.err ? hibaMagyaraz(x.err, code) : "";
@@ -343,7 +361,7 @@ function rnCheck(id) {
     var t = T[k];
     /* t[2]: a tesztadatot adó első sorok (lecserélik a kód elejét), t[3]: véletlen mag */
     var c2 = t[2] ? t[2] + "\n" + code.split("\n").slice(t[2].split("\n").length).join("\n") : code;
-    pyRun(c2, t[0], t[3]).then(function (x) {
+    pyRun(c2, t[0], t[3], false, false, t[4] || st.files).then(function (x) {
       if (!x.err && rnNorm(x.out) === rnNorm(t[1])) { k++; return next(); }
       rnMsg(r, "");
       res.innerHTML = '<span class="bd">A(z) ' + (k + 1) + '. teszten (' + T.length + '-ből) nem jó a program.</span>' +
@@ -364,12 +382,12 @@ function rnTry(btn, code) {
 }
 
 /* Futtatható-e a kódrészlet? (a pszeudokód, hibaüzenet, mintakimenet nem az) */
-var runnable = function (c) { return !/^(START|\d\.|Be:|\w*Error:|Mintakimenet)/m.test(c) && !/^\.\.\.|\.\.\.$/m.test(c); };
+var runnable = function (c) { return !/^(START|\d\.|Be:|Ki:|Algoritmus|Eljárás|Függvény|Ciklus |Elágazás|\w*Error:|Mintakimenet|>>>|Traceback)/m.test(c) && !/^\.\.\.|\.\.\.$/m.test(c); };
 
 /* ---- lépésenkénti futtatás ---- */
-function pyTrace(code, stdin) {
+function pyTrace(code, stdin, files) {
   return pyLoad().then(function () {
-    var f = PY.py.globals.get("_trace"), s = f(code, stdin || "", 5);
+    var f = PY.py.globals.get("_trace"), s = f(code, stdin || "", 5, files && files.length ? JSON.stringify(files) : null);
     f.destroy();
     return JSON.parse(s);
   });
@@ -380,7 +398,7 @@ function rnTrace(id) {
   rnMsg(r, !PY.fn ? "A Python betöltődik… (az első alkalommal pár másodpercig tart)" : "Nyomkövetés…");
   r.querySelector(".rres").innerHTML = "";
   r.querySelector(".rtr").innerHTML = "";
-  pyTrace(code, i ? i.value : "").then(function (t) {
+  pyTrace(code, i ? i.value : "", RN[id].files).then(function (t) {
     rnMsg(r, "");
     RN[id].tr = { t: t, code: code.split("\n"), k: 0 };
     rnTrFrame(id, t.steps.length);

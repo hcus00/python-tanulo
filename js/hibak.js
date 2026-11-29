@@ -60,6 +60,12 @@ var HB = [
     return ["A(z) <b>" + m[1] + "</b> típusnak nincs <code>" + m[2] + "</code> nevű művelete.", tip || "Ellenőrizd a metódus nevét (kis- és nagybetű is számít), és azt, hogy a megfelelő típuson hívod-e."];
   }],
   [/^EOFError/, function () { return ["Az <code>input()</code> több adatot kért, mint amennyit megadtál.", "Írd a <b>Bemenet</b> mezőbe az értékeket, soronként egyet, annyit, ahány <code>input()</code> lefut."]; }],
+  [/^FileNotFoundError/, function () { return ["A program nem találja a megnyitni kívánt fájlt.", "Ellenőrizd a fájl nevét (a kis- és nagybetű, a kiterjesztés is számít), és hogy a fájl a program mappájában van-e. Az oldalunkon a feladathoz tartozó fájlok a feladat leírásában szerepelnek."]; }],
+  [/^(io\.)?UnsupportedOperation: (not (readable|writable))/, function (m) { return ["A fájlt nem " + (m[3] === "readable" ? "olvasásra" : "írásra") + " nyitottad meg.", "Olvasáshoz <code>\"r\"</code> mód kell, íráshoz <code>\"w\"</code> vagy <code>\"a\"</code>. Vigyázz: a <code>\"w\"</code> a fájl korábbi tartalmát törli."]; }],
+  [/^UnicodeDecodeError/, function () { return ["A fájl szövegét nem sikerült a megadott kódolással beolvasni.", "Nyisd meg a fájlt UTF-8 kódolással: <code>open(\"adat.txt\", encoding=\"utf-8\")</code>."]; }],
+  [/^AssertionError/, function () { return ["Egy <code>assert</code> ellenőrzés nem teljesült: a program eredménye nem az, amit vártál.", "Nézd meg, mit adott vissza a függvény, és hasonlítsd össze a várt értékkel."]; }],
+  [/^TypeError: unhashable type: '(\w+)'/, function (m) { return ["Szótár kulcsa (vagy halmaz eleme) nem lehet <b>" + m[1] + "</b> típusú érték, mert az módosítható.", "Kulcsnak használj számot, szöveget vagy rendezett n-est (<code>tuple</code>)."]; }],
+  [/^KeyError: (.*)/, function (m) { return ["A szótárban nincs <code>" + esc(m[1]) + "</code> kulcs.", "Ellenőrizd a kulcs írásmódját. Ha lehet, hogy hiányzik, előbb nézd meg: <code>if kulcs in szotar:</code>, vagy használd a <code>szotar.get(kulcs, alapertek)</code> hívást."]; }],
   [/^KeyError/, function () { return ["Ilyen kulcs nincs a szótárban.", "Ellenőrizd a kulcs írásmódját."]; }],
   [/^RecursionError/, function () { return ["A függvény önmagát hívja végtelenül.", "Hiányzik a leállási feltétel."]; }],
   [/^UnboundLocalError/, function () { return ["A változónak a függvényben még nincs értéke, amikor használod.", "Add meg az értékét a használat előtt."]; }],
@@ -107,5 +113,5 @@ function hibaMagyaraz(err, code) {
   var src = ln && code ? code.split("\n")[ln - 1] : null;
   return '<div class="hint"><b>💡 Mit jelent a hibaüzenet?</b><p>' + r[0] + "</p><p><b>Mit tegyél?</b> " + r[1] + "</p>" +
     (src !== null && src !== undefined ? '<p class="mut"><small>A hiba a(z) ' + ln + ". sorban van: <code>" + esc(src.trim()) + "</code></small></p>" : "") +
-    '<button class="btn gh" onclick="openL(9,1)">📖 Hibaüzenetek típusai (9. évf.)</button></div>';
+    '<button class="btn gh" onclick="openL(9,12)">📖 Hibaüzenetek és hibakeresés (9. évf.)</button></div>';
 }

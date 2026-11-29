@@ -1,0 +1,293 @@
+# Elemi programozási tételek szótárakkal
+
+## Mire jó a szótár az algoritmusokban?
+Sok feladat azt kérdezi, hogy <b>valamiből hány darab van</b>, vagy hogy <b>csoportonként mennyi</b> az összeg: hány tanuló kapott egyest, melyik betű hányszor szerepel, melyik városban mennyi volt a forgalom. Listával ez körülményes lenne, mert a csoport neve nem sorszám. Szótárral viszont természetes: a <b>kulcs a csoport</b>, az <b>érték a számláló vagy az összeg</b>. Ebben a fejezetben a már ismert tételeket (megszámlálás, összegzés, maximumkiválasztás, eldöntés, keresés) alkalmazzuk szótárakkal.
+
+## Gyakoriság: megszámlálás csoportonként
+A szótár üresen indul. Minden elemnél megnézzük, szerepel-e már a kulcs. Ha igen, növeljük az értékét, ha nem, új párt veszünk fel 1-gyel. A <code>get(kulcs, 0)</code> mindkét esetet egyszerre kezeli: ha nincs kulcs, 0-t ad, és ahhoz adunk 1-et.
+```python
+szo = "banán"
+gyak = {}
+for betu in szo:
+    gyak[betu] = gyak.get(betu, 0) + 1
+print(gyak)
+print(len(gyak))      # ahány különböző betű van
+```
+
+## Ugyanez elágazással
+A <code>get</code> nélkül is megoldható, ugyanazt jelenti. Ez a forma talán jobban látszik, mi történik, ezért érdemes megérteni.
+```python
+szo = "banán"
+gyak = {}
+for betu in szo:
+    if betu in gyak:
+        gyak[betu] += 1
+    else:
+        gyak[betu] = 1
+for betu in gyak:
+    print(betu, gyak[betu])
+```
+
+## Összegzés csoportonként
+Ha minden elemhez tartozik egy érték is, a számláló helyett az értéket adjuk hozzá a csoport összegéhez. Itt (város, összeg) párokat dolgozunk fel. A <code>for varos, osszeg in adatok</code> sor az n-eseket (tuple) egyből két változóba bontja.
+```python
+adatok = [("Pest", 10), ("Buda", 5), ("Pest", 7)]
+forgalom = {}
+for varos, osszeg in adatok:
+    forgalom[varos] = forgalom.get(varos, 0) + osszeg
+print(forgalom)
+```
+
+## Maximumkiválasztás a szótárban
+Megkereshetjük, melyik kulcshoz tartozik a legnagyobb érték. Itt a kezdőérték nem lehet egy tetszőleges szám, ezért a <code>None</code> (nincs érték) jelzőt használjuk: az első kulcsnál a feltétel biztosan teljesül, mert még nincs legjobb. Az <code>is None</code> a <code>None</code> értéket ellenőrzi.
+```python
+gyak = {"a": 2, "b": 1, "n": 2}
+legjobb = None
+for k in gyak:
+    if legjobb is None or gyak[k] > gyak[legjobb]:
+        legjobb = k
+print(legjobb, gyak[legjobb])
+```
+Mivel szigorúan nagyobbat keresünk, döntetlennél az marad, amelyik a szótárban előbb szerepel.
+
+## Eldöntés és keresés
+Az <b>eldöntés</b> kérdése, hogy van-e adott kulcs: erre az <code>in</code> a leggyorsabb válasz, nem kell végigmenni a szótáron. Ha az <b>értékek</b> között keresel (melyik kulcshoz tartozik ez az érték?), végig kell járni a párokat. Egy kulcs szerinti keresés a szótárban azonnali, az érték szerinti nem.
+```python
+kor = {"Anna": 16, "Bence": 17, "Cili": 16}
+print("Anna" in kor)          # kulcs szerint
+for nev, k in kor.items():    # érték szerint
+    if k == 17:
+        print(nev, "17 éves")
+```
+
+## Ismétlődés felismerése
+Egy szótárral (vagy halmazzal) gyorsan eldönthető, hogy egy elem előfordult-e már. Itt azt vizsgáljuk, van-e a szavak között két egyforma. Amint egy szóra a <code>in</code> igaz, ismétlődés van.
+```python
+szavak = "alma körte szilva körte".split()
+lattuk = {}
+volt = False
+for szo in szavak:
+    if szo in lattuk:
+        volt = True
+    lattuk[szo] = True
+print(volt)
+```
+
+## Csoportosítás: az érték lista
+Néha nem a számlálót, hanem az elemeket magukat szeretnéd csoportonként gyűjteni. Ilyenkor az érték egy <b>lista</b>. Új kulcsnál először üres listát kell létrehozni, utána hozzáfűzni az elemet. Itt a szavakat hosszuk szerint csoportosítjuk.
+```python
+szavak = ["kis", "nagy", "ház", "kert", "út"]
+csoport = {}
+for szo in szavak:
+    h = len(szo)
+    if h not in csoport:
+        csoport[h] = []
+    csoport[h].append(szo)
+print(csoport)
+```
+
+## Összefoglalás
+A szótár a csoportonkénti feldolgozás eszköze. A gyakoriság váza: <code>gyak[k] = gyak.get(k, 0) + 1</code>. Csoportonkénti összegnél 1 helyett az értéket adod hozzá. A maximum kiválasztásánál a kezdőérték <code>None</code>. Kulcs meglétét az <code>in</code>, érték szerinti keresést bejárás dönti el. Ha a szótár érték lista, új kulcsnál először üres listát kell létrehozni.
+
+### teszt
+kerdes: Mi a <code>gyak["a"]</code> értéke a ciklus után?
+kod: |
+  gyak = {}
+  for betu in "banana":
+      gyak[betu] = gyak.get(betu, 0) + 1
+valaszok:
+- 1
+- 2
+- 3
+jo: 2
+magyarazat: A banana szóban három a betű van, ezért a ciklus háromszor növeli a számlálót.
+
+### mikiir
+kod: |
+  gyak = {}
+  for betu in "mississippi":
+      gyak[betu] = gyak.get(betu, 0) + 1
+  print(gyak["s"])
+segitseg: Számold meg, hányszor szerepel az s betű a mississippi szóban.
+
+### teszt
+kerdes: Mit csinál a <code>gyak[k] = gyak.get(k, 0) + 1</code> sor, ha a <code>k</code> kulcs még nem szerepel a szótárban?
+valaszok:
+- KeyError hibát okoz
+- új párt vesz fel, 1 értékkel
+- 0 értékkel veszi fel a kulcsot
+jo: 1
+magyarazat: A get hiányzó kulcsra 0-t ad, ehhez hozzáad 1-et, és az értékadás létrehozza a kulcsot az 1 értékkel.
+
+### beiros
+kerdes: Hány különböző betű szerepel az <code>alma</code> szóban? (A számot írd be.)
+elfogad:
+- 3
+segitseg: A szótár kulcsainak számát keressük, minden betű csak egyszer számít.
+
+### nyomkovetes
+kerdes: Töltsd ki a táblázatot: az <code>ossz[nev] = ...</code> sor minden végrehajtása előtt mi a <code>nev</code>, a <code>db</code> és az <code>ossz</code> értéke?
+kod: |
+  arak = [("alma", 3), ("körte", 5), ("alma", 4)]
+  ossz = {}
+  for nev, db in arak:
+      ossz[nev] = ossz.get(nev, 0) + db
+sor: 4
+valtozok: nev, db, ossz
+segitseg: Az ossz szótár a már feldolgozott tételek csoportonkénti összegét tartalmazza.
+
+### sorrend
+kerdes: Állítsd sorba a programot, amely beolvas egy szót, és kiírja minden betűjét az előfordulások számával.
+sorok: |
+  szo = input()
+  gyak = {}
+  for betu in szo:
+      gyak[betu] = gyak.get(betu, 0) + 1
+  for betu in gyak:
+      print(betu, gyak[betu])
+tesztek:
+- alma
+- banán
+segitseg: Előbb a számlálást kell elvégezni (egy ciklussal), csak utána jöhet a kiírás.
+
+### kod
+kerdes: Olvass be egy szót, és írd ki az összes különböző betűjét az előfordulások számával, soronként <code>betű darab</code> alakban, abban a sorrendben, ahogyan a betűk először megjelennek.
+kezdokod: |
+  szo = input()
+megoldas: |
+  szo = input()
+  gyak = {}
+  for betu in szo:
+      gyak[betu] = gyak.get(betu, 0) + 1
+  for betu in gyak:
+      print(betu, gyak[betu])
+tesztek:
+- alma
+- mississippi
+- a
+segitseg: A szótár megőrzi a kulcsok beillesztési sorrendjét, a kiíráshoz elég bejárni.
+
+### kod
+kerdes: Egy sorban szóközzel elválasztva szavakat kapsz. Írd ki a leggyakoribb szót és az előfordulásainak számát <code>szó darab</code> alakban. Döntetlen esetén az a szó legyen az eredmény, amelyik előbb szerepel a bemenetben.
+kezdokod: |
+  szavak = input().split()
+megoldas: |
+  szavak = input().split()
+  gyak = {}
+  for szo in szavak:
+      gyak[szo] = gyak.get(szo, 0) + 1
+  legjobb = None
+  for szo in gyak:
+      if legjobb is None or gyak[szo] > gyak[legjobb]:
+          legjobb = szo
+  print(legjobb, gyak[legjobb])
+tesztek:
+- alma körte alma szilva körte alma
+- a b c
+- x y y x
+segitseg: Két lépés: előbb gyakoriságot számolj szótárban, utána válaszd ki a legnagyobb értékű kulcsot (szigorúan nagyobb esetén cserélj).
+
+### kod
+kerdes: Az első sor az adatok száma (<code>n</code>), utána <code>n</code> sorban <code>város összeg</code> pár áll (az összeg egész szám). Írd ki városonként az összegek összegét, <code>város összeg</code> alakban, a városok első megjelenésének sorrendjében.
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  forgalom = {}
+  for i in range(n):
+      adat = input().split()
+      forgalom[adat[0]] = forgalom.get(adat[0], 0) + int(adat[1])
+  for varos in forgalom:
+      print(varos, forgalom[varos])
+tesztek:
+- 3\nPest 10\nBuda 5\nPest 7
+- 1\nSzeged 4
+- 4\nA 1\nB 2\nA 3\nB 4
+segitseg: A kulcs a város, a hozzáadandó érték a sor második szava (előbb alakítsd egésszé).
+
+### kod
+kerdes: Egy sorban szóközzel elválasztva szavakat kapsz. Csoportosítsd a szavakat hosszuk szerint, és írd ki soronként a hosszt, majd a szavakat (a bemenet sorrendjében), szóközzel elválasztva. A hosszak az első megjelenésük sorrendjében következnek.
+kezdokod: |
+  szavak = input().split()
+megoldas: |
+  szavak = input().split()
+  csoport = {}
+  for szo in szavak:
+      h = len(szo)
+      if h not in csoport:
+          csoport[h] = []
+      csoport[h].append(szo)
+  for h in csoport:
+      print(h, *csoport[h])
+tesztek:
+- kis nagy ház kert út
+- a bb cc d
+segitseg: A szótár értéke lista. Új kulcsnál először üres listát hozz létre, aztán fűzd hozzá a szót. A print(h, *lista) egy sorba írja a hosszt és a szavakat.
+
+### kod
+kerdes: Egy sorban szóközzel elválasztva szavakat kapsz. Írd ki <code>van</code>, ha van két egyforma szó, különben <code>nincs</code>. Ha találtál ismétlődést, a további szavakat már nem kell vizsgálni.
+kezdokod: |
+  szavak = input().split()
+megoldas: |
+  szavak = input().split()
+  lattuk = {}
+  van = False
+  i = 0
+  while i < len(szavak) and not van:
+      if szavak[i] in lattuk:
+          van = True
+      lattuk[szavak[i]] = True
+      i += 1
+  if van:
+      print("van")
+  else:
+      print("nincs")
+tesztek:
+- alma körte szilva
+- alma körte alma
+- a a
+segitseg: Egy szótárban jegyezd fel az eddig látott szavakat. A while feltételében a van változó is szerepeljen.
+
+### hiba
+kerdes: A program összeszámolja egy szó betűit, de KeyError hibaüzenettel leáll. Javítsd ki!
+kezdokod: |
+  szo = input()
+  gyak = {}
+  for betu in szo:
+      gyak[betu] += 1
+  for betu in gyak:
+      print(betu, gyak[betu])
+megoldas: |
+  szo = input()
+  gyak = {}
+  for betu in szo:
+      gyak[betu] = gyak.get(betu, 0) + 1
+  for betu in gyak:
+      print(betu, gyak[betu])
+tesztek:
+- alma
+- bb
+segitseg: A += egy már létező kulcsot feltételez. Mi történik az első betűnél?
+
+### hiba
+kerdes: A program városonként összegezné az adatokat, de a kiírt összegek rosszak. Javítsd ki!
+kezdokod: |
+  n = int(input())
+  forgalom = {}
+  for i in range(n):
+      adat = input().split()
+      forgalom[adat[0]] = int(adat[1])
+  for varos in forgalom:
+      print(varos, forgalom[varos])
+megoldas: |
+  n = int(input())
+  forgalom = {}
+  for i in range(n):
+      adat = input().split()
+      forgalom[adat[0]] = forgalom.get(adat[0], 0) + int(adat[1])
+  for varos in forgalom:
+      print(varos, forgalom[varos])
+tesztek:
+- 3\nPest 10\nBuda 5\nPest 7
+- 2\nA 1\nB 2
+segitseg: Az értékadás felülírja a korábbi értéket. Mit kellene hozzáadni a meglévő összeghez?

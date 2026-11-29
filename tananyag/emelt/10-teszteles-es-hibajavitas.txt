@@ -1,0 +1,339 @@
+# Tesztelés és hibajavítás
+
+## „Lefut” még nem jelenti, hogy jó
+Az, hogy a programod hibaüzenet nélkül lefutott, még nem bizonyítja, hogy helyes. Lehet, hogy csak egyetlen példára működik, és másra hibás eredményt ad. A <b>tesztelés</b> célja, hogy olyan bemeneteket találj, amelyekre a program hibázik, <b>mielőtt</b> az éles használat vagy az érettségi értékelése teszi ezt. A hibák három típusát már ismered: szintaktikai (a program el sem indul), futásidejű (menet közben megáll) és logikai (rossz az eredmény, de nincs üzenet). A tesztelés elsősorban a logikai hibákat és a ritka futásidejű hibákat keresi.
+
+## Hogyan válaszd ki a teszteseteket?
+Egy jó tesztkészletben többféle eset szerepel:
+- <b>Tipikus eset</b>: egy átlagos, „normális” bemenet, amelynek az eredményét ki tudod számolni fejben.
+- <b>Határesetek (peremesetek)</b>: a legkisebb és legnagyobb megengedett érték, az üres lista (vagy üres fájl), az egyetlen elemű lista, az első és az utolsó elem szerepe, a nulla, a negatív szám.
+- <b>Különleges esetek</b>: minden elem egyforma, több azonos maximum is van, a keresett elem nincs a listában, a keresett elem az első vagy az utolsó.
+- <b>Hibás bemenet</b>: szám helyett szöveg érkezik, hiányzik a fájl, üres a sor.
+Minden tesztesethez <b>előre</b> le kell írni a várt eredményt, különben nem tudod eldönteni, hogy a program jól dolgozott-e.
+
+## Automatikus ellenőrzés: assert
+Ha a programod függvényekből áll, a teszteket magad is megírhatod programkóddal. Az <code>assert feltétel</code> utasítás megáll <code>AssertionError</code> hibával, ha a feltétel nem igaz. Ha minden <code>assert</code> teljesül, a program csendben továbbmegy. Az <code>assert</code> után vesszővel üzenet is írható.
+```python
+def maximum(lista):
+    m = lista[0]
+    for x in lista:
+        if x > m:
+            m = x
+    return m
+
+assert maximum([1, 5, 3]) == 5
+assert maximum([-4, -2, -9]) == -2
+assert maximum([7]) == 7, "egy elemű lista"
+print("Minden teszt sikerült")
+```
+
+## Tesztesetek táblázata
+Sok teszt esetén kényelmesebb a teszteseteket egy listába írni: minden eleme egy (bemenet, várt eredmény) pár. Egy ciklus lefuttatja mindet, és kiírja, melyik hibázik. A tesztkészlet újrafuttatható, ezért minden javítás után azonnal látod, hogy nem rontottál-e el valami mást (ezt <b>regressziós tesztnek</b> hívják).
+```python
+def paros_db(lista):
+    db = 0
+    for x in lista:
+        if x % 2 == 0:
+            db += 1
+    return db
+
+tesztek = [([2, 4, 6], 3), ([1, 3], 0), ([], 0), ([0], 1), ([-2, 3], 1)]
+for bemenet, varhato in tesztek:
+    kapott = paros_db(bemenet)
+    if kapott == varhato:
+        print("OK  ", bemenet)
+    else:
+        print("HIBA", bemenet, "várt:", varhato, "kapott:", kapott)
+```
+
+## Tipikus peremeset-hibák
+A hibák nagy része a határokon bújik meg. Három klasszikus:
+- <b>Üres lista</b>: a <code>lista[0]</code> <code>IndexError</code>-t okoz, ha a lista üres. A maximumkiválasztás első eleme ilyenkor nem létezik.
+- <b>Egyel mellé</b> (off-by-one): a <code>range(1, n)</code> nem éri el az <code>n</code>-et, az utolsó index <code>len(lista) - 1</code>.
+- <b>Módosítás bejárás közben</b>: ha egy listából elemeket törölsz, miközben végigmész rajta, a ciklus átugrik elemeket, mert az elemek a törlés miatt eggyel előrébb csúsznak.
+```python
+szamok = [1, 2, 3, 4, 6]
+for x in szamok:
+    if x % 2 == 0:
+        szamok.remove(x)
+print(szamok)         # a 6 benne maradt!
+```
+A jó megoldás új listát építeni a megtartandó elemekből (kiválogatás), vagy másolaton bejárni.
+
+## Kivételkezelés: try és except
+Ha tudod, hogy valami hibát okozhat (például a felhasználó nem számot ír be), a hibát <b>elfoghatod</b>. A <code>try</code> blokkban a veszélyes utasítás van. Ha hiba (kivétel) keletkezik, a program nem áll le, hanem az <code>except</code> blokk fut le. Mindig azt a hibatípust nevezd meg, amelyet várni lehet, és ne fogj el mindent „csak úgy”, mert elrejtheted vele a valódi hibákat.
+```python
+szoveg = input()
+try:
+    szam = int(szoveg)
+    print("A szám kétszerese:", szam * 2)
+except ValueError:
+    print("Ez nem egész szám")
+```
+Kivételkezelés helyett sokszor elágazással is előzhető a hiba: például az osztás előtt megvizsgálod, hogy az osztó nem nulla. A <code>try</code> akkor kényelmes, ha a hibát nehéz előre megjósolni (például egy fájl tartalma).
+
+## Hogyan keresd a hibát?
+Ha a teszt hibát jelez, a hibakeresés lépései:
+- <b>Reprodukálás</b>: keresd meg a legkisebb olyan bemenetet, amelyre a hiba megjelenik.
+- <b>Lokalizálás</b>: derítsd ki, <b>hol</b> romlik el a program. Írass ki közbülső értékeket a gyanús helyeken, vagy kövesd lépésenként (a 🔍 <b>Lépésenként</b> gomb pontosan ezt teszi).
+- <b>Hipotézis</b>: fogalmazd meg, mi lehet a hiba oka, és ellenőrizd.
+- <b>Javítás</b>: egyszerre mindig csak egy dolgot változtass.
+- <b>Újrateszt</b>: futtasd le az összes tesztet, ne csak azt, amelyik hibázott.
+Ha elakadtál, magyarázd el a programot hangosan valakinek (vagy egy képzeletbeli gumikacsának): sokszor magyarázat közben vedd észre a hibát.
+
+## Hibakereső kiírás
+Az ideiglenes kiírás a legegyszerűbb hibakereső eszköz. Itt a program a 3-mal osztható számokat szeretné összegezni, de rossz az eredmény. A kiírt közbülső értékek megmutatják, hogy az összeg nem a várt elemekkel nő.
+```python
+szamok = [3, 4, 6, 9, 10]
+osszeg = 0
+for x in szamok:
+    if x % 3 == 1:
+        print("hozzáadom:", x)
+        osszeg += x
+print(osszeg)
+```
+Futtasd, és javítsd ki a feltételt! A megoldás után a hibakereső kiírást töröld a programból.
+
+## Összefoglalás
+A tesztelés a hibák keresése előre kiszámolt várt eredményekkel: tipikus, határ- és különleges esetekkel. Az <code>assert</code> és a tesztek listája automatikussá teszi az ellenőrzést. A gyakori hibaforrások az üres lista, az egyel mellé számolás és a lista módosítása bejárás közben. A <code>try/except</code> az előre látható futásidejű hibát kezeli. A hibakeresés lépései: reprodukálás, lokalizálás, hipotézis, javítás, újrateszt.
+
+### teszt
+kerdes: Egy program a lista legnagyobb elemét keresi. Melyik teszteset a <b>határeset</b>?
+valaszok:
+- [3, 8, 5]
+- []
+- [10, 20, 30]
+jo: 1
+magyarazat: Az üres lista tipikus határeset: sok algoritmus a lista első elemével kezd, ami itt nem létezik.
+
+### teszt
+kerdes: Mit csinál az <code>assert 2 + 2 == 5</code> utasítás?
+valaszok:
+- semmit, csak megjegyzés
+- AssertionError hibával leáll, mert a feltétel hamis
+- kiírja, hogy hamis
+jo: 1
+magyarazat: Az assert igaz feltételnél nem csinál semmit, hamis feltételnél AssertionError kivételt vált ki.
+
+### teszt
+kerdes: Mikor érdemes <code>try/except</code> szerkezetet használni?
+valaszok:
+- ha egy előre nehezen megjósolható hibát (például hibás felhasználói bemenetet) szeretnénk kezelni
+- minden programban, a program minden sora köré
+- ha el akarjuk rejteni a programozási hibákat
+jo: 0
+magyarazat: A kivételkezelés az előre látható, de nem elkerülhető hibákra való. A programozási hibákat nem elrejteni, hanem kijavítani kell.
+
+### mikiir
+kod: |
+  try:
+      print(int("x"))
+  except ValueError:
+      print("hiba")
+segitseg: Az int("x") ValueError kivételt vált ki. Melyik blokk fut le ekkor?
+
+### mikiir
+kod: |
+  l = [1, 2, 3, 4]
+  for x in l:
+      if x > 0:
+          l.remove(x)
+  print(len(l))
+segitseg: A törlés miatt a ciklus átugrik elemeket. Lépésenként is megnézheted.
+
+### nyomkovetes
+kerdes: Töltsd ki a táblázatot: az <code>i += 1</code> sor minden végrehajtása előtt mi az <code>i</code> és az <code>s</code> értéke?
+kod: |
+  t = [3, 5, 8, -1, 4]
+  i = 0
+  s = 0
+  while i < len(t) and t[i] >= 0:
+      s += t[i]
+      i += 1
+sor: 6
+valtozok: i, s
+segitseg: Az s a ciklus eddigi elemeinek összege, az i az éppen feldolgozott elem indexe. A ciklus a negatív elemnél leáll.
+
+### sorrend
+kerdes: Állítsd sorba a programot, amely a <code>duplaz</code> függvényt teszteli egy tesztlistával, és kiírja, hány teszt hibázott.
+sorok: |
+  def duplaz(x):
+      return x * 2
+  hibak = 0
+  for bemenet, varhato in [(1, 2), (0, 0), (-3, -6)]:
+      if duplaz(bemenet) != varhato:
+          hibak += 1
+  print(hibak)
+tesztek:
+-
+segitseg: A függvényt előbb kell megadni, mint használni. A hibaszámláló nullázása a ciklus előtt van.
+
+### kod
+kerdes: Az első sorban <code>a</code>, a második sorban <code>b</code> egész szám áll. Írd ki az <code>a / b</code> hányadost két tizedesre kerekítve a <code>round(…, 2)</code> segítségével. Ha <code>b</code> nulla, a program ne álljon le, hanem írja ki: <code>nem osztható</code>.
+kezdokod: |
+  a = int(input())
+  b = int(input())
+megoldas: |
+  a = int(input())
+  b = int(input())
+  if b == 0:
+      print("nem osztható")
+  else:
+      print(round(a / b, 2))
+tesztek:
+- 7\n2
+- 5\n0
+- -9\n4
+- 0\n3
+segitseg: Vizsgáld meg az osztót az osztás előtt.
+
+### kod
+kerdes: Az első sorban az <code>n</code> szám áll (hány szám következik), a másodikban az <code>n</code> darab egész szám, szóközzel elválasztva. Ha <code>n</code> nulla, a második sor üres. Írd ki a számok átlagát két tizedesre kerekítve a <code>round(…, 2)</code> segítségével, vagy a <code>nincs adat</code> szöveget, ha nincs szám.
+kezdokod: |
+  n = int(input())
+  szamok = [int(x) for x in input().split()]
+megoldas: |
+  n = int(input())
+  szamok = [int(x) for x in input().split()]
+  if len(szamok) == 0:
+      print("nincs adat")
+  else:
+      s = 0
+      for x in szamok:
+          s += x
+      print(round(s / len(szamok), 2))
+tesztek:
+- 3\n2 4 9
+- 0\n
+- 1\n5
+segitseg: Üres listánál az átlag nincs értelmezve (nullával osztanál). Ezt a határesetet külön kezeld.
+
+### kod
+kerdes: Egy sorban egy szöveget kapsz. Ha egész számként értelmezhető, írd ki a szám kétszeresét, különben írd ki: <code>nem szám</code>. Használj <code>try/except</code> szerkezetet.
+kezdokod: |
+  szoveg = input()
+megoldas: |
+  szoveg = input()
+  try:
+      szam = int(szoveg)
+      print(szam * 2)
+  except ValueError:
+      print("nem szám")
+tesztek:
+- 21
+- alma
+- -4
+- 3.5
+segitseg: Az int("alma") és az int("3.5") is ValueError hibát ad.
+
+### kod
+kerdes: A <code>meresek.txt</code> fájl soronként egy mérési eredményt tartalmaz, de a hibás mérések helyén szöveg (például <code>hiba</code>) áll. Írd ki két sorban: a számként olvasható értékek összegét, majd a hibás sorok számát.
+fajlok:
+- meresek.txt || 12\n15\nhiba\n9\n?\n20
+kezdokod: |
+  # Írd ide a programot
+megoldas: |
+  osszeg = 0
+  hibas = 0
+  with open("meresek.txt", encoding="utf-8") as f:
+      for sor in f:
+          try:
+              osszeg += int(sor)
+          except ValueError:
+              hibas += 1
+  print(osszeg)
+  print(hibas)
+tesztek:
+-
+- || files: meresek.txt=5\n6
+- || files: meresek.txt=x\ny\nz
+segitseg: Az int(sor) hibát ad a nem szám sorokra. Az except blokkban számold a hibás sorokat.
+
+### hiba
+kerdes: A program a bekért <code>n</code> szám összegét számolja ki 1-től <code>n</code>-ig, de rossz eredményt ad (egyel mellé hiba). Javítsd ki!
+kezdokod: |
+  n = int(input())
+  osszeg = 0
+  for i in range(1, n):
+      osszeg += i
+  print(osszeg)
+megoldas: |
+  n = int(input())
+  osszeg = 0
+  for i in range(1, n + 1):
+      osszeg += i
+  print(osszeg)
+tesztek:
+- 5
+- 1
+- 10
+segitseg: A range felső határa nem tartozik bele a számsorba.
+
+### hiba
+kerdes: A program a lista legnagyobb elemét keresi, de üres lista esetén hibaüzenettel áll le. Az első sorban az <code>n</code>, a másodikban a számok vannak. Üres listánál írjon ki <code>üres</code> szót. Javítsd ki!
+kezdokod: |
+  n = int(input())
+  szamok = [int(x) for x in input().split()]
+  legnagyobb = szamok[0]
+  for x in szamok:
+      if x > legnagyobb:
+          legnagyobb = x
+  print(legnagyobb)
+megoldas: |
+  n = int(input())
+  szamok = [int(x) for x in input().split()]
+  if len(szamok) == 0:
+      print("üres")
+  else:
+      legnagyobb = szamok[0]
+      for x in szamok:
+          if x > legnagyobb:
+              legnagyobb = x
+      print(legnagyobb)
+tesztek:
+- 3\n4 9 2
+- 0\n
+- 1\n-5
+segitseg: A szamok[0] üres listán IndexError-t okoz. Vizsgáld meg előbb, hogy van-e elem.
+
+### hiba
+kerdes: A program törölni szeretné a páros számokat a listából, de néhány páros szám bent marad. Javítsd ki úgy, hogy új listát építsz a megtartott (páratlan) elemekből!
+kezdokod: |
+  szamok = [int(x) for x in input().split()]
+  for x in szamok:
+      if x % 2 == 0:
+          szamok.remove(x)
+  print(*szamok)
+megoldas: |
+  szamok = [int(x) for x in input().split()]
+  paratlan = []
+  for x in szamok:
+      if x % 2 != 0:
+          paratlan.append(x)
+  print(*paratlan)
+tesztek:
+- 1 2 4 5 6 7
+- 2 4 6 8
+- 3 5
+segitseg: Bejárás közben ne töröld az elemeket a listából. Válogasd ki a megtartandókat egy új listába.
+
+### hiba
+kerdes: A program egy évszámról eldönti, hogy szökőév-e, de bizonyos éveknél téved. A szabály: osztható 4-gyel, kivéve ha osztható 100-zal, de ha 400-zal is osztható, akkor mégis szökőév. Javítsd ki! A program <code>szökőév</code> vagy <code>nem szökőév</code> szót írjon.
+kezdokod: |
+  ev = int(input())
+  if ev % 4 == 0:
+      print("szökőév")
+  else:
+      print("nem szökőév")
+megoldas: |
+  ev = int(input())
+  if ev % 400 == 0 or (ev % 4 == 0 and ev % 100 != 0):
+      print("szökőév")
+  else:
+      print("nem szökőév")
+tesztek:
+- 2024
+- 1900
+- 2000
+- 2023
+segitseg: A szabálynak három része van. Teszteld a 1900-at és a 2000-et is!

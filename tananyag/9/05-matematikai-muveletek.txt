@@ -70,6 +70,13 @@ x %= 3     # x = x % 3    → 1
 x **= 4    # x = x ** 4   → 1
 ```
 
+## Tipikus hiba: osztás nullával
+Nullával osztani nem lehet. A <code>/</code>, a <code>//</code> és a <code>%</code> is <code>ZeroDivisionError</code> hibával áll le, ha a jobb oldalon 0 áll. Ha az osztó adatbekérésből jön, később elágazással ellenőrizheted, hogy nem nulla-e.
+```python
+nevezo = 0
+print(10 / nevezo)   # ZeroDivisionError
+```
+
 ## Összefoglalás
 A / mindig float-ot ad, a // egész hányadost, a % maradékot. A ** hatvány. A műveleti sorrend a matematikai. Az összevont operátorok (+=, -=, *=, …) a változó régi értékét módosítják. A négyzetgyökhöz a math.sqrt (import math) vagy a ** 0.5 kell. A round() a pontosan .5-re végződő számot a páros szám felé kerekíti, és a tizedestörtek kicsit pontatlanok lehetnek.
 

@@ -35,12 +35,14 @@ tests/                automatikus tesztek (Playwright)
 
 ## A tananyag szerkesztése
 
-A tananyag a `tananyag/` mappában van, évfolyamonként egy mappa, témánként egy szöveges fájl. A fájlnév sorszámmal (`00-`, `01-`, …) kezdődik, ez adja a témák sorrendjét. Szerkesztés után a projekt gyökeréből:
+A tananyag a `tananyag/` mappában van, évfolyamonként egy mappa (`9`, `10`, `11`), témánként egy szöveges fájl. Az **emelt szintű fakultáció** a `tananyag/emelt/` mappában van: nem külön évfolyam, hanem a 11. évfolyamra épülő plusz anyag (kétdimenziós listák, szótárak, fájlkezelés, összetett tételek, rendezések, függvények, tesztelés, mondatszerű leírás, mintafeladat). Belül a 12-es azonosítót kapja (`12-3` a fejezet, `12-3-2` a feladat azonosítója, a generált fájl a `js/data/grade12.js`). A `js/app.js` elején a `GR` (évfolyamok listája), a `GN` (rövid név a fülön) és a `GL` (hosszú név a fejlécben) határozza meg a megjelenítést. A fájlnév sorszámmal (`00-`, `01-`, …) kezdődik, ez adja a témák sorrendjét. Szerkesztés után a projekt gyökeréből:
 
 ```
 python3 tools/build.py            # legenerálja a js/data/*.js fájlokat (és ellenőrzi a feladatokat)
 python3 tools/build.py --check    # csak azt ellenőrzi, hogy a js/data/ egyezik-e a forrásfájlokkal
 ```
+
+**Fejezet beszúrása vagy átrendezése.** A számok nem lehetnek hézagosak (`00-`, `01-`, …). A mentett haladás a fejezet sorszámára (`9-3`) és a feladat sorszámára (`9-3-2`) épül, ezért ha egy meglévő fejezet elé új kerül, vagy feladatok vándorolnak, a böngészőben mentett adatot át kell írni. Erre való a `js/app.js` elején a `migrate()` függvény (a `pyt` kulcs `mv` mezője a migrációs verzió). A 9. évfolyamnál a hibaüzenetek külön fejezetbe kerültek (`02-hibauzenetek-es-hibakereses.txt`), a későbbi fejezetek eggyel eltolódtak. Ezt a `migrate()` az első betöltéskor automatikusan átvezeti (a hibaüzenetek fejezete később a 9. évfolyam végére, a 12. helyre került: ez a migráció 2. lépése, `mv` = 2). Újabb átrendezésnél növeld a verziót, és adj hozzá egy új leképezést.
 
 A generált `js/data/*.js` fájlokat is fel kell tölteni a repóba (a GitHub Pages nem futtat buildet). Ha elfelejted újragenerálni, a GitHub Actions ellenőrzése hibát jelez.
 
@@ -92,6 +94,28 @@ magyarazat: A range(4) négy értéket ad.
 | `nyomkovetes` | `kerdes`, `kod`, `sor` (a figyelt sor száma), `valtozok` (vesszővel); elhagyható: `segitseg` | 🔍 a táblázat celláit a build számolja ki |
 
 **Tesztek** (`kod`, `hiba`, `sorrend`): minden listaelem egy teszt, `bemenet || pre: adatsorok || seed: szám` alakban. A bemenet az `input()` értékei (`\n` az új sor), a `pre` a kód első sorait cseréli le (így a kódban megadott lista is több adattal tesztelhető), a `seed` a `random` kezdőértéke. Elég a bemenetet megadni: a **várt kimenetet a build a `megoldas` valódi lefuttatásával számolja ki**. Üres bemenet: egy sor, amelyen csak `-` áll.
+
+**Fájlok a feladatban** (`kod`, `hiba`, `sorrend`). A `fajlok:` lista elemei `név || tartalom` alakúak (a `\n` új sort jelent), ezeket a feladat megmutatja, és a program a futtatás előtt megtalálja a munkakönyvtárban. A tesztekben `|| files: név=tartalom;; másik=tartalom` cseréli le őket. A futtató minden futás előtt létrehozza, utána törli a fájlokat (a program által írt fájlokat is), ezért a futások nem hatnak egymásra. Az adatfájl a generált adatban a `fl` mező, a tesztek ötödik eleme.
+
+```
+### kod
+kerdes: A szamok.txt fájl soronként egy számot tartalmaz. Írd ki az összegüket.
+fajlok:
+- szamok.txt || 4\n8\n15
+kezdokod: |
+  # Írd ide a programot
+megoldas: |
+  osszeg = 0
+  with open("szamok.txt", encoding="utf-8") as f:
+      for sor in f:
+          osszeg += int(sor)
+  print(osszeg)
+tesztek:
+-
+- || files: szamok.txt=5\n-3
+```
+
+Ha egy feladat **mondatszerű leírást** vagy más kódblokkot mutat a kérdés fölött (nem futtatható pszeudokód), a `kod:` mezőbe kerül, a megoldás kezdőkódja pedig a `kezdokod`-ba.
 
 ```
 ### kod

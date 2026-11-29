@@ -1,0 +1,236 @@
+# Szótárak
+
+## Mikor jó egy szótár?
+A lista elemeit sorszám (index) alapján éred el. Sokszor azonban nem a sorszám, hanem egy <b>név</b> vagy <b>azonosító</b> alapján szeretnél keresni: egy telefonkönyvben a névhez tartozik a szám, egy szótárban a szóhoz a jelentés, egy pontversenyen a csapathoz a pontszám. Erre való a <b>szótár</b> (dictionary, <code>dict</code>): <b>kulcs–érték párok</b> gyűjteménye. A kulcs az, amit keresel, az érték az, amit megtalálsz. Egy szótárban a kulcsok különbözőek.
+
+## Szótár létrehozása és lekérdezése
+A szótárat kapcsos zárójelben adjuk meg, a párokat vessző választja el, a kulcsot és az értéket kettőspont. Az érték lekérdezése a kulccsal történik, a lista indexelésére hasonlító módon: <code>szotar[kulcs]</code>.
+```python
+pont = {"Anna": 12, "Bence": 9, "Cili": 15}
+print(pont["Anna"])    # 12
+print(len(pont))       # 3: a párok száma
+```
+
+## Elem hozzáadása, módosítása, törlése
+Ha a kulcs még nincs a szótárban, az értékadás <b>új párt</b> hoz létre. Ha már van, az értékadás <b>módosítja</b> az értéket. A <code>del</code> a párt törli.
+```python
+pont = {"Anna": 12, "Bence": 9}
+pont["Dani"] = 7      # új pár
+pont["Anna"] = 13     # módosítás
+del pont["Bence"]     # törlés
+print(pont)
+```
+A Python a szótárat kapcsos zárójelben, szimpla idézőjellel jeleníti meg, például <code>{'Anna': 13, 'Dani': 7}</code>. Ez ugyanaz a szöveg, mintha dupla idézőjelet írtál volna.
+
+## Van-e ilyen kulcs?
+Ha olyan kulcsot kérdezel le, amely nincs a szótárban, <code>KeyError</code> hibaüzenet jön. Ezt kétféleképpen előzheted meg: az <code>in</code> művelettel megnézed, hogy a kulcs szerepel-e, vagy a <code>get</code> metódust használod, amely hiányzó kulcsnál egy általad megadott alapértéket ad vissza.
+```python
+pont = {"Anna": 12, "Bence": 9}
+if "Eszter" in pont:
+    print(pont["Eszter"])
+else:
+    print("Nincs ilyen versenyző")
+print(pont.get("Eszter", 0))    # 0, mert nincs Eszter
+print(pont.get("Anna", 0))      # 12
+```
+
+## A szótár bejárása
+A <code>for</code> ciklus a szótár <b>kulcsain</b> halad végig. A <code>values()</code> az értékeket, az <code>items()</code> a kulcs–érték párokat adja. A párokat a ciklusfejben egyből két változóba bonthatod szét.
+```python
+pont = {"Anna": 12, "Bence": 9, "Cili": 15}
+for nev in pont:
+    print(nev)
+for nev, p in pont.items():
+    print(nev, "pontja:", p)
+for p in pont.values():
+    print(p)
+```
+A szótár a kulcsokat abban a sorrendben tartja, ahogyan beírtad őket. Ha ábécé- vagy érték szerinti sorrend kell, azt külön elő kell állítanod (a rendezésekről később lesz szó).
+
+## Mi lehet kulcs?
+A kulcs csak <b>nem módosítható</b> típusú érték lehet: szám, szöveg vagy <b>n-es</b> (<code>tuple</code>). Az n-es olyan, mint a lista, de kerek zárójellel írod, és nem módosítható. A lista nem lehet kulcs, mert megváltozhatna. Az n-es kulcs jól jön, ha két adat együtt azonosít valamit, például egy mező sor- és oszlopszáma.
+```python
+terkep = {(1, 2): "kincs", (0, 0): "start"}
+print(terkep[(1, 2)])
+print((0, 0) in terkep)
+```
+
+## Szótár feltöltése ciklussal
+A szótár gyakran üresen indul (<code>{}</code>), és ciklussal töltöd fel. Itt két külön listából állítjuk össze: a nevekből és a hozzájuk tartozó jegyekből.
+```python
+nevek = ["Anna", "Bence", "Cili"]
+jegyek = [5, 4, 3]
+szotar = {}
+for i in range(len(nevek)):
+    szotar[nevek[i]] = jegyek[i]
+print(szotar["Bence"])
+```
+
+## Összetett értékek
+Az érték bármi lehet: lista vagy akár egy másik szótár is. Így egy szótárral egy egész <b>rekordot</b> (összetartozó, különböző típusú adatokat) leírhatsz.
+```python
+diak = {"nev": "Anna", "kor": 16, "jegyek": [5, 4, 5]}
+diak["jegyek"].append(3)
+print(diak["nev"], diak["jegyek"])
+print(len(diak["jegyek"]))
+```
+
+## Összefoglalás
+A szótár kulcs–érték párokat tárol: <code>szotar[kulcs]</code> az értéket adja, értékadással új párt veszel fel vagy módosítasz. A hiányzó kulcs <code>KeyError</code>-t okoz, ezt az <code>in</code> vagy a <code>get</code> előzi meg. A <code>for</code> a kulcsokon halad, az <code>items()</code> a párokat adja. Kulcs csak nem módosítható érték lehet (szám, szöveg, n-es).
+
+### teszt
+kerdes: Mit ír ki a program?
+kod: |
+  pont = {"Anna": 12, "Bence": 9}
+  print(pont["Bence"])
+valaszok:
+- 9
+- Bence
+- 12
+jo: 0
+magyarazat: A szótárban a kulcsot keressük (Bence), és az értékét kapjuk vissza, ez a 9.
+
+### teszt
+kerdes: Mi történik, ha a szótárban nem létező kulcsot kérdezel le szögletes zárójellel?
+valaszok:
+- <code>None</code> értéket kapsz
+- <code>KeyError</code> hibaüzenet jön
+- a Python létrehozza a kulcsot nullával
+jo: 1
+magyarazat: A hiányzó kulcs KeyError hibát okoz. Ha ezt el akarod kerülni, használd az in műveletet vagy a get metódust.
+
+### mikiir
+kod: |
+  d = {"a": 1, "b": 2}
+  d["c"] = d["a"] + d["b"]
+  print(d["c"])
+segitseg: A c új kulcs, az értéke az a és a b értékének összege.
+
+### mikiir
+kod: |
+  d = {"alma": 5, "körte": 3}
+  print(d.get("szilva", 10))
+segitseg: A get a második paramétert adja vissza, ha nincs ilyen kulcs.
+
+### teszt
+kerdes: Melyik NEM lehet szótár kulcsa?
+valaszok:
+- (3, 4)
+- "alma"
+- [3, 4]
+jo: 2
+magyarazat: A lista módosítható, ezért nem lehet kulcs. A szöveg és az n-es (tuple) nem módosítható, tehát megfelel.
+
+### teszt
+kerdes: Mit tartalmaz a szótár a program végén?
+kod: |
+  d = {"x": 1, "y": 2}
+  d["x"] = 10
+  d["z"] = 3
+  del d["y"]
+valaszok:
+- x: 10, z: 3
+- x: 1, y: 2, z: 3
+- x: 10, y: 2
+jo: 0
+magyarazat: Az x értéke módosult, a z új pár, az y-t töröltük.
+
+### beiros
+kerdes: Hány párt tartalmaz a <code>{"a": 1, "b": 2, "c": 3, "a": 4}</code> szótár? (Egy kulcs csak egyszer szerepelhet.)
+elfogad:
+- 3
+segitseg: Az utolsó a kulcs felülírja az elsőt, így kevesebb pár marad.
+
+### sorrend
+kerdes: Állítsd sorba a programot, amely összeadja a termékek árát a szótárból, és kiírja az összeget.
+sorok: |
+  ar = {"kenyér": 450, "tej": 320, "vaj": 780}
+  osszeg = 0
+  for termek, forint in ar.items():
+      osszeg += forint
+  print(osszeg)
+segitseg: Az összegző változó kezdőértékét a ciklus előtt kell beállítani, a kiírás a ciklus után jön.
+
+### nyomkovetes
+kerdes: Töltsd ki a táblázatot: a <code>d[szo] = ...</code> sor minden végrehajtása előtt mi a <code>szo</code> és a <code>d</code> értéke?
+kod: |
+  d = {}
+  for szo in ["a", "b", "a"]:
+      d[szo] = d.get(szo, 0) + 1
+sor: 3
+valtozok: szo, d
+segitseg: A szótár a kulcsokat és az értékeket kapcsos zárójelben mutatja, például {"a": 1}. A get a hiányzó kulcshoz 0-t ad.
+
+### kod
+kerdes: Írj programot, amely egy angol–magyar mini szótárból lefordítja a bekért angol szót. A szótár: <code>cat</code> = <code>macska</code>, <code>dog</code> = <code>kutya</code>, <code>bird</code> = <code>madár</code>. Ha a szó nincs a szótárban, a program írja ki: <code>ismeretlen</code>.
+kezdokod: |
+  szotar = {"cat": "macska", "dog": "kutya", "bird": "madár"}
+  szo = input()
+megoldas: |
+  szotar = {"cat": "macska", "dog": "kutya", "bird": "madár"}
+  szo = input()
+  print(szotar.get(szo, "ismeretlen"))
+tesztek:
+- dog
+- bird
+- horse
+segitseg: A get második paramétere az alapérték, amelyet akkor kapsz, ha nincs ilyen kulcs.
+
+### kod
+kerdes: Egy versenyen a pontszámok: <code>Anna</code> 12, <code>Bence</code> 9, <code>Cili</code> 15, <code>Dani</code> 7. Írd ki azoknak a nevét és pontját, akiknek legalább 10 pontjuk van, a szótár sorrendjében, soronként <code>név pont</code> alakban.
+kezdokod: |
+  pont = {"Anna": 12, "Bence": 9, "Cili": 15, "Dani": 7}
+megoldas: |
+  pont = {"Anna": 12, "Bence": 9, "Cili": 15, "Dani": 7}
+  for nev, p in pont.items():
+      if p >= 10:
+          print(nev, p)
+tesztek:
+-
+segitseg: Az items() a név–pont párokat adja, a ciklusfejben két változóba bonthatod őket.
+
+### kod
+kerdes: Az első sorban szóközzel elválasztva neveket kapsz, a másodikban ugyanennyi jegyet, a harmadikban egy nevet. Állíts össze szótárat (név → jegy), és írd ki a megadott nevű tanuló jegyét.
+kezdokod: |
+  nevek = input().split()
+  jegyek = input().split()
+  keresett = input()
+megoldas: |
+  nevek = input().split()
+  jegyek = input().split()
+  keresett = input()
+  szotar = {}
+  for i in range(len(nevek)):
+      szotar[nevek[i]] = jegyek[i]
+  print(szotar[keresett])
+tesztek:
+- Anna Bence Cili\n5 4 3\nBence
+- Zoli Eszter\n2 5\nZoli
+segitseg: Építs szótárat ciklussal: az i. név legyen a kulcs, az i. jegy az érték.
+
+### hiba
+kerdes: A program a megadott versenyző pontját írja ki, de ismeretlen névnél hibaüzenettel áll le. Ismeretlen névnél a program írjon ki 0-t. Javítsd ki!
+kezdokod: |
+  pont = {"Anna": 12, "Bence": 9, "Cili": 15}
+  nev = input()
+  print(pont[nev])
+megoldas: |
+  pont = {"Anna": 12, "Bence": 9, "Cili": 15}
+  nev = input()
+  print(pont.get(nev, 0))
+tesztek:
+- Anna
+- Zoli
+segitseg: KeyError jön, ha a kulcs nincs a szótárban. A get metódus alapértéket tud adni.
+
+### hiba
+kerdes: A program TypeError hibával áll le. A szótár kulcsa egy mező sor- és oszlopszáma legyen. Javítsd ki!
+kezdokod: |
+  terkep = {[1, 2]: "kincs"}
+  print(terkep[(1, 2)])
+megoldas: |
+  terkep = {(1, 2): "kincs"}
+  print(terkep[(1, 2)])
+tesztek:
+-
+segitseg: A lista módosítható, ezért nem lehet kulcs. Melyik típus fér meg ugyanilyen formában, de nem módosítható?

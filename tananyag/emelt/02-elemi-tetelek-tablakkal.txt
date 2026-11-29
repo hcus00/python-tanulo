@@ -1,0 +1,467 @@
+# Elemi programozási tételek kétdimenziós listákkal
+
+## Ugyanazok a tételek, más bejárás
+Az összegzés, a megszámlálás, az eldöntés, a keresés és a maximumkiválasztás tételét már ismered egydimenziós listákra. Kétdimenziós táblán <b>ugyanazok az algoritmusok</b> működnek, csak a bejárás változik: egy ciklus helyett kettő kell, egy a sorokhoz, egy az oszlopokhoz. A kezdőérték a ciklusok <b>előtt</b>, az eredmény kiírása a ciklusok <b>után</b> van, a ciklusokon belül pedig a tétel jól ismert lépése.
+
+## A feladatokban használt adatformátum
+A táblát a feladatok többségében így kapod: az első sorban a sorok (<code>n</code>) és az oszlopok (<code>m</code>) száma, majd <code>n</code> sorban a számok szóközzel elválasztva. A listaértelmezés <code>[int(x) for x in ...]</code> alakja egy sor szöveges darabjait alakítja számmá.
+```python
+adat = input().split()
+n = int(adat[0])
+m = int(adat[1])
+tabla = []
+for i in range(n):
+    tabla.append([int(x) for x in input().split()])
+print(tabla)
+```
+
+## Összegzés: az összes elem összege
+Az összegző változó a ciklusok előtt nulláról indul. A belső ciklus minden elemet hozzáad.
+```python
+tabla = [[4, 8, 15], [16, 23, 42]]
+osszeg = 0
+for sor in tabla:
+    for elem in sor:
+        osszeg += elem
+print(osszeg)
+```
+
+## Sorok és oszlopok összege
+A <b>sorösszeg</b> egyszerű: egy sor elemeit adod össze, és a sor végén kiírod. Az <b>oszlopösszeghez</b> a külső ciklus az oszlopokon fut, a belső a sorokon, és indexelni kell. Ilyenkor a tábla minden elemét <code>tabla[i][j]</code> alakban éred el, ahol <code>i</code> a sor, <code>j</code> az oszlop.
+```python
+tabla = [[1, 2, 3], [4, 5, 6]]
+for sor in tabla:
+    print("sor:", sum(sor))
+for j in range(len(tabla[0])):
+    s = 0
+    for i in range(len(tabla)):
+        s += tabla[i][j]
+    print("oszlop:", s)
+```
+
+## Átlók és szélek
+Egy <b>négyzetes</b> (n × n-es) táblán a <b>főátló</b> elemeinek sor- és oszlopindexe egyenlő (<code>i == j</code>). A <b>mellékátló</b> elemeire <code>i + j == n - 1</code> teljesül. Az átlóhoz nem kell két ciklus, egy is elég, mert csak egy index szabadon választható. A szélső elemek feltétele például <code>i == 0 or i == n - 1 or j == 0 or j == n - 1</code>.
+```python
+tabla = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+n = len(tabla)
+fo = 0
+mellek = 0
+for i in range(n):
+    fo += tabla[i][i]
+    mellek += tabla[i][n - 1 - i]
+print(fo, mellek)
+```
+
+## Megszámlálás
+A megszámlálás a feltételnek megfelelő elemeket számolja meg. Az összegzéstől csak annyi a különbség, hogy az <code>if</code> feltétele teljesülése esetén 1-gyel növeled a számlálót.
+```python
+tabla = [[4, 8, 15], [16, 23, 42]]
+db = 0
+for sor in tabla:
+    for elem in sor:
+        if elem % 2 == 0:
+            db += 1
+print(db)
+```
+
+## Eldöntés: van-e ilyen elem?
+Az eldöntésnél nem érdemes tovább keresni, ha már megtaláltuk az elemet. A <code>break</code> csak a belső ciklust szakítja meg, ezért két <code>while</code> ciklust használunk, amelyek feltételében a <code>van</code> változó is szerepel: ha igaz lett, mindkét ciklus leáll.
+```python
+tabla = [[4, 8, 15], [16, -23, 42]]
+van = False
+i = 0
+while i < len(tabla) and not van:
+    j = 0
+    while j < len(tabla[0]) and not van:
+        if tabla[i][j] < 0:
+            van = True
+        j += 1
+    i += 1
+if van:
+    print("Van negatív szám")
+else:
+    print("Nincs negatív szám")
+```
+
+## Keresés: hol van az első ilyen elem?
+A keresés az eldöntésre épül: ha megvan az elem, a <b>helyét</b> is meg kell jegyezni. Mivel a ciklusok a megtalálás után még egyet lépnek (<code>j += 1</code>, <code>i += 1</code>), a helyet közvetlenül a megtalálás pillanatában tároljuk el.
+```python
+tabla = [[4, 8, 15], [16, 23, 42]]
+keresett = 23
+van = False
+sor = -1
+oszlop = -1
+i = 0
+while i < len(tabla) and not van:
+    j = 0
+    while j < len(tabla[0]) and not van:
+        if tabla[i][j] == keresett:
+            van = True
+            sor = i
+            oszlop = j
+        j += 1
+    i += 1
+if van:
+    print("Sor:", sor + 1, "oszlop:", oszlop + 1)
+else:
+    print("Nincs ilyen elem")
+```
+
+## Maximumkiválasztás a helyével
+A maximum kezdőértéke a tábla <b>első eleme</b>, nem a 0, mert a tábla csupa negatív számot is tartalmazhat. Ha egy elem nagyobb a legnagyobbnál, a helyét is eltároljuk. Mivel szigorúan nagyobbat keresünk, az <b>első</b> előfordulás marad meg.
+```python
+tabla = [[4, 8, 15], [16, 23, 42], [1, 42, 3]]
+legnagyobb = tabla[0][0]
+sor = 0
+oszlop = 0
+for i in range(len(tabla)):
+    for j in range(len(tabla[0])):
+        if tabla[i][j] > legnagyobb:
+            legnagyobb = tabla[i][j]
+            sor = i
+            oszlop = j
+print(legnagyobb, sor, oszlop)
+```
+
+## Szomszédos elemek
+Táblán gyakori feladat a szomszédok vizsgálata (például egy aknakereső játékban). A négy szomszéd helyét <b>eltolásokkal</b> adjuk meg: fent (−1, 0), lent (1, 0), balra (0, −1), jobbra (0, 1). Az eltolás után ellenőrizni kell, hogy az új hely nem esik-e a táblán kívülre, különben <code>IndexError</code> jön, vagy (negatív index miatt) rossz elemet olvasunk.
+```python
+tabla = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+i = 0
+j = 1
+osszeg = 0
+for di, dj in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+    ni = i + di
+    nj = j + dj
+    if 0 <= ni < len(tabla) and 0 <= nj < len(tabla[0]):
+        osszeg += tabla[ni][nj]
+print(osszeg)
+```
+
+## Összefoglalás
+Kétdimenziós táblán a tételek váza ugyanaz, mint listán, de két egymásba ágyazott ciklus kell. A főátlón <code>i == j</code>, a mellékátlón <code>i + j == n - 1</code>. Oszlopösszegnél a külső ciklus az oszlopokon fut. Eldöntésnél és keresésnél a <code>while</code> ciklusok feltételében a <code>van</code> változó is szerepel, a maximum kezdőértéke az első elem, szomszédoknál a határokat ellenőrizni kell.
+
+### teszt
+kerdes: Mi lesz az <code>s</code> értéke a program végén?
+kod: |
+  t = [[1, 2], [3, 4], [5, 6]]
+  s = 0
+  for sor in t:
+      for x in sor:
+          s += x
+valaszok:
+- 6
+- 21
+- 10
+jo: 1
+magyarazat: A program az összes elemet összeadja: 1 + 2 + 3 + 4 + 5 + 6 = 21.
+
+### mikiir
+kod: |
+  t = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+  s = 0
+  for i in range(3):
+      s += t[i][2 - i]
+  print(s)
+segitseg: Az elemek: t[0][2], t[1][1], t[2][0], vagyis a mellékátló elemei.
+
+### teszt
+kerdes: Egy <code>n × n</code>-es tábla mellékátlójának elemeire melyik feltétel igaz?
+valaszok:
+- i == j
+- i + j == n - 1
+- i + j == n
+jo: 1
+magyarazat: Az első sorban (i = 0) a mellékátló az utolsó oszlopban van (j = n - 1), a másodikban az utolsó előttiben, és így tovább. Az i + j állandóan n - 1.
+
+### beiros
+kerdes: Egy 4 × 4-es tábla hány eleme van a táblázat szélén (az első és utolsó sorban, az első és utolsó oszlopban)? (A számot írd be.)
+elfogad:
+- 12
+segitseg: A 16 elemből a belső 2 × 2 elem nem szélső.
+
+### mikiir
+kod: |
+  t = [[3, 8, 5], [6, 4, 2]]
+  db = 0
+  for sor in t:
+      for x in sor:
+          if x > 4:
+              db += 1
+  print(db)
+segitseg: Számold meg, hány elem nagyobb 4-nél: 8, 5, 6.
+
+### teszt
+kerdes: Miért nem jó a maximumkiválasztásnál a <code>legnagyobb = 0</code> kezdőérték?
+valaszok:
+- mert a 0 nem szám
+- mert ha minden elem negatív, a program a 0-t adja eredményül, ami nincs a táblában
+- mert a program lassabb lesz
+jo: 1
+magyarazat: A kezdőérték legyen a tábla első eleme. Csupa negatív táblán a 0 nagyobb minden elemnél, így a program soha nem cserélne.
+
+### nyomkovetes
+kerdes: Töltsd ki a táblázatot: az <code>s += t[i][i]</code> sor minden végrehajtása előtt mi az <code>i</code> és az <code>s</code> értéke?
+kod: |
+  t = [[2, 7, 1], [3, 5, 8], [4, 6, 9]]
+  s = 0
+  for i in range(3):
+      s += t[i][i]
+sor: 4
+valtozok: i, s
+segitseg: Az s a főátló eddig hozzáadott elemeinek összege.
+
+### sorrend
+kerdes: Állítsd sorba a programot, amely kiírja egy tábla oszlopainak összegét, oszloponként egy sorba.
+sorok: |
+  tabla = [[1, 2, 3], [4, 5, 6]]
+  for j in range(len(tabla[0])):
+      s = 0
+      for i in range(len(tabla)):
+          s += tabla[i][j]
+      print(s)
+segitseg: Az oszlopösszeg nullázását a belső ciklus előtt, de a külső ciklusban kell elvégezni.
+
+### kod
+kerdes: A bemenet első sora <code>n m</code>, utána <code>n</code> sor áll, soronként <code>m</code> számmal. Írd ki az egyes sorok összegét, soronként egy számot.
+kezdokod: |
+  adat = input().split()
+  n = int(adat[0])
+  m = int(adat[1])
+  tabla = []
+  for i in range(n):
+      tabla.append([int(x) for x in input().split()])
+megoldas: |
+  adat = input().split()
+  n = int(adat[0])
+  m = int(adat[1])
+  tabla = []
+  for i in range(n):
+      tabla.append([int(x) for x in input().split()])
+  for sor in tabla:
+      s = 0
+      for elem in sor:
+          s += elem
+      print(s)
+tesztek:
+- 2 3\n1 2 3\n4 5 6
+- 3 2\n5 5\n-1 1\n10 20
+segitseg: Minden sor végén írd ki az addig összegyűjtött összeget, és a következő sor előtt nullázd.
+
+### kod
+kerdes: A bemenet formátuma ugyanaz, mint az előző feladatban. Írd ki az oszlopok összegét egy sorba, szóközzel elválasztva.
+kezdokod: |
+  adat = input().split()
+  n = int(adat[0])
+  m = int(adat[1])
+  tabla = []
+  for i in range(n):
+      tabla.append([int(x) for x in input().split()])
+megoldas: |
+  adat = input().split()
+  n = int(adat[0])
+  m = int(adat[1])
+  tabla = []
+  for i in range(n):
+      tabla.append([int(x) for x in input().split()])
+  ossz = []
+  for j in range(m):
+      s = 0
+      for i in range(n):
+          s += tabla[i][j]
+      ossz.append(s)
+  print(*ossz)
+tesztek:
+- 2 3\n1 2 3\n4 5 6
+- 3 2\n5 5\n-1 1\n10 20
+- 1 4\n7 8 9 10
+segitseg: Az oszlopösszegeket gyűjtsd egy listába, és a végén írd ki a print(*lista) formával.
+
+### kod
+kerdes: A bemenet első sora az <code>n</code> szám, utána egy <code>n × n</code>-es tábla következik. Írd ki két sorba a főátló és a mellékátló elemeinek összegét (először a főátlót).
+kezdokod: |
+  n = int(input())
+  tabla = []
+  for i in range(n):
+      tabla.append([int(x) for x in input().split()])
+megoldas: |
+  n = int(input())
+  tabla = []
+  for i in range(n):
+      tabla.append([int(x) for x in input().split()])
+  fo = 0
+  mellek = 0
+  for i in range(n):
+      fo += tabla[i][i]
+      mellek += tabla[i][n - 1 - i]
+  print(fo)
+  print(mellek)
+tesztek:
+- 3\n1 2 3\n4 5 6\n7 8 9
+- 2\n5 1\n2 7
+- 1\n4
+segitseg: A főátló eleme tabla[i][i], a mellékátlóé tabla[i][n - 1 - i].
+
+### kod
+kerdes: A bemenet formátuma: első sor <code>n m</code>, majd a tábla. Számold meg, hány elem nagyobb 10-nél, és írd ki a darabszámot.
+kezdokod: |
+  adat = input().split()
+  n = int(adat[0])
+  m = int(adat[1])
+  tabla = []
+  for i in range(n):
+      tabla.append([int(x) for x in input().split()])
+megoldas: |
+  adat = input().split()
+  n = int(adat[0])
+  m = int(adat[1])
+  tabla = []
+  for i in range(n):
+      tabla.append([int(x) for x in input().split()])
+  db = 0
+  for sor in tabla:
+      for elem in sor:
+          if elem > 10:
+              db += 1
+  print(db)
+tesztek:
+- 2 3\n5 12 7\n20 1 11
+- 2 2\n1 2\n3 4
+- 1 3\n10 11 10
+segitseg: Számlálót használj: a ciklusok előtt 0, az if belsejében növeld.
+
+### kod
+kerdes: A bemenet formátuma: első sor <code>n m</code>, majd a tábla. Írd ki a legnagyobb elemet, majd egy sorban az <b>első</b> előfordulásának sorát és oszlopát (1-től számozva), szóközzel elválasztva.
+kezdokod: |
+  adat = input().split()
+  n = int(adat[0])
+  m = int(adat[1])
+  tabla = []
+  for i in range(n):
+      tabla.append([int(x) for x in input().split()])
+megoldas: |
+  adat = input().split()
+  n = int(adat[0])
+  m = int(adat[1])
+  tabla = []
+  for i in range(n):
+      tabla.append([int(x) for x in input().split()])
+  legnagyobb = tabla[0][0]
+  sor = 0
+  oszlop = 0
+  for i in range(n):
+      for j in range(m):
+          if tabla[i][j] > legnagyobb:
+              legnagyobb = tabla[i][j]
+              sor = i
+              oszlop = j
+  print(legnagyobb)
+  print(sor + 1, oszlop + 1)
+tesztek:
+- 2 3\n1 9 3\n9 2 4
+- 2 2\n-5 -2\n-7 -2
+- 1 1\n8
+segitseg: A kezdőérték a tabla[0][0]. Szigorúan nagyobb elemnél cserélj, így az első előfordulás marad meg. A kiíráshoz adj 1-et az indexekhez.
+
+### kod
+kerdes: A bemenet formátuma: első sor <code>n m</code>, majd a tábla. Írd ki, hogy van-e a táblában negatív szám: <code>van</code> vagy <code>nincs</code>. Ha megtalálod az első negatívat, ne vizsgálj további elemeket.
+kezdokod: |
+  adat = input().split()
+  n = int(adat[0])
+  m = int(adat[1])
+  tabla = []
+  for i in range(n):
+      tabla.append([int(x) for x in input().split()])
+megoldas: |
+  adat = input().split()
+  n = int(adat[0])
+  m = int(adat[1])
+  tabla = []
+  for i in range(n):
+      tabla.append([int(x) for x in input().split()])
+  van = False
+  i = 0
+  while i < n and not van:
+      j = 0
+      while j < m and not van:
+          if tabla[i][j] < 0:
+              van = True
+          j += 1
+      i += 1
+  if van:
+      print("van")
+  else:
+      print("nincs")
+tesztek:
+- 2 2\n1 2\n3 4
+- 2 3\n1 2 3\n4 -5 6
+- 1 2\n-1 -2
+segitseg: Mindkét while feltételébe írd bele a not van részt, hogy a megtalálás után mindkét ciklus leálljon.
+
+### kod
+kerdes: Az első sor <code>n m</code>, majd a tábla, végül egy sorban egy mező sor- és oszlopindexe (0-tól számozva). Írd ki a mező szomszédainak összegét (fent, lent, balra, jobbra), a táblán kívüli szomszédokat nem számítva.
+kezdokod: |
+  adat = input().split()
+  n = int(adat[0])
+  m = int(adat[1])
+  tabla = []
+  for i in range(n):
+      tabla.append([int(x) for x in input().split()])
+  hely = input().split()
+  i = int(hely[0])
+  j = int(hely[1])
+megoldas: |
+  adat = input().split()
+  n = int(adat[0])
+  m = int(adat[1])
+  tabla = []
+  for i in range(n):
+      tabla.append([int(x) for x in input().split()])
+  hely = input().split()
+  i = int(hely[0])
+  j = int(hely[1])
+  osszeg = 0
+  for di, dj in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+      ni = i + di
+      nj = j + dj
+      if 0 <= ni < n and 0 <= nj < m:
+          osszeg += tabla[ni][nj]
+  print(osszeg)
+tesztek:
+- 3 3\n1 2 3\n4 5 6\n7 8 9\n1 1
+- 3 3\n1 2 3\n4 5 6\n7 8 9\n0 0
+- 2 3\n1 2 3\n4 5 6\n1 2
+segitseg: Minden szomszédnál ellenőrizd, hogy a sor- és oszlopindex a táblán belül van-e (0 <= ni < n).
+
+### hiba
+kerdes: A program a tábla legnagyobb elemét keresi, de csupa negatív számot tartalmazó táblán rossz értéket ír ki. Javítsd ki!
+kezdokod: |
+  adat = input().split()
+  n = int(adat[0])
+  m = int(adat[1])
+  tabla = []
+  for i in range(n):
+      tabla.append([int(x) for x in input().split()])
+  legnagyobb = 0
+  for sor in tabla:
+      for elem in sor:
+          if elem > legnagyobb:
+              legnagyobb = elem
+  print(legnagyobb)
+megoldas: |
+  adat = input().split()
+  n = int(adat[0])
+  m = int(adat[1])
+  tabla = []
+  for i in range(n):
+      tabla.append([int(x) for x in input().split()])
+  legnagyobb = tabla[0][0]
+  for sor in tabla:
+      for elem in sor:
+          if elem > legnagyobb:
+              legnagyobb = elem
+  print(legnagyobb)
+tesztek:
+- 2 2\n3 5\n1 2
+- 2 2\n-3 -5\n-1 -2
+segitseg: Mi történik, ha minden elem 0-nál kisebb? Honnan érdemes indítani a maximumot?

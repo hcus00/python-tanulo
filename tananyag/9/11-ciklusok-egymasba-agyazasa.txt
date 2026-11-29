@@ -41,6 +41,15 @@ for i in range(1, 21):
 print(db)       # 6, hiszen 3, 6, 9, 12, 15, 18
 ```
 
+## Tipikus hiba: rossz behúzási szint
+Egymásba ágyazott ciklusnál a behúzás dönti el, melyik ciklushoz tartozik egy utasítás. Itt a <code>print()</code> a belső ciklus törzsében van, ezért minden csillag után sort vált, és a 3×3-as négyzet helyett egyetlen oszlopba írja a kilenc csillagot. A program hibaüzenet nélkül fut, tehát ez <b>logikai hiba</b>. Hozd az utasítást egy szinttel kijjebb, hogy a külső ciklushoz tartozzon!
+```python
+for sor in range(3):
+    for oszlop in range(3):
+        print("*", end="")
+        print()   # ide nem ez tartozik
+```
+
 ## Összefoglalás
 A belső ciklus a külső minden lépésében lefut, az ismétlések száma szorzódik. A ciklusváltozók neve legyen különböző. A ciklusba elágazás is tehető, ezzel feltételes feldolgozás vagy megszámlálás készíthető.
 

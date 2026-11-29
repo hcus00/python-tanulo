@@ -1,0 +1,323 @@
+# Fájlkezelés
+
+## Miért kell fájl?
+A programok memóriában tárolt adatai a program végén elvesznek. A <b>fájl</b> viszont a háttértáron marad, és a program következő futásakor is elérhető. A valódi feladatokban az adatok szinte mindig fájlokban vannak: egy adatsor szöveges fájlban, a program eredménye pedig egy másik fájlba kerül. Az érettségi gyakorlati feladatában is általában egy szöveges fájlt kell beolvasni és feldolgozni. Ebben a fejezetben <b>szöveges fájlokkal</b> dolgozunk, amelyek sorokból állnak.
+
+Az oldalunkon a feladatokhoz tartozó fájlt a feladat szövege mutatja, a futtató a program indulásakor létrehozza, és a futás végén törli. A leckék példáiban a fájlt a példa maga hozza létre, hogy futtatható legyen.
+
+## Fájl írása és olvasása
+Az <code>open(fájlnév, mód, encoding="utf-8")</code> megnyitja a fájlt. A mód lehet <code>"w"</code> (írás, a fájl tartalma törlődik), <code>"a"</code> (hozzáfűzés a végéhez) vagy <code>"r"</code> (olvasás, ez az alapértelmezett). Az <code>encoding="utf-8"</code> biztosítja, hogy az ékezetes betűk helyesek maradnak. A <code>with</code> szerkezet gondoskodik róla, hogy a fájl a blokk végén <b>lezáródjon</b>. A <code>write</code> nem tesz sortörést, azt neked kell kiírnod: <code>"\n"</code>.
+```python
+with open("nevek.txt", "w", encoding="utf-8") as f:
+    f.write("Anna\n")
+    f.write("Bence\n")
+    f.write("Cili\n")
+
+with open("nevek.txt", "r", encoding="utf-8") as f:
+    for sor in f:
+        print(sor)
+```
+Futtasd, és figyeld meg a kimenetet: minden név után üres sor jelenik meg.
+
+## A sorvége eltávolítása
+A fájlból olvasott sor a sorvége jelet (<code>"\n"</code>) is tartalmazza, ezért a <code>print</code> még egy sortörést tesz utána. A <code>strip()</code> metódus a szöveg elejéről és végéről eltávolítja a szóközöket és a sortörést is. Fájlból olvasott sort mindig érdemes <code>strip()</code>-pel megtisztítani.
+```python
+with open("nevek.txt", "w", encoding="utf-8") as f:
+    f.write("Anna\nBence\nCili\n")
+
+with open("nevek.txt", encoding="utf-8") as f:
+    for sor in f:
+        sor = sor.strip()
+        print(sor, len(sor))
+```
+
+## Olvasás egyben: read, readline, readlines
+A sorok szerinti bejárás (<code>for sor in f</code>) a leggyakoribb, de másképp is olvashatsz. A <code>readline()</code> az első még el nem olvasott sort adja, a <code>readlines()</code> az összes sort egy listában, a <code>read()</code> az egész fájlt egyetlen szövegként. Ha az egész adatot memóriában szeretnéd tartani, a lista a legkényelmesebb.
+```python
+with open("szamok.txt", "w", encoding="utf-8") as f:
+    f.write("4\n8\n15\n16\n")
+
+with open("szamok.txt", encoding="utf-8") as f:
+    elso = f.readline().strip()
+    tobbi = f.readlines()
+print(elso)
+print(len(tobbi))
+```
+
+## Számok a fájlból
+A fájlból minden sor <b>szövegként</b> érkezik, ezért a számokat át kell alakítani. A programozási tételek (összegzés, maximum) ugyanúgy működnek, mint a listáknál, csak a bejárás a fájl sorain történik.
+```python
+with open("szamok.txt", "w", encoding="utf-8") as f:
+    f.write("4\n8\n15\n16\n")
+
+osszeg = 0
+with open("szamok.txt", encoding="utf-8") as f:
+    for sor in f:
+        osszeg += int(sor)
+print(osszeg)
+```
+Az <code>int</code> a sorvége jelet is eltűri, ezért itt a <code>strip()</code> elhagyható.
+
+## Adatsorok: elválasztott mezők
+Egy sorban gyakran több adat áll, valamilyen elválasztójellel, például pontosvesszővel (<code>;</code>). Az ilyen fájl első sora sokszor a <b>fejléc</b>, vagyis az oszlopok neve. A <code>split(";")</code> a sort mezőkre bontja, a fejlécet külön kell kezelni, hiszen a neve nem szám.
+```python
+with open("pontok.csv", "w", encoding="utf-8") as f:
+    f.write("nev;pont\nAnna;12\nBence;9\nCili;15\n")
+
+with open("pontok.csv", encoding="utf-8") as f:
+    fejlec = f.readline()
+    for sor in f:
+        mezok = sor.strip().split(";")
+        print(mezok[0], int(mezok[1]) * 2)
+```
+Az első <code>readline()</code> elolvassa a fejlécet, ezért a <code>for</code> már csak az adatsorokon fut.
+
+## Eredmény kiírása fájlba
+Az eredményt is írhatod fájlba. A <code>write</code> csak szöveget fogad, számot előbb át kell alakítanod: <code>str()</code>. Kényelmesebb a <code>print</code>, amely a <code>file=</code> paraméterrel fájlba ír, és a sortörést is megteszi helyetted.
+```python
+with open("negyzetek.txt", "w", encoding="utf-8") as ki:
+    for i in range(1, 6):
+        print(i, i * i, file=ki)
+
+with open("negyzetek.txt", encoding="utf-8") as be:
+    print(be.read())
+```
+Az <code>"a"</code> módú megnyitás nem törli a fájl tartalmát, hanem a végére ír.
+
+## Tipikus hibák
+Ha a fájl nem létezik (vagy rosszul adtad meg a nevét), <code>FileNotFoundError</code> jön. Fontos, hogy a névben a kis- és nagybetű, valamint a kiterjesztés is számít. Az <code>"r"</code> módban megnyitott fájlba nem írhatsz, a <code>"w"</code> módban megnyitottat nem olvashatod, és a <code>"w"</code> mód a fájl meglévő tartalmát törli. Soha ne nyiss meg olvasásra szánt fájlt <code>"w"</code> móddal!
+
+## Összefoglalás
+A fájlt az <code>open</code> nyitja meg a <code>with</code> szerkezettel, így biztosan lezáródik. A módok: <code>"r"</code> olvasás, <code>"w"</code> írás (töröl), <code>"a"</code> hozzáfűzés. A sorok sorvége jelet is tartalmaznak, ezt a <code>strip()</code> távolítja el. A számokat át kell alakítani, a mezőket a <code>split</code> bontja szét, a fejlécsort külön kell olvasni. Fájlba a <code>write</code> vagy a <code>print(..., file=f)</code> ír.
+
+### teszt
+kerdes: Mi történik, ha egy meglévő fájlt <code>"w"</code> móddal nyitsz meg?
+valaszok:
+- a program a fájl végére ír
+- a fájl korábbi tartalma törlődik
+- hibaüzenet jön, mert a fájl már létezik
+jo: 1
+magyarazat: A "w" mód a fájlt üresre állítja, mielőtt írni kezd. Ha a végére akarsz írni, használd az "a" módot.
+
+### teszt
+kerdes: Miért írjuk a fájlból beolvasott sorokra a <code>strip()</code> metódust?
+valaszok:
+- mert a sorok végén sortörés jel van, amit el akarunk távolítani
+- mert a sorok elején mindig szóköz van
+- mert enélkül nem lehet olvasni a fájlt
+jo: 0
+magyarazat: A fájlból olvasott sor a sorvége jelet is tartalmazza. A strip() az ilyen láthatatlan karaktereket is eltávolítja a szöveg két végéről.
+
+### mikiir
+kod: |
+  with open("t.txt", "w", encoding="utf-8") as f:
+      f.write("a\nb\nc\n")
+  with open("t.txt", encoding="utf-8") as f:
+      print(len(f.readlines()))
+segitseg: A readlines a fájl sorait adja listában. Hány sort írtunk a fájlba?
+
+### mikiir
+kod: |
+  with open("t.txt", "w", encoding="utf-8") as f:
+      f.write("12\n30\n")
+  s = 0
+  with open("t.txt", encoding="utf-8") as f:
+      for sor in f:
+          s += int(sor)
+  print(s)
+segitseg: Az int a sorvége jellel együtt is átalakítja a sort számmá.
+
+### teszt
+kerdes: A fájl első sora fejléc: <code>nev;pont</code>. Mi a gond, ha a program minden sorra elvégzi az <code>int(mezok[1])</code> átalakítást?
+valaszok:
+- semmi, a pont szöveg is számmá alakítható
+- a fejléc sorára ValueError keletkezik, mert a pont szó nem szám
+- a program kihagyja az első sort
+jo: 1
+magyarazat: A fejlécben a második mező a pont szöveg, amit nem lehet egész számmá alakítani. A fejlécet ezért külön be kell olvasni.
+
+### teszt
+kerdes: Melyik mód alkalmas arra, hogy egy fájl végére új sort írj anélkül, hogy a régi tartalmat elveszítenéd?
+valaszok:
+- "r"
+- "w"
+- "a"
+jo: 2
+magyarazat: Az "a" (append) mód hozzáfűz a fájlhoz, a "w" törli a tartalmát, az "r" csak olvasásra való.
+
+### sorrend
+kerdes: Állítsd sorba a programot, amely megszámolja a fájl sorait, és kiírja a darabszámot.
+fajlok:
+- szamok.txt || 4\n8\n15\n16\n23
+sorok: |
+  db = 0
+  with open("szamok.txt", encoding="utf-8") as f:
+      for sor in f:
+          db += 1
+  print(db)
+tesztek:
+-
+- || files: szamok.txt=1\n2
+segitseg: A számláló kezdőértékét a fájl megnyitása előtt kell megadni, a kiírás a with blokk után jön.
+
+### kod
+kerdes: A <code>szamok.txt</code> fájl soronként egy egész számot tartalmaz. Olvasd be, és írd ki a számok összegét.
+fajlok:
+- szamok.txt || 4\n8\n15\n16\n23\n42
+kezdokod: |
+  # Írd ide a programot
+megoldas: |
+  osszeg = 0
+  with open("szamok.txt", encoding="utf-8") as f:
+      for sor in f:
+          osszeg += int(sor)
+  print(osszeg)
+tesztek:
+-
+- || files: szamok.txt=5\n-3\n10
+- || files: szamok.txt=7
+segitseg: Nyisd meg a fájlt olvasásra, járd be a sorait, és az összegző változóhoz add hozzá a számmá alakított sort.
+
+### kod
+kerdes: A <code>nevek.txt</code> fájl soronként egy nevet tartalmaz. Írd ki a nevek számát, majd a leghosszabb nevet. Döntetlennél a fájlban előbb szereplő név legyen az eredmény.
+fajlok:
+- nevek.txt || Anna\nBence\nCili\nDávid\nEszter
+kezdokod: |
+  # Írd ide a programot
+megoldas: |
+  db = 0
+  leghosszabb = ""
+  with open("nevek.txt", encoding="utf-8") as f:
+      for sor in f:
+          nev = sor.strip()
+          db += 1
+          if len(nev) > len(leghosszabb):
+              leghosszabb = nev
+  print(db)
+  print(leghosszabb)
+tesztek:
+-
+- || files: nevek.txt=Zoli\nÉva
+- || files: nevek.txt=Ági\nBea\nCsaba
+segitseg: Használj számlálót és egy változót a leghosszabb névnek. A névről előbb távolítsd el a sorvége jelet.
+
+### kod
+kerdes: A <code>pontok.csv</code> fájl első sora a fejléc, a többi sorban <code>név;pont</code> áll. Írd ki a legtöbb pontot elért versenyző nevét és pontját <code>név pont</code> alakban. Döntetlennél az előbb szereplő a jó.
+fajlok:
+- pontok.csv || nev;pont\nAnna;12\nBence;19\nCili;15\nDávid;19
+kezdokod: |
+  # Írd ide a programot
+megoldas: |
+  legjobb = ""
+  legtobb = -1
+  with open("pontok.csv", encoding="utf-8") as f:
+      fejlec = f.readline()
+      for sor in f:
+          mezok = sor.strip().split(";")
+          if int(mezok[1]) > legtobb:
+              legtobb = int(mezok[1])
+              legjobb = mezok[0]
+  print(legjobb, legtobb)
+tesztek:
+-
+- || files: pontok.csv=nev;pont\nZoli;3
+- || files: pontok.csv=nev;pont\nEszter;8\nFlóra;10\nGyula;4
+segitseg: Olvasd be külön a fejlécsort, utána a sorokat split(";") bontsa mezőkre. A pontot alakítsd egésszé, mielőtt összehasonlítod.
+
+### kod
+kerdes: Az <code>uzenet.txt</code> fájl több sornyi szöveget tartalmaz, a szavakat szóköz választja el. Írd ki, hány szó van összesen a fájlban.
+fajlok:
+- uzenet.txt || Ez egy rövid\nüzenet a fájlban\nlátod
+kezdokod: |
+  # Írd ide a programot
+megoldas: |
+  db = 0
+  with open("uzenet.txt", encoding="utf-8") as f:
+      for sor in f:
+          db += len(sor.split())
+  print(db)
+tesztek:
+-
+- || files: uzenet.txt=egy
+- || files: uzenet.txt=a b c\n\nd e
+segitseg: A split() paraméter nélkül a szóközök mentén darabol, és az üres sorra üres listát ad.
+
+### kod
+kerdes: Olvass be egy <code>n</code> számot. Írd az <code>1</code>-től <code>n</code>-ig terjedő számok négyzetét a <code>negyzetek.txt</code> fájlba, soronként egyet. Utána olvasd vissza a fájlt, és írd ki a beolvasott számok összegét.
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  with open("negyzetek.txt", "w", encoding="utf-8") as ki:
+      for i in range(1, n + 1):
+          ki.write(str(i * i) + "\n")
+  osszeg = 0
+  with open("negyzetek.txt", encoding="utf-8") as be:
+      for sor in be:
+          osszeg += int(sor)
+  print(osszeg)
+tesztek:
+- 3
+- 5
+- 1
+segitseg: Írásnál a számot át kell alakítani szöveggé (str), és sortörést kell tenni mögé. Olvasáskor fordítva: int.
+
+### hiba
+kerdes: A <code>szamok.txt</code> fájl soronként egy számot tartalmaz. A program az összegüket szeretné kiírni, de TypeError hibával leáll. Javítsd ki!
+fajlok:
+- szamok.txt || 4\n8\n15\n16
+kezdokod: |
+  osszeg = 0
+  with open("szamok.txt", encoding="utf-8") as f:
+      for sor in f:
+          osszeg += sor
+  print(osszeg)
+megoldas: |
+  osszeg = 0
+  with open("szamok.txt", encoding="utf-8") as f:
+      for sor in f:
+          osszeg += int(sor)
+  print(osszeg)
+tesztek:
+-
+- || files: szamok.txt=1\n2
+segitseg: A fájlból minden sor szövegként érkezik. Mit kell tenni, mielőtt hozzáadod az összeghez?
+
+### hiba
+kerdes: A <code>pontok.csv</code> első sora fejléc. A program az összes pontot összeadná, de ValueError hibával leáll. Javítsd ki!
+fajlok:
+- pontok.csv || nev;pont\nAnna;12\nBence;9\nCili;15
+kezdokod: |
+  osszeg = 0
+  with open("pontok.csv", encoding="utf-8") as f:
+      for sor in f:
+          mezok = sor.strip().split(";")
+          osszeg += int(mezok[1])
+  print(osszeg)
+megoldas: |
+  osszeg = 0
+  with open("pontok.csv", encoding="utf-8") as f:
+      fejlec = f.readline()
+      for sor in f:
+          mezok = sor.strip().split(";")
+          osszeg += int(mezok[1])
+  print(osszeg)
+tesztek:
+-
+- || files: pontok.csv=nev;pont\nZoli;3\nÉva;4
+segitseg: A fejléc második mezője a pont szó, ezt nem lehet számmá alakítani. Olvasd el előbb külön az első sort.
+
+### hiba
+kerdes: A program a <code>nevek.txt</code> fájl első nevét szeretné kiírni, de hibaüzenetet kapsz. Javítsd ki!
+fajlok:
+- nevek.txt || Anna\nBence\nCili
+kezdokod: |
+  with open("nevek.txt", "w", encoding="utf-8") as f:
+      print(f.readline().strip())
+megoldas: |
+  with open("nevek.txt", "r", encoding="utf-8") as f:
+      print(f.readline().strip())
+tesztek:
+-
+- || files: nevek.txt=Zoli\nÉva
+segitseg: Melyik móddal lehet olvasni egy fájlt? A másik mód ráadásul törli a tartalmát.

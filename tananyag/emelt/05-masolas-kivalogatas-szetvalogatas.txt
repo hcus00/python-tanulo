@@ -1,0 +1,365 @@
+# Összetett tételek I.: másolás, kiválogatás, szétválogatás
+
+## Amikor az eredmény is lista
+Az eddigi tételek (összegzés, megszámlálás, maximum, keresés) egyetlen értéket adtak eredményül. Az <b>összetett tételek</b> eredménye egy új <b>lista</b>, amelyet a bemeneti adatokból építünk. A három alapvető összetett tétel:
+- <b>Másolás</b>: minden elemből készül egy új elem (a lista ugyanolyan hosszú marad).
+- <b>Kiválogatás</b>: azok az elemek kerülnek az új listába, amelyek megfelelnek egy feltételnek.
+- <b>Szétválogatás</b>: minden elem a feltételtől függően az egyik <b>vagy</b> a másik új listába kerül, semmi nem vész el.
+A közös váz: üres lista létrehozása a ciklus előtt, az elemek bejárása, az új elemek hozzáfűzése (<code>append</code>).
+
+## Másolás
+A másolásnál az új lista <i>i</i>. eleme az eredeti lista <i>i</i>. elemének átalakítása (például négyzetre emelés, hossz, nagybetűs alak). Az új lista ugyanolyan hosszú, mint az eredeti.
+```python
+szamok = [1, 2, 3, 4]
+negyzetek = []
+for x in szamok:
+    negyzetek.append(x * x)
+print(negyzetek)
+```
+
+## Másolás listaértelmezéssel
+A listaértelmezés a másolást egyetlen sorban írja le: <code>[kifejezés for elem in lista]</code>. Ugyanazt jelenti, mint az előző ciklus, csak rövidebb. Érdemes megtanulni, mert az érettségi megoldásokban gyakran használják.
+```python
+szavak = ["alma", "körte", "szilva"]
+hosszak = [len(szo) for szo in szavak]
+nagy = [szo.upper() for szo in szavak]
+print(hosszak)
+print(nagy)
+```
+
+## Kiválogatás
+A kiválogatásnál az <code>append</code> egy <code>if</code> belsejébe kerül: csak azok az elemek kerülnek az új listába, amelyekre a feltétel igaz. Az új lista rövidebb lehet az eredetinél, akár üres is.
+```python
+szamok = [5, 12, 7, 20, 3, 18]
+nagyok = []
+for x in szamok:
+    if x > 6:
+        nagyok.append(x)
+print(nagyok)
+```
+
+## Kiválogatás listaértelmezéssel
+A feltételt a listaértelmezés végére írjuk: <code>[elem for elem in lista if feltétel]</code>. A kiválogatás és a másolás kombinálható is: a kifejezés az elem átalakítása, a feltétel a szűrés.
+```python
+szamok = [5, 12, 7, 20, 3, 18]
+nagyok = [x for x in szamok if x > 6]
+negyzetek = [x * x for x in szamok if x % 2 == 0]
+print(nagyok)
+print(negyzetek)
+```
+
+## Az új listába nem csak az érték kerülhet
+A kiválogatás eredménye lehet az elem <b>értéke</b>, de az <b>indexe</b> (sorszáma) is. Ha indexekre van szükség, indexekkel járjuk be a listát. Ez azért hasznos, mert az indexből az érték is elérhető, fordítva viszont nem mindig.
+```python
+szamok = [5, 12, 7, 20, 3, 18]
+helyek = []
+for i in range(len(szamok)):
+    if szamok[i] > 6:
+        helyek.append(i + 1)      # 1-től számozott sorszám
+print(helyek)
+```
+
+## Szétválogatás két listába
+A szétválogatásnál a feltétel egy <code>if–else</code>: az elem az egyik vagy a másik listába kerül. Fontos, hogy minden elem pontosan egy helyre jusson, így a két új lista együtt az eredeti összes elemét tartalmazza. Ha az <code>else</code> helyett egy második <code>if</code>-et írsz, könnyen elveszíthetsz elemeket.
+```python
+szamok = [4, 9, 2, 7, 6, 11]
+paros = []
+paratlan = []
+for x in szamok:
+    if x % 2 == 0:
+        paros.append(x)
+    else:
+        paratlan.append(x)
+print(paros)
+print(paratlan)
+print(len(paros) + len(paratlan) == len(szamok))
+```
+
+## Szétválogatás több csoportba
+Három vagy több csoportnál listák listája használható: a csoport sorszámát az elemből számoljuk ki, és abba a listába fűzzük az elemet. Itt a hárommal való osztás maradéka dönti el, melyik csoportba kerül.
+```python
+szamok = [4, 9, 2, 7, 6, 11, 13]
+csoportok = [[], [], []]
+for x in szamok:
+    csoportok[x % 3].append(x)
+for i in range(3):
+    print(i, "maradékú:", csoportok[i])
+```
+
+## Kiválogatás táblából
+Kétdimenziós táblán a kiválogatás két ciklussal történik, de az eredmény továbbra is egy egyszerű lista lehet. Itt a 10-nél nagyobb elemeket gyűjtjük ki, majd azokat a sorokat is, amelyek összege nagy.
+```python
+tabla = [[3, 12, 5], [20, 1, 2], [7, 8, 9]]
+nagyok = []
+for sor in tabla:
+    for elem in sor:
+        if elem > 10:
+            nagyok.append(elem)
+print(nagyok)
+nagy_sorok = []
+for i in range(len(tabla)):
+    if sum(tabla[i]) > 22:
+        nagy_sorok.append(i + 1)
+print(nagy_sorok)
+```
+
+## Összefoglalás
+Az összetett tételek eredménye lista. A másolás minden elemből készít egy újat, a kiválogatás a feltételnek megfelelőeket gyűjti, a szétválogatás minden elemet pontosan egy listába tesz (<code>if–else</code>). A váz: üres lista, bejárás, <code>append</code>. A listaértelmezés (<code>[x for x in lista if feltétel]</code>) ugyanezt rövidebben írja. Ha a sorszám kell, indexekkel járj be.
+
+### teszt
+kerdes: Egy 10 elemű listából kiválogatjuk a páros számokat. Legfeljebb hány elemű lehet az új lista?
+valaszok:
+- 5
+- 10
+- 20
+jo: 1
+magyarazat: A kiválogatás az elemek egy részét (legfeljebb az összeset) választja ki. Ha minden szám páros, mind a 10 bekerül.
+
+### teszt
+kerdes: Mi a különbség a másolás és a kiválogatás között?
+valaszok:
+- a másolás minden elemből új elemet készít, a kiválogatás csak a feltételnek megfelelőeket gyűjti
+- a másolás rendezi a listát
+- nincs különbség, a kettő ugyanaz
+jo: 0
+magyarazat: A másolás eredménye ugyanolyan hosszú, mint a bemenet, a kiválogatás eredménye rövidebb lehet.
+
+### mikiir
+kod: |
+  szamok = [3, 8, 5, 12, 6]
+  paros = [x for x in szamok if x % 2 == 0]
+  print(len(paros))
+segitseg: Számold meg, hány páros szám van a listában.
+
+### mikiir
+kod: |
+  szamok = [3, 8, 5, 12, 6]
+  print(sum([x * 2 for x in szamok]))
+segitseg: Előbb minden elem megduplázódik, utána az új lista elemeit adjuk össze.
+
+### beiros
+kerdes: Egy 10 elemű listát szétválogatunk. Az első új lista 4 elemű. Hány elemű a második? (A számot írd be.)
+elfogad:
+- 6
+segitseg: A szétválogatásnál minden elem pontosan az egyik listába kerül.
+
+### nyomkovetes
+kerdes: Töltsd ki a táblázatot: az <code>if x > 6:</code> sor minden végrehajtása előtt mi az <code>x</code> és a <code>nagyok</code> értéke?
+kod: |
+  adat = [5, 12, 7, 20, 3]
+  nagyok = []
+  for x in adat:
+      if x > 6:
+          nagyok.append(x)
+sor: 4
+valtozok: x, nagyok
+segitseg: A lista tartalma szögletes zárójelben látszik. A nagyok az eddig kiválogatott elemeket tartalmazza.
+
+### sorrend
+kerdes: Állítsd sorba a programot, amely szétválogatja a számokat párosakra és páratlanokra, és kiírja a két lista hosszát.
+sorok: |
+  szamok = [4, 9, 2, 7, 6]
+  paros = []
+  paratlan = []
+  for x in szamok:
+      if x % 2 == 0:
+          paros.append(x)
+      else:
+          paratlan.append(x)
+  print(len(paros), len(paratlan))
+tesztek:
+-
+segitseg: A két üres listát a ciklus előtt kell létrehozni, a kiírás pedig a ciklus után jön.
+
+### kod
+kerdes: Egy sorban szóközzel elválasztva szavakat kapsz. Írd ki a szavak hosszát egy sorba, szóközzel elválasztva (másolás).
+kezdokod: |
+  szavak = input().split()
+megoldas: |
+  szavak = input().split()
+  hosszak = [len(szo) for szo in szavak]
+  print(*hosszak)
+tesztek:
+- alma körte szilva
+- a
+- ablak ajtó
+segitseg: Minden szóból a hosszát készítsd el, az eredményt a print(*lista) írja ki.
+
+### kod
+kerdes: Egy sorban szóközzel elválasztva egész számokat kapsz. Válogasd ki a 3-mal osztható számokat, és írd ki őket egy sorba, szóközzel elválasztva. Ha nincs ilyen szám, a program a <code>nincs</code> szót írja ki.
+kezdokod: |
+  szamok = [int(x) for x in input().split()]
+megoldas: |
+  szamok = [int(x) for x in input().split()]
+  kivalogatott = []
+  for x in szamok:
+      if x % 3 == 0:
+          kivalogatott.append(x)
+  if len(kivalogatott) == 0:
+      print("nincs")
+  else:
+      print(*kivalogatott)
+tesztek:
+- 3 4 6 7 9 10
+- 1 2 4
+- 12
+segitseg: Az új lista üres is maradhat, ezt a ciklus után ellenőrizd.
+
+### kod
+kerdes: Egy sorban szóközzel elválasztva egész számokat kapsz. Válogasd szét őket: az első sorba kerüljenek a negatív számok, a másodikba a nem negatívak (a nulla is), mindkét sorban az eredeti sorrendben, szóközzel elválasztva.
+kezdokod: |
+  szamok = [int(x) for x in input().split()]
+megoldas: |
+  szamok = [int(x) for x in input().split()]
+  negativ = []
+  nemnegativ = []
+  for x in szamok:
+      if x < 0:
+          negativ.append(x)
+      else:
+          nemnegativ.append(x)
+  print(*negativ)
+  print(*nemnegativ)
+tesztek:
+- 3 -4 0 7 -1
+- -2 -5
+- 1 2 3
+segitseg: Egy if–else minden elemet az egyik listába tesz. A nullának a nem negatívak között a helye.
+
+### kod
+kerdes: Egy sorban szóközzel elválasztva egész számokat kapsz. Írd ki egy sorba az 5-nél nagyobb elemek <b>sorszámát</b> (1-től számozva), szóközzel elválasztva. Ha nincs ilyen elem, írd ki: <code>nincs</code>.
+kezdokod: |
+  szamok = [int(x) for x in input().split()]
+megoldas: |
+  szamok = [int(x) for x in input().split()]
+  helyek = []
+  for i in range(len(szamok)):
+      if szamok[i] > 5:
+          helyek.append(i + 1)
+  if len(helyek) == 0:
+      print("nincs")
+  else:
+      print(*helyek)
+tesztek:
+- 3 8 5 12 6
+- 1 2 3
+- 9
+segitseg: Indexekkel járd be a listát, és az indexhez adj 1-et, mielőtt az új listába teszed.
+
+### kod
+kerdes: Egy sorban szóközzel elválasztva szavakat kapsz. Válogasd szét őket: az első sorba kerüljenek a legfeljebb 4 betűs szavak, a másodikba a hosszabbak, az eredeti sorrendben, szóközzel elválasztva.
+kezdokod: |
+  szavak = input().split()
+megoldas: |
+  szavak = input().split()
+  rovid = []
+  hosszu = []
+  for szo in szavak:
+      if len(szo) <= 4:
+          rovid.append(szo)
+      else:
+          hosszu.append(szo)
+  print(*rovid)
+  print(*hosszu)
+tesztek:
+- alma körte fa szilva ház
+- a bb
+- barackfa almafa
+segitseg: A feltétel a szó hossza: len(szo) <= 4.
+
+### kod
+kerdes: Egy sorban szóközzel elválasztva nemnegatív egész számokat kapsz. Válogasd három csoportba őket aszerint, hogy a 3-mal osztva mennyi a maradékuk. Írj három sort: az első a 0, a második az 1, a harmadik a 2 maradékú számokat tartalmazza, az eredeti sorrendben, szóközzel elválasztva.
+kezdokod: |
+  szamok = [int(x) for x in input().split()]
+megoldas: |
+  szamok = [int(x) for x in input().split()]
+  csoportok = [[], [], []]
+  for x in szamok:
+      csoportok[x % 3].append(x)
+  for cs in csoportok:
+      print(*cs)
+tesztek:
+- 4 9 2 7 6 11 13
+- 3 6 9
+- 1
+segitseg: A maradék 0, 1 vagy 2 lehet, ez egyben a csoport indexe is.
+
+### kod
+kerdes: Az első sor <code>n m</code>, utána <code>n</code> sorban <code>m</code> szám áll. Írd ki egy sorba azoknak a soroknak a sorszámát (1-től), amelyekben az elemek összege nagyobb 20-nál. Ha nincs ilyen sor, írd ki: <code>nincs</code>.
+kezdokod: |
+  adat = input().split()
+  n = int(adat[0])
+  m = int(adat[1])
+  tabla = []
+  for i in range(n):
+      tabla.append([int(x) for x in input().split()])
+megoldas: |
+  adat = input().split()
+  n = int(adat[0])
+  m = int(adat[1])
+  tabla = []
+  for i in range(n):
+      tabla.append([int(x) for x in input().split()])
+  sorok = []
+  for i in range(n):
+      if sum(tabla[i]) > 20:
+          sorok.append(i + 1)
+  if len(sorok) == 0:
+      print("nincs")
+  else:
+      print(*sorok)
+tesztek:
+- 3 3\n3 12 5\n20 1 2\n7 8 9
+- 2 2\n1 2\n3 4
+- 1 3\n10 10 1
+segitseg: Számold ki minden sor összegét, és ha nagyobb 20-nál, gyűjtsd ki a sor sorszámát.
+
+### hiba
+kerdes: A program a 10-nél nagyobb számokat szeretné kiválogatni és kiírni, de csak az utolsót írja ki. Javítsd ki!
+kezdokod: |
+  szamok = [int(x) for x in input().split()]
+  for x in szamok:
+      nagyok = []
+      if x > 10:
+          nagyok.append(x)
+  print(*nagyok)
+megoldas: |
+  szamok = [int(x) for x in input().split()]
+  nagyok = []
+  for x in szamok:
+      if x > 10:
+          nagyok.append(x)
+  print(*nagyok)
+tesztek:
+- 5 12 7 20 3
+- 11 12 13
+segitseg: Mikor jön létre az üres lista? Hányszor fut le ez az utasítás?
+
+### hiba
+kerdes: A program a számokat negatívakra és pozitívakra válogatja szét. A nulla elvész, pedig a nem negatívak közé kellene kerülnie. Javítsd ki!
+kezdokod: |
+  szamok = [int(x) for x in input().split()]
+  negativ = []
+  nemnegativ = []
+  for x in szamok:
+      if x < 0:
+          negativ.append(x)
+      elif x > 0:
+          nemnegativ.append(x)
+  print(*negativ)
+  print(*nemnegativ)
+megoldas: |
+  szamok = [int(x) for x in input().split()]
+  negativ = []
+  nemnegativ = []
+  for x in szamok:
+      if x < 0:
+          negativ.append(x)
+      else:
+          nemnegativ.append(x)
+  print(*negativ)
+  print(*nemnegativ)
+tesztek:
+- 3 -4 0 7 -1
+- 0 0
+segitseg: Szétválogatásnál minden elemnek valahová kerülnie kell. Melyik szerkezet garantálja ezt?

@@ -9,7 +9,7 @@ Csak Python 3 kell hozzá, külső csomag nem. A kódolós feladatok elvárt kim
 táblázatok celláit és a „Mit ír ki?” feladatok válaszát a szkript a megoldás valódi lefuttatásával számolja.
 A forrásfájlok formátumát a README.md írja le.
 """
-import ast, contextlib, io, os, re, subprocess, sys
+import ast, contextlib, io, os, re, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'tananyag')
@@ -160,20 +160,26 @@ INPUT_PRE = (
 )
 
 
-def run_try(code, stdin, seed=None, timeout=2, disp=False):
-    """A megoldás futtatása. Az input() kérdése nem kerül a kimenetbe (disp=True: a kérdés és a beírt érték is, mint a konzolon)."""
+def run_try(code, stdin, seed=None, timeout=2, disp=False, files=None):
+    """A megoldás futtatása. Az input() kérdése nem kerül a kimenetbe (disp=True: a kérdés és a beírt érték is, mint a konzolon).
+    files: [[név, tartalom], ...]: a futtatás előtt létrejövő szövegfájlok (üres ideiglenes mappában fut a program)."""
     pre = 'import random\nrandom.seed(%d)\n' % seed if seed is not None else ''
     pre += '_DISP = %s\n' % disp + INPUT_PRE
-    try:
-        r = subprocess.run([sys.executable, '-I', '-c', pre + code], input=stdin + '\n',
-                           capture_output=True, text=True, timeout=timeout)
-    except subprocess.TimeoutExpired:
-        return None, 'timeout'
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, content in files or []:
+            with open(os.path.join(tmp, name), 'w', encoding='utf-8', newline='\n') as fh:
+                fh.write(content)
+        try:
+            r = subprocess.run([sys.executable, '-I', '-c', pre + code], input=stdin + '\n', cwd=tmp,
+                               capture_output=True, text=True, timeout=timeout, encoding='utf-8',
+                               env=dict(os.environ, PYTHONIOENCODING='utf-8', PYTHONUTF8='1'))
+        except subprocess.TimeoutExpired:
+            return None, 'timeout'
     return (r.stdout if r.returncode == 0 else None), r.stderr
 
 
-def run_sol(code, stdin, seed=None, disp=False):
-    out, err = run_try(code, stdin, seed, 5, disp)
+def run_sol(code, stdin, seed=None, disp=False, files=None):
+    out, err = run_try(code, stdin, seed, 5, disp, files)
     if out is None:
         raise BuildError('a megoldás hibás:\n%s\n--- bemenet: %r\n%s' % (code, stdin, err))
     return out
@@ -192,6 +198,18 @@ def apply_pre(code, pre):
     return pre + '\n' + '\n'.join(code.split('\n')[len(pre.split('\n')):])
 
 
+def parse_files(items, where):
+    """`név.txt || tartalom` (a \\n sortörés) vagy `név.txt=tartalom` -> [[név, tartalom], ...]"""
+    F = []
+    for it in items:
+        m = re.match(r'^([\w.-]+)\s*(?:\|\||=)\s*(.*)$', it, re.S)
+        if not m:
+            raise BuildError('%s: a fájl „név.txt || tartalom” alakú legyen: %r' % (where, it))
+        c = m.group(2).replace('\\n', '\n')
+        F.append([m.group(1), c if c.endswith('\n') or c == '' else c + '\n'])
+    return F
+
+
 def parse_tests(items, where):
     """`- stdin || pre: adatsorok || seed: 3` (a \\n sortörés)"""
     T = []
@@ -199,27 +217,32 @@ def parse_tests(items, where):
         parts = re.split(r'\s*\|\|\s*', it) if '||' in it else [it]
         t = {'i': parts[0].replace('\\n', '\n')}
         for p in parts[1:]:
-            m = re.match(r'^(pre|seed):\s*(.*)$', p)
+            m = re.match(r'^(pre|seed|files):\s*(.*)$', p)
             if not m:
                 raise BuildError('%s: ismeretlen tesztmező: %r' % (where, p))
             if m.group(1) == 'pre':
                 t['pre'] = m.group(2).replace('\\n', '\n')
+            elif m.group(1) == 'files':
+                t['files'] = parse_files(re.split(r'\s*;;\s*', m.group(2)), where)
             else:
                 t['seed'] = int(m.group(2))
         T.append(t)
     return T
 
 
-def make_ts(sol, tests):
+def make_ts(sol, tests, files=None):
     ts = []
     for t in tests:
         pre, seed = t.get('pre'), t.get('seed')
-        out = norm(run_sol(apply_pre(sol, pre), t['i'], seed))
+        fl = t.get('files') or files
+        out = norm(run_sol(apply_pre(sol, pre), t['i'], seed, False, fl))
         e = [t['i'], out]
-        if pre or seed is not None:
+        if pre or seed is not None or fl:
             e.append(pre or '')
-        if seed is not None:
+        if seed is not None or fl:
             e.append(seed)
+        if fl:
+            e.append(fl)
         ts.append(e)
     return ts
 
@@ -283,22 +306,27 @@ def build_task(kind, f, where):
     elif kind in ('kod', 'hiba'):
         need(f, ['kerdes', 'kezdokod', 'megoldas', 'tesztek'], where)
         sol, tests = f['megoldas'], parse_tests(f['tesztek'], where)
-        ts = make_ts(sol, tests)
+        files = parse_files(f['fajlok'], where) if 'fajlok' in f else None
+        ts = make_ts(sol, tests, files)
         if kind == 'hiba':
             fails = 0
             for tt in tests:
-                want = norm(run_sol(apply_pre(sol, tt.get('pre')), tt['i'], tt.get('seed')))
-                got, _ = run_try(apply_pre(f['kezdokod'], tt.get('pre')), tt['i'], tt.get('seed'), 1)
+                fl = tt.get('files') or files
+                want = norm(run_sol(apply_pre(sol, tt.get('pre')), tt['i'], tt.get('seed'), False, fl))
+                got, _ = run_try(apply_pre(f['kezdokod'], tt.get('pre')), tt['i'], tt.get('seed'), 1, False, fl)
                 if got is None or norm(got) != want: fails += 1
             if not fails:
                 raise BuildError('%s: a hibás kód minden teszten átmegy, ez nem hibakereső feladat' % where)
-        copy('kerdes', 'q'); t['k'] = 1; t['st'] = f['kezdokod'] + '\n'; t['ts'] = ts; t['m'] = sol; copy('segitseg', 'h')
+        copy('kerdes', 'q'); copy('kod', 'c'); t['k'] = 1; t['st'] = f['kezdokod'] + '\n'; t['ts'] = ts; t['m'] = sol; copy('segitseg', 'h')
+        if files: t['fl'] = files
         if kind == 'hiba': t['bug'] = 1
     elif kind == 'sorrend':
         need(f, ['kerdes', 'sorok'], where)
-        copy('kerdes', 'q'); t['pz'] = f['sorok'].split('\n'); copy('segitseg', 'h')
+        copy('kerdes', 'q'); copy('kod', 'c'); t['pz'] = f['sorok'].split('\n'); copy('segitseg', 'h')
+        if 'fajlok' in f:
+            t['fl'] = parse_files(f['fajlok'], where)
         if 'tesztek' in f:
-            t['ts'] = make_ts(f['sorok'], parse_tests(f['tesztek'], where))
+            t['ts'] = make_ts(f['sorok'], parse_tests(f['tesztek'], where), t.get('fl'))
     elif kind == 'nyomkovetes':
         need(f, ['kerdes', 'kod', 'sor', 'valtozok'], where)
         names = [x.strip() for x in f['valtozok'].split(',')]
@@ -481,7 +509,7 @@ def js_val(v):
     raise TypeError(v)
 
 
-TASK_KEYS = ['q', 'g', 'c', 'o', 'a', 'e', 'i', 'h', 'k', 'st', 'ts', 'm', 'bug', 'pz', 'tr', 'oc']
+TASK_KEYS = ['q', 'g', 'c', 'o', 'a', 'e', 'i', 'h', 'k', 'st', 'ts', 'm', 'bug', 'pz', 'tr', 'oc', 'fl']
 
 
 def js_task(t):
@@ -496,25 +524,29 @@ def js_sec(s):
 
 
 HEADER = ('/* GENERÁLT FÁJL – ne ezt szerkeszd! A forrás: tananyag/%s/ (lásd a README.md-t), újragenerálás: python3 tools/build.py\n'
-          ' * %s. évfolyam tananyaga.\n'
+          ' * %s tananyaga.\n'
           ' * Egy téma: R["%s-<sorszám>"] = {n: cím, s: [szakaszok], t: [feladatok]}\n'
           ' * Szakasz: [cím, szöveg, kód (elhagyható), ábra-kulcs (elhagyható)]\n'
           ' * Feladat: {q, g (ábra), c (kód), o (válaszok), a (jó válasz indexe), e (magyarázat), i (elfogadott beírt válaszok), h (segítség)} */')
 
 
+GRADES = [('9', '9', '9. évfolyam'), ('10', '10', '10. évfolyam'), ('11', '11', '11. évfolyam'),
+          ('emelt', '12', 'Emelt szintű fakultáció')]   # (mappa, azonosító a kulcsokban, név)
+
+
 def grade_files():
     res = {}
-    for g in ['9', '10', '11']:
-        d = os.path.join(SRC, g)
+    for dn, g, label in GRADES:
+        d = os.path.join(SRC, dn)
         if not os.path.isdir(d):
             raise BuildError('hiányzik a mappa: ' + d)
         files = sorted(x for x in os.listdir(d) if x.endswith('.txt'))
-        lines = [HEADER % (g, g, g)]
+        lines = [HEADER % (dn, label, g)]
         for idx, fn in enumerate(files):
             m = re.match(r'^(\d+)-', fn)
             if not m or int(m.group(1)) != idx:
-                raise BuildError('%s/%s: a fájlnevek 00-, 01-, 02- … sorszámmal kezdődjenek, hézag nélkül' % (g, fn))
-            where = g + '/' + fn
+                raise BuildError('%s/%s: a fájlnevek 00-, 01-, 02- … sorszámmal kezdődjenek, hézag nélkül' % (dn, fn))
+            where = dn + '/' + fn
             title, secs, tasks = parse_topic(open(os.path.join(d, fn), encoding='utf-8').read(), where)
             T = [build_task(kind, f, '%s %d. feladat (%s)' % (where, i + 1, kind)) for i, (kind, f) in enumerate(tasks)]
             lines.append('R[' + js_str(g + '-' + str(idx)) + ']={n:' + js_str(title) + ',\ns:[')

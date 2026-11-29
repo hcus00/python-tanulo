@@ -46,7 +46,7 @@ const section = (s) => console.log('\n== ' + s);
   section('Az adatok szerkezete');
   const data = await page.evaluate(() => {
     const out = [], keys = Object.keys(FCD);
-    for (const y of [9, 10, 11]) {
+    for (const y of [9, 10, 11, 12]) {
       for (let i = 0; R[y + '-' + i]; i++) {
         const e = R[y + '-' + i], w = y + '-' + i;
         if (!e.n || !e.s.length || !e.t.length) out.push(w + ': üres téma');
@@ -67,11 +67,42 @@ const section = (s) => console.log('\n== ' + s);
   console.log('  témák:', data.topics, ', érettségi feladatsorok:', data.exams);
   }
 
+  /* ---------- 1b. a régi mentett haladás átírása az új fejezetsorrendre ---------- */
+  if (want('adat')) {
+  section('Mentett haladás átírása');
+  const cases = [
+    { nev: 'régi (mv nélküli) mentés', old: { xp: 100, done: { '9-1': 1, '9-2': 1, '9-5': 1, '10-0': 1 },
+        t: { '9-1-3': 1, '9-1-7': 1, '9-1-0': 1, '9-2-0': 1, '9-5-2': 1, '10-0-1': 1 }, w: { '9-1-4': 2, '9-3-1': 1 } },
+      want: { done: ['9-2', '9-5', '10-0'], t: ['9-12-4', '9-12-11', '9-1-5', '9-2-0', '9-5-2', '10-0-1'], w: ['9-12-6', '9-3-1'], wc: ['9-12-6', 2] } },
+    { nev: 'mv=1 mentés', old: { xp: 50, mv: 1, done: { '9-1': 1, '9-2': 1, '9-3': 1, '9-13': 1, '11-0': 1 },
+        t: { '9-2-4': 1, '9-3-0': 1, '9-12-1': 1, '9-13-2': 1, '9-1-5': 1 }, w: { '9-2-6': 2 } },
+      want: { done: ['9-1', '9-12', '9-2', '9-13', '11-0'], t: ['9-12-4', '9-2-0', '9-11-1', '9-13-2', '9-1-5'], w: ['9-12-6'], wc: ['9-12-6', 2] } }
+  ];
+  for (const c of cases) {
+    const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
+    await mctx.addInitScript((o) => { window.PY_BASE = '/__pyodide/'; try { if (!localStorage.getItem('pyt')) localStorage.setItem('pyt', JSON.stringify(o)); } catch (e) {} }, c.old);
+    const mp = await mctx.newPage();
+    await mp.goto(base);
+    const ms = await mp.evaluate(() => JSON.parse(JSON.stringify(S)));
+    const want2 = c.want;
+    for (const k of ['done', 't', 'w']) {
+      const got = Object.keys(ms[k]).sort().join(','), exp = want2[k].slice().sort().join(',');
+      if (got !== exp) bad('haladás-átírás (' + c.nev + '): S.' + k + ' = [' + got + '], várt: [' + exp + ']');
+    }
+    if (ms.w[want2.wc[0]] !== want2.wc[1]) bad('haladás-átírás (' + c.nev + '): a hibaszámláló nem maradt meg');
+    if (ms.mv !== 2) bad('haladás-átírás (' + c.nev + '): S.mv nem 2');
+    await mp.reload();
+    const ms2 = await mp.evaluate(() => JSON.stringify(S.t) + JSON.stringify(S.done));
+    if (ms2 !== JSON.stringify(ms.t) + JSON.stringify(ms.done)) bad('haladás-átírás (' + c.nev + '): újratöltés után másodszor is átírta');
+    await mctx.close();
+  }
+  }
+
   /* ---------- 2. minden feladat megoldása a felületen ---------- */
   const cnt = {}, overflow = [];
   if (want('feladat')) {
   section('Feladatok végigkattintása');
-  for (const y of [9, 10, 11]) {
+  for (const y of [9, 10, 11, 12]) {
     const n = await page.evaluate(y => { Y = y; home(); return topics(y).length; }, y);
     for (let i = 0; i < n; i++) {
       await page.evaluate(i => lesson(i), i);

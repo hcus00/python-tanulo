@@ -1,0 +1,479 @@
+# Mondatszerű leírás
+
+## Mi a mondatszerű leírás?
+Az algoritmust nemcsak programozási nyelven lehet leírni. A <b>mondatszerű leírás</b> (pszeudokód) az algoritmus lépéseit <b>magyar kulcsszavakkal, szabályos szerkezetben</b> adja meg, de nem kötődik egy programozási nyelvhez: ugyanazt a leírást Pythonban, Javában vagy C#-ban is megvalósíthatod. Az emelt szintű érettségin gyakran kapsz ilyen leírást, és értened kell, mit csinál: ki kell próbálnod egy példán, módosítanod kell, vagy le kell kódolnod. A folyamatábrát már ismered, a mondatszerű leírás ugyanezt szöveges formában mondja el.
+
+Nincs egyetlen kötelező jelölésrendszer. A fejezetben egy gyakori, könnyen olvasható jelölést használunk. A gyakorlati feladatokban mindig a feladat által adott jelölés számít, és a jelentése az, amit ott leírnak.
+
+## A jelölések
+Az alábbi minta minden fontos elemet tartalmaz. A program neve után kettőspont áll, a blokkokat behúzás és záró szó (<code>Ciklus vége</code>, <code>Elágazás vége</code>) mutatja.
+```python
+Algoritmus Példa:
+  Be: n
+  S := 0
+  Ciklus i := 1-től n-ig
+    Ha i mod 2 = 0 akkor
+      S := S + i
+    Elágazás vége
+  Ciklus vége
+  Ki: S
+Algoritmus vége
+```
+- <code>:=</code> az értékadás, a feltételben álló <code>=</code> az egyenlőség vizsgálata (Pythonban <code>=</code>, illetve <code>==</code>).
+- <code>Be:</code> beolvasás, <code>Ki:</code> kiírás.
+- A feltételekben <code>≠</code>, <code>≤</code>, <code>≥</code>, <code>és</code>, <code>vagy</code>, <code>nem</code> szerepelhet.
+- <code>div</code> az egész osztás, <code>mod</code> a maradék.
+- A függvényt <code>Függvény Név(paraméterek):</code> és <code>Függvény vége</code> keretezi, az eredményt a <code>Visszatérés: érték</code> adja. Az eljárás ugyanilyen, de nem tér vissza értékkel.
+
+## A leírás megfelelője Pythonban
+Az előző minta Pythonban így néz ki. Hasonlítsd össze sorról sorra: minden leírásbeli elem megfelel egy Python szerkezetnek.
+```python
+n = int(input())
+s = 0
+for i in range(1, n + 1):
+    if i % 2 == 0:
+        s = s + i
+print(s)
+```
+A „1-től n-ig” ciklus a Pythonban <code>range(1, n + 1)</code>, mert a <code>range</code> felső határa nem tartozik bele.
+
+## Mit melyik Python szerkezet jelent?
+A fordításhoz érdemes táblázatot készíteni. A leggyakoribb megfelelések:
+- <code>x := y + 1</code> ⟶ <code>x = y + 1</code>
+- <code>Ha a = b akkor</code> ⟶ <code>if a == b:</code>
+- <code>a mod b</code> ⟶ <code>a % b</code>, <code>a div b</code> ⟶ <code>a // b</code>
+- <code>Ciklus i := 1-től n-ig</code> ⟶ <code>for i in range(1, n + 1):</code>
+- <code>Ciklus amíg feltétel</code> ⟶ <code>while feltétel:</code>
+- <code>Ki: x</code> ⟶ <code>print(x)</code>, <code>Be: x</code> ⟶ <code>x = int(input())</code> (ha szám)
+- <code>A[i]</code> ⟶ <code>a[i - 1]</code>, ha a leírás 1-től indexel
+Az utolsó sor azért fontos, mert a leírások a tömb elemeit általában <b>1-től</b> számozzák, a Python viszont <b>0-tól</b>.
+
+## Az 1-től és a 0-tól számozás
+Ha a leírás szerint egy tömb <code>A[1..n]</code>, az első elem <code>A[1]</code>. A Pythonban ugyanaz a lista a <code>t</code>, az első eleme <code>t[0]</code>. A leírásbeli <code>A[i]</code> tehát a <code>t[i - 1]</code>. A legegyszerűbb, ha a ciklusváltozót a leírásbeli módon (<code>i</code> 1-től <code>n</code>-ig) futtatod, és az indexelésnél vonsz le 1-et. Ha a ciklust 0-tól futtatod, az eredményben ügyelj arra, hogy mi kell: a sorszám (1-től) vagy az index (0-tól).
+```python
+t = [4, 9, 2, 7]
+n = len(t)
+legnagyobb = t[0]
+hely = 1
+for i in range(2, n + 1):
+    if t[i - 1] > legnagyobb:
+        legnagyobb = t[i - 1]
+        hely = i
+print(legnagyobb, hely)
+```
+Az utolsó sor a legnagyobb elem helyét a leírás szerint 1-től számozva adja meg.
+
+## Elágazás a leírásban
+Az elágazás kétágú (<code>különben</code> ággal) vagy egyágú is lehet. A leírásban minden elágazást <code>Elágazás vége</code> zár, ezért nincs szükség behúzásra a határok jelzéséhez (a behúzás csak az olvashatóságot segíti).
+```python
+Algoritmus Nagyobb:
+  Be: a, b
+  Ha a > b akkor
+    Ki: a
+  különben
+    Ki: b
+  Elágazás vége
+Algoritmus vége
+```
+
+## Elöl- és hátultesztelő ciklus
+Az <b>elöltesztelő</b> ciklus (<code>Ciklus amíg feltétel</code>) a ciklustörzs előtt vizsgálja a feltételt, ezért lehet, hogy egyszer sem fut le. A <b>hátultesztelő</b> ciklus a törzs <b>után</b> vizsgálja a feltételt, ezért legalább egyszer lefut. Pythonban hátultesztelő ciklus nincs, de <code>while True</code> és <code>break</code> segítségével megvalósítható: a ciklus végén, ha a leírás szerinti „amíg” feltétel már nem teljesül, kilépünk.
+```python
+Algoritmus Beolvasás:
+  S := 0
+  Ciklus
+    Be: x
+    Ha x ≥ 0 akkor
+      S := S + x
+    Elágazás vége
+  amíg x ≥ 0
+  Ki: S
+Algoritmus vége
+```
+
+## A hátultesztelő ciklus Pythonban
+Az előző leírás: a számokat addig olvassuk, amíg nemnegatív számot kapunk, és összegezzük őket. A negatív szám már nem kerül az összegbe, de a ciklus lefutott vele, és emiatt áll le.
+```python
+s = 0
+while True:
+    x = int(input())
+    if x >= 0:
+        s += x
+    if not x >= 0:
+        break
+print(s)
+```
+A feltétel „amíg x ≥ 0” azt jelenti, hogy addig ismétlünk, amíg igaz. Ezért a kilépés feltétele ennek a tagadása: <code>not x >= 0</code>, azaz <code>x < 0</code>.
+
+## Tétel mondatszerű leírással
+A programozási tételeket a leírás nagyon tömören adja meg. Ez a minimumkiválasztás leírása egy <code>A</code> tömbön, amely 1-től <code>N</code>-ig indexelt.
+```python
+Függvény Minimum(A, N):
+  Min := A[1]
+  Ciklus i := 2-től N-ig
+    Ha A[i] < Min akkor
+      Min := A[i]
+    Elágazás vége
+  Ciklus vége
+  Visszatérés: Min
+Függvény vége
+```
+
+## Hogyan értelmezz egy ismeretlen leírást?
+Ha egy ismeretlen leírást kapsz, ne próbáld egyből „megérteni”, hanem <b>kövesd végig egy kis példán</b>, mint a számítógép. Vegyél fel egy táblázatot: a változók az oszlopok, az egyes lépések a sorok. Nézd meg, mi lesz a kimenet, aztán próbálj rájönni, mi a feladat, amit megold (összeg, darabszám, maximum, eldöntés, rendezés). Módosításnál először pontosan jelöld ki azt a sort, amelyet meg kell változtatni (például egy összehasonlítást megfordítani, a kezdőértéket módosítani, a ciklus határát átírni).
+
+## Összefoglalás
+A mondatszerű leírás nyelvfüggetlen, magyar kulcsszavas algoritmusleírás. Elemei: értékadás (<code>:=</code>), beolvasás és kiírás (<code>Be</code>, <code>Ki</code>), elágazás, ciklusok és függvények, eljárások. Pythonra fordításnál figyelj az eltérésekre: <code>=</code> és <code>==</code>, <code>div</code> és <code>//</code>, <code>mod</code> és <code>%</code>, a ciklus határa, az 1-től és a 0-tól számozás, és a hátultesztelő ciklus (<code>while True</code> és <code>break</code>). Ismeretlen leírást kövess végig egy kis példán.
+
+### teszt
+kerdes: Melyik Python szerkezet felel meg a <code>Ciklus i := 1-től n-ig</code> leírásnak?
+valaszok:
+- for i in range(1, n):
+- for i in range(1, n + 1):
+- for i in range(n):
+jo: 1
+magyarazat: A leírásban az n is belekerül a ciklusba. A range felső határa nem tartozik bele, ezért n + 1 kell.
+
+### teszt
+kerdes: A leírásban az <code>A[1..N]</code> tömb 1-től indexelt. A Pythonban egy ugyanilyen <code>a</code> lista esetén melyik felel meg az <code>A[3]</code> elemnek?
+valaszok:
+- a[3]
+- a[2]
+- a[4]
+jo: 1
+magyarazat: A Python 0-tól számoz, ezért a leírás i. eleme a lista (i − 1). indexű eleme.
+
+### teszt
+kerdes: Mi a <code>Ki</code> értéke a végén?
+kod: |
+  Algoritmus Mi:
+    S := 0
+    Ciklus i := 1-től 4-ig
+      S := S + i * i
+    Ciklus vége
+    Ki: S
+  Algoritmus vége
+valaszok:
+- 10
+- 30
+- 16
+jo: 1
+magyarazat: Az S az 1, 4, 9 és 16 összege: 1 + 4 + 9 + 16 = 30.
+
+### beiros
+kerdes: Mi lesz a kimenet, ha a bemenet 8, 3, 8? (A számot írd be.)
+kod: |
+  Algoritmus Szamol:
+    Be: a, b, c
+    D := 0
+    Ha a = b akkor
+      D := D + 1
+    Elágazás vége
+    Ha a = c akkor
+      D := D + 1
+    Elágazás vége
+    Ha b = c akkor
+      D := D + 1
+    Elágazás vége
+    Ki: D
+  Algoritmus vége
+elfogad:
+- 1
+segitseg: Három feltételt kell megvizsgálni: a = b, a = c, b = c. Hány teljesül 8, 3, 8 esetén?
+
+### teszt
+kerdes: Mi a hátultesztelő ciklus legfontosabb jellemzője?
+valaszok:
+- legalább egyszer lefut, mert a feltételt a törzs után vizsgálja
+- sosem fut le
+- csak egyszer fut le
+jo: 0
+magyarazat: A feltételt a ciklustörzs végrehajtása után ellenőrzi, ezért a törzs legalább egyszer lefut. Pythonban while True és break szerkezettel valósítjuk meg.
+
+### teszt
+kerdes: Mit számol ez a függvény?
+kod: |
+  Függvény Valami(A, N):
+    D := 0
+    Ciklus i := 1-től N-ig
+      Ha A[i] mod 2 = 0 akkor
+        D := D + 1
+      Elágazás vége
+    Ciklus vége
+    Visszatérés: D
+  Függvény vége
+valaszok:
+- a páros elemek számát
+- a páros elemek összegét
+- a legnagyobb páros elemet
+jo: 0
+magyarazat: A D számláló 1-gyel nő minden páros elemnél: ez a megszámlálás tétele.
+
+### sorrend
+kerdes: Állítsd sorba a Python programot, amely a fenti leírásnak (az elejétől a <code>Ki: S</code>-ig) megfelel.
+kod: |
+  Algoritmus Osszeg:
+    Be: n
+    S := 0
+    Ciklus i := 1-től n-ig
+      S := S + i
+    Ciklus vége
+    Ki: S
+  Algoritmus vége
+sorok: |
+  n = int(input())
+  s = 0
+  for i in range(1, n + 1):
+      s = s + i
+  print(s)
+tesztek:
+- 4
+- 1
+segitseg: A beolvasás és a kezdőérték a ciklus előtt, a kiírás a ciklus után van.
+
+### kod
+kerdes: Kódold le Pythonban az alábbi leírást! A program olvasson be egy <code>n</code> számot, és írja ki a kimenetet.
+kod: |
+  Algoritmus Paros:
+    Be: n
+    S := 0
+    Ciklus i := 1-től n-ig
+      Ha i mod 2 = 0 akkor
+        S := S + i
+      Elágazás vége
+    Ciklus vége
+    Ki: S
+  Algoritmus vége
+kezdokod: |
+  # Írd ide a programot
+megoldas: |
+  n = int(input())
+  s = 0
+  for i in range(1, n + 1):
+      if i % 2 == 0:
+          s = s + i
+  print(s)
+tesztek:
+- 10
+- 1
+- 7
+segitseg: Az i mod 2 = 0 feltétel Pythonban i % 2 == 0.
+
+### kod
+kerdes: Kódold le Pythonban az alábbi leírást! A bemenet egy sor, szóközzel elválasztott egész számokkal; ezekből áll az <code>A</code> tömb.
+kod: |
+  Algoritmus Eldontes:
+    Be: A[1..N]
+    i := 1
+    Ciklus amíg i ≤ N és A[i] ≥ 0
+      i := i + 1
+    Ciklus vége
+    Ha i ≤ N akkor
+      Ki: "van negatív"
+    különben
+      Ki: "nincs negatív"
+    Elágazás vége
+  Algoritmus vége
+kezdokod: |
+  a = [int(x) for x in input().split()]
+  n = len(a)
+megoldas: |
+  a = [int(x) for x in input().split()]
+  n = len(a)
+  i = 1
+  while i <= n and a[i - 1] >= 0:
+      i = i + 1
+  if i <= n:
+      print("van negatív")
+  else:
+      print("nincs negatív")
+tesztek:
+- 3 5 -2 4
+- 1 2 3
+- -1
+- 9
+segitseg: A leírás 1-től számoz, ezért az A[i] a Pythonban a[i - 1]. Ügyelj a ciklus feltételére: i ≤ N.
+
+### kod
+kerdes: Az alábbi leírás a bemeneti sor számai közül a <b>legkisebbet</b> keresi. Módosítsd úgy, hogy a <b>legnagyobbat</b>, és a legnagyobb elem helyét (1-től számozva) is kiírja két sorban: előbb a legnagyobb értéket, utána a helyét. Több legnagyobbnál az első helye kell.
+kod: |
+  Algoritmus Minimum:
+    Be: A[1..N]
+    Min := A[1]
+    Ciklus i := 2-től N-ig
+      Ha A[i] < Min akkor
+        Min := A[i]
+      Elágazás vége
+    Ciklus vége
+    Ki: Min
+  Algoritmus vége
+kezdokod: |
+  a = [int(x) for x in input().split()]
+  n = len(a)
+megoldas: |
+  a = [int(x) for x in input().split()]
+  n = len(a)
+  legnagyobb = a[0]
+  hely = 1
+  for i in range(2, n + 1):
+      if a[i - 1] > legnagyobb:
+          legnagyobb = a[i - 1]
+          hely = i
+  print(legnagyobb)
+  print(hely)
+tesztek:
+- 4 9 2 9 7
+- 5
+- -3 -8 -1
+segitseg: A kezdőérték az első elem. Az összehasonlítás iránya megfordul, és a helyet is meg kell jegyezni, szigorúan nagyobbnál.
+
+### kod
+kerdes: Kódold le Pythonban a leírást! Az első bemeneti sorban <code>n</code> áll, utána az <code>n</code> darab szám <b>soronként</b> egy.
+kod: |
+  Algoritmus Osszegzes:
+    Be: n
+    S := 0
+    Ciklus i := 1-től n-ig
+      Be: x
+      Ha x > 0 akkor
+        S := S + x
+      Elágazás vége
+    Ciklus vége
+    Ki: S
+  Algoritmus vége
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  s = 0
+  for i in range(n):
+      x = int(input())
+      if x > 0:
+          s = s + x
+  print(s)
+tesztek:
+- 3\n5\n-2\n4
+- 1\n-7
+- 2\n1\n1
+segitseg: A ciklus n-szer fut le. Itt a ciklusváltozó értéke nem számít, ezért 0-tól is indulhat.
+
+### kod
+kerdes: Kódold le Pythonban az alábbi, hátultesztelő ciklust használó leírást! A számokat soronként kapod, az utolsó (0-nál kisebb) szám a lezáró jel.
+kod: |
+  Algoritmus Beolvas:
+    S := 0
+    Ciklus
+      Be: x
+      Ha x ≥ 0 akkor
+        S := S + x
+      Elágazás vége
+    amíg x ≥ 0
+    Ki: S
+  Algoritmus vége
+kezdokod: |
+  # Írd ide a programot
+megoldas: |
+  s = 0
+  while True:
+      x = int(input())
+      if x >= 0:
+          s = s + x
+      if not x >= 0:
+          break
+  print(s)
+tesztek:
+- 4\n7\n-1
+- -5
+- 0\n3\n0\n-2
+segitseg: A hátultesztelő ciklus legalább egyszer lefut. Pythonban while True és break kell. A kilépés az amíg-feltétel tagadása.
+
+### kod
+kerdes: Kódold le Pythonban a leírást! A program olvasson be egy pozitív egész számot, és írja ki a <code>Ki</code> értékét. (Tipp: járj utána kézzel egy kis példán, hogy mit számol.)
+kod: |
+  Algoritmus Fordit:
+    Be: N
+    F := 0
+    Ciklus amíg N > 0
+      F := F * 10 + N mod 10
+      N := N div 10
+    Ciklus vége
+    Ki: F
+  Algoritmus vége
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  f = 0
+  while n > 0:
+      f = f * 10 + n % 10
+      n = n // 10
+  print(f)
+tesztek:
+- 123
+- 4
+- 1200
+- 90817
+segitseg: A mod a maradék (%), a div az egész osztás (//). Az algoritmus a szám jegyeit fordított sorrendben fűzi össze.
+
+### hiba
+kerdes: A program a leírás szerint az 1-től számozott tömb elemeinek összegét számolja, de IndexError hibaüzenettel leáll. Javítsd ki!
+kod: |
+  Algoritmus Osszeg:
+    Be: A[1..N]
+    S := 0
+    Ciklus i := 1-től N-ig
+      S := S + A[i]
+    Ciklus vége
+    Ki: S
+  Algoritmus vége
+kezdokod: |
+  a = [int(x) for x in input().split()]
+  n = len(a)
+  s = 0
+  for i in range(1, n + 1):
+      s = s + a[i]
+  print(s)
+megoldas: |
+  a = [int(x) for x in input().split()]
+  n = len(a)
+  s = 0
+  for i in range(1, n + 1):
+      s = s + a[i - 1]
+  print(s)
+tesztek:
+- 4 9 2 7
+- 5
+- 1 1 1
+segitseg: A leírás 1-től számoz, a Python lista 0-tól. Az A[i] megfelelője a[i - 1].
+
+### hiba
+kerdes: A program a leírás szerint egy szám jegyeinek összegét számolja ki, de nem egész számot ír ki, és elszámolja magát. Javítsd ki!
+kod: |
+  Algoritmus Jegyek:
+    Be: N
+    S := 0
+    Ciklus amíg N > 0
+      S := S + N mod 10
+      N := N div 10
+    Ciklus vége
+    Ki: S
+  Algoritmus vége
+kezdokod: |
+  n = int(input())
+  s = 0
+  while n > 0:
+      s = s + n % 10
+      n = n / 10
+  print(s)
+megoldas: |
+  n = int(input())
+  s = 0
+  while n > 0:
+      s = s + n % 10
+      n = n // 10
+  print(s)
+tesztek:
+- 123
+- 9
+- 4050
+segitseg: A div egész osztást jelent. Melyik Python művelet ad egész hányadost?

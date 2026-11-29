@@ -1,0 +1,394 @@
+# Összetett tételek II.: metszet, unió, összefuttatás
+
+## Két lista, egy eredmény
+Az összetett tételek másik csoportja <b>két listából</b> készít egy újat. Ezek a halmazműveletek listán megvalósított változatai:
+- <b>Metszet</b>: azok az elemek, amelyek <b>mindkét</b> listában szerepelnek.
+- <b>Unió</b> (egyesítés): azok az elemek, amelyek <b>legalább az egyikben</b> szerepelnek, mindegyik csak egyszer.
+- <b>Különbség</b>: az első lista azon elemei, amelyek a másodikban <b>nincsenek</b> benne.
+- <b>Összefuttatás</b>: két <b>rendezett</b> listából egy rendezett lista.
+A következő példákban a listák elemei különbözőek, vagyis halmazként viselkednek.
+
+## Metszet
+A metszet valójában kiválogatás: az első lista elemei közül azokat gyűjtjük ki, amelyek a másik listában is megtalálhatók. A feltétel az <code>in</code> művelet, amely a másik listában keres (ez a keresés tétele).
+```python
+a = [1, 3, 5, 7, 9]
+b = [3, 4, 5, 6, 7]
+kozos = []
+for x in a:
+    if x in b:
+        kozos.append(x)
+print(kozos)
+```
+
+## Unió
+Az unió az első lista minden elemével indul. A második listából csak azokat tesszük hozzá, amelyek még nincsenek benne, így nem lesz ismétlődés.
+```python
+a = [1, 3, 5, 7, 9]
+b = [3, 4, 5, 6, 7]
+unio = []
+for x in a:
+    unio.append(x)
+for x in b:
+    if x not in unio:
+        unio.append(x)
+print(unio)
+```
+
+## Különbség
+Az <code>A \ B</code> különbség ugyanúgy kiválogatás, mint a metszet, csak a feltétel ellentétes: az első lista azon elemeit gyűjtjük, amelyek a másodikban <b>nincsenek</b> benne. Figyeld meg, hogy a különbség nem szimmetrikus: a <code>B \ A</code> más eredményt ad.
+```python
+a = [1, 3, 5, 7, 9]
+b = [3, 4, 5, 6, 7]
+csak_a = []
+for x in a:
+    if x not in b:
+        csak_a.append(x)
+print(csak_a)
+```
+
+## Halmaz Pythonban
+A Pythonnak van beépített <b>halmaz</b> típusa is (<code>set</code>), amely az ismétlődéseket automatikusan kiszűri. A <code>&</code> metszetet, a <code>|</code> uniót, a <code>-</code> különbséget ad. A halmaz elemeinek nincs megbízható sorrendje, ezért kiíráskor érdemes rendezni a <code>sorted</code> függvénnyel.
+```python
+a = {1, 3, 5, 7, 9}
+b = {3, 4, 5, 6, 7}
+print(sorted(a & b))
+print(sorted(a | b))
+print(sorted(a - b))
+print(len(a | b))
+```
+Az algoritmusok megértéséhez érdemes az <code>in</code> alapú megoldásokat is ismerned, mert az emelt szintű feladat gyakran kifejezetten egy algoritmus megírását kéri.
+
+## Összefuttatás
+Ha mindkét lista <b>rendezett</b>, egyetlen menetben egyesíthető egy rendezett listává. Két indexet használunk: <code>i</code> az első, <code>j</code> a második lista következő feldolgozatlan elemére mutat. Mindig a kisebbik elemet tesszük az eredménybe, és csak annak a listának az indexét léptetjük.
+```python
+a = [1, 4, 6, 9]
+b = [2, 3, 7, 10, 11]
+i = 0
+j = 0
+ossz = []
+while i < len(a) and j < len(b):
+    if a[i] <= b[j]:
+        ossz.append(a[i])
+        i += 1
+    else:
+        ossz.append(b[j])
+        j += 1
+print(ossz)
+```
+Futtasd le! Észreveheted, hogy a <code>10</code> és a <code>11</code> hiányzik az eredményből.
+
+## A maradék elemek
+A ciklus akkor áll le, ha valamelyik lista elfogyott. A másik listából ilyenkor még lehetnek hátralévő elemek, és azok mind nagyobbak, mint az eddig kiválasztottak, ezért a sorrendjük tartva a végére másolhatók. Ehhez a szeletelés a legegyszerűbb: <code>a[i:]</code> az <code>i</code>. elemtől a lista végéig tartó rész.
+```python
+a = [1, 4, 6, 9]
+b = [2, 3, 7, 10, 11]
+i = 0
+j = 0
+ossz = []
+while i < len(a) and j < len(b):
+    if a[i] <= b[j]:
+        ossz.append(a[i])
+        i += 1
+    else:
+        ossz.append(b[j])
+        j += 1
+ossz = ossz + a[i:] + b[j:]
+print(ossz)
+```
+Mivel az egyik lista már elfogyott, az <code>a[i:]</code> vagy a <code>b[j:]</code> üres, így mindkettőt hozzáfűzhetjük.
+
+## Metszet rendezett listákon, egy menetben
+Ha a listák rendezettek, a metszet is megkapható az összefuttatás elvével, az <code>in</code> ismételt hívása nélkül. Ha a két mutatott elem egyenlő, közös elemet találtunk, és mindkét indexet léptetjük. Ha az egyik kisebb, annak a listának az indexét léptetjük, hiszen a kisebb elem a másik lista hátralévő részében már nem fordulhat elő.
+```python
+a = [1, 3, 5, 7, 9]
+b = [3, 4, 5, 6, 7]
+i = 0
+j = 0
+kozos = []
+while i < len(a) and j < len(b):
+    if a[i] == b[j]:
+        kozos.append(a[i])
+        i += 1
+        j += 1
+    elif a[i] < b[j]:
+        i += 1
+    else:
+        j += 1
+print(kozos)
+```
+
+## Összefoglalás
+A metszet és a különbség kiválogatás a másik lista elemeinek vizsgálatával (<code>in</code>, <code>not in</code>), az unió az első lista másolása és a második lista új elemeinek hozzáfűzése. Rendezett listákat az összefuttatás egyesít két indexszel, a végén a megmaradt elemeket át kell másolni. A metszet rendezett listákon is megkapható egy menetben. A Python <code>set</code> típusa a <code>&</code>, <code>|</code>, <code>-</code> műveletekkel ugyanezt kínálja.
+
+### teszt
+kerdes: Mi az <code>[1, 2, 3]</code> és a <code>[2, 3, 4]</code> listák metszete?
+valaszok:
+- [1, 2, 3, 4]
+- [2, 3]
+- [1, 4]
+jo: 1
+magyarazat: A metszet a közös elemeket tartalmazza: 2 és 3. Az [1, 2, 3, 4] az unió, az [1, 4] a szimmetrikus különbség.
+
+### beiros
+kerdes: Az <code>A</code> halmaznak 5, a <code>B</code> halmaznak 4 eleme van, közös elemük 2 darab. Hány elemű az uniójuk? (A számot írd be.)
+elfogad:
+- 7
+segitseg: A közös elemeket a két halmaz elemszámának összegében kétszer számoltuk.
+
+### mikiir
+kod: |
+  a = [1, 2, 3, 4]
+  b = [3, 4, 5]
+  print(len(set(a) & set(b)))
+segitseg: Az & a metszetet adja. Hány közös eleme van a két listának?
+
+### mikiir
+kod: |
+  a = [1, 2, 3, 4]
+  b = [3, 4, 5]
+  print(len(set(a) | set(b)))
+segitseg: A | az unió, az elemek csak egyszer számítanak.
+
+### teszt
+kerdes: Miért kell az összefuttatás végén a megmaradt elemeket is a listához fűzni?
+valaszok:
+- mert a ciklus akkor áll le, ha valamelyik lista elfogyott, a másikban még maradhatnak elemek
+- mert az összefuttatás a listákat megfordítja
+- nem kell, mert a ciklus mindig mindkét listát végigjárja
+jo: 0
+magyarazat: A while ciklus feltétele mindkét listára vonatkozik, ezért az egyik lista elfogyásakor leáll. A másik lista maradéka rendezett és minden eleme nagyobb az eddigieknél, ezért a végére másolható.
+
+### nyomkovetes
+kerdes: Töltsd ki a táblázatot: az <code>if a[i] &lt;= b[j]:</code> sor minden végrehajtása előtt mi az <code>i</code>, a <code>j</code> és az <code>ossz</code> értéke?
+kod: |
+  a = [1, 4]
+  b = [2, 3, 5]
+  i = 0
+  j = 0
+  ossz = []
+  while i < len(a) and j < len(b):
+      if a[i] <= b[j]:
+          ossz.append(a[i])
+          i += 1
+      else:
+          ossz.append(b[j])
+          j += 1
+sor: 7
+valtozok: i, j, ossz
+segitseg: Mindig a kisebbik elem kerül az ossz listába, és csak annak a listának az indexe lép előre.
+
+### sorrend
+kerdes: Állítsd sorba a programot, amely kiírja két lista közös elemeit (metszet).
+sorok: |
+  a = [1, 3, 5, 7, 9]
+  b = [3, 4, 5, 6, 7]
+  kozos = []
+  for x in a:
+      if x in b:
+          kozos.append(x)
+  print(*kozos)
+tesztek:
+-
+segitseg: Az üres eredménylistát a ciklus előtt kell létrehozni, az append az if belsejébe kerül.
+
+### kod
+kerdes: Két sorban szóközzel elválasztva egész számokat kapsz (mindkét sorban különbözőek a számok). Írd ki egy sorba a <b>közös</b> számokat az első sor sorrendjében. Ha nincs közös szám, írd ki: <code>nincs</code>.
+kezdokod: |
+  a = [int(x) for x in input().split()]
+  b = [int(x) for x in input().split()]
+megoldas: |
+  a = [int(x) for x in input().split()]
+  b = [int(x) for x in input().split()]
+  kozos = []
+  for x in a:
+      if x in b:
+          kozos.append(x)
+  if len(kozos) == 0:
+      print("nincs")
+  else:
+      print(*kozos)
+tesztek:
+- 1 3 5 7 9\n3 4 5 6 7
+- 1 2\n3 4
+- 5\n5
+segitseg: A metszet az első lista azon elemeit gyűjti, amelyek a másodikban is szerepelnek.
+
+### kod
+kerdes: Két sorban szóközzel elválasztva egész számokat kapsz (mindkét sorban különbözőek a számok). Írd ki egy sorba az <b>unió</b> elemeit: előbb az első sor számait, majd a második sor azon számait, amelyek az elsőben nem szerepelnek, mindkettőt az eredeti sorrendben.
+kezdokod: |
+  a = [int(x) for x in input().split()]
+  b = [int(x) for x in input().split()]
+megoldas: |
+  a = [int(x) for x in input().split()]
+  b = [int(x) for x in input().split()]
+  unio = []
+  for x in a:
+      unio.append(x)
+  for x in b:
+      if x not in unio:
+          unio.append(x)
+  print(*unio)
+tesztek:
+- 1 3 5 7 9\n3 4 5 6 7
+- 1 2\n3 4
+- 5\n5
+segitseg: Az első lista elemei mind bekerülnek. A másodikból csak azok, amelyek még nincsenek az eredményben.
+
+### kod
+kerdes: Két sorban szóközzel elválasztva egész számokat kapsz (mindkét sorban különbözőek a számok). Írd ki egy sorba azokat az első sorbeli számokat, amelyek a második sorban <b>nem</b> szerepelnek (különbség), az első sor sorrendjében. Ha nincs ilyen szám, írd ki: <code>nincs</code>.
+kezdokod: |
+  a = [int(x) for x in input().split()]
+  b = [int(x) for x in input().split()]
+megoldas: |
+  a = [int(x) for x in input().split()]
+  b = [int(x) for x in input().split()]
+  csak_a = []
+  for x in a:
+      if x not in b:
+          csak_a.append(x)
+  if len(csak_a) == 0:
+      print("nincs")
+  else:
+      print(*csak_a)
+tesztek:
+- 1 3 5 7 9\n3 4 5 6 7
+- 1 2\n1 2 3
+- 8 9\n1 2
+segitseg: Ugyanaz, mint a metszet, csak az in helyett a not in feltételt használd.
+
+### kod
+kerdes: Két sorban szóközzel elválasztva, növekvő sorrendben egész számokat kapsz. Fésüld össze őket egyetlen növekvő sorrendű listává (összefuttatás), és írd ki egy sorba, szóközzel elválasztva. Az ismétlődő számok mindkét példányát hagyd meg.
+kezdokod: |
+  a = [int(x) for x in input().split()]
+  b = [int(x) for x in input().split()]
+megoldas: |
+  a = [int(x) for x in input().split()]
+  b = [int(x) for x in input().split()]
+  i = 0
+  j = 0
+  ossz = []
+  while i < len(a) and j < len(b):
+      if a[i] <= b[j]:
+          ossz.append(a[i])
+          i += 1
+      else:
+          ossz.append(b[j])
+          j += 1
+  ossz = ossz + a[i:] + b[j:]
+  print(*ossz)
+tesztek:
+- 1 4 6 9\n2 3 7 10 11
+- 1 2 3\n4 5
+- 5 6\n1 2 6
+segitseg: Két indexet léptess, mindig a kisebbik elemet másold az eredménybe. A ciklus után a maradékot illeszd a végére.
+
+### kod
+kerdes: A <code>csoport1.txt</code> és <code>csoport2.txt</code> fájlok soronként egy-egy nevet tartalmaznak (egyik fájlban sem szerepel név kétszer). Írd ki azoknak a neveit, akik mindkét csoportban szerepelnek, a <code>csoport1.txt</code> sorrendjében, soronként egyet. Ha nincs ilyen, írd ki: <code>nincs</code>.
+fajlok:
+- csoport1.txt || Anna\nBence\nCili\nDávid
+- csoport2.txt || Dávid\nEszter\nAnna
+kezdokod: |
+  # Írd ide a programot
+megoldas: |
+  a = []
+  with open("csoport1.txt", encoding="utf-8") as f:
+      for sor in f:
+          a.append(sor.strip())
+  b = []
+  with open("csoport2.txt", encoding="utf-8") as f:
+      for sor in f:
+          b.append(sor.strip())
+  kozos = []
+  for nev in a:
+      if nev in b:
+          kozos.append(nev)
+  if len(kozos) == 0:
+      print("nincs")
+  for nev in kozos:
+      print(nev)
+tesztek:
+-
+- || files: csoport1.txt=Zoli\nÉva;; csoport2.txt=Kata\nLaci
+- || files: csoport1.txt=Ági\nBea;; csoport2.txt=Bea\nÁgi
+segitseg: Olvasd be mindkét fájlt egy-egy listába (strip!), utána a metszet ugyanúgy készül, mint két listánál.
+
+### kod
+kerdes: Két sorban szóközzel elválasztva szavakat kapsz. Írd ki, hány különböző szó szerepel összesen a két sorban együtt (az unió elemszáma). Egy soron belül is előfordulhatnak ismétlődések.
+kezdokod: |
+  a = input().split()
+  b = input().split()
+megoldas: |
+  a = input().split()
+  b = input().split()
+  unio = []
+  for szo in a + b:
+      if szo not in unio:
+          unio.append(szo)
+  print(len(unio))
+tesztek:
+- alma körte\nkörte szilva
+- a a a\na
+- x y\nz w v
+segitseg: Az a + b a két listát összefűzi. Gyűjtsd az elemeket egy új listába, mindegyiket csak egyszer.
+
+### hiba
+kerdes: A program a két lista unióját szeretné kiírni, de az ismétlődő elemek kétszer szerepelnek. Javítsd ki!
+kezdokod: |
+  a = [int(x) for x in input().split()]
+  b = [int(x) for x in input().split()]
+  unio = []
+  for x in a:
+      unio.append(x)
+  for x in b:
+      unio.append(x)
+  print(*unio)
+megoldas: |
+  a = [int(x) for x in input().split()]
+  b = [int(x) for x in input().split()]
+  unio = []
+  for x in a:
+      unio.append(x)
+  for x in b:
+      if x not in unio:
+          unio.append(x)
+  print(*unio)
+tesztek:
+- 1 3 5\n3 4 5 6
+- 1 2\n3 4
+segitseg: A második listából csak azt tedd az eredménybe, ami még nincs benne.
+
+### hiba
+kerdes: A program két növekvő lista összefuttatását végzi, de az eredményből hiányoznak a legnagyobb elemek. Javítsd ki!
+kezdokod: |
+  a = [int(x) for x in input().split()]
+  b = [int(x) for x in input().split()]
+  i = 0
+  j = 0
+  ossz = []
+  while i < len(a) and j < len(b):
+      if a[i] <= b[j]:
+          ossz.append(a[i])
+          i += 1
+      else:
+          ossz.append(b[j])
+          j += 1
+  print(*ossz)
+megoldas: |
+  a = [int(x) for x in input().split()]
+  b = [int(x) for x in input().split()]
+  i = 0
+  j = 0
+  ossz = []
+  while i < len(a) and j < len(b):
+      if a[i] <= b[j]:
+          ossz.append(a[i])
+          i += 1
+      else:
+          ossz.append(b[j])
+          j += 1
+  ossz = ossz + a[i:] + b[j:]
+  print(*ossz)
+tesztek:
+- 1 4 6 9\n2 3 7 10 11
+- 1 2\n3 4
+segitseg: A ciklus akkor áll le, ha valamelyik lista elfogyott. Mi van a másik listával?
