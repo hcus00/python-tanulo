@@ -124,7 +124,7 @@ const section = (s) => console.log('\n== ' + s);
           /* a szerző által írt HTML (<code>, &lt;) sehol se jelenhet meg szövegként: sem a feladatban, sem a rossz válaszra adott súgóban */
           const raw = /<\/?(code|b|i|em|strong|br|pre|span)>|&(lt|gt|amp|nbsp);/;
           if (raw.test(wrap.innerText)) return 'nyers HTML a feladat szövegében: ' + raw.exec(wrap.innerText)[0];
-          if (t.o) { const bs = [...wrap.querySelectorAll('button.o')]; bs[bs.findIndex((x, k) => k !== q.a)].click(); }
+          if (t.o) { const bs = [...wrap.querySelectorAll('button.o')]; bs.find(x => +x.dataset.i !== q.a).click(); }
           else if (t.tr) wrap.querySelector('button.btn').click();
           else if (!t.k && !t.pz) { document.getElementById('in_' + id).value = 'zzzz'; wrap.querySelector('button.btn').click(); }
           if (raw.test(box.innerText)) return 'nyers HTML a visszajelzésben: ' + raw.exec(box.innerText)[0];
@@ -141,7 +141,7 @@ const section = (s) => console.log('\n== ' + s);
             return S.t[id] ? 'ok' : 'sorbarendezés: ' + box.textContent;
           }
           if (t.tr) { wrap.querySelectorAll('input.tc').forEach(inp => { inp.value = q.tr.rows[+inp.dataset.r][+inp.dataset.c]; }); wrap.querySelector('button.btn').click(); return S.t[id] ? 'ok' : 'táblázat: ' + box.textContent; }
-          if (t.o) { wrap.querySelectorAll('button.o')[q.a].click(); return S.t[id] ? 'ok' : 'teszt: ' + box.textContent; }
+          if (t.o) { wrap.querySelector('button.o[data-i="' + q.a + '"]').click(); return S.t[id] ? 'ok' : 'teszt: ' + box.textContent; }
           document.getElementById('in_' + id).value = q.i[0]; wrap.querySelector('button.btn').click();
           return S.t[id] ? 'ok' : 'beírós: ' + box.textContent;
         }, [key, j, t]);
@@ -390,6 +390,159 @@ const section = (s) => console.log('\n== ' + s);
     if (nav[0] !== 'v' || !/Változók/.test(nav[1])) bad('oldalváltás után a fókusz vagy az oldalcím hibás:', JSON.stringify(nav));
     const hasKb = await page.evaluate(() => document.querySelector('.rn textarea').getAttribute('aria-describedby') && !!document.getElementById(document.querySelector('.rn textarea').getAttribute('aria-describedby')));
     if (!hasKb) bad('a szerkesztőhöz nincs billentyűzet-súgó');
+    /* a Bemenet mezőből olvas; ha kevés az érték, érthető hibaüzenetet kapsz */
+    await page.evaluate(() => { play(); const r = document.querySelector('.rn'); r.querySelector('textarea').value = 'a = input("A: ")\nb = input("B: ")\nprint(a, b)'; rnSync(r.id); r.querySelector('.rin').value = 'x'; rnRun(r.id); });
+    await page.waitForFunction(() => /Nincs több bemenet/.test(document.querySelector('.rn .rout').textContent), null, { timeout: 20000 });
+    if (await page.evaluate(() => !!document.querySelector('.rn .rout input'))) bad('a konzolban beviteli mező jelent meg (a bemenetet a Bemenet mező adja)');
+  }
+
+  /* ---------- 4c. lépcsőzetes tippek ---------- */
+  if (want('tippek')) {
+    section('Lépcsőzetes tippek');
+    const r = await page.evaluate(async () => {
+      const out = { few: [], steps: null };
+      let hb = null, kd = null;
+      Object.keys(R).forEach(key => R[key].t.forEach((t, j) => {
+        if (!t.k) return;
+        if (!t.hs || t.hs.length + 1 < 2) out.few.push(key + '-' + j);
+        if (t.bug && !hb && t.hs && t.hs.some(h => h[0] === 'l')) hb = [key, j];
+        if (!t.bug && !kd && t.hs && t.hs.some(h => h[0] === 'b')) kd = [key, j];
+      }));
+      const run = async ([key, j]) => {
+        const [y, i] = key.split('-').map(Number);
+        Y = y; lesson(i);
+        const id = key + '-' + j, q = R[key].t[j], titles = [];
+        S.cb = 3; delete S.hu; delete S.w[id]; delete S.t[id]; delete S.ft[id];
+        for (let n = 0; n < 12; n++) {
+          const b = document.querySelector('#tp_' + id + ' .tpb button');
+          if (!b) break;
+          b.click();
+          titles.push(document.querySelector('#tp_' + id + ' .tpl .tpi:last-child b').textContent);
+          if (n === 0 && S.hu && S.hu[id]) return { err: 'az első (ingyenes) tipp is elvette a bónuszt' };
+        }
+        const sol = document.querySelector('#tp_' + id + ' .tpl .tpi:last-child pre');
+        rok(key, j);
+        return { titles, last: sol && sol.textContent.trim() === q.m.replace(/'/g, '"').trim(), hu: !!(S.hu && S.hu[id]), cb: S.cb, ft: !!S.ft[id], btn: !!document.querySelector('#tp_' + id + ' .tpb button') };
+      };
+      out.bug = hb && await run(hb); out.kod = kd && await run(kd);
+      return out;
+    });
+    if (r.few.length) bad('tippek: kevés szintű tipp (kell: legalább 2 a megoldással együtt):', r.few.slice(0, 5).join(', '));
+    for (const [n, x] of [['hibakereső', r.bug], ['kódolós', r.kod]]) {
+      if (!x) { bad('tippek: nincs ' + n + ' feladat tippekkel'); continue; }
+      if (x.err) { bad('tippek (' + n + '):', x.err); continue; }
+      if (!/Teljes mintamegoldás/.test(x.titles[x.titles.length - 1])) bad('tippek (' + n + '): az utolsó szint nem a teljes megoldás:', JSON.stringify(x.titles));
+      if (!x.last) bad('tippek (' + n + '): a teljes megoldás szövege nem egyezik a mintamegoldással');
+      if (!x.hu || x.cb !== 0 || x.ft) bad('tippek (' + n + '): a megoldás megnézése után is jár az „elsőre” bónusz', JSON.stringify(x));
+      if (x.btn) bad('tippek (' + n + '): az utolsó szint után is maradt tipp-gomb');
+    }
+    if (r.bug && !r.bug.titles.some(t => /A hiba helye/.test(t))) bad('tippek: a hibakereső feladatnál nincs „A hiba helye” szint');
+  }
+
+  /* ---------- 4f. információ oldal ---------- */
+  if (want('info')) {
+    section('Információ oldal');
+    const r = await page.evaluate(() => {
+      const o = {};
+      S.nv = '';
+      home(); o.dot = !!document.querySelector('#infob.nw');
+      info(); o.firstTab = document.querySelector('.itabs button.on').id; o.seen = S.nv === NEWS[0].v;
+      o.hid = [...document.querySelectorAll('.ipn')].filter(x => !x.hidden).length;
+      home(); o.dot2 = !!document.querySelector('#infob.nw');
+      info('sze'); o.sze = /Bemenet<\/b> mezőbe|Bemenet mezőbe/.test(document.querySelector('.ipn:not([hidden])').textContent);
+      infoTab('tip'); o.tip = /Lépcsőzetes tippek/.test(document.querySelector('.ipn:not([hidden])').textContent) && document.querySelectorAll('.ipn:not([hidden])').length === 1;
+      infoTab('uj'); o.uj = document.querySelectorAll('.ipn:not([hidden]) h3').length === NEWS.length;
+      o.title = document.title;
+      o.empty = INFO_TABS.filter(t => infoPanel(t[0]).length < 100).map(t => t[0]);
+      o.raw = /&lt;|<\/?(code|b)>/.test(document.getElementById('v').innerText);
+      o.foot = !!document.querySelector('footer.site button[onclick="info()"]');
+      return o;
+    });
+    if (!r.dot) bad('információ: az új tartalom jelzése nem látszik a gombon');
+    if (r.firstTab !== 'it_uj' || !r.seen) bad('információ: olvasatlan újdonságnál nem az Újdonságok lap nyílik, vagy nem jegyzi fel az olvasást', JSON.stringify(r));
+    if (r.dot2) bad('információ: megnyitás után is látszik az „új” jelzés');
+    if (r.hid !== 1) bad('információ: egyszerre ' + r.hid + ' lap látszik');
+    if (!r.sze || !r.tip || !r.uj) bad('információ: a lapok tartalma hibás', JSON.stringify(r));
+    if (r.empty.length) bad('információ: üres lap:', r.empty.join(','));
+    await page.waitForTimeout(100);
+    if (!/Információ – PyTanuló/.test(await page.title())) bad('információ: hibás oldalcím:', await page.title());
+    if (r.raw) bad('információ: nyers HTML látszik a szövegben');
+    if (!r.foot) bad('információ: nincs link a láblécben');
+  }
+
+  /* ---------- 4e. visszajelzés ablak ---------- */
+  if (want('visszajelzes')) {
+    section('Visszajelzés ablak');
+    await page.evaluate(() => { Y = 9; lesson(2); });
+    const fb1 = await page.evaluate(async () => {
+      const saved = [CFG.repo, CFG.mail]; CFG.repo = ''; CFG.mail = '';
+      const key = Object.keys(R['9-2'].t).filter(j => R['9-2'].t[j].k)[0];
+      const box = document.getElementById('f_9-2-' + key);
+      box.parentNode.querySelector('.fbi').click();
+      const d = document.getElementById('fbm');
+      const o = { open: !!d, focus: document.activeElement.id, where: d.querySelector('.mut').textContent, code: !!document.getElementById('fbc'), gh: !!d.querySelector('button[onclick*=gh]'), mail: !!d.querySelector('button[onclick*=mail]') };
+      document.getElementById('fbx').value = '';
+      fbCopy();
+      o.empty = document.getElementById('fbs').textContent;
+      document.getElementById('fbx').value = 'A kérdés félreérthető.';
+      document.querySelector('#fbm select').value = '0';
+      o.text = fbText(true);
+      CFG.repo = 'pelda/repo'; CFG.mail = 'a@b.hu';
+      fbOpen('9-2'); o.gh2 = !!document.querySelector('#fbm button[onclick*=gh]'); o.mail2 = !!document.querySelector('#fbm button[onclick*=mail]'); o.nocode = !document.getElementById('fbc');
+      CFG.repo = saved[0]; CFG.mail = saved[1];
+      return o;
+    });
+    if (!fb1.open || fb1.focus !== 'fbx') bad('visszajelzés: az ablak nem nyílik meg vagy nem a szövegmezőre kerül a fókusz', JSON.stringify(fb1));
+    if (!/9\. évfolyam.*feladat \(azonosító: 9-2-/.test(fb1.where)) bad('visszajelzés: a hely leírása hibás:', fb1.where);
+    if (!fb1.code) bad('visszajelzés: kódolós feladatnál nincs kód csatolása');
+    if (fb1.gh || fb1.mail) bad('visszajelzés: beállított cím nélkül is van GitHub/e-mail gomb');
+    if (!/írj pár szót/.test(fb1.empty)) bad('visszajelzés: üres üzenetet is elfogad');
+    if (!/Kategória: Hiba a feladatban/.test(fb1.text) || !/A kérdés félreérthető\./.test(fb1.text) || !/```python/.test(fb1.text) || !/9-2-/.test(fb1.text)) bad('visszajelzés: a szöveg hiányos:', fb1.text.slice(0, 200));
+    if (!fb1.gh2 || !fb1.mail2) bad('visszajelzés: beállított repo/mail mellett hiányzik a gomb');
+    if (!fb1.nocode) bad('visszajelzés: leckénél felkínálja a kód csatolását');
+    await page.keyboard.press('Escape');
+    if (await page.evaluate(() => !!document.getElementById('fbm'))) bad('visszajelzés: az Esc nem zárja be az ablakot');
+    await page.evaluate(() => { fbOpen(''); });
+    const trap = await page.evaluate(() => { const f = [...document.querySelectorAll('#fbm select,#fbm textarea,#fbm input,#fbm button')]; f[f.length - 1].focus(); return f.length; });
+    await page.keyboard.press('Tab');
+    if (!(await page.evaluate(() => document.activeElement.id === 'fbk'))) bad('visszajelzés: a Tab kimegy az ablakból');
+    await page.keyboard.press('Escape');
+  }
+
+  /* ---------- 4d. kódelemzés ---------- */
+  if (want('elemzes')) {
+    section('Kódelemzés');
+    const r = await page.evaluate(async () => {
+      const bad = 'lista = [3, 1, 2]\nsum = 0\nfor i in range(len(lista)):\n    sum += lista[i]\nif sum == True:\n    pass\ndef f(x):\n    if x > 3:\n        return True\n    else:\n        return False\nwhile True:\n    nev = input()\n    if nev:\n        if nev != "a":\n            pass\n';
+      const good = 'szamok = [3, 1, 2]\nosszeg = 0\nfor x in szamok:\n    osszeg += x\nprint(osszeg)\n';
+      const a = await pyAnalyze(bad), b = await pyAnalyze(good), c = await pyAnalyze('def (:');
+      /* ami a mintamegoldásban is van, azt nem kifogásoljuk */
+      const d = await pyAnalyze(bad, bad);
+      return { a: a.map(x => x.k + x.l), b, c, d: d && d.filter(x => x.l).length, html: anHtml(a).length, ok: anHtml(b) };
+    });
+    ['w2', 'w5', 'w12', 't3', 't8', 't14'].forEach(k => { if (!r.a.includes(k)) bad('kódelemzés: hiányzik a találat:', k, JSON.stringify(r.a)); });
+    if (r.b.length) bad('kódelemzés: a rendes kódra is ad megjegyzést:', JSON.stringify(r.b));
+    if (r.c !== null) bad('kódelemzés: szintaktikai hibás kódra nem null az eredmény');
+    if (r.d) bad('kódelemzés: a mintamegoldással azonos kódra is ad megjegyzést');
+    if (!/szép, tiszta/.test(r.ok)) bad('kódelemzés: a tiszta kód nem kap dicséretet');
+    /* a sikeres ellenőrzés után megjelenik az elemzés (feladatnál és érettségi beadás után is) */
+    const u = await page.evaluate(async () => {
+      let key = null, jj = null;
+      Object.keys(R).forEach(k => R[k].t.forEach((t, j) => { if (!key && t.k && !t.bug && R[k].t.length) { key = k; jj = j; } }));
+      const [y, i] = key.split('-').map(Number);
+      Y = y; lesson(i);
+      const q = R[key].t[jj], box = document.getElementById('f_' + key + '-' + jj), rn = box.parentNode.querySelector('.rn');
+      rn.querySelector('textarea').value = q.m; rnSync(rn.id); rnCheck(rn.id);
+      for (let k = 0; k < 300; k++) { await new Promise(r => setTimeout(r, 100)); if (rn.querySelector('.ana') && rn.querySelector('.ana').innerHTML) break; }
+      const task = rn.querySelector('.ana').innerHTML.length > 0;
+      exams(); exSetup(0); exRun(0);
+      const rn2 = document.querySelector('.rn'); rn2.querySelector('textarea').value = EX[0].m; rnSync(rn2.id);
+      exSubmit();
+      for (let k = 0; k < 300; k++) { await new Promise(r => setTimeout(r, 100)); if (document.getElementById('exan') && document.getElementById('exan').innerHTML) break; }
+      return { task, exam: !!(document.getElementById('exan') && document.getElementById('exan').innerHTML) };
+    });
+    if (!u.task) bad('kódelemzés: a sikeres ellenőrzés után nem jelenik meg');
+    if (!u.exam) bad('kódelemzés: az érettségi beadás után nem jelenik meg');
   }
 
   /* ---------- 5. akadálymentesség (axe) ---------- */
@@ -398,7 +551,7 @@ const section = (s) => console.log('\n== ' + s);
     const views = [
       ['témalista', () => home()], ['lecke', () => { Y = 9; lesson(9); }], ['kódszerkesztő', () => play()],
       ['10. évfolyam lecke', () => { Y = 10; lesson(6); }], ['11. évfolyam lecke', () => { Y = 11; lesson(2); }],
-      ['eredmények', () => awards()], ['érettségi lista', () => exams()], ['érettségi indítás', () => exSetup(0)], ['érettségi feladat', () => exRun(0)]
+      ['eredmények', () => awards()], ['információ', () => info('sze')], ['információ – újdonságok', () => info('uj')], ['visszajelzés ablak', () => fbOpen('9-2-0')], ['érettségi lista', () => exams()], ['érettségi indítás', () => exSetup(0)], ['érettségi feladat', () => exRun(0)]
     ];
     for (const th of ['light', 'dark']) {
       for (const [name, fn] of views) {
@@ -441,7 +594,7 @@ const section = (s) => console.log('\n== ' + s);
     }
     const views = [
       ['témalista', () => { Y = 9; home(); }], ['lecke', () => { Y = 10; lesson(6); }], ['kódolós lecke', () => { Y = 11; lesson(6); }],
-      ['kódszerkesztő', () => play()], ['eredmények', () => awards()], ['érettségi lista', () => exams()], ['emelt lista', () => exams('m')], ['érettségi feladat', () => { exSetup(2); exRun(2); }], ['emelt feladat', () => { const i = EX.findIndex(e => e.g === 'm'); exSetup(i); exRun(i); }]
+      ['kódszerkesztő', () => play()], ['eredmények', () => awards()], ['információ', () => info('sze')], ['érettségi lista', () => exams()], ['emelt lista', () => exams('m')], ['érettségi feladat', () => { exSetup(2); exRun(2); }], ['emelt feladat', () => { const i = EX.findIndex(e => e.g === 'm'); exSetup(i); exRun(i); }]
     ];
     const sizes = [[1440, 900], [1180, 800], [1024, 768], [768, 1024], [390, 844]];
     for (const [w, h] of sizes) {
@@ -503,6 +656,16 @@ const section = (s) => console.log('\n== ' + s);
   if (!(await inView('#sec-4'))) bad('ugrás: az oldalsáv alcímére nem görgetett');
   const cur = await page.evaluate(() => (document.querySelector('.si.cur') || {}).dataset && document.querySelector('.si.cur').dataset.t);
   if (cur !== 'sec-4') bad('ugrás: az oldalsáv nem jelzi az aktuális részt: ' + cur);
+  /* a tartalomjegyzék összecsukható, és a választás megmarad */
+  const w0 = await page.evaluate(() => document.querySelector('.toc').getBoundingClientRect().width);
+  await page.click('#tocx');
+  const t1 = await page.evaluate(() => ({ w: document.querySelector('.toc').getBoundingClientRect().width, off: document.querySelector('.layout').classList.contains('tocoff'), ex: document.getElementById('tocx').getAttribute('aria-expanded'), vis: [...document.querySelectorAll('.toc>:not(.tochd)')].some(e => e.offsetParent), mn: document.querySelector('.mn').getBoundingClientRect().width, ov: document.documentElement.scrollWidth > innerWidth }));
+  if (!t1.off || t1.ex !== 'false' || t1.vis || t1.w > 80 || t1.w >= w0 / 2) bad('tartalomjegyzék: az összecsukás nem működik', JSON.stringify([w0, t1]));
+  if (t1.ov) bad('tartalomjegyzék: összecsukva vízszintes görgetés van');
+  await page.evaluate(() => { Y = 12; lesson(3); });
+  if (!(await page.evaluate(() => document.querySelector('.layout').classList.contains('tocoff')))) bad('tartalomjegyzék: másik leckén nem marad összecsukva');
+  await page.click('#tocx');
+  if (await page.evaluate(() => document.querySelector('.layout').classList.contains('tocoff') || document.getElementById('tocx').getAttribute('aria-expanded') !== 'true')) bad('tartalomjegyzék: a kinyitás nem működik');
   /* keresés: a találat az alcímhez ugrik */
   await page.evaluate(() => home());
   await page.fill('#sq', 'continue');
@@ -561,13 +724,13 @@ const section = (s) => console.log('\n== ' + s);
   if (await page.evaluate(() => document.body.classList.contains('typing'))) bad('lebegő gombok: a gépelés után nem jönnek vissza');
   /* XP-bónuszok: elsőre helyes, majd hibás kísérlet utáni helyes */
   await page.evaluate(() => { Y = 9; lesson(2); });
-  const sol = (j) => page.evaluate((j) => { const q = R['9-2'].t[j], b = document.getElementById('f_9-2-' + j).parentNode.querySelectorAll('.o')[q.a]; b.click(); return S.xp; }, j);
+  const sol = (j) => page.evaluate((j) => { const q = R['9-2'].t[j], b = document.getElementById('f_9-2-' + j).parentNode.querySelector('.o[data-i="' + q.a + '"]'); b.click(); return S.xp; }, j);
   const js = await page.evaluate(() => { const o = []; R['9-2'].t.forEach((t, i) => { if (t.o && !t.oc && o.length < 3) o.push(i); }); return o; });
   const xp0 = await page.evaluate(() => S.xp);
   const xp1 = await sol(js[0]);
   if (xp1 - xp0 !== 15) bad('játék: az elsőre helyes feladat XP-je ' + (xp1 - xp0) + ', várt 15');
   if (!(await page.evaluate(() => S.ft['9-2-' + 0] || Object.keys(S.ft).length === 1))) bad('játék: nem jegyezte fel az elsőre megoldást');
-  await page.evaluate((j) => { const q = R['9-2'].t[j], bs = document.getElementById('f_9-2-' + j).parentNode.querySelectorAll('.o'); bs[(q.a + 1) % bs.length].click(); }, js[1]);
+  await page.evaluate((j) => { const q = R['9-2'].t[j], bs = document.getElementById('f_9-2-' + j).parentNode.querySelectorAll('.o'); [...bs].find(x => +x.dataset.i !== q.a).click(); }, js[1]);
   if ((await page.evaluate(() => S.cb)) !== 0) bad('játék: a hibás válasz nem szakította meg a kombót');
   const xp2 = await sol(js[1]);
   if (xp2 - xp1 !== 10) bad('játék: a hiba utáni helyes válasz XP-je ' + (xp2 - xp1) + ', várt 10');
@@ -598,7 +761,7 @@ const section = (s) => console.log('\n== ' + s);
   await page.reload();
   if (await page.evaluate(() => typeof S.ft !== 'object' || typeof S.dg !== 'object')) bad('játék: a régi mentésből hiányoznak az új mezők');
   await page.evaluate(() => { Y = 9; lesson(2); });
-  await page.evaluate(() => { const q = R['9-2'].t, j = q.findIndex(t => t.o && !t.oc); document.getElementById('f_9-2-' + j).parentNode.querySelectorAll('.o')[q[j].a].click(); });
+  await page.evaluate(() => { const q = R['9-2'].t, j = q.findIndex(t => t.o && !t.oc); document.getElementById('f_9-2-' + j).parentNode.querySelector('.o[data-i="' + q[j].a + '"]').click(); });
   if ((await page.evaluate(() => S.xp)) < 40 + 10) bad('játék: a régi mentéssel nem működik az XP-szerzés');
   await page.setViewportSize({ width: 390, height: 844 });
   }

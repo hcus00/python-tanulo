@@ -64,8 +64,8 @@ else:
 kerdes: Mi az első lépés egy összetett feladat megoldásánál?
 valaszok:
 - megérteni: mi a bemenet, mi a kimenet, és kipróbálni példán
-- azonnal megírni a teljes kódot
-- kimásolni egy kész megoldást
+- azonnal elkezdeni megírni a teljes programot
+- megkeresni egy hasonló, kész megoldást, és átmásolni
 jo: 0
 magyarazat: A jó terv sokat spórol a hibakereséssel.
 

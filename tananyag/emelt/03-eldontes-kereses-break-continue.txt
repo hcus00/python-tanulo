@@ -120,9 +120,9 @@ Eldöntésnél és keresésnél a <code>while</code> ciklusok feltételében a <
 ### teszt
 kerdes: Miért nem jó a maximumkiválasztásnál a <code>legnagyobb = 0</code> kezdőérték?
 valaszok:
-- mert a 0 nem szám
+- mert a 0 nem szám, ezért a Python nem fogadja el kezdőértéknek
 - mert ha minden elem negatív, a program a 0-t adja eredményül, ami nincs a táblában
-- mert a program lassabb lesz
+- mert a program a 0-ról indulva sokkal lassabban fut le
 jo: 1
 magyarazat: A kezdőérték legyen a tábla első eleme. Csupa negatív táblán a 0 nagyobb minden elemnél, így a program soha nem cserélne.
 
@@ -275,8 +275,8 @@ magyarazat: Az else ág azt jelenti: a ciklus break nélkül ért véget. Keres�
 kerdes: Mit csinál a <code>continue</code> egy ciklusban?
 valaszok:
 - a ciklustörzs hátralévő részét kihagyja, és a következő elemmel folytatja
-- teljesen befejezi a ciklust
-- újra kezdi a ciklust az első elemtől
+- teljesen befejezi a ciklust, és a ciklus utáni sorral folytatja
+- az egész ciklust újra kezdi az első elemtől
 jo: 0
 magyarazat: A continue csak az aktuális kört szakítja meg, a break viszont az egész ciklust.
 

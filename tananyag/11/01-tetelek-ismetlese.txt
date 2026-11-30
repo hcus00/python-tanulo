@@ -126,8 +126,8 @@ kerdes: Mi a hiba ebben a ciklusfeltételben?
 kod: while l[index] != 5 and index < len(l):
 valaszok:
 - a feltételek sorrendje: a lista végén IndexError keletkezhet
-- hiányzik a kettőspont
-- az != helyett == kell
+- hiányzik a kettőspont a feltétel végéről
+- az != helyett == kell, különben a ciklus nem áll le
 jo: 0
 magyarazat: Az index &lt; len(l) vizsgálatnak előrébb kell állnia.
 

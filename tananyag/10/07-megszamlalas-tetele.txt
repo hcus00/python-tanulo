@@ -128,7 +128,7 @@ segitseg: Két ötös van, 2 / 4 · 100.
 kerdes: Az ábra szerint mikor nő a db értéke?
 abra: megszamlalas
 valaszok:
-- minden elemnél
+- minden elemnél, függetlenül a feltételtől
 - csak akkor, ha az elem megfelel a feltételnek
 - a ciklus végén, egyszer
 jo: 1

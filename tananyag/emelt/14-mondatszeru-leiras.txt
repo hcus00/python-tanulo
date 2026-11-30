@@ -186,8 +186,8 @@ segitseg: Három feltételt kell megvizsgálni: a = b, a = c, b = c. Hány telje
 kerdes: Mi a hátultesztelő ciklus legfontosabb jellemzője?
 valaszok:
 - legalább egyszer lefut, mert a feltételt a törzs után vizsgálja
-- sosem fut le
-- csak egyszer fut le
+- sosem fut le, ha a feltétel kezdetben hamis
+- csak egyszer fut le, utána a feltétel leállítja
 jo: 0
 magyarazat: A feltételt a ciklustörzs végrehajtása után ellenőrzi, ezért a törzs legalább egyszer lefut. Pythonban while True és break szerkezettel valósítjuk meg.
 

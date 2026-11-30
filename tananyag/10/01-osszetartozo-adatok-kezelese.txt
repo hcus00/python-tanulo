@@ -56,8 +56,8 @@ A lista sok összetartozó adatot kezel egy néven. Szögletes zárójelben áll
 kerdes: Mi a lista fő előnye a külön változókkal szemben?
 valaszok:
 - sok összetartozó adat egy néven kezelhető, ciklussal feldolgozható
-- gyorsabban fut a program
-- csak számokat lehet benne tárolni
+- mindig gyorsabban fut, mint a külön változókkal írt program
+- kevesebb memóriát foglal, ezért nagyobb számok is elférnek benne
 jo: 0
 magyarazat: A lista nem gyorsabb, de lehetővé teszi az adatok ciklusos feldolgozását.
 

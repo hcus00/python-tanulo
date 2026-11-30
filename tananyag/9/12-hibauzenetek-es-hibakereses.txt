@@ -158,8 +158,8 @@ magyarazat: A Python futtatás előtt végigolvassa a programot. Szintaktikai hi
 kerdes: Mi a hiba oka, ha a Python ezt írja: NameError: name "atlag" is not defined?
 valaszok:
 - Az atlag nevet használtuk, de még nem kapott értéket
-- Az atlag értéke szöveg
-- Nullával osztottunk
+- Az atlag értéke szöveg, ezért nem lehet vele számolni
+- Nullával osztottunk, mert az atlag értéke nulla lett
 jo: 0
 magyarazat: A NameError azt jelenti, hogy a név nem létezik: elírtuk, vagy hiányzik az értékadás.
 

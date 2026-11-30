@@ -105,9 +105,9 @@ segitseg: A kiterjesztés két betű, a „python” szó rövidítése.
 ### teszt
 kerdes: Mit jelent a <code>&gt;&gt;&gt;</code> jel a Python parancssorában?
 valaszok:
-- hibaüzenetet
+- hogy a program hibaüzenetet írt ki
 - hogy a Python utasításra vár (interaktív mód)
-- hogy a program véget ért
+- hogy a program véget ért, és kilépett
 jo: 1
 magyarazat: A <code>&gt;&gt;&gt;</code> jel után egyesével begépelhetsz utasításokat, amelyeket a Python azonnal végrehajt. Ez az interaktív mód.
 

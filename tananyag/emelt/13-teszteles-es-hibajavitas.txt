@@ -110,9 +110,9 @@ magyarazat: Az üres lista tipikus határeset: sok algoritmus a lista első elem
 ### teszt
 kerdes: Mit csinál az <code>assert 2 + 2 == 5</code> utasítás?
 valaszok:
-- semmit, csak megjegyzés
+- semmit sem csinál, csak megjegyzésként szolgál
 - AssertionError hibával leáll, mert a feltétel hamis
-- kiírja, hogy hamis
+- kiírja, hogy a feltétel hamis, de a program fut tovább
 jo: 1
 magyarazat: Az assert igaz feltételnél nem csinál semmit, hamis feltételnél AssertionError kivételt vált ki.
 
@@ -120,8 +120,8 @@ magyarazat: Az assert igaz feltételnél nem csinál semmit, hamis feltételnél
 kerdes: Mikor érdemes <code>try/except</code> szerkezetet használni?
 valaszok:
 - ha egy előre nehezen megjósolható hibát (például hibás felhasználói bemenetet) szeretnénk kezelni
-- minden programban, a program minden sora köré
-- ha el akarjuk rejteni a programozási hibákat
+- minden programban, a program minden sora köré érdemes betenni
+- ha el akarjuk rejteni a programozási hibákat a felhasználó elől
 jo: 0
 magyarazat: A kivételkezelés az előre látható, de nem elkerülhető hibákra való. A programozási hibákat nem elrejteni, hanem kijavítani kell.
 

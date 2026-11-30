@@ -183,7 +183,7 @@ function exRun(i) {
     (hasIn ? '<p class="mut"><small>A bemenetet (amit a program beolvas) a szerkesztő alatti <b>Bemenet</b> mezőbe írd, soronként egyet.</small></p>' : "") +
     (e.fa ? '<p class="mut"><small>A bemeneti állomány (<code>' + e.fa.map(function (f) { return esc(f[0]); }).join("</code>, <code>") + '</code>) a futtatáskor elérhető a programodnak. A program által létrehozott fájlokat a futtatás után a kimenet alatt látod.</small></p>' : "") +
     rnHtml(code, { input: hasIn, sin: "", ph: "", files: e.fa || null }) +
-    '<div id="exres" aria-live="polite"></div></section></div>');
+    '<div id="exres" aria-live="polite"></div><button class="fbl" onclick="fbOpen(\'ex\')">💬 Visszajelzés erről a feladatról</button></section></div>');
   var r = document.querySelector(".rn"), ta = r.querySelector("textarea");
   ta.rows = 22;
   ta.setAttribute("aria-label", "A program kódja");
@@ -427,10 +427,11 @@ function exScore(e, res, code, auto, dataOk) {
   box.innerHTML = '<h3>' + (auto ? "Lejárt az idő – " : "") + "Eredményed: " + pts + "/" + total + " pont (" + pc + "%)</h3>" +
     '<p class="exj">' + (em ? "Az emelt szintű gyakorlati vizsgán ez a feladat 120 pontból 50-et ér, a vizsga egészét az emelt szintű százalékhatárok szerint értékelik (az alsó határok: 25, 33, 47 és 60%). Ha a másik két feladatod is ilyen arányú lenne, az eredmény " + jegy + "-" + (jegy === 5 ? "ös" : jegy === 3 ? "as" : "es") + " jegynek felelne meg. " : "Ha ez a teljes gyakorlati vizsga eredménye lenne, " + jegy + "-" + (jegy === 5 ? "ös" : jegy === 3 ? "as" : "es") + " jegynek felelne meg (a határok: 25, 40, 60, 80%). ") + esc(msg) + "</p>" +
     (nskip ? '<p class="mut">⚠ A rejtett adatokkal futtatott tesztek közül ' + nskip + " db-ot nem tudtam elvégezni, mert nem ismertem fel, hogyan tárolod el a feladatban megadott adatokat (a program az adatokat ugyanazokkal az elemekkel, ugyanabban a sorrendben várja, például külön sorozatokban, soronként vagy szótárban). Az ezektől függő szempontokra nem járt pont.</p>" : "") +
-    '<ul class="exl">' + li + "</ul>" +
+    '<ul class="exl">' + li + '</ul><div id="exan"></div>' +
     "<details><summary>Mintamegoldás (előbb próbálkozz magad!)</summary><pre>" + hl(dq(e.m)) + "</pre></details>" +
     '<div class="rb"><button class="btn gh" onclick="exSetup(' + st.i + ')">Új próba</button><button class="btn gh" onclick="exams()">Másik feladatsor</button></div>';
   box.scrollIntoView({ block: "start" });
+  pyAnalyze(code, e.m).then(function (L) { var a = $("exan"); if (a) a.innerHTML = anHtml(L); });
 }
 
 /* Az Eredmények oldal érettségi része. */

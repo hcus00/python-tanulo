@@ -11,9 +11,10 @@ Statikus oldal: sima HTML, CSS és JavaScript, **nincs szerver és nincs telepí
 | **Tananyag** | 9., 10., 11. évfolyam és emelt szintű fakultáció (18 fejezet), összesen több mint 650 feladat |
 | **Feladattípusok** | teszt, beírós, „Mit ír ki?”, programozós (több tesztadattal ellenőrizve), hibakereső, sorbarendezős, nyomkövetési táblázat, ábra–kód párosítás |
 | **Kódszerkesztő** | színezett kód, `input()` a Bemenet mezőből, lépésenkénti nyomkövetés, magyar hibamagyarázat, `.py` mentés és betöltés, fájlkezelés |
+| **Segítség** | lépcsőzetes tippek (szerkezet → hiba helye → megoldás eleje → teljes megoldás), **kódelemzés** sikeres megoldás után, **visszajelzés** gomb |
 | **Érettségi mód** | *Középszint*: 14 feladatsor (15 pont) időmérővel; *Emelt szint*: 5 programozási feladat (50 pont) bemeneti és kimeneti fájlokkal; pontozás a hivatalos javítási útmutatók logikai egységei szerint |
 | **Motiváció** | szintek, XP, napi cél, napi sorozat, 53 jelvény, ünneplő animációk, ismétlő az elrontott feladatokhoz |
-| **Egyebek** | világos/sötét téma, telefonbarát, billentyűzettel és képernyőolvasóval használható, offline is működik (PWA) |
+| **Egyebek** | **Információ** oldal újdonságokkal, világos/sötét téma, telefonbarát, billentyűzettel és képernyőolvasóval használható, offline is működik (PWA) |
 
 ## Kipróbálás
 
@@ -41,13 +42,15 @@ tananyag/                   a tananyag szöveges forrásai (ezt szerkeszd)
   9/ 10/ 11/ emelt/           leckék, témánként egy fájl
   erettsegi/                  középszintű érettségi feladatsorok (+ hosszu/, emelt/)
 tools/build.py              a tananyag/ mappából legenerálja a js/data/*.js fájlokat
+tools/analyze.py            a kódelemzés szabályai (a build beágyazza a böngészőbe)
+tools/lektor.py             tartalmi ellenőrzés a tananyaghoz (stílus, következetesség)
 tests/                      automatikus böngészős tesztek (Playwright)
 docs/                       részletes dokumentáció
 sw.js, manifest.webmanifest, icons/    offline használat, telepíthető alkalmazás
 .github/workflows/          GitHub Actions: tesztek minden feltöltésnél
 ```
 
-A `js/` fájljai: `app.js` (témalista, leckék, haladás), `runner.js` (Python-futtató és szerkesztő), `exam.js` (érettségi mód), `game.js` (játékosítás), `flowchart.js` (SVG ábrák), `hibak.js` (hibaüzenet-magyarázó), `util.js` (segédfüggvények).
+A `js/` fájljai: `config.js` (**beállítások**: GitHub-tároló és e-mail a visszajelzéshez), `app.js` (témalista, leckék, haladás, tippek), `runner.js` (Python-futtató és szerkesztő), `exam.js` (érettségi mód), `game.js` (játékosítás), `feedback.js` (visszajelzés ablak), `info.js` (Információ oldal és **Újdonságok**), `flowchart.js` (SVG ábrák), `hibak.js` (hibaüzenet-magyarázó), `util.js` (segédfüggvények).
 
 ## A tananyag bővítése
 
@@ -65,10 +68,16 @@ A formátumok leírása a dokumentációban van:
 - [**docs/erettsegi.md**](docs/erettsegi.md): érettségi feladatsorok (közép- és emelt szint) formátuma és pontozása
 - [**docs/mukodes.md**](docs/mukodes.md): szerkesztő, játékosítás, offline működés, akadálymentesség, mentett adatok
 
+## Beállítások és újdonságok
+
+- **Visszajelzés:** a `js/config.js` fájlban add meg a GitHub-tárolót (`repo: "felhasználó/tároló"`) és/vagy az e-mail-címet (`mail`). Ha egyik sincs megadva, a diák az előre összeállított üzenetet kimásolhatja, és elküldheti neked.
+- **Újdonságok:** a `js/info.js` elején lévő `NEWS` tömb elejére írj új bejegyzést; a diákoknak az **Információ** gombon „új” jelzés látszik, amíg meg nem nézik.
+
 ## Tesztek
 
 ```
 python3 tools/build.py --check                              # a js/data/ egyezik-e a forrásokkal
+python3 tools/lektor.py                                     # tartalmi ellenőrzés (--strict: hibakóddal lép ki hibánál)
 cd tests && npm install && npx playwright install chromium && npm test
 ```
 

@@ -134,8 +134,8 @@ A maximum kiválasztásánál a kezdőérték a lista egy eleme, a ciklus pedig 
 kerdes: Miért hibás kezdőérték a 0 a maximum kiválasztásánál?
 valaszok:
 - mert ha minden szám negatív, a 0 maradna az eredmény
-- mert a 0 nem szám
-- mert a ciklus nem indulna el
+- mert a 0 nem tekinthető számnak a Pythonban
+- mert a ciklus nem indulna el, ha a kezdőérték 0
 jo: 0
 magyarazat: A kezdőértéknek a lista egy eleme kell legyen.
 

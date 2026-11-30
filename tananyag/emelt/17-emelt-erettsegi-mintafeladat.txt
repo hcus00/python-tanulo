@@ -457,8 +457,8 @@ magyarazat: Az emelt szintű gyakorlati vizsga 120 pontos: az 1. és a 2. felada
 kerdes: A feladat szerint a program a felhasználótól kér be egy rendszámot, és kiírja a hozzá tartozó parkolási időt. Mit kell a képernyőre írnod a bekérés előtt?
 valaszok:
 - a részfeladat sorszámát, és hogy milyen adatot várunk (például <code>Rendszám:</code>)
-- semmit, mert a felhasználó úgyis tudja
-- az összes adatot az állományból
+- semmit, mert a felhasználó úgyis tudja, mit kell beírnia
+- az állomány összes adatát, hogy lássa, mit választhat
 jo: 0
 magyarazat: Az emelt szintű feladatok előírják, hogy minden képernyőre írás előtt megjelenjen a részfeladat sorszáma, a bekérésnél pedig az, hogy milyen értéket vár a program. Ezekért külön pont jár.
 

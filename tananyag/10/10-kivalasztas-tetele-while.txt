@@ -50,8 +50,8 @@ A kiválasztás megadja az első megfelelő elem helyét, ha biztosan van ilyen.
 kerdes: Mi a különbség a keresés és a kiválasztás között?
 valaszok:
 - a kiválasztásnál biztosan van megfelelő elem, ezért nem kell ellenőrizni a lista végét
-- a kiválasztás csak számokkal működik
-- a kiválasztás for ciklust használ
+- a kiválasztás csak számokkal működik, a keresés szövegekkel is
+- a kiválasztás mindig for ciklust használ, a keresés mindig while-t
 jo: 0
 magyarazat: A kiválasztás előfeltétele, hogy biztosan van találat.
 

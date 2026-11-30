@@ -174,9 +174,9 @@ magyarazat: A külső ciklus a sorokon halad, a belső az adott sor elemein. A b
 ### teszt
 kerdes: Mi történik a <code>rossz = [[0] * 3] * 3</code> után a <code>rossz[0][0] = 9</code> utasítással?
 valaszok:
-- csak az első sor első eleme lesz 9
+- csak az első sor első eleme lesz 9, a többi sor nem változik
 - mindhárom sor első eleme 9 lesz, mert a sorok ugyanazok a listák
-- hibaüzenetet kapunk
+- hibaüzenetet kapunk, mert a lista nem módosítható így
 jo: 1
 magyarazat: A szorzás nem másolja a belső listát, csak háromszor hivatkozza ugyanazt. Egyetlen sort módosítasz, de az mindhárom helyen látszik.
 

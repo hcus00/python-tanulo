@@ -22,6 +22,9 @@ jobs:
       - name: A generált adatok egyeznek a tananyag/ forrásfájlokkal
         run: python3 tools/build.py --check
 
+      - name: Tartalmi ellenőrzés (lektor)
+        run: python3 tools/lektor.py --strict
+
       - uses: actions/setup-node@v4
         with:
           node-version: "22"

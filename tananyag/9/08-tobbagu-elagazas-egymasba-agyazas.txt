@@ -1,7 +1,7 @@
 # Többágú (elif) és egymásba ágyazott elágazás
 
 ## Több ágú elágazás: elif
-Ha kettőnél több eset van, az <code>elif</code> (az "else if" rövidítése) segít. A Python a feltételeket <b>sorban</b> vizsgálja, az első igaz ág fut le, a többit már kihagyja. Az utolsó <code>else</code> azokat az eseteket fogja fel, amelyekre egyik feltétel sem igaz.
+Ha kettőnél több eset van, az <code>elif</code> (az „else if” rövidítése) segít. A Python a feltételeket <b>sorban</b> vizsgálja, az első igaz ág fut le, a többit már kihagyja. Az utolsó <code>else</code> azokat az eseteket fogja fel, amelyekre egyik feltétel sem igaz.
 ```python
 pont = int(input("Pontszám: "))
 if pont >= 90:

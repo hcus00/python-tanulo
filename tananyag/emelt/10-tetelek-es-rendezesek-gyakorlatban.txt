@@ -141,9 +141,9 @@ magyarazat: A toplista a rendezett lista első néhány eleme. Ha előbb válasz
 ### teszt
 kerdes: A fájlból beolvasott időket szövegként tároljuk (nem alakítjuk számmá), és úgy rendezzük. Mi lesz a gond?
 valaszok:
-- semmi, a szövegek is rendezhetők
+- semmi, a szövegek ugyanúgy rendezhetők, mint a számok
 - a szöveges rendezés karakterenként hasonlít, ezért a "9" nagyobb a "10"-nél
-- a program hibaüzenettel leáll
+- a program hibaüzenettel leáll, mert szöveget nem lehet rendezni
 jo: 1
 magyarazat: A szövegeket karakterenként, balról hasonlítja össze, ezért "10" < "9", mert az 1 kisebb a 9-nél. A számokat előbb alakítsd int-té.
 
@@ -151,8 +151,8 @@ magyarazat: A szövegeket karakterenként, balról hasonlítja össze, ezért "1
 kerdes: Mi a különbség a <code>sort()</code> és a <code>sorted()</code> között?
 valaszok:
 - a sort() helyben rendezi a listát, a sorted() új listát ad, az eredeti marad
-- a sorted() csak számokat tud rendezni
-- nincs különbség
+- a sorted() csak számokat tud rendezni, a sort() szövegeket is
+- nincs különbség, csak a nevük más, ugyanazt csinálják
 jo: 0
 magyarazat: A sort() a lista metódusa, módosítja a listát, nem ad vissza semmit. A sorted() bármilyen sorozatból új rendezett listát készít.
 

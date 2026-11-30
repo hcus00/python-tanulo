@@ -82,7 +82,7 @@ kerdes: Mi történik a teafőzés folyamatábráján, ha a víz még nem forr?
 abra: tea
 valaszok:
 - várunk 10 másodpercet, és újra megkérdezzük, hogy forr-e
-- a tea elkészül
-- az algoritmus véget ér
+- a lábast levesszük a tűzről, és a tea elkészül
+- az algoritmus véget ér, és a tűzhelyet kikapcsoljuk
 jo: 0
 magyarazat: A „nem” ágon a nyíl visszavezet a kérdéshez: ez az ismétlés.

@@ -231,7 +231,7 @@ var QK = [
 function rnHtml(code, opt) {
   opt = opt || {};
   var id = "rn" + (++RN_N);
-  RN[id] = { orig: code, task: opt.task || null, tests: opt.tests || null, files: opt.files || null };
+  RN[id] = { orig: code, task: opt.task || null, tests: opt.tests || null, files: opt.files || null, model: opt.model || null };
   var inp = opt.input !== false;
   return '<div class="rn" id="' + id + '">' +
     '<div class="ed"><pre class="hlp" aria-hidden="true"></pre>' +
@@ -249,6 +249,24 @@ function rnHtml(code, opt) {
     '<button class="btn gh" onclick="rnSave(\'' + id + '\')">💾 Mentés .py fájlba</button>' +
     (opt.file ? '<label class="btn gh fl">📎 .py betöltése<input type="file" accept=".py,.txt,text/plain" onchange="rnFile(event,\'' + id + '\')" hidden></label>' : "") +
     '</div><pre class="rout" aria-live="polite"></pre><div class="rres"></div><div class="rtr"></div></div>';
+}
+
+/* Kódelemzés: stílus- és hatékonysági megjegyzések egy működő programhoz (tools/analyze.py, ast alapján). Hibánál null. */
+function pyAnalyze(code, model) {
+  return pyLoad().then(function () {
+    if (!PY.an) {
+      PY.py.runPython(PY_ANALYZER + "\ndef _an(code, model=None):\n    import json\n    return json.dumps(analyze(code, model), ensure_ascii=False)");
+      PY.an = PY.py.globals.get("_an");
+    }
+    return JSON.parse(PY.an(code, model || null));
+  }).catch(function () { return null; });
+}
+function anHtml(L) {
+  if (!L) return "";
+  if (!L.length) return '<p class="an ok">🔎 <b>Kódelemzés:</b> nem találtam megjegyzést, szép, tiszta megoldás!</p>';
+  return '<details class="an" open><summary>🔎 Kódelemzés: ' + L.length + " megjegyzés a működő megoldásodhoz</summary><ul>" + L.map(function (x) {
+    return '<li class="' + x.k + '"><span aria-hidden="true">' + (x.k === "w" ? "⚠️" : "💡") + '</span><span class="sr">' + (x.k === "w" ? "Javítandó: " : "Tipp: ") + "</span> " + (x.l ? "<code>" + x.l + ". sor</code> " : "") + esc(x.t) + "</li>";
+  }).join("") + "</ul></details>";
 }
 
 /* A szerkesztő tartalmának letöltése .py fájlként. */
@@ -381,8 +399,9 @@ function rnCheck(id) {
   (function next() {
     if (k >= T.length) {
       rnMsg(r, "");
-      res.innerHTML = '<span class="gd">Mind a ' + T.length + ' teszt sikerült!</span>';
+      res.innerHTML = '<span class="gd">Mind a ' + T.length + ' teszt sikerült!</span><div class="ana"></div>';
       if (st.task) rok(st.task[0], st.task[1]);
+      pyAnalyze(code, st.model).then(function (L) { var a = res.querySelector(".ana"); if (a) a.innerHTML = anHtml(L); });
       return;
     }
     var t = T[k];

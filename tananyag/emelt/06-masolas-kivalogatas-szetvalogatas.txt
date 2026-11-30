@@ -120,8 +120,8 @@ magyarazat: A kiválogatás az elemek egy részét (legfeljebb az összeset) vá
 kerdes: Mi a különbség a másolás és a kiválogatás között?
 valaszok:
 - a másolás minden elemből új elemet készít, a kiválogatás csak a feltételnek megfelelőeket gyűjti
-- a másolás rendezi a listát
-- nincs különbség, a kettő ugyanaz
+- a másolás rendezi a listát, a kiválogatás megtartja az eredeti sorrendet
+- nincs különbség, mindkettő a feltételnek megfelelő elemeket gyűjti
 jo: 0
 magyarazat: A másolás eredménye ugyanolyan hosszú, mint a bemenet, a kiválogatás eredménye rövidebb lehet.
 

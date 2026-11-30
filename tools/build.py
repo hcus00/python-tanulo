@@ -9,7 +9,7 @@ Csak Python 3 kell hozzá, külső csomag nem. A kódolós feladatok elvárt kim
 táblázatok celláit és a „Mit ír ki?” feladatok válaszát a szkript a megoldás valódi lefuttatásával számolja.
 A forrásfájlok formátumát a README.md írja le.
 """
-import ast, contextlib, io, os, re, subprocess, sys, tempfile
+import ast, contextlib, difflib, io, os, re, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'tananyag')
@@ -293,6 +293,78 @@ def as_int(v, where):
         raise BuildError('%s: számot vártam, ez van: %r' % (where, v))
 
 
+# ======================= lépcsőzetes tippek (kódolós és hibakereső feladatokhoz) =======================
+
+def hint_structure(sol):
+    """A mintamegoldás szerkezeti összefoglalója (mit tartalmaz, a megoldás elárulása nélkül)."""
+    tree = ast.parse(sol)
+    cnt = {'in': 0, 'for': 0, 'while': 0, 'if': 0, 'def': 0, 'print': 0, 'open': 0, 'ret': 0}
+    mods = []
+    for n in ast.walk(tree):
+        if isinstance(n, ast.For): cnt['for'] += 1
+        elif isinstance(n, ast.While): cnt['while'] += 1
+        elif isinstance(n, ast.If): cnt['if'] += 1
+        elif isinstance(n, ast.FunctionDef): cnt['def'] += 1
+        elif isinstance(n, ast.Return): cnt['ret'] += 1
+        elif isinstance(n, (ast.Import, ast.ImportFrom)):
+            mods += [a.name for a in n.names] if isinstance(n, ast.Import) else [n.module or '']
+        elif isinstance(n, ast.Call) and isinstance(n.func, ast.Name):
+            nm = n.func.id
+            if nm == 'input': cnt['in'] += 1
+            elif nm == 'print': cnt['print'] += 1
+            elif nm == 'open': cnt['open'] += 1
+    lines = [l for l in sol.split('\n') if l.strip() and not l.strip().startswith('#')]
+    parts = []
+    for k, label in (('in', 'beolvasás (input)'), ('open', 'fájlmegnyitás (open)'), ('for', 'for ciklus'), ('while', 'while ciklus'),
+                     ('if', 'elágazás (if)'), ('def', 'függvény (def)'), ('ret', 'return'), ('print', 'kiírás (print)')):
+        if cnt[k]: parts.append('%d %s' % (cnt[k], label))
+    if mods: parts.append('import: ' + ', '.join(sorted(set(mods))))
+    return 'A mintamegoldás kb. %d soros, és ezek szerepelnek benne: %s.' % (len(lines), ', '.join(parts) if parts else 'csak egyszerű értékadások és számítások')
+
+
+def hint_beginning(sol):
+    """A mintamegoldás első fele (utasításhatáron vágva), a végén „…” sorral."""
+    lines = sol.split('\n')
+    half = (len(lines) + 1) // 2
+    cuts = [n.end_lineno for n in ast.walk(ast.parse(sol)) if isinstance(n, ast.stmt) and n.end_lineno <= half]
+    cut = max(cuts) if cuts else 0
+    if cut <= 0 or cut >= len(lines): return None
+    return '\n'.join(lines[:cut]) + '\n…'
+
+
+def hint_bug(bad_code, sol):
+    """Hibakereső: a hibás sorok helye, és a javított sorok."""
+    a, b = bad_code.split('\n'), sol.split('\n')
+    loc, fix = [], []
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes():
+        if tag == 'equal': continue
+        if i1 == i2: loc.append('a(z) %d. sor előtt hiányzik valami' % (i1 + 1))
+        elif i2 - i1 == 1: loc.append('a(z) %d. sor' % (i1 + 1))
+        else: loc.append('a(z) %d–%d. sor' % (i1 + 1, i2))
+        fix.append('\n'.join(b[j1:j2]) if j2 > j1 else '(ezeket a sorokat el kell hagyni)')
+    if not loc: return None, None
+    return 'A hiba helye: ' + ' és '.join(loc) + '.', '\n'.join(fix)
+
+
+def make_hints(kind, f, sol):
+    """Tippek listája: [típus, szöveg]. t = szerzői tipp, s = szerkezet, l = a hiba helye (ezek ingyenesek),
+    b = a megoldás eleje / a javított sor (ettől nem jár az „elsőre” bónusz). A teljes megoldás az utolsó szint (m)."""
+    hs = []
+    h = f.get('segitseg')
+    for x in (h if isinstance(h, list) else [h] if h else []):
+        hs.append(['t', x])
+    hs.append(['s', hint_structure(sol)])
+    if kind == 'hiba':
+        loc, fix = hint_bug(f['kezdokod'], sol)
+        if loc:
+            hs.append(['l', loc])
+            hs.append(['b', fix])
+    else:
+        b = hint_beginning(sol) if len([l for l in sol.split('\n') if l.strip()]) >= 4 else None
+        if b: hs.append(['b', b])
+    return hs
+
+
 def build_task(kind, f, where):
     t = {}
 
@@ -325,7 +397,8 @@ def build_task(kind, f, where):
                 if got is None or norm(got) != want: fails += 1
             if not fails:
                 raise BuildError('%s: a hibás kód minden teszten átmegy, ez nem hibakereső feladat' % where)
-        copy('kerdes', 'q'); copy('kod', 'c'); t['k'] = 1; t['st'] = f['kezdokod'] + '\n'; t['ts'] = ts; t['m'] = sol; copy('segitseg', 'h')
+        copy('kerdes', 'q'); copy('kod', 'c'); t['k'] = 1; t['st'] = f['kezdokod'] + '\n'; t['ts'] = ts; t['m'] = sol; t['hs'] = make_hints(kind, f, sol)
+        if isinstance(f.get('segitseg'), str): t['h'] = f['segitseg']
         if files: t['fl'] = files
         if kind == 'hiba': t['bug'] = 1
     elif kind == 'sorrend':
@@ -555,7 +628,7 @@ def js_val(v):
     raise TypeError(v)
 
 
-TASK_KEYS = ['q', 'g', 'c', 'o', 'a', 'e', 'i', 'h', 'k', 'st', 'ts', 'm', 'bug', 'pz', 'tr', 'oc', 'fl']
+TASK_KEYS = ['q', 'g', 'c', 'o', 'a', 'e', 'i', 'h', 'k', 'st', 'ts', 'm', 'bug', 'hs', 'pz', 'tr', 'oc', 'fl']
 
 
 def js_task(t):
@@ -628,11 +701,19 @@ def exam_file():
     return {'erettsegi.js': '\n'.join(out) + '\n'}
 
 
+def analyzer_file():
+    """A tools/analyze.py beágyazása a böngészőbe (a kódelemzést a Pyodide futtatja)."""
+    src = open(os.path.join(ROOT, 'tools', 'analyze.py'), encoding='utf-8').read()
+    src = src.split("\nif __name__ == '__main__':")[0].rstrip() + '\n'   # a parancssori rész nem kell a böngészőbe
+    return '/* GENERÁLT FÁJL a tools/analyze.py-ból (python3 tools/build.py). Ne szerkeszd. */\nvar PY_ANALYZER = ' + js_str(src) + ';\n'
+
+
 def main():
     check = '--check' in sys.argv
     try:
         files = grade_files()
         files.update(exam_file())
+        files['analyzer.js'] = analyzer_file()
     except BuildError as e:
         print('HIBA:', e)
         return 1

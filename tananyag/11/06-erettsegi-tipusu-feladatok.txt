@@ -249,9 +249,9 @@ magyarazat: A <code>//</code> egész osztás lefelé kerekít, és egész számo
 ### teszt
 kerdes: A szerencsekeréknél a játék akkor ér véget, ha elfogytak a pörgetések, vagy megvan a nagydíj. Melyik ciklus illik ide a legjobban?
 valaszok:
-- <code>for</code> ciklus, mert N-szer pörgetünk
+- <code>for</code> ciklus, mert előre tudjuk, hogy N-szer pörgetünk
 - <code>while</code> ciklus két feltétellel (a pörgetések száma és a nagydíj jelzője)
-- két egymás utáni <code>for</code> ciklus
+- két egymás utáni <code>for</code> ciklus, az egyik a pörgetésekre, a másik a nagydíjra
 jo: 1
 magyarazat: A <code>while</code> ciklusban több leállási feltételt is megadhatsz, ezért itt ez a természetes választás.
 

@@ -125,8 +125,8 @@ kod: |
       osszeg += x
 valaszok:
 - az összeg minden körben nullázódik
-- hiányzik az input
-- rossz a range
+- hiányzik az input, ezért a program nem kap számokat
+- rossz a range, mert egyel kevesebbszer fut le
 jo: 0
 magyarazat: A kezdőérték beállítását a ciklus elé kell írni.
 

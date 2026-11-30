@@ -90,8 +90,8 @@ Szótár: <code>get</code>, <code>values</code>, <code>items</code>, szótárér
 kerdes: Mikor érdemesebb a rövid kifejezés helyett hagyományos ciklust használni?
 valaszok:
 - ha egy bejárás közben többféle eredményt is számolsz, vagy a feladat a lépések megírását kéri
-- soha, a rövid kifejezés mindig jobb
-- csak akkor, ha a lista üres
+- soha, mert a rövid kifejezés mindig olvashatóbb és gyorsabb
+- csak akkor, ha a lista üres, vagy nem fér el a memóriában
 jo: 0
 magyarazat: Egy ciklusban egy menetben kiszámolható több érték is, és ha az algoritmus lépéseit kell megmutatni, a ciklus az egyértelmű. A rövid írásmód nem mindig jobb.
 

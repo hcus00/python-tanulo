@@ -135,8 +135,8 @@ elfogad:
 kerdes: Mi történik, ha egy szöveg egy karakterét megpróbáljuk átírni (szo[0] = "e")?
 valaszok:
 - TypeError keletkezik, mert a szöveg nem módosítható
-- a karakter átíródik
-- IndexError keletkezik
+- a karakter átíródik, és a szöveg megváltozik
+- IndexError keletkezik, mert nincs 0. karakter
 jo: 0
 magyarazat: A szöveg nem módosítható, új szöveget kell készíteni.
 
