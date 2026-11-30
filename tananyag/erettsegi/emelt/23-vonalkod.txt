@@ -1,0 +1,139 @@
+# Vonalkódolvasó
+ido: 100
+leiras: |
+  Egy kisbolt pénztárában a vonalkódolvasó minden leolvasott terméket naplóz. A napló a <code>vonalkod.txt</code> szöveges állományban található. Az első sor a naplózott sorok számát tartalmazza (legfeljebb 1000), a további sorok szóközzel elválasztva a termék 8 számjegyű vonalkódját, a vásárolt darabszámot és az egy darabra eső árat (forintban, egész szám) tartalmazzák. Ugyanaz a termék többször is szerepelhet.
+  A vonalkód utolsó számjegye ellenőrző számjegy. Értéke így számítható ki: a kód első hét számjegye közül az 1., 3., 5. és 7. számjegyet hárommal, a 2., 4. és 6. számjegyet eggyel szorozzuk, a szorzatokat összeadjuk. Az ellenőrző számjegy az a 0 és 9 közötti szám, amelyet az összeghez adva tízzel osztható számot kapunk. Ha egy kód utolsó számjegye nem egyezik a kiszámítottal, akkor a leolvasás hibás volt, és a kód <b>érvénytelen</b>. Az érvénytelen leolvasású sorok a bevételbe és a forgalomba nem számítanak bele.
+  Készíts programot, amely az állomány adatait felhasználva megoldja az alábbi feladatokat! A program megírásakor a bemeneti állományban található, vagy a felhasználó által megadott adatok helyességét nem kell ellenőrizned, feltételezheted, hogy azok a leírtaknak megfelelnek.
+  A képernyőre írást igénylő részfeladatoknál a mintának megfelelően először írd ki a feladat sorszámát (például <code>2. feladat</code>), és utaljon a kiírt tartalomra! Ha a felhasználótól kérsz be adatot, jelenítsd meg a képernyőn, hogy milyen értéket vár!
+cimkek:
+reszek:
+- 4 || Olvasd be a <code>vonalkod.txt</code> állomány tartalmát, és tárold el a további feladatok megoldásához!
+- 3 || Írd ki, hány sor szerepel a naplóban! Például: <code>Naplózott sorok száma: 60</code>
+- 3 || Készíts <code>ellenor</code> néven függvényt, amely egy vonalkód (8 számjegyű szöveg) első hét számjegyéből kiszámítja és visszaadja az ellenőrző számjegyet!
+- 6 || A függvény segítségével állapítsd meg, hány sorban volt érvénytelen a kód, és írd ki az eredményt a minta szerint: <code>Érvénytelen kódok száma: 7</code>
+- 7 || Kérd be egy termékcsoport kétjegyű előtagját (a kód első két számjegyét)! Add meg, hány darabot adtak el az ilyen előtagú érvényes kódú termékekből: <code>Eladott darabszám: 123</code>. Ha ilyen előtagú érvényes kódú termék nem szerepel a naplóban, a <code>Nem volt ilyen előtagú termék.</code> szöveget jelenítsd meg!
+- 5 || Számítsd ki az érvényes sorok alapján a bevételt (a darabszám és az egységár szorzatainak összegét), és írd ki a mintának megfelelően: <code>Bevétel: 123456 Ft</code>
+- 5 || Hány különböző érvényes kódú terméket olvastak le a nap folyamán? Írd ki a minta szerint: <code>Különböző termékek száma: 33</code>
+- 8 || Melyik termékből adtak el a legtöbb darabot az érvényes sorok alapján (az azonos kódú sorok darabszámát össze kell adni)? Írd ki a kódot és az eladott darabszámot: <code>Legtöbbet eladott termék: 59123456 (88 db)</code>. Azonos darabszámnál a kisebb kódú termék számít legtöbbet eladottnak.
+- 7 || Az érvénytelen kódú sorok kódjaihoz keresd meg a helyes kódot (az első hét számjegy után a helyes ellenőrző számjeggyel)! A <code>hibas.txt</code> állományba írd ki soronként a hibás és a javított kódot pontosvesszővel elválasztva, a hibás kódok első előfordulásának sorrendjében, minden hibás kódot csak egyszer!
+kerdesek:
+- 5 || Előtag:
+pontozas:
+- 0 || 1 || fut || A program hiba nélkül lefut a mintaadatokkal
+- 0 || 1 || fejlec || Legalább egy részfeladat eredménye a mintának megfelelő, a részfeladat sorszáma alatt
+- 1 || 1 || beolv || Megnyitotta a <code>vonalkod.txt</code> állományt, és beolvasott adatot
+- 1 || 3 || tarol:2.4.6 || Az állomány összes adatát eltárolta (a részfeladatok eredménye helyes az összes adatra)
+- 2 || 2 || szam1:mind || A sorok száma helyes
+- 2 || 1 || felirat:minta || A kiírás a mintának megfelelő
+- 3 || 3 || fv:ellenor:1 || Készített <code>ellenor</code> néven legalább egy paraméterű függvényt
+- 4 || 4 || szam1:mind || Az érvénytelen kódok száma helyes
+- 4 || 2 || felirat:minta || A kiírás a mintának megfelelő
+- 5 || 1 || kerdes || Bekérte az előtagot a megfelelő szöveggel
+- 5 || 3 || szam1:minta || Az eladott darabszám helyes a mintára (az érvénytelen sorok kimaradnak)
+- 5 || 3 || blokk:rejtett || Más előtagra és hiányzó előtagra is helyes
+- 6 || 4 || szam1:mind || A bevétel helyes (az érvénytelen sorok kimaradnak)
+- 6 || 1 || felirat:minta || A kiírás a mintának megfelelő
+- 7 || 4 || szam1:mind || A különböző érvényes termékek száma helyes
+- 7 || 1 || felirat:minta || A kiírás a mintának megfelelő
+- 8 || 3 || sor1:mind || A legtöbbet eladott termék kódja és darabszáma helyes (azonosságnál a kisebb kód)
+- 8 || 3 || szam2:mind || Az eladott darabszám helyes
+- 8 || 2 || felirat:minta || A kiírás a mintának megfelelő
+- 9 || 1 || fnev:hibas.txt || Létrehozta a <code>hibas.txt</code> állományt
+- 9 || 1 || fsor:hibas.txt || Az állomány az egyedi hibás kódok számának megfelelő sort tartalmaz
+- 9 || 2 || ftart:hibas.txt:minta || A <code>hibas.txt</code> tartalma helyes a mintaadatokra
+- 9 || 3 || ftart:hibas.txt:rejtett || A <code>hibas.txt</code> tartalma más adatokra is helyes
+generalo: |
+  import random
+  def ell(k):
+      s = 0
+      for i in range(7):
+          s += int(k[i]) * (3 if i % 2 == 0 else 1)
+      return (10 - s % 10) % 10
+  def gen(n):
+      R = random.Random(6300 + n)
+      db = 60 if n == 0 else [16, 35, 80, 9][n % 4]
+      pre = ['59', '50', '20', '90', '55']
+      if n == 3: pre = ['59', '20']
+      pool = []
+      for _ in range(12 if n == 0 else 6):
+          k = R.choice(pre) + ''.join(str(R.randint(0, 9)) for _ in range(5))
+          pool.append(k + str(ell(k + '0')))
+      L = []
+      for _ in range(db):
+          k = R.choice(pool)
+          if R.random() < 0.12:
+              k = k[:7] + str((int(k[7]) + R.randint(1, 9)) % 10)
+          if n == 1 and len(L) == 10: k = '12345670'
+          L.append('%s %d %d' % (k, R.randint(1, 6), R.choice([89, 149, 219, 349, 590, 1290])))
+      return [['vonalkod.txt', str(db) + '\n' + '\n'.join(L) + '\n']]
+megoldas: |
+  f = open("vonalkod.txt", encoding="utf-8")
+  n = int(f.readline())
+  sorok = []
+  for sor in f:
+      r = sor.split()
+      sorok.append([r[0], int(r[1]), int(r[2])])
+  f.close()
+
+  def ellenor(kod):
+      osszeg = 0
+      for i in range(7):
+          if i % 2 == 0:
+              osszeg += int(kod[i]) * 3
+          else:
+              osszeg += int(kod[i])
+      return (10 - osszeg % 10) % 10
+
+  print("2. feladat")
+  print("Naplózott sorok száma:", len(sorok))
+
+  rossz = 0
+  for s in sorok:
+      if int(s[0][7]) != ellenor(s[0]):
+          rossz += 1
+  print("4. feladat")
+  print("Érvénytelen kódok száma:", rossz)
+
+  print("5. feladat")
+  elo = input("Előtag: ")
+  db = 0
+  for s in sorok:
+      if int(s[0][7]) == ellenor(s[0]) and s[0][:2] == elo:
+          db += s[1]
+  if db == 0:
+      print("Nem volt ilyen előtagú termék.")
+  else:
+      print("Eladott darabszám:", db)
+
+  bevetel = 0
+  eladott = {}
+  for s in sorok:
+      if int(s[0][7]) == ellenor(s[0]):
+          bevetel += s[1] * s[2]
+          eladott[s[0]] = eladott.get(s[0], 0) + s[1]
+  print("6. feladat")
+  print("Bevétel:", bevetel, "Ft")
+  print("7. feladat")
+  print("Különböző termékek száma:", len(eladott))
+
+  print("8. feladat")
+  if len(eladott) > 0:
+      legjobb = ""
+      for k in sorted(eladott):
+          if legjobb == "" or eladott[k] > eladott[legjobb]:
+              legjobb = k
+      print("Legtöbbet eladott termék: {} ({} db)".format(legjobb, eladott[legjobb]))
+
+  g = open("hibas.txt", "w", encoding="utf-8")
+  latott = []
+  for s in sorok:
+      if int(s[0][7]) != ellenor(s[0]) and s[0] not in latott:
+          latott.append(s[0])
+          g.write("{};{}{}\n".format(s[0], s[0][:7], ellenor(s[0])))
+  g.close()
+tesztek:
+- 59
+- 20 || gen: 1
+- 90 || gen: 2
+- 33 || gen: 3
+- 59 || gen: 4

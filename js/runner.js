@@ -18,13 +18,18 @@ var PY_HARNESS = [
   "        with open(n, 'w', encoding='utf-8', newline='\\n') as fh:",
   "            fh.write(c)",
   "    return before",
-  "def _fs_out(before):",
+  "def _fs_out(before, skip=()):",
   "    import shutil",
-  "    for n in set(os.listdir('.')) - before:",
+  "    wr = {}",
+  "    for n in sorted(set(os.listdir('.')) - before):",
   "        try:",
+  "            if n not in skip and os.path.isfile(n):",
+  "                with open(n, encoding='utf-8', errors='replace') as fh:",
+  "                    wr[n] = fh.read(60000)",
   "            shutil.rmtree(n) if os.path.isdir(n) else os.remove(n)",
   "        except Exception:",
   "            pass",
+  "    return wr",
   "class _Stop(BaseException):",
   "    pass",
   "class _Out:",
@@ -72,6 +77,7 @@ var PY_HARNESS = [
   "    old = sys.stdout",
   "    sys.stdout = out",
   "    before = _fs_in(files)",
+  "    wr = {}",
   "    try:",
   "        c = compile(code, 'program.py', 'exec')",
   "        sys.settrace(tracer)",
@@ -93,8 +99,8 @@ var PY_HARNESS = [
   "        err += ''.join(traceback.format_exception_only(type(e), e)).rstrip()",
   "    finally:",
   "        sys.stdout = old",
-  "        _fs_out(before)",
-  "    return (out.getvalue(), err, '\\n'.join(prompts))",
+  "        wr = _fs_out(before, set(n for n, c in (json.loads(files) if files else [])))",
+  "    return (out.getvalue(), err, '\\n'.join(prompts), json.dumps(wr))",
   "import json, types",
   "def _rp(v):",
   "    try:",
@@ -200,7 +206,7 @@ function pyRun(code, stdin, seed, echo, sep, files) {
   return pyLoad().then(function (fn) {
     var r = fn(code, stdin || "", 5, seed == null ? null : seed, !!echo, !!sep, files && files.length ? JSON.stringify(files) : null), a = r.toJs();
     r.destroy();
-    return { out: a[0], err: a[1], prompts: a[2] || "" };
+    return { out: a[0], err: a[1], prompts: a[2] || "", wr: a[3] ? JSON.parse(a[3]) : {} };
   });
 }
 
@@ -255,6 +261,7 @@ function rnSave(id) {
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   rnMsg($(id), "Mentve: " + name);
+  S.sv = (S.sv || 0) + 1; checkBadges(); save();
 }
 
 /* A színezett réteg szinkronja a szövegmezővel. */
@@ -339,8 +346,15 @@ function rnRun(id) {
   pyRun(code, i ? i.value : "", null, true, false, RN[id].files).then(function (x) {
     r.querySelector(".rout").textContent = x.out + (x.err ? (x.out && !/\n$/.test(x.out) ? "\n" : "") + x.err : "") || "(a program nem írt ki semmit)";
     r.querySelector(".rout").classList.toggle("er", !!x.err);
-    r.querySelector(".rres").innerHTML = x.err ? hibaMagyaraz(x.err, code) : "";
+    r.querySelector(".rres").innerHTML = (x.err ? hibaMagyaraz(x.err, code) : "") + rnWrote(x.wr);
   }).catch(function () { rnLoadErr(r); });
+}
+/* A program által létrehozott szövegfájlok megjelenítése (futtatás után). */
+function rnWrote(wr) {
+  return Object.keys(wr || {}).map(function (n) {
+    var L = wr[n].split("\n"), more = L.length > 40;
+    return '<details class="wf"><summary>📄 A program létrehozta a(z) <code>' + esc(n) + "</code> fájlt (" + (wr[n].match(/\n/g) || []).length + " sor)</summary><pre>" + esc(L.slice(0, 40).join("\n")) + (more ? "\n…" : "") + "</pre></details>";
+  }).join("");
 }
 
 function rnReset(id) {
@@ -377,6 +391,7 @@ function rnCheck(id) {
     pyRun(c2, t[0], t[3], false, false, t[4] || st.files).then(function (x) {
       if (!x.err && rnNorm(x.out) === rnNorm(t[1])) { k++; return next(); }
       rnMsg(r, "");
+      if (st.task) bad(st.task[0], st.task[1]);
       res.innerHTML = '<span class="bd">A(z) ' + (k + 1) + '. teszten (' + T.length + '-ből) nem jó a program.</span>' +
         (t[0] !== "" ? "<b>Bemenet</b><pre>" + esc(t[0]) + "</pre>" : "") +
         "<b>Várt kimenet</b><pre>" + esc(t[1]) + "</pre>" +
@@ -413,6 +428,7 @@ function rnTrace(id) {
   r.querySelector(".rtr").innerHTML = "";
   pyTrace(code, i ? i.value : "", RN[id].files).then(function (t) {
     rnMsg(r, "");
+    S.tr = (S.tr || 0) + 1; checkBadges(); save();
     RN[id].tr = { t: t, code: code.split("\n"), k: 0 };
     rnTrFrame(id, t.steps.length);
     rnTr(id, 0);

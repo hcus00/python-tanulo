@@ -1,0 +1,230 @@
+# Függvények használata: listák, tételek, rekurzió
+
+## A függvények használata
+A függvények alapjait már ismered: a megadásukat, a paramétereket, a visszatérési értéket és a hatókört. Ebben a fejezetben a függvényeket <b>használjuk</b>: listát adunk át nekik, a programozási tételeket függvényként írjuk meg, a függvények egymást is meghívják, a végén pedig a rekurzióval ismerkedünk meg.
+
+## Listák paraméterként
+A számok és szövegek értékként adódnak át, ezért a függvény nem tudja megváltoztatni őket. A <b>lista</b> viszont módosítható, és a függvény <b>ugyanazt a listát</b> kapja meg, nem másolatot. Ha a függvény módosítja, a külső lista is megváltozik. Ez hasznos (a rendezés is így működik), de óvatosnak kell lenni vele.
+```python
+def hozzaad(lista, elem):
+    lista.append(elem)
+
+def novel(x):
+    x += 1           # a szám lokális, a külsőt nem érinti
+
+t = [1, 2]
+hozzaad(t, 3)
+db = 5
+novel(db)
+print(t, db)
+```
+
+## Tételek függvényként
+Az algoritmusokat függvényként írva újrahasználható „könyvtárat” kapsz. A függvények paramétere a bemeneti lista, a <code>return</code> adja az eredményt. A főprogram ilyenkor már csak beolvassa az adatokat, meghívja a függvényeket, és kiírja az eredményt.
+```python
+def osszeg(lista):
+    s = 0
+    for x in lista:
+        s += x
+    return s
+
+def van_negativ(lista):
+    for x in lista:
+        if x < 0:
+            return True
+    return False
+
+def hanyadik(lista, keresett):
+    for i in range(len(lista)):
+        if lista[i] == keresett:
+            return i + 1
+    return 0
+
+adat = [4, -2, 7, 9]
+print(osszeg(adat), van_negativ(adat), hanyadik(adat, 7))
+```
+Figyeld meg, hogy az eldöntésnél és a keresésnél a <code>return</code> a ciklus közben is visszatérhet: ha megvan az elem, nem kell tovább keresni.
+
+## Függvények egymást hívva
+Egy függvény meghívhat más függvényt. Így a feladatot fentről lefelé részekre bonthatod: előbb a nagy lépéseket nevezed meg, aztán megírod őket. Itt az átlag az összegből számolódik, a szórás-szerű kérdés pedig az átlagot használja.
+```python
+def osszeg(lista):
+    s = 0
+    for x in lista:
+        s += x
+    return s
+
+def atlag(lista):
+    return osszeg(lista) / len(lista)
+
+def atlag_felett(lista):
+    a = atlag(lista)
+    db = 0
+    for x in lista:
+        if x > a:
+            db += 1
+    return db
+
+print(atlag([2, 4, 9]))
+print(atlag_felett([2, 4, 9]))
+```
+
+## Rekurzió
+A függvény önmagát is meghívhatja, ezt hívjuk <b>rekurziónak</b>. Két rész kell hozzá: egy <b>alapeset</b>, amelyben nincs további hívás, és egy <b>rekurzív eset</b>, amely egy kisebb feladatra vezeti vissza a problémát. Az <code>n</code> faktoriálisa például <code>n * (n-1)!</code>, az alapeset pedig, hogy az 1 faktoriálisa 1. Alapeset nélkül a függvény sosem áll le, és <code>RecursionError</code> jön.
+```python
+def faktorialis(n):
+    if n <= 1:
+        return 1
+    return n * faktorialis(n - 1)
+
+print(faktorialis(5))
+```
+
+## Összefoglalás
+A listát a függvény módosíthatja, a számot nem. Az algoritmusokat (tételeket) függvényként érdemes megírni, a függvények egymást is hívhatják. A rekurzióhoz alapeset kell, különben a függvény végtelen hívássorozatba kezd, és <code>RecursionError</code> keletkezik.
+
+### teszt
+kerdes: Hány elemű a <code>t</code> lista a program végén?
+kod: |
+  def hozzaad(lista):
+      lista.append(9)
+  t = [1, 2]
+  hozzaad(t)
+  hozzaad(t)
+valaszok:
+- 2
+- 3
+- 4
+jo: 2
+magyarazat: A függvény ugyanazt a listát kapja, nem másolatot. A két hívás két elemet fűzött hozzá, tehát 4 elem lett.
+
+### beiros
+kerdes: Mit ad vissza a <code>faktorialis(4)</code> hívás a fejezet példájában? (A számot írd be.)
+elfogad:
+- 24
+segitseg: 4! = 4 · 3 · 2 · 1.
+
+### sorrend
+kerdes: Állítsd sorba a programot: a függvény eldönti, van-e negatív szám a listában, a főprogram beolvassa a számokat és kiírja az eredményt.
+sorok: |
+  def van_negativ(lista):
+      for x in lista:
+          if x < 0:
+              return True
+      return False
+  szamok = [int(x) for x in input().split()]
+  if van_negativ(szamok):
+      print("van")
+  else:
+      print("nincs")
+tesztek:
+- 1 2 -3
+- 4 5
+segitseg: A függvényt a használata előtt kell megadni. A return False a ciklus után áll.
+
+### kod
+kerdes: Írj <code>atlag</code> nevű függvényt, amely egy számlista átlagát adja vissza. A főprogram olvasson be egy sorban szóközzel elválasztott egész számokat, és írja ki az átlagukat két tizedesre kerekítve a <code>round(átlag, 2)</code> segítségével.
+kezdokod: |
+  szamok = [int(x) for x in input().split()]
+megoldas: |
+  def atlag(lista):
+      s = 0
+      for x in lista:
+          s += x
+      return s / len(lista)
+
+  szamok = [int(x) for x in input().split()]
+  print(round(atlag(szamok), 2))
+tesztek:
+- 2 4 9
+- 5 5
+- 1 2
+segitseg: Az átlag az összeg és a darabszám hányadosa. Az osztás eredménye mindig tizedes tört.
+
+### kod
+kerdes: Írj <code>prim</code> nevű függvényt, amely egy egész szám prímségét dönti el (<code>True</code> vagy <code>False</code>; az 1 és a nála kisebb számok nem prímek). A főprogram olvasson be egy sorban szóközzel elválasztott egész számokat, és írja ki, hány prím van köztük.
+kezdokod: |
+  szamok = [int(x) for x in input().split()]
+megoldas: |
+  def prim(n):
+      if n < 2:
+          return False
+      for d in range(2, n):
+          if n % d == 0:
+              return False
+      return True
+
+  szamok = [int(x) for x in input().split()]
+  db = 0
+  for x in szamok:
+      if prim(x):
+          db += 1
+  print(db)
+tesztek:
+- 2 3 4 5 6 7
+- 1 0 -3
+- 9 15 21
+- 13
+segitseg: A szám akkor nem prím, ha 2 és n−1 között van osztója. Az első osztónál a függvény azonnal visszatérhet.
+
+### kod
+kerdes: Írj rekurzív <code>fakt</code> nevű függvényt, amely az <code>n</code> faktoriálisát számolja ki (<code>fakt(0) = fakt(1) = 1</code>). A főprogram olvasson be egy <code>n</code> számot (<code>0 ≤ n ≤ 10</code>), és írja ki <code>n!</code> értékét.
+kezdokod: |
+  n = int(input())
+megoldas: |
+  def fakt(n):
+      if n <= 1:
+          return 1
+      return n * fakt(n - 1)
+
+  n = int(input())
+  print(fakt(n))
+tesztek:
+- 5
+- 0
+- 10
+segitseg: Az alapeset az n <= 1, a rekurzív eset n * fakt(n - 1).
+
+### kod
+kerdes: A <code>szamok.txt</code> fájl soronként egy egész számot tartalmaz. Írj <code>beolvas</code> nevű függvényt, amely egy fájlnevet kap, és a fájl számait listában adja vissza. A főprogram a függvénnyel olvassa be a fájlt, majd írja ki két sorban a számok összegét és a legnagyobb számot.
+fajlok:
+- szamok.txt || 4\n15\n8\n23\n16
+kezdokod: |
+  # Írd ide a programot
+megoldas: |
+  def beolvas(nev):
+      lista = []
+      with open(nev, encoding="utf-8") as f:
+          for sor in f:
+              lista.append(int(sor))
+      return lista
+
+  adat = beolvas("szamok.txt")
+  print(sum(adat))
+  print(max(adat))
+tesztek:
+-
+- || files: szamok.txt=7
+- || files: szamok.txt=-5\n-2\n-9
+segitseg: A függvény a with blokkban olvassa a fájlt, a számokat listába gyűjti, és a végén return-nel adja vissza a listát.
+
+### hiba
+kerdes: A faktoriális függvény RecursionError hibaüzenettel leáll. Javítsd ki!
+kezdokod: |
+  def fakt(n):
+      return n * fakt(n - 1)
+
+  n = int(input())
+  print(fakt(n))
+megoldas: |
+  def fakt(n):
+      if n <= 1:
+          return 1
+      return n * fakt(n - 1)
+
+  n = int(input())
+  print(fakt(n))
+tesztek:
+- 5
+- 1
+segitseg: A rekurziónak kell egy alapesete, ahol már nincs további hívás.

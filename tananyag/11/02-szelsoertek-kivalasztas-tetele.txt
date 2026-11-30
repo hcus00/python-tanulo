@@ -33,7 +33,7 @@ A <code>legnagyobb</code> változó értéke az egyes körök után:
 - a 27 után: 27
 - a 3 után: 27
 - a 19 után: 27
-<b>Tipp:</b> a Játszótéren (vagy bármelyik <b>▶ Kipróbálom</b> szerkesztőben) a <b>🔍 Lépésenként</b> gomb pontosan ezt csinálja: soronként végigköveti a programot, és megmutatja a változók értékét.
+<b>Tipp:</b> a Kódszerkesztőben (vagy bármelyik <b>▶ Kipróbálom</b> szerkesztőben) a <b>🔍 Lépésenként</b> gomb pontosan ezt csinálja: soronként végigköveti a programot, és megmutatja a változók értékét.
 
 ## A legnagyobb változása képen
 Az oszlopok a lista elemei. Az alsó sorban az látszik, mennyi a <b>legnagyobb</b> változó értéke az adott elem vizsgálata után. Csak akkor cserélődik, ha az elem nagyobb az eddigi legnagyobbnál (ezek a kiemelt oszlopok).

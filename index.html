@@ -13,14 +13,16 @@
 <body>
 <a class="skip" href="#v">Ugrás a tartalomra</a>
 <div class="wrap">
-<header><h1><button id="logo" onclick="home()" title="Vissza a témák listájához">🐍 PyTanuló</button></h1><div class="st"><span id="sk" title="Napi sorozat"></span><span id="lv"></span><span id="xp"></span><button id="th" onclick="tgl()" aria-label="Világos / sötét téma váltása" title="Világos / sötét téma">🌓</button></div></header>
+<header><h1><button id="logo" onclick="home()" title="Vissza a témák listájához">🐍 PyTanuló</button></h1><div class="st"><span id="sk" title="Napi sorozat"></span><button id="lv" onclick="awards()"></button><button id="xp" onclick="awards()"></button><button id="th" onclick="tgl()" aria-label="Világos / sötét téma váltása" title="Világos / sötét téma">🌓</button></div></header>
 <main id="v" tabindex="-1"></main>
+<footer class="site"><p>© 2026 <b>Horváth Bence</b> · Az oldal a Claude AI segítségével készült.</p></footer>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="js/util.js"></script>
 <script src="js/flowchart.js"></script>
 <script src="js/hibak.js"></script>
 <script src="js/runner.js"></script>
+<script src="js/game.js"></script>
 <script src="js/data/grade9.js"></script>
 <script src="js/data/grade10.js"></script>
 <script src="js/data/grade11.js"></script>

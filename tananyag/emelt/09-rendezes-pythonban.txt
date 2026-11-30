@@ -1,0 +1,201 @@
+# Rendezés Pythonban: sort, sorted, több szempont, keverés
+
+## Rendezés a gyakorlatban
+Az előző fejezetben saját ciklusokkal írtál rendezéseket, hogy megértsd, mi történik a háttérben. A gyakorlatban a Python beépített rendezését használjuk: rövidebb, gyorsabb, és kevesebb hibalehetőséget rejt. Ebben a fejezetben a <code>sort()</code> és a <code>sorted()</code> lehetőségeit, a több szempont szerinti rendezést és a rendezés ellentétét, a keverést nézzük meg.
+
+## A Python beépített rendezése
+A listák <code>sort()</code> metódusa a listát helyben rendezi, a <code>sorted()</code> függvény új, rendezett listát ad, az eredeti változatlan marad. A <code>reverse=True</code> csökkenő sorrendet kér. A beépített rendezés gyors és stabil, ezért a gyakorlatban ezt használd, ha a feladat nem kifejezetten a saját algoritmus megírását kéri.
+```python
+szamok = [5, 3, 8, 1]
+print(sorted(szamok))
+print(sorted(szamok, reverse=True))
+szavak = ["körte", "alma", "fa", "szilva"]
+szavak.sort()
+print(szavak)
+print(sorted(szavak, key=len))
+```
+A <code>key</code> paraméter megadja, mi szerint hasonlítson: itt a szavak hossza szerint.
+
+## Rendezés több szempont szerint
+Ha adatpárokat (például név és pont) rendezel, a Python a listákat <b>elemenként</b> hasonlítja össze: először az első elem szerint rendez, döntetlennél a második szerint. Ezért a rendezés alapját mindig tedd a pár <b>elejére</b>. Ha a pontszám szerint csökkenő, azonos pontnál pedig név szerint növekvő sorrend kell, a pontszám <b>ellentettjét</b> tároljuk: a mínusz jel miatt a legnagyobb pontból lesz a legkisebb szám, így az kerül előre. Kiíráskor visszaalakítjuk.
+```python
+adat = [["Cili", 15], ["Anna", 12], ["Bence", 15], ["Dani", 7]]
+parok = []
+for nev, pont in adat:
+    parok.append([-pont, nev])
+parok.sort()
+for negpont, nev in parok:
+    print(nev, -negpont)
+```
+
+## A rendezés ellentéte: keverés és véletlen választás
+A <code>random</code> modul <code>shuffle(lista)</code> függvénye véletlenszerűvé teszi a lista elemeinek sorrendjét. <b>Helyben</b> dolgozik: magát a listát változtatja, és <code>None</code>-t ad vissza, ezért a <code>lista = random.shuffle(lista)</code> hibás. Ha az eredeti sorrendre is szükséged van, előbb másold le a listát (<code>lista[:]</code>). A <code>choice(lista)</code> egyetlen véletlen elemet választ, az elem a listában marad (üres listára IndexError a hiba). Együtt jók például kártyapakli, véletlen sorrendű kérdések vagy sorsolás megvalósításához. A megkevert lista rendezése visszaadja az eredeti rendezett sorrendet, így a keverést ellenőrizni is lehet.
+```python
+import random
+pakli = [1, 2, 3, 4, 5]
+random.shuffle(pakli)
+print(pakli)
+print(sorted(pakli))
+huzott = random.choice(pakli)
+print(huzott, huzott in pakli)
+eredeti = [1, 2, 3, 4, 5]
+masolat = eredeti[:]
+random.shuffle(masolat)
+print(eredeti)
+```
+@abra shuffle_choice
+
+## Összefoglalás
+A <code>sort()</code> a listát helyben rendezi, a <code>sorted()</code> új, rendezett listát ad. A <code>reverse=True</code> csökkenő sorrendet ad, a <code>key</code> paraméterrel a rendezés szempontját adhatod meg. Több szempontnál a párok elejére tesszük a fontosabb szempontot, a csökkenő szempontot a szám ellentettjével érjük el. A <code>random.shuffle()</code> a listát helyben megkeveri, a <code>random.choice()</code> egy véletlen elemet választ.
+
+### kod
+kerdes: Egy sorban szóközzel elválasztva egész számokat kapsz. Írd ki a három legnagyobb számot csökkenő sorrendben, egy sorba, szóközzel elválasztva. Ha kevesebb mint három szám van, az összeset írd ki.
+kezdokod: |
+  t = [int(x) for x in input().split()]
+megoldas: |
+  t = [int(x) for x in input().split()]
+  t.sort(reverse=True)
+  print(*t[:3])
+tesztek:
+- 5 3 8 1 9
+- 4 2
+- 7 7 7 1
+segitseg: Rendezd csökkenő sorrendbe, és vedd az első három elemet (szelet).
+
+### kod
+kerdes: Egy sorban szóközzel elválasztva szavakat kapsz. Rendezd a szavakat hosszuk szerint növekvő sorrendbe, az azonos hosszúságúakat ábécé szerint, és írd ki őket egy sorba, szóközzel elválasztva.
+kezdokod: |
+  szavak = input().split()
+megoldas: |
+  szavak = input().split()
+  parok = []
+  for szo in szavak:
+      parok.append([len(szo), szo])
+  parok.sort()
+  rendezett = []
+  for hossz, szo in parok:
+      rendezett.append(szo)
+  print(*rendezett)
+tesztek:
+- alma körte fa szilva ház
+- bb a aa b
+- barackfa almafa
+segitseg: Készíts [hossz, szó] párokat, és rendezd őket: előbb a hossz, döntetlennél a szó dönt. Kiíráskor csak a szavak kellenek.
+
+### kod
+kerdes: Az első sorban <code>n</code> áll, utána <code>n</code> sorban <code>név pont</code> pár (a pont egész szám). Írd ki az adatokat pont szerint csökkenő sorrendben, azonos pontnál név szerint ábécében, soronként <code>név pont</code> alakban.
+kezdokod: |
+  n = int(input())
+  adat = []
+  for i in range(n):
+      sor = input().split()
+      adat.append([sor[0], int(sor[1])])
+megoldas: |
+  n = int(input())
+  adat = []
+  for i in range(n):
+      sor = input().split()
+      adat.append([sor[0], int(sor[1])])
+  parok = []
+  for nev, pont in adat:
+      parok.append([-pont, nev])
+  parok.sort()
+  for negpont, nev in parok:
+      print(nev, -negpont)
+tesztek:
+- 4\nCili 15\nAnna 12\nBence 15\nDani 7
+- 2\nZoli 3\nÁgi 3
+- 1\nEva 9
+segitseg: Rendezz [-pont, név] párokat: a mínusz jel megfordítja a pontok sorrendjét. Kiíráskor a pontot alakítsd vissza.
+
+### kod
+kerdes: Egy sorban szóközzel elválasztva <b>páratlan számú</b> egész számot kapsz. Írd ki a számok mediánját, vagyis a rendezett lista középső elemét.
+kezdokod: |
+  t = [int(x) for x in input().split()]
+megoldas: |
+  t = [int(x) for x in input().split()]
+  t.sort()
+  print(t[len(t) // 2])
+tesztek:
+- 5 3 8 1 9
+- 4
+- 7 1 7
+segitseg: A rendezett lista középső elemének indexe a hossz fele (egész osztással).
+
+### teszt
+kerdes: Mit ad vissza a <code>random.shuffle(lista)</code>?
+valaszok:
+- None, mert a listát helyben keveri meg
+- a megkevert új listát
+- egy véletlen elemet a listából
+jo: 0
+magyarazat: A shuffle magát a listát változtatja meg, és nem ad vissza értéket (None). Új, megkevert listát a lista másolatából készíthetsz.
+
+### mikiir
+kod: |
+  import random
+  l = [3, 1, 2]
+  random.shuffle(l)
+  print(sorted(l))
+segitseg: A keverés csak a sorrendet változtatja, az elemeket nem. A rendezett lista mindig ugyanaz.
+
+### mikiir
+kod: |
+  import random
+  print(len(random.choice([[1, 2], [3, 4]])))
+segitseg: A choice egy belső listát választ, mindkettő két elemű.
+
+### kod
+kerdes: Egy sorban szóközzel elválasztva egész számokat kapsz. Keverd meg a számokat a <code>random</code> modullal, majd írd ki egymás alá a megkevert lista hosszát, utána a rendezett tartalmát (szóközzel elválasztva).
+kezdokod: |
+  import random
+  a = [int(x) for x in input().split()]
+megoldas: |
+  import random
+  a = [int(x) for x in input().split()]
+  random.shuffle(a)
+  print(len(a))
+  print(*sorted(a))
+tesztek:
+- 5 3 8 1 9
+- 4
+- 2 2 1
+segitseg: A shuffle helyben keveri a listát. A kiíráshoz rendezd vissza.
+
+### kod
+kerdes: Egy sorban szóközzel elválasztva szavakat kapsz. Keverd meg a szavakat <b>saját módszerrel</b>: addig válassz egy véletlen szót a <code>random.choice</code>-szal, tedd az új listába, és vedd ki az eredetiből (<code>remove</code>), amíg el nem fogy. Írd ki az új lista hosszát, majd a szavakat rendezve, szóközzel elválasztva.
+kezdokod: |
+  import random
+  szavak = input().split()
+megoldas: |
+  import random
+  szavak = input().split()
+  uj = []
+  while len(szavak) > 0:
+      szo = random.choice(szavak)
+      uj.append(szo)
+      szavak.remove(szo)
+  print(len(uj))
+  print(*sorted(uj))
+tesztek:
+- alma körte fa
+- x
+- a b a b
+segitseg: A while ciklus addig fut, amíg van szó az eredeti listában. A remove az első egyező elemet törli, ezért az ismétlődő szavak sem vesznek el.
+
+### hiba
+kerdes: A program megkeveri a szavak listáját, majd rendezve kiírja, de hibaüzenetet ad. Javítsd ki!
+kezdokod: |
+  import random
+  lista = input().split()
+  lista = random.shuffle(lista)
+  print(*sorted(lista))
+megoldas: |
+  import random
+  lista = input().split()
+  random.shuffle(lista)
+  print(*sorted(lista))
+tesztek:
+- c a b
+- x
+segitseg: A random.shuffle a listát helyben módosítja, és None-t ad vissza. Mi történik, ha ezt a listának adod értékül?

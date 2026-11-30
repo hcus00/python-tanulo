@@ -1,0 +1,155 @@
+# Diákönkormányzati választás
+ido: 100
+leiras: |
+  Egy gimnáziumban diákpolgármestert választottak. A jelöltek adatai a <code>jeloltek.txt</code> szöveges állományban találhatók: az első sor a jelöltek számát adja meg (legfeljebb 20), a további sorokban pontosvesszővel elválasztva a jelölt azonosítója (egész szám), neve és osztálya szerepel (például <code>3;Nagy Bálint;10.B</code>).
+  A leadott szavazatokat a <code>szavazat.txt</code> állomány tartalmazza. Az első sor a leadott szavazatok száma (legfeljebb 1000), a további sorokban egy-egy szavazat szerepel szóközzel elválasztva: a szavazó osztálya (például <code>11.A</code>) és a megszavazott jelölt azonosítója. Minden diák pontosan egy szavazatot adott le, és csak létező jelöltre szavazhatott. Az osztályok jelölése mindig <code>évfolyam.betű</code> alakú, az évfolyam 9 és 12 közötti szám.
+  Készíts programot, amely az állományok adatait felhasználva megoldja az alábbi feladatokat! A program megírásakor a bemeneti állományokban található, vagy a felhasználó által megadott adatok helyességét nem kell ellenőrizned, feltételezheted, hogy azok a leírtaknak megfelelnek.
+  A képernyőre írást igénylő részfeladatoknál a mintának megfelelően először írd ki a feladat sorszámát (például <code>2. feladat</code>), és utaljon a kiírt tartalomra! Ha a felhasználótól kérsz be adatot, jelenítsd meg a képernyőn, hogy milyen értéket vár!
+cimkek:
+reszek:
+- 4 || Olvasd be a <code>jeloltek.txt</code> és a <code>szavazat.txt</code> állományok tartalmát, és tárold el a további feladatok megoldásához!
+- 3 || Írd ki, hány jelölt indult és hány szavazatot adtak le! Két sorban, a mintának megfelelően: <code>Jelöltek száma: 5</code> és <code>Leadott szavazatok száma: 120</code>
+- 7 || Kérd be egy jelölt azonosítóját! Írd ki a nevét, az osztályát és a rá leadott szavazatok számát a minta szerint: <code>Nagy Bálint (10.B): 23 szavazat</code>. Ha nincs ilyen azonosítójú jelölt, a <code>Nincs ilyen jelölt.</code> szöveget jelenítsd meg!
+- 2 || Készíts <code>evfolyam</code> néven függvényt, amely egy osztály jelöléséből (például <code>10.B</code>) megadja az évfolyamot egész számként!
+- 8 || Állítsd össze, hogy az egyes évfolyamok diákjai hány szavazatot adtak le! A függvény felhasználásával jelenítsd meg az eredményt a képernyőn a minta szerint: az első sorban a fejléc (<code>Évfolyam⇥Szavazat</code>), majd a 9., 10., 11. és 12. évfolyam soraiban az évfolyam száma és a szavazatok száma, az adatokat tabulátorral (⇥) elválasztva. Írd ki ugyanezt a <code>evfolyam.txt</code> állományba is!
+- 8 || Ki nyerte a választást? Ha egyetlen jelöltnek van a legtöbb szavazata, írd ki a nevét és a szavazatai számát: <code>Győztes: Nagy Bálint (31 szavazat)</code>. Ha több jelölt is ugyanannyi, legnagyobb szavazatot kapott, akkor a <code>Holtverseny: Nagy Bálint, Kiss Anna (31 szavazat)</code> formában írd ki a nevüket a jelöltek állománybeli sorrendjében!
+- 5 || Keresd meg azokat a jelölteket, akik egyetlen szavazatot sem kaptak! Írd ki a nevüket vesszővel és szóközzel elválasztva, a jelöltek állománybeli sorrendjében a minta szerint: <code>Szavazat nélküli jelöltek: Kiss Anna, Szabó Réka</code>. Ha minden jelölt kapott szavazatot, a <code>Minden jelölt kapott szavazatot.</code> szöveg jelenjen meg!
+- 11 || Készíts összesítést osztályonként a <code>osztaly.txt</code> állományba! Minden olyan osztályról, amelyből legalább egy szavazat érkezett, külön sorba írd az osztály jelét és a szavazatok számát pontosvesszővel elválasztva (például <code>9.B;12</code>). Az osztályok először az évfolyam szerint növekvő számsorrendben, azon belül a betűjel szerint kövessék egymást (tehát a 9.B az előtt áll, amely a 10.A előtt áll)!
+kerdesek:
+- 3 || Jelölt azonosítója:
+pontozas:
+- 0 || 1 || fut || A program hiba nélkül lefut a mintaadatokkal
+- 0 || 1 || fejlec || Legalább egy részfeladat eredménye a mintának megfelelő, a részfeladat sorszáma alatt
+- 1 || 1 || beolv || Megnyitotta a bemeneti állományokat, és beolvasott adatot
+- 1 || 3 || tarol:3.5.6 || Mindkét állomány összes adatát eltárolta (a részfeladatok eredménye helyes az összes adatra)
+- 2 || 1 || szam1:mind || A jelöltek száma helyes
+- 2 || 1 || szam2:mind || A leadott szavazatok száma helyes
+- 2 || 1 || felirat:minta || A két sor felirata a mintának megfelelő
+- 3 || 1 || kerdes || Bekérte a jelölt azonosítóját a megfelelő szöveggel
+- 3 || 2 || szam2:minta || A jelölt szavazatainak száma helyes a mintára
+- 3 || 2 || sor1:minta || A név, az osztály és a szavazatszám is helyes a mintára, a kért formában
+- 3 || 2 || blokk:rejtett || Más jelöltre, szavazat nélküli jelöltre és hiányzó azonosítóra is helyes
+- 4 || 2 || fv:evfolyam:1 || Készített <code>evfolyam</code> néven legalább egy paraméterű függvényt
+- 5 || 4 || blokk:mind || A fejléc és a négy évfolyam adatai helyesek, a megadott sorrendben
+- 5 || 1 || tab || A képernyőn tabulátorral választotta el az adatokat
+- 5 || 1 || fnev:evfolyam.txt || Létrehozta az <code>evfolyam.txt</code> állományt
+- 5 || 2 || ftart:evfolyam.txt:mind || Az <code>evfolyam.txt</code> tartalma helyes
+- 6 || 4 || blokk:minta || A győztes (vagy a holtversenyben álló jelöltek) és a szavazatszám helyes a mintára
+- 6 || 4 || blokk:rejtett || Holtverseny és más adatok esetén is helyes
+- 7 || 2 || blokk:minta || A szavazat nélküli jelöltek helyesek a mintára
+- 7 || 3 || blokk:rejtett || Más adatokra és arra az esetre is helyes, ha minden jelölt kapott szavazatot
+- 8 || 1 || fnev:osztaly.txt || Létrehozta az <code>osztaly.txt</code> állományt
+- 8 || 1 || fsor:osztaly.txt || Az állomány a szavazó osztályok számának megfelelő sort tartalmaz
+- 8 || 4 || ftart:osztaly.txt:minta || Az <code>osztaly.txt</code> tartalma és sorrendje helyes a mintaadatokra
+- 8 || 5 || ftart:osztaly.txt:rejtett || Az <code>osztaly.txt</code> tartalma más adatokra is helyes (a 9. és a 10. évfolyam sorrendje!)
+generalo: |
+  import random
+  NEVEK = [('Nagy Bálint', '10.B'), ('Kiss Anna', '9.A'), ('Szabó Réka', '12.A'), ('Tóth Máté', '11.B'), ('Varga Lilla', '9.B'), ('Kovács Dani', '12.B')]
+  def gen(n):
+      R = random.Random(8500 + n)
+      k = [5, 4, 6, 4][n % 4]
+      jel = [str(i + 1) + ';' + NEVEK[i][0] + ';' + NEVEK[i][1] for i in range(k)]
+      db = 120 if n == 0 else [30, 60, 15][n % 3]
+      if n % 4 == 3:
+          szav = [1] * 5 + [2] * 5 + [3] * 3
+      else:
+          sulyok = [5, 4, 3, 2, 0][:k] if n == 0 else [3, 3, 2, 1, 1, 1][:k]
+          if n == 2: sulyok[0] = 0
+          szav = R.choices(range(1, k + 1), weights=sulyok, k=db)
+      osz = ['9.A', '9.B', '10.A', '10.B', '11.A', '12.A', '12.B'] if n % 4 != 1 else ['9.B', '10.A', '9.A', '10.B']
+      L = ['%s %d' % (R.choice(osz), j) for j in szav]
+      return [['jeloltek.txt', str(k) + '\n' + '\n'.join(jel) + '\n'], ['szavazat.txt', str(len(L)) + '\n' + '\n'.join(L) + '\n']]
+megoldas: |
+  f = open("jeloltek.txt", encoding="utf-8")
+  nj = int(f.readline())
+  nev = {}
+  osz = {}
+  sorrend = []
+  for sor in f:
+      r = sor.strip().split(";")
+      nev[r[0]] = r[1]
+      osz[r[0]] = r[2]
+      sorrend.append(r[0])
+  f.close()
+  f = open("szavazat.txt", encoding="utf-8")
+  ns = int(f.readline())
+  szav = []
+  for sor in f:
+      r = sor.split()
+      szav.append([r[0], r[1]])
+  f.close()
+
+  def evfolyam(o):
+      return int(o.split(".")[0])
+
+  db = {}
+  for az in sorrend:
+      db[az] = 0
+  for s in szav:
+      db[s[1]] += 1
+
+  print("2. feladat")
+  print("Jelöltek száma:", len(nev))
+  print("Leadott szavazatok száma:", len(szav))
+
+  print("3. feladat")
+  az = input("Jelölt azonosítója: ")
+  if az in nev:
+      print("{} ({}): {} szavazat".format(nev[az], osz[az], db[az]))
+  else:
+      print("Nincs ilyen jelölt.")
+
+  print("5. feladat")
+  g = open("evfolyam.txt", "w", encoding="utf-8")
+  print("Évfolyam\tSzavazat")
+  g.write("Évfolyam\tSzavazat\n")
+  for ev in range(9, 13):
+      szam = 0
+      for s in szav:
+          if evfolyam(s[0]) == ev:
+              szam += 1
+      print(str(ev) + "\t" + str(szam))
+      g.write(str(ev) + "\t" + str(szam) + "\n")
+  g.close()
+
+  print("6. feladat")
+  legt = 0
+  for az in sorrend:
+      if db[az] > legt:
+          legt = db[az]
+  nyertesek = []
+  for az in sorrend:
+      if db[az] == legt:
+          nyertesek.append(nev[az])
+  if len(nyertesek) == 1:
+      print("Győztes: {} ({} szavazat)".format(nyertesek[0], legt))
+  else:
+      print("Holtverseny: {} ({} szavazat)".format(", ".join(nyertesek), legt))
+
+  print("7. feladat")
+  nulla = []
+  for az in sorrend:
+      if db[az] == 0:
+          nulla.append(nev[az])
+  if len(nulla) == 0:
+      print("Minden jelölt kapott szavazatot.")
+  else:
+      print("Szavazat nélküli jelöltek:", ", ".join(nulla))
+
+  oszt = {}
+  for s in szav:
+      oszt[s[0]] = oszt.get(s[0], 0) + 1
+  lista = []
+  for o in oszt:
+      lista.append([evfolyam(o), o.split(".")[1], oszt[o]])
+  lista.sort()
+  g = open("osztaly.txt", "w", encoding="utf-8")
+  for x in lista:
+      g.write("{}.{};{}\n".format(x[0], x[1], x[2]))
+  g.close()
+tesztek:
+- 2
+- 4 || gen: 1
+- 1 || gen: 2
+- 9 || gen: 3
+- 3 || gen: 4

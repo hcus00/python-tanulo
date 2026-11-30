@@ -5,6 +5,58 @@ Az emelt szintű gyakorlati programozási feladat nem egyetlen kérdés, hanem e
 
 Ez a fejezet egy ilyen feladatot vezet végig lépésről lépésre. Nem a vizsga pontos mása, de ugyanazokat a képességeket gyakoroltatja, amelyeket az előző fejezetek megtanítottak. A vizsgán mindig az adott feladat szövege és előírásai az irányadók.
 
+## Az emelt szintű gyakorlati vizsga felépítése
+Az emelt szintű digitális kultúra gyakorlati vizsga <b>240 perces</b>, és három feladatból áll, összesen 120 pontért. Az 1. feladatnál általában két feladat közül választhatsz (A vagy B, 35 pont), a 2. feladat adatbázis-kezelés (lekérdezések készítése, 35 pont), a <b>3. feladat pedig a programozás: 50 pont</b>. A programozásra tehát a vizsgapontok több mint harmada jut, és erre nagyjából <b>100 percet</b> javasolnak. A pontos felépítést, a megengedett eszközöket és a programozási nyelvek listáját mindig az aktuális vizsgaleírás tartalmazza.
+
+A programozási feladat nyelve a vizsgán szabadon választható a megadott nyelvek közül. Te Pythonban dolgozol, ezért ebben a fejezetben a Pythonos megoldás a cél.
+
+## A 3. feladat felépítése és a pontozás
+A hivatalos feladatok felépítése nagyon hasonló, ezért érdemes előre ismerni:
+- Egy rövid <b>történet</b> és egy vagy két <b>szöveges forrásállomány</b>. Az állomány gyakran az adatsorok számával kezdődik, az adatok szóközzel, tabulátorral vagy pontosvesszővel vannak elválasztva.
+- Egy mondat arról, hogy a program forráskódját milyen néven kell elmenteni, és hogy az adatok helyességét nem kell ellenőrizni.
+- <b>Minden képernyőre írás elé</b> ki kell írni a részfeladat sorszámát (például <code>3. feladat</code>), és ha a felhasználótól kérsz adatot, a képernyőn jelezni kell, mit vársz.
+- <b>8–11 részfeladat</b>, nagyjából ebben a sorrendben: beolvasás és tárolás, megszámlálás, bekérés a felhasználótól, szélsőérték vagy eldöntés, saját függvény készítése és használata, összesítés kategóriánként, végül eredmény kiírása a képernyőre és egy kimeneti állományba (gyakran tabulátorral vagy pontosvesszővel tagolva).
+
+A javítási útmutató a pontokat <b>logikai egységenként</b> adja, ezért a félig jó megoldás is kap pontot. Például külön pontot ér, hogy megnyitottad a fájlt, külön, hogy minden adatot eltároltál, külön, hogy egy adott részfeladat a mintára helyes, és külön, hogy más adatokra is az, hogy a függvény a megadott nevű és paraméterezésű, vagy hogy a kimeneti fájl létrejött, és a tartalma helyes. Ezért <b>mindig érdemes megpróbálni</b> egy részfeladatot, akkor is, ha nem sikerül tökéletesen. A vizsgán a tanár a mintától eltérő adatokkal is kipróbálhatja a programodat, tehát a megoldásod ne a mintaadatra legyen kitalálva.
+
+Néha a vizsga egy-egy részfeladata táblázatkezelőt vagy diagramot is kér. Ezeket itt nem tudjuk gyakorolni, a programozási részekre viszont az Érettségi mód <b>Emelt szint</b> lapján találsz ugyanilyen felépítésű, 50 pontos feladatokat.
+
+## Egy tipikus program vázlata
+Így néz ki egy emelt szintű megoldás gerince: beolvasás egyszer az elején, saját függvény, minden kiírás előtt a feladat sorszáma, bekérés magyarázó szöveggel, és a végén az eredmény tabulátorral tagolva a kimeneti fájlba. A példa egy hőmérő állomás adatait dolgozza fel (állomás, nap, hőmérséklet).
+```python
+with open("homero.txt", "w", encoding="utf-8") as f:
+    f.write("5\nA 1 12\nB 1 18\nA 2 9\nC 2 15\nB 3 21\n")
+
+mer = []
+with open("homero.txt", encoding="utf-8") as f:
+    n = int(f.readline())
+    for sor in f:
+        r = sor.split()
+        mer.append([r[0], int(r[1]), int(r[2])])
+
+def meleg(h):
+    return h >= 15
+
+print("2. feladat")
+print("Mérések száma:", len(mer))
+
+print("3. feladat")
+az = input("Állomás azonosítója: ")
+db = 0
+for m in mer:
+    if m[0] == az:
+        db += 1
+print("Az állomás mérései:", db)
+
+with open("kimenet.txt", "w", encoding="utf-8") as g:
+    for m in mer:
+        if meleg(m[2]):
+            g.write(m[0] + "\t" + str(m[1]) + "\n")
+print("4. feladat")
+print("A kimenet.txt elkészült.")
+```
+Figyeld meg a szerkezetet: a fájlt egyszer olvassuk be, a feladatok sorszámmal kezdődnek, a bekérésnek van szövege, a függvény neve beszédes, a kimeneti fájlba tabulátor (<code>"\t"</code>) kerül. A fájlokat a program a saját mappájából nyitja meg, ezért a fájl nevét pontosan úgy írd, ahogy a feladat megadja.
+
 ## Hogyan dolgozz a vizsgán?
 Egy hosszabb feladat megoldását érdemes módszeresen szervezni:
 - <b>Olvasd végig az egészet</b>, mielőtt írni kezdenél. A későbbi részek elárulják, milyen adatszerkezet lesz kényelmes.
@@ -114,7 +166,7 @@ with open("dobogo.txt", encoding="utf-8") as f:
 - <b>Kommentek</b>: egy-két rövid megjegyzés segít neked is, amikor visszatérsz egy részfeladathoz.
 
 ## Összefoglalás
-Egy emelt szintű feladat részfeladatokból áll, amelyek ugyanarra az adatra épülnek. A jó munkamenet: elolvasod az egészet, beolvasod az adatokat rekordok listájába, részfeladatonként haladsz, a kiírást a feladat szövege szerint végzed, és kisebb, saját adatsorral is kipróbálod a megoldást. Ha a feladat mondatszerű leírást ad, nyugodtan kövesd végig egy példán, és írd át Pythonra. Az alábbi feladatok ugyanazt a versenyadatot használják, mint a lecke, és fokozatosan nehezednek.
+Egy emelt szintű feladat részfeladatokból áll, amelyek ugyanarra az adatra épülnek. A jó munkamenet: elolvasod az egészet, beolvasod az adatokat rekordok listájába, részfeladatonként haladsz, a kiírást a feladat szövege szerint végzed, és kisebb, saját adatsorral is kipróbálod a megoldást. Ha a feladat mondatszerű leírást ad, nyugodtan kövesd végig egy példán, és írd át Pythonra. Az alábbi feladatok ugyanazt a versenyadatot használják, mint a lecke, és fokozatosan nehezednek. Ha kész vagy velük, az Érettségi mód <b>Emelt szint</b> lapján teljes, 50 pontos programozási feladatokat oldhatsz meg időmérővel, fájlkezeléssel és a hivatalos útmutatók szerinti részpontozással.
 
 ### teszt
 kerdes: A versenyzők összpontszám szerinti ranglistáját szeretnéd előállítani. Mi a megfelelő lépéssorrend?
@@ -391,3 +443,57 @@ tesztek:
 -
 - || files: verseny.csv=nev;iskola;kat;p1;p2;p3\nPéter;Z;B;4;4;4\nLili;Z;A;9;1;2\nMarci;W;A;2;3;4\nNóra;W;B;7;7;7
 segitseg: Az összegző szótárnál hozzá kell adni az új értéket a régihez, nem felülírni.
+
+### teszt
+kerdes: Hány pontot ér az emelt szintű gyakorlati vizsgán a programozási feladat?
+valaszok:
+- 50 pontot a 120-ból
+- 15 pontot a 100-ból
+- 35 pontot a 120-ból
+jo: 0
+magyarazat: Az emelt szintű gyakorlati vizsga 120 pontos: az 1. és a 2. feladat 35-35, a programozás 50 pontot ér. (A 15 pontos feladat a középszintű vizsga programozási feladata.)
+
+### teszt
+kerdes: A feladat szerint a program a felhasználótól kér be egy rendszámot, és kiírja a hozzá tartozó parkolási időt. Mit kell a képernyőre írnod a bekérés előtt?
+valaszok:
+- a részfeladat sorszámát, és hogy milyen adatot várunk (például <code>Rendszám:</code>)
+- semmit, mert a felhasználó úgyis tudja
+- az összes adatot az állományból
+jo: 0
+magyarazat: Az emelt szintű feladatok előírják, hogy minden képernyőre írás előtt megjelenjen a részfeladat sorszáma, a bekérésnél pedig az, hogy milyen értéket vár a program. Ezekért külön pont jár.
+
+### teszt
+kerdes: A programod a mintaadatokra jó eredményt ad, de más adatokkal hibásan működik, mert a mintaadat egyik számát beleírtad a kódba. Hogyan pontozzák?
+valaszok:
+- csak a mintaadatra jó logikai egységek pontját
+- teljes pontot, mert a minta jó volt
+- semmit, mert a program hibás
+jo: 0
+magyarazat: A javítás logikai egységenként történik. A minta szerinti kiírásért és a beolvasásért járhat pont, de azokért az egységekért nem, amelyek más adatokra is helyes működést kérnek.
+
+### kod
+kerdes: Készíts az emelt szintű vizsga mintájára programot a <code>homero.txt</code> fájlhoz! A fájl első sora a mérések száma, a további sorokban szóközzel elválasztva az állomás azonosítója, a nap sorszáma és a hőmérséklet (egész szám) szerepel. Írd ki először a <code>2. feladat</code> sort, majd a mérések számát <code>Mérések száma: 5</code> alakban. Ezután írd ki a <code>3. feladat</code> sort, majd a legmagasabb hőmérsékletet és az első olyan mérés állomását és napját: <code>Legmagasabb hőmérséklet: 21 (B állomás, 3. nap)</code>.
+fajlok:
+- homero.txt || 5\nA 1 12\nB 1 18\nA 2 9\nC 2 15\nB 3 21
+kezdokod: |
+  # Írd ide a programot
+megoldas: |
+  mer = []
+  with open("homero.txt", encoding="utf-8") as f:
+      n = int(f.readline())
+      for sor in f:
+          r = sor.split()
+          mer.append([r[0], int(r[1]), int(r[2])])
+  print("2. feladat")
+  print("Mérések száma:", len(mer))
+  print("3. feladat")
+  mx = 0
+  for i in range(len(mer)):
+      if mer[i][2] > mer[mx][2]:
+          mx = i
+  print("Legmagasabb hőmérséklet: {} ({} állomás, {}. nap)".format(mer[mx][2], mer[mx][0], mer[mx][1]))
+tesztek:
+-
+- || files: homero.txt=3\nX 4 7\nY 4 7\nZ 5 3
+- || files: homero.txt=6\nA 1 -3\nA 2 -8\nB 1 -3\nB 2 -1\nC 3 -1\nC 4 -9
+segitseg: A fájl első sora a darabszám, ezt külön olvasd el a ciklus előtt. A maximumkiválasztásnál szigorú nagyobbat használj, hogy az első maradjon meg.

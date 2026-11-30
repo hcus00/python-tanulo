@@ -6,7 +6,7 @@ var APP = "pyt-app";
 var PYC = "pyt-pyodide";
 var SHELL = [
   "./", "index.html", "manifest.webmanifest", "css/style.css",
-  "js/util.js", "js/flowchart.js", "js/hibak.js", "js/runner.js",
+  "js/util.js", "js/flowchart.js", "js/hibak.js", "js/runner.js", "js/game.js",
   "js/data/grade9.js", "js/data/grade10.js", "js/data/grade11.js", "js/data/grade12.js", "js/data/erettsegi.js",
   "js/exam.js", "js/app.js",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"

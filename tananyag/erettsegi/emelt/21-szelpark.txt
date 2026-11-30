@@ -1,0 +1,169 @@
+# Szélpark
+ido: 100
+leiras: |
+  Egy szélerőműparkban hat turbina (<code>T1</code>…<code>T6</code>) termel áramot. A turbinák óránként jelentik a pillanatnyi szélsebességet (m/s) és az éppen leadott teljesítményt (kW). A mérések adatai a <code>meres.txt</code> szöveges állományban vannak, időrendben.
+  Az állomány első sora a mérések számát tartalmazza, a további sorokban egy-egy mérés adatai találhatók, szóközzel elválasztva: a turbina azonosítója, a nap sorszáma, az óra (0–23), a szélsebesség (egy tizedesjegyes, tizedespontos szám) és a leadott teljesítmény (egész szám). Egy turbinától egy órában legfeljebb egy mérés van. A mérések száma legfeljebb 500.
+  Készíts programot, amely az állomány adatait felhasználva megoldja az alábbi feladatokat! A program megírásakor a bemeneti állományban található, vagy a felhasználó által megadott adatok helyességét nem kell ellenőrizned, feltételezheted, hogy azok a leírtaknak megfelelnek.
+  A képernyőre írást igénylő részfeladatoknál a mintának megfelelően először írd ki a feladat sorszámát (például <code>2. feladat</code>), és utaljon a kiírt tartalomra! Ha a felhasználótól kérsz be adatot, jelenítsd meg a képernyőn, hogy milyen értéket vár! A <code>meres.txt</code> állományt a program a saját mappájából olvassa, a kimeneti állományokat ugyanoda írja.
+cimkek:
+reszek:
+- 3 || Olvasd be a <code>meres.txt</code> állomány tartalmát, és tárold el a további feladatok megoldásához!
+- 3 || Írd ki a képernyőre, hány mérés szerepel az állományban! Például: <code>Mérések száma: 70</code>
+- 5 || Kérd be egy turbina azonosítóját! Írd ki a képernyőre, hány mérés tartozik hozzá, és mekkora az átlagos teljesítménye (egy tizedesjegy pontossággal)! Ha a megadott turbinától nincs mérés, a <code>Nincs ilyen turbina.</code> szöveget jelenítsd meg!
+- 6 || Add meg a legnagyobb szélsebességet, valamint azt, hogy ezt először mikor és melyik turbina mérte! A minta szerint jelenítsd meg az eredményt: <code>Legnagyobb szélsebesség: 15.8 m/s (7. nap 14. óra, T2)</code>.
+- 7 || Egy turbinát hibásnak tekintünk egy mérésnél, ha legalább 3 m/s szélsebesség mellett sem termelt áramot (a teljesítménye 0). Írd ki, hány ilyen mérés volt, majd egy sorban szóközzel elválasztva azokat a turbinákat, amelyeknél előfordult hiba (azonosítójuk növekvő sorrendjében, mindegyiket csak egyszer)! A kiírás formátuma: <code>Hibás mérések száma: 8</code> és <code>Érintett turbinák: T1 T4</code>. Ha nem volt hibás mérés, a <code>Nem volt hibás mérés.</code> szöveg jelenjen meg!
+- 2 || Készíts <code>osztaly</code> néven függvényt, amely egy szélsebesség alapján megadja a szél erősségi osztályát szövegként! 3 m/s alatt <code>szélcsend</code>, 7 m/s alatt <code>gyenge</code>, 12 m/s alatt <code>mérsékelt</code>, ennél nagyobb vagy egyenlő sebességnél <code>erős</code> az osztály!
+- 8 || Az előző feladatban készített függvény segítségével számold meg, hogy az egyes osztályokba hány mérés tartozik! Jelenítsd meg az eredményt a képernyőn a szélcsend, gyenge, mérsékelt, erős sorrendben soronként egy osztályt, az osztály nevét és a darabszámot tabulátorral elválasztva, és ugyanebben a formában írd ki a <code>kategoria.txt</code> állományba is!
+- 6 || Készíts napi összesítést a <code>napi.txt</code> állományba! Minden olyan napról, amelyről van mérés, külön sorba írd a nap sorszámát, a mérések számát és az átlagos teljesítményt (egész számra lefelé kerekítve) pontosvesszővel elválasztva, a napok növekvő sorrendjében!
+- 8 || Állítsd a turbinákat az összes leadott teljesítményük szerint csökkenő sorrendbe, azonos összeg esetén az azonosítójuk szerinti növekvő sorrendben! Írd ki a képernyőre az első három turbina azonosítóját és összes teljesítményét a mintának megfelelően: <code>T2 15230 kW</code>! (Ha háromnál kevesebb turbinától van mérés, annyit írj ki, ahányat lehet.)
+kerdesek:
+- 3 || Turbina azonosítója:
+pontozas:
+- 0 || 1 || fut || A program hiba nélkül lefut a mintaadatokkal
+- 0 || 1 || fejlec || Legalább egy részfeladat eredménye a mintának megfelelő, a részfeladat sorszáma alatt
+- 1 || 1 || beolv || Megnyitotta a <code>meres.txt</code> állományt, és beolvasott adatot
+- 1 || 2 || tarol:2.3.4 || Az állomány összes adatát eltárolta (a részfeladatok eredménye helyes az összes adatra)
+- 2 || 2 || szam1:mind || A mérések száma helyes
+- 2 || 1 || felirat:minta || A kiírás a mintának megfelelő
+- 3 || 1 || kerdes || Bekérte a turbina azonosítóját a megfelelő szöveggel
+- 3 || 1 || szam1:minta || A turbinához tartozó mérések száma helyes a mintára
+- 3 || 2 || szam2:minta || Az átlagos teljesítmény helyes a mintára
+- 3 || 1 || blokk:rejtett || Más turbinákra és a hiányzó turbina esetére is helyes
+- 4 || 2 || szam1:mind || A legnagyobb szélsebesség helyes
+- 4 || 1 || szam2:mind || Az első legnagyobb mérés napja helyes
+- 4 || 1 || szam3:mind || Az első legnagyobb mérés órája helyes
+- 4 || 1 || szam4:mind || Az első legnagyobb mérést végző turbina helyes
+- 4 || 1 || felirat:minta || A kiírás a mintának megfelelő
+- 5 || 2 || sor1:mind || A hibás mérések száma helyes
+- 5 || 3 || sor2:mind || A hibát mutató turbinák helyesek, növekvő sorrendben, egyszer szerepelnek
+- 5 || 2 || felirat:minta || A kiírás a mintának megfelelő
+- 6 || 2 || fv:osztaly:1 || Készített <code>osztaly</code> néven legalább egy paraméterű függvényt
+- 7 || 4 || blokk:mind || Az osztályok darabszámai helyesek, a megadott sorrendben
+- 7 || 1 || tab || A képernyőn tabulátorral választotta el az adatokat
+- 7 || 1 || fnev:kategoria.txt || Létrehozta a <code>kategoria.txt</code> állományt
+- 7 || 2 || ftart:kategoria.txt:mind || A <code>kategoria.txt</code> tartalma helyes
+- 8 || 1 || fnev:napi.txt || Létrehozta a <code>napi.txt</code> állományt
+- 8 || 1 || fsor:napi.txt || Az állomány a napok számának megfelelő sort tartalmaz
+- 8 || 2 || ftart:napi.txt:minta || A <code>napi.txt</code> tartalma helyes a mintaadatokra
+- 8 || 2 || ftart:napi.txt:rejtett || A <code>napi.txt</code> tartalma más adatokra is helyes
+- 9 || 3 || blokk:minta || A három legtöbbet termelő turbina és összegük helyes a mintaadatokra
+- 9 || 5 || blokk:rejtett || Más adatokra is helyes (azonos összegek, kevés turbina)
+generalo: |
+  import random
+  def gen(n):
+      R = random.Random(4100 + n)
+      db = 70 if n == 0 else [18, 40, 90, 12][n % 4]
+      hiba = 0.0 if n == 2 else 0.08
+      turb = ['T1', 'T2', 'T3', 'T4', 'T5', 'T6'] if n != 3 else ['T2', 'T5']
+      napok = 5 if n == 0 else 3
+      keys = set()
+      while len(keys) < db:
+          keys.add((R.randint(1, napok), R.randint(0, 23), R.choice(turb)))
+      L = []
+      for nap, ora, t in sorted(keys):
+          v = round(R.uniform(0.4, 15.9), 1)
+          if n == 3 and len(L) == 1: v = 15.9
+          p = 0 if v < 3 else min(2000, int(((v - 3) / 9) ** 3 * 2000))
+          if v >= 3 and R.random() < hiba: p = 0
+          L.append('%s %d %d %.1f %d' % (t, nap, ora, v, p))
+      return [['meres.txt', str(len(L)) + '\n' + '\n'.join(L) + '\n']]
+megoldas: |
+  f = open("meres.txt", encoding="utf-8")
+  n = int(f.readline())
+  mer = []
+  for sor in f:
+      r = sor.split()
+      mer.append([r[0], int(r[1]), int(r[2]), float(r[3]), int(r[4])])
+  f.close()
+
+  def osztaly(v):
+      if v < 3:
+          return "szélcsend"
+      if v < 7:
+          return "gyenge"
+      if v < 12:
+          return "mérsékelt"
+      return "erős"
+
+  print("2. feladat")
+  print("Mérések száma:", len(mer))
+
+  print("3. feladat")
+  az = input("Turbina azonosítója: ")
+  db = 0
+  ossz = 0
+  for m in mer:
+      if m[0] == az:
+          db += 1
+          ossz += m[4]
+  if db == 0:
+      print("Nincs ilyen turbina.")
+  else:
+      print("Mérések száma:", db)
+      print("Átlagos teljesítmény: {:.1f} kW".format(ossz / db))
+
+  print("4. feladat")
+  mx = 0
+  for i in range(len(mer)):
+      if mer[i][3] > mer[mx][3]:
+          mx = i
+  m = mer[mx]
+  print("Legnagyobb szélsebesség: {} m/s ({}. nap {}. óra, {})".format(m[3], m[1], m[2], m[0]))
+
+  print("5. feladat")
+  hibas = 0
+  erintett = []
+  for m in mer:
+      if m[3] >= 3 and m[4] == 0:
+          hibas += 1
+          if m[0] not in erintett:
+              erintett.append(m[0])
+  if hibas == 0:
+      print("Nem volt hibás mérés.")
+  else:
+      print("Hibás mérések száma:", hibas)
+      print("Érintett turbinák:", " ".join(sorted(erintett)))
+
+  nevek = ["szélcsend", "gyenge", "mérsékelt", "erős"]
+  szam = {}
+  for nev in nevek:
+      szam[nev] = 0
+  for m in mer:
+      szam[osztaly(m[3])] += 1
+  print("7. feladat")
+  g = open("kategoria.txt", "w", encoding="utf-8")
+  for nev in nevek:
+      print(nev + "\t" + str(szam[nev]))
+      g.write(nev + "\t" + str(szam[nev]) + "\n")
+  g.close()
+
+  nap = {}
+  for m in mer:
+      if m[1] not in nap:
+          nap[m[1]] = [0, 0]
+      nap[m[1]][0] += 1
+      nap[m[1]][1] += m[4]
+  g = open("napi.txt", "w", encoding="utf-8")
+  for k in sorted(nap):
+      g.write("{};{};{}\n".format(k, nap[k][0], nap[k][1] // nap[k][0]))
+  g.close()
+
+  ossz = {}
+  for m in mer:
+      ossz[m[0]] = ossz.get(m[0], 0) + m[4]
+  rend = []
+  for k in sorted(ossz):
+      rend.append([k, ossz[k]])
+  for i in range(len(rend) - 1):
+      for j in range(len(rend) - 1 - i):
+          if rend[j][1] < rend[j + 1][1]:
+              rend[j], rend[j + 1] = rend[j + 1], rend[j]
+  print("9. feladat")
+  for r in rend[:3]:
+      print(r[0], r[1], "kW")
+tesztek:
+- T3
+- T5 || gen: 1
+- T9 || gen: 2
+- T2 || gen: 3
+- T1 || gen: 4

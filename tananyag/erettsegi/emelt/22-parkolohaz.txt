@@ -1,0 +1,147 @@
+# Parkolóház
+ido: 100
+leiras: |
+  Egy belvárosi parkolóház egy napi forgalmát elemezzük. A parkolóház éjszaka zárva van, ezért minden autó ugyanazon a napon érkezik és távozik. A kapuk naplózták az autók rendszámát, az érkezésük és a távozásuk időpontját. Az adatok a <code>parkolo.txt</code> szöveges állományban találhatók.
+  Az állomány első sorában a naplózott autók száma szerepel (legfeljebb 400). A további sorok egy-egy autó adatait tartalmazzák szóközzel elválasztva: a rendszámot (például <code>KLM-482</code>), az érkezés időpontját és a távozás időpontját <code>óra:perc</code> alakban (például <code>08:05</code>). A sorok az érkezés ideje szerint rendezettek, a távozás időpontja mindig későbbi az érkezésénél, és minden rendszám csak egyszer fordul elő.
+  Készíts programot, amely az állomány adatait felhasználva megoldja az alábbi feladatokat! A program megírásakor a bemeneti állományban található, vagy a felhasználó által megadott adatok helyességét nem kell ellenőrizned, feltételezheted, hogy azok a leírtaknak megfelelnek.
+  A képernyőre írást igénylő részfeladatoknál a mintának megfelelően először írd ki a feladat sorszámát (például <code>2. feladat</code>), és utaljon a kiírt tartalomra! Ha a felhasználótól kérsz be adatot, jelenítsd meg a képernyőn, hogy milyen értéket vár!
+cimkek:
+reszek:
+- 4 || Olvasd be a <code>parkolo.txt</code> állomány tartalmát, és tárold el a további feladatok megoldásához!
+- 3 || Írd ki, hány autó parkolt a parkolóházban! Például: <code>Autók száma: 55</code>
+- 2 || Készíts <code>percben</code> néven függvényt, amely egy <code>óra:perc</code> alakú időpontból megadja, hogy az éjfél óta hány perc telt el! Például a <code>08:05</code> időpontra az eredmény 485.
+- 7 || Kérd be egy autó rendszámát! Add meg, hány percet parkolt a parkolóházban, a mintának megfelelően: <code>A parkolás ideje: 85 perc</code>. Ha a megadott rendszámú autó nem szerepel az állományban, a <code>Nincs ilyen rendszám.</code> szöveget jelenítsd meg!
+- 2 || Készíts <code>dij</code> néven függvényt, amely egy parkolás idejéből (percben) megadja a fizetendő összeget! Az első 30 perc ingyenes. Ezután minden megkezdett 30 perc 200 forintba kerül, de egy autó egy nap legfeljebb 2000 forintot fizet.
+- 7 || Számítsd ki a parkolóház napi bevételét, és azt, hogy hány autó parkolt ingyen! Két sorban jelenítsd meg az eredményt: <code>Bevétel: 12400 Ft</code> és <code>Ingyenes parkolás: 9 autó</code>.
+- 6 || Melyik autó parkolt a legtovább? Ha több ilyen is van, akkor az állományban elsőként szereplőt add meg! A mintának megfelelően írd ki: <code>Leghosszabb parkolás: ABC-123, 495 perc</code>.
+- 9 || Legfeljebb hány autó tartózkodott egyszerre a parkolóházban, és mikor volt ez először? Egy autó az érkezése percében már bent van, a távozása percében pedig már nincs bent. Az időpontot <code>óra:perc</code> alakban, két-két számjeggyel írd ki: <code>Legtöbb autó egyszerre: 17, először 12:05-kor</code>.
+- 8 || Készíts óránkénti forgalmi összesítést a <code>forgalom.txt</code> állományba! Minden olyan órára, amelyben legalább egy autó érkezett, külön sorba írd az óra két számjegyű sorszámát és az abban az órában érkezett autók számát pontosvesszővel elválasztva (például <code>08;5</code>), az órák növekvő sorrendjében!
+kerdesek:
+- 4 || Rendszám:
+pontozas:
+- 0 || 1 || fut || A program hiba nélkül lefut a mintaadatokkal
+- 0 || 1 || fejlec || Legalább egy részfeladat eredménye a mintának megfelelő, a részfeladat sorszáma alatt
+- 1 || 1 || beolv || Megnyitotta a <code>parkolo.txt</code> állományt, és beolvasott adatot
+- 1 || 3 || tarol:2.4.6.7 || Az állomány összes adatát eltárolta (a részfeladatok eredménye helyes az összes adatra)
+- 2 || 2 || szam1:mind || Az autók száma helyes
+- 2 || 1 || felirat:minta || A kiírás a mintának megfelelő
+- 3 || 2 || fv:percben:1 || Készített <code>percben</code> néven legalább egy paraméterű függvényt
+- 4 || 1 || kerdes || Bekérte a rendszámot a megfelelő szöveggel
+- 4 || 2 || szam1:minta || A parkolás ideje helyes a mintára
+- 4 || 1 || felirat:minta || A kiírás a mintának megfelelő
+- 4 || 3 || blokk:rejtett || Más rendszámokra és hiányzó rendszámra is helyes
+- 5 || 2 || fv:dij:1 || Készített <code>dij</code> néven legalább egy paraméterű függvényt
+- 6 || 3 || szam1:mind || A napi bevétel helyes
+- 6 || 2 || szam2:mind || Az ingyen parkolók száma helyes
+- 6 || 2 || felirat:minta || A két sor felirata a mintának megfelelő
+- 7 || 2 || szam2:mind || A leghosszabb parkolás ideje helyes
+- 7 || 2 || sor1:mind || A rendszám és a parkolási idő is helyes (az állományban elsőként szereplő autó)
+- 7 || 2 || felirat:minta || A kiírás a mintának megfelelő
+- 8 || 4 || szam1:mind || A legtöbb egyszerre parkoló autó száma helyes
+- 8 || 2 || szam2:mind || Az időpont órája helyes
+- 8 || 2 || szam3:mind || Az időpont perce helyes
+- 8 || 1 || felirat:minta || A kiírás (két számjegyes időpont) a mintának megfelelő
+- 9 || 1 || fnev:forgalom.txt || Létrehozta a <code>forgalom.txt</code> állományt
+- 9 || 1 || fsor:forgalom.txt || Az állomány a forgalmas órák számának megfelelő sort tartalmaz
+- 9 || 3 || ftart:forgalom.txt:minta || A <code>forgalom.txt</code> tartalma helyes a mintaadatokra
+- 9 || 3 || ftart:forgalom.txt:rejtett || A <code>forgalom.txt</code> tartalma más adatokra is helyes
+generalo: |
+  import random
+  def gen(n):
+      R = random.Random(5200 + n)
+      db = 55 if n == 0 else [14, 30, 9, 120][n % 4]
+      betu = 'ABCDEFGHJKLMNPRSTUVZ'
+      rsz = set()
+      while len(rsz) < db:
+          rsz.add(''.join(R.choice(betu) for _ in range(3)) + '-' + '%03d' % R.randint(0, 999))
+      rsz = sorted(rsz)
+      R.shuffle(rsz)
+      ido = sorted(R.randint(300, 1200) for _ in range(db))
+      L = []
+      for i in range(db):
+          t = R.choice([15, 25, 40, 60, 90, 120, 200, 330, 480])
+          t = max(1, t + R.randint(-14, 14))
+          if n == 2 and i in (3, 5): t = 400
+          L.append((rsz[i], ido[i], min(1439, ido[i] + t)))
+      def f(m):
+          return '%02d:%02d' % (m // 60, m % 60)
+      return [['parkolo.txt', str(db) + '\n' + '\n'.join('%s %s %s' % (r, f(a), f(b)) for r, a, b in L) + '\n']]
+megoldas: |
+  f = open("parkolo.txt", encoding="utf-8")
+  n = int(f.readline())
+  autok = []
+  for sor in f:
+      r = sor.split()
+      autok.append([r[0], r[1], r[2]])
+  f.close()
+
+  def percben(ido):
+      r = ido.split(":")
+      return int(r[0]) * 60 + int(r[1])
+
+  def dij(perc):
+      if perc <= 30:
+          return 0
+      d = (perc - 30 + 29) // 30 * 200
+      if d > 2000:
+          d = 2000
+      return d
+
+  print("2. feladat")
+  print("Autók száma:", len(autok))
+
+  print("4. feladat")
+  rsz = input("Rendszám: ")
+  van = False
+  for a in autok:
+      if a[0] == rsz:
+          van = True
+          print("A parkolás ideje:", percben(a[2]) - percben(a[1]), "perc")
+  if not van:
+      print("Nincs ilyen rendszám.")
+
+  bevetel = 0
+  ingyen = 0
+  for a in autok:
+      d = dij(percben(a[2]) - percben(a[1]))
+      bevetel += d
+      if d == 0:
+          ingyen += 1
+  print("6. feladat")
+  print("Bevétel:", bevetel, "Ft")
+  print("Ingyenes parkolás:", ingyen, "autó")
+
+  print("7. feladat")
+  mx = 0
+  for i in range(len(autok)):
+      if percben(autok[i][2]) - percben(autok[i][1]) > percben(autok[mx][2]) - percben(autok[mx][1]):
+          mx = i
+  print("Leghosszabb parkolás: {}, {} perc".format(autok[mx][0], percben(autok[mx][2]) - percben(autok[mx][1])))
+
+  bent = [0] * 1440
+  for a in autok:
+      for t in range(percben(a[1]), percben(a[2])):
+          bent[t] += 1
+  legt = 0
+  mikor = 0
+  for t in range(1440):
+      if bent[t] > legt:
+          legt = bent[t]
+          mikor = t
+  print("8. feladat")
+  print("Legtöbb autó egyszerre: {}, először {:02d}:{:02d}-kor".format(legt, mikor // 60, mikor % 60))
+
+  orak = {}
+  for a in autok:
+      o = percben(a[1]) // 60
+      orak[o] = orak.get(o, 0) + 1
+  g = open("forgalom.txt", "w", encoding="utf-8")
+  for o in sorted(orak):
+      g.write("{:02d};{}\n".format(o, orak[o]))
+  g.close()
+tesztek:
+- FEN-137
+- SMC-680 || gen: 1
+- ZUD-495 || gen: 2
+- QQQ-000 || gen: 3
+- ZHF-492 || gen: 4

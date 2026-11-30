@@ -1,0 +1,181 @@
+# Labdarúgó-bajnokság
+ido: 100
+leiras: |
+  Egy amatőr labdarúgó-bajnokságban minden csapat minden fordulóban pontosan egyszer játszik. Az eddig lejátszott mérkőzések eredményeit a <code>merkozes.txt</code> szöveges állomány tartalmazza. Az első sor a mérkőzések számát adja meg (legfeljebb 300), a további sorok egy-egy mérkőzés adatait tartalmazzák pontosvesszővel elválasztva: a forduló sorszáma, a hazai csapat neve, a vendég csapat neve, valamint az eredmény <code>hazai gólok-vendég gólok</code> alakban (például <code>2-1</code>). A csapatnevek szóközt tartalmazhatnak, ékezetet nem. A mérkőzések a fordulók sorrendjében követik egymást.
+  A bajnokságban a győzelemért 3, a döntetlenért 1 pont jár, a vereségért nem jár pont.
+  Készíts programot, amely az állomány adatait felhasználva megoldja az alábbi feladatokat! A program megírásakor a bemeneti állományban található, vagy a felhasználó által megadott adatok helyességét nem kell ellenőrizned, feltételezheted, hogy azok a leírtaknak megfelelnek.
+  A képernyőre írást igénylő részfeladatoknál a mintának megfelelően először írd ki a feladat sorszámát (például <code>2. feladat</code>), és utaljon a kiírt tartalomra! Ha a felhasználótól kérsz be adatot, jelenítsd meg a képernyőn, hogy milyen értéket vár!
+cimkek:
+reszek:
+- 4 || Olvasd be a <code>merkozes.txt</code> állomány tartalmát, és tárold el a további feladatok megoldásához!
+- 3 || Írd ki, hány mérkőzés eredménye szerepel az állományban! Például: <code>Mérkőzések száma: 56</code>
+- 3 || Készíts <code>eredmeny</code> néven függvényt, amely két gólszám (a hazai és a vendég csapaté) alapján megadja a mérkőzés kimenetelét! Hazai győzelem esetén <code>H</code>, döntetlennél <code>D</code>, vendéggyőzelem esetén <code>V</code> legyen a visszaadott szöveg.
+- 6 || Kérd be egy forduló sorszámát! Írd ki az adott forduló mérkőzéseit az állományban szereplő sorrendben, soronként egyet a mintának megfelelően: <code>Dunakanyar SE - Mecsek FC: 2-1</code>. Ha nincs ilyen forduló az állományban, a <code>Nincs ilyen forduló.</code> szöveget jelenítsd meg!
+- 7 || A függvény felhasználásával számold meg, hány mérkőzés végződött hazai győzelemmel, döntetlennel, illetve vendéggyőzelemmel! Három sorban írd ki a mintának megfelelően: <code>Hazai győzelem: 21</code>, <code>Döntetlen: 13</code> és <code>Vendéggyőzelem: 22</code>.
+- 6 || Melyik mérkőzésen esett a legtöbb gól (a két csapat góljai együtt)? Ha több ilyen mérkőzés is van, az elsőt add meg! Írd ki a mintának megfelelően: <code>Legtöbb gól egy mérkőzésen: 7 (Dunakanyar SE - Mecsek FC, 12. forduló)</code>.
+- 9 || Készítsd el a bajnokság állását a <code>tabella.txt</code> állományban! Az első helyen az áll, akinek a legtöbb pontja van; azonos pontszámnál a jobb gólkülönbség (lőtt gólok mínusz kapott gólok), azután a csapat neve szerinti betűrend dönt. Minden csapat külön sorba kerüljön, tabulátorral elválasztva: a helyezés, a csapat neve, a szerzett pontok száma, valamint a lőtt és kapott gólok <code>lőtt-kapott</code> alakban (például <code>1⇥Dunakanyar SE⇥45⇥32-18</code>, ahol a ⇥ jel a tabulátort jelöli).
+- 5 || Írd ki a képernyőre a bajnokság éllovasát a mintának megfelelően: <code>Bajnok: Dunakanyar SE (45 pont)</code>.
+- 5 || Melyik csapatnak volt a legtöbb egymást követő, vereség nélküli mérkőzése (a győzelem és a döntetlen is vereség nélküli)? Írd ki a mintának megfelelően: <code>Leghosszabb veretlen sorozat: Mecsek FC, 9 mérkőzés</code>. Több azonos hosszúságú sorozat esetén a névsorban előbb álló csapat nevét add meg!
+kerdesek:
+- 4 || Forduló:
+pontozas:
+- 0 || 1 || fut || A program hiba nélkül lefut a mintaadatokkal
+- 0 || 1 || fejlec || Legalább egy részfeladat eredménye a mintának megfelelő, a részfeladat sorszáma alatt
+- 1 || 1 || beolv || Megnyitotta a <code>merkozes.txt</code> állományt, és beolvasott adatot
+- 1 || 3 || tarol:2.5.6 || Az állomány összes adatát eltárolta (a részfeladatok eredménye helyes az összes adatra)
+- 2 || 2 || szam1:mind || A mérkőzések száma helyes
+- 2 || 1 || felirat:minta || A kiírás a mintának megfelelő
+- 3 || 3 || fv:eredmeny:2 || Készített <code>eredmeny</code> néven legalább kétparaméterű függvényt
+- 4 || 1 || kerdes || Bekérte a forduló sorszámát a megfelelő szöveggel
+- 4 || 3 || blokk:minta || A forduló mérkőzései helyesek a mintára, a megadott formában
+- 4 || 2 || blokk:rejtett || Más fordulóra és hiányzó fordulóra is helyes
+- 5 || 2 || szam1:mind || A hazai győzelmek száma helyes
+- 5 || 2 || szam2:mind || A döntetlenek száma helyes
+- 5 || 2 || szam3:mind || A vendéggyőzelmek száma helyes
+- 5 || 1 || felirat:minta || A három sor felirata a mintának megfelelő
+- 6 || 2 || szam1:mind || A legtöbb gól száma helyes
+- 6 || 2 || szam2:mind || A mérkőzés fordulója helyes (az első ilyen mérkőzés)
+- 6 || 2 || sor1:mind || A csapatok neve és a kiírás formátuma helyes
+- 7 || 1 || fnev:tabella.txt || Létrehozta a <code>tabella.txt</code> állományt
+- 7 || 1 || fsor:tabella.txt || Az állomány a csapatok számának megfelelő sort tartalmaz
+- 7 || 1 || ftab:tabella.txt || Az állomány minden sorában tabulátorral választotta el az adatokat
+- 7 || 3 || ftart:tabella.txt:minta || A <code>tabella.txt</code> tartalma (sorrend, pontok, gólok) helyes a mintaadatokra
+- 7 || 3 || ftart:tabella.txt:rejtett || A <code>tabella.txt</code> tartalma más adatokra is helyes (azonos pontszám, gólkülönbség)
+- 8 || 4 || sor1:mind || A bajnok neve és pontszáma a kiírásban helyes
+- 8 || 1 || felirat:minta || A kiírás a mintának megfelelő
+- 9 || 3 || sor1:mind || A csapat neve és a sorozat hossza helyes
+- 9 || 2 || szam1:mind || A sorozat hossza helyes
+generalo: |
+  import random
+  NEVEK = ['Dunakanyar SE', 'Mecsek FC', 'Balaton TC', 'Tisza Sport', 'Matra VSE', 'Bakony FC', 'Szigetkoz SE', 'Hortobagy FK']
+  def menet(csapatok):
+      t = csapatok[:]
+      if len(t) % 2: t.append(None)
+      m = len(t)
+      ford = []
+      for r in range(m - 1):
+          ford.append([(t[i], t[m - 1 - i]) for i in range(m // 2) if t[i] and t[m - 1 - i]])
+          t = [t[0]] + [t[-1]] + t[1:-1]
+      return ford
+  def gen(n):
+      R = random.Random(7400 + n)
+      cs = {0: NEVEK, 1: NEVEK[:4], 2: NEVEK[:6], 3: NEVEK[2:7]}[n % 4]
+      f = menet(cs)
+      ford = f + [[(b, a) for a, b in x] for x in f]
+      if n % 4 == 2: ford = ford[:5]
+      L = []
+      for i, x in enumerate(ford, 1):
+          for a, b in x:
+              g = [0, 0, 1, 1] if n % 4 == 3 else [0, 0, 1, 1, 1, 2, 2, 3, 4]
+              L.append('%d;%s;%s;%d-%d' % (i, a, b, R.choice(g), R.choice(g)))
+      return [['merkozes.txt', str(len(L)) + '\n' + '\n'.join(L) + '\n']]
+megoldas: |
+  f = open("merkozes.txt", encoding="utf-8")
+  n = int(f.readline())
+  meccs = []
+  for sor in f:
+      r = sor.strip().split(";")
+      g = r[3].split("-")
+      meccs.append([int(r[0]), r[1], r[2], int(g[0]), int(g[1])])
+  f.close()
+
+  def eredmeny(h, v):
+      if h > v:
+          return "H"
+      if h == v:
+          return "D"
+      return "V"
+
+  print("2. feladat")
+  print("Mérkőzések száma:", len(meccs))
+
+  print("4. feladat")
+  ford = int(input("Forduló: "))
+  van = False
+  for m in meccs:
+      if m[0] == ford:
+          van = True
+          print("{} - {}: {}-{}".format(m[1], m[2], m[3], m[4]))
+  if not van:
+      print("Nincs ilyen forduló.")
+
+  hazai = 0
+  dontetlen = 0
+  vendeg = 0
+  for m in meccs:
+      e = eredmeny(m[3], m[4])
+      if e == "H":
+          hazai += 1
+      elif e == "D":
+          dontetlen += 1
+      else:
+          vendeg += 1
+  print("5. feladat")
+  print("Hazai győzelem:", hazai)
+  print("Döntetlen:", dontetlen)
+  print("Vendéggyőzelem:", vendeg)
+
+  mx = 0
+  for i in range(len(meccs)):
+      if meccs[i][3] + meccs[i][4] > meccs[mx][3] + meccs[mx][4]:
+          mx = i
+  m = meccs[mx]
+  print("6. feladat")
+  print("Legtöbb gól egy mérkőzésen: {} ({} - {}, {}. forduló)".format(m[3] + m[4], m[1], m[2], m[0]))
+
+  pont = {}
+  lott = {}
+  kapott = {}
+  for m in meccs:
+      for cs in (m[1], m[2]):
+          if cs not in pont:
+              pont[cs] = 0
+              lott[cs] = 0
+              kapott[cs] = 0
+      lott[m[1]] += m[3]
+      kapott[m[1]] += m[4]
+      lott[m[2]] += m[4]
+      kapott[m[2]] += m[3]
+      e = eredmeny(m[3], m[4])
+      if e == "H":
+          pont[m[1]] += 3
+      elif e == "D":
+          pont[m[1]] += 1
+          pont[m[2]] += 1
+      else:
+          pont[m[2]] += 3
+  rend = []
+  for cs in pont:
+      rend.append([-pont[cs], -(lott[cs] - kapott[cs]), cs])
+  rend.sort()
+  g = open("tabella.txt", "w", encoding="utf-8")
+  for i in range(len(rend)):
+      cs = rend[i][2]
+      g.write("{}\t{}\t{}\t{}-{}\n".format(i + 1, cs, pont[cs], lott[cs], kapott[cs]))
+  g.close()
+  print("8. feladat")
+  print("Bajnok: {} ({} pont)".format(rend[0][2], -rend[0][0]))
+
+  jelen = {}
+  legjobb = {}
+  for m in meccs:
+      e = eredmeny(m[3], m[4])
+      for cs, veszt in ((m[1], e == "V"), (m[2], e == "H")):
+          if veszt:
+              jelen[cs] = 0
+          else:
+              jelen[cs] = jelen.get(cs, 0) + 1
+          if jelen[cs] > legjobb.get(cs, 0):
+              legjobb[cs] = jelen[cs]
+  nev = ""
+  for cs in sorted(legjobb):
+      if nev == "" or legjobb[cs] > legjobb[nev]:
+          nev = cs
+  print("9. feladat")
+  print("Leghosszabb veretlen sorozat: {}, {} mérkőzés".format(nev, legjobb[nev]))
+tesztek:
+- 5
+- 3 || gen: 1
+- 5 || gen: 2
+- 1 || gen: 3
+- 20 || gen: 4

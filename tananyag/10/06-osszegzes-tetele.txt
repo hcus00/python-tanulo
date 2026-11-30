@@ -31,7 +31,7 @@ Kövessük végig, hogyan változik az <code>osszeg</code> értéke a fenti prog
 - a 2 után: 10
 - a 7 után: 17
 A nyomkövetés a hibakeresés legjobb eszköze: mindig írd fel egy kis példán, mit tartalmaznak a változók az egyes körök után.
-<b>Tipp:</b> a Játszótéren (vagy bármelyik <b>▶ Kipróbálom</b> szerkesztőben) a <b>🔍 Lépésenként</b> gomb pontosan ezt csinálja: soronként végigköveti a programot, és megmutatja a változók értékét.
+<b>Tipp:</b> a Kódszerkesztőben (vagy bármelyik <b>▶ Kipróbálom</b> szerkesztőben) a <b>🔍 Lépésenként</b> gomb pontosan ezt csinálja: soronként végigköveti a programot, és megmutatja a változók értékét.
 
 ## Miért éppen 0 a kezdőérték?
 A 0 az összeadás semleges eleme: nem változtatja meg az eredményt. Ennek az az előnye, hogy az üres lista összege helyesen 0 lesz. (Szorzásnál, amikor szorzatot számolunk, a semleges elem az 1.) Gyakori hiba, ha a kezdőértéket a ciklus belsejébe írod: ilyenkor az összeg minden körben nullázódik, és az eredmény csak az utolsó elem lesz.

@@ -1,0 +1,181 @@
+# Rövidítések II.: szótár, halmaz, fájl, rendezés, függvény
+
+## Folytatás: szótár, halmaz, fájl, rendezés, függvény
+Az előző fejezet a kifejezések, a listák és a táblák rövidítéseit gyűjtötte össze. Itt a szótárak, a halmazok, a fájlok, a rendezés, a függvények és a tesztelés rövidítései következnek, a végén pedig arról is szó lesz, mikor ne rövidíts.
+
+## Szótárak rövidítései
+A <code>get(kulcs, 0)</code> a hiányzó kulcsra 0-t ad, ezért a gyakoriság számolása egy sorban is leírható a ciklusban. A <code>values()</code> az értékeket, az <code>items()</code> a (kulcs, érték) párokat adja. A szótárértelmezés a listaértelmezés társa: <code>{kulcs: érték for ...}</code>. A <code>sorted(szótár)</code> a kulcsokat rendezi.
+```python
+szavak = "alma körte alma szilva alma".split()
+gyak = {}
+for szo in szavak:
+    gyak[szo] = gyak.get(szo, 0) + 1
+print(gyak)
+print(sum(gyak.values()), max(gyak.values()))
+negyzetek = {x: x * x for x in range(1, 5)}
+print(negyzetek)
+print(sorted(gyak))
+print("alma" in gyak, gyak.get("barack", 0))
+```
+
+## Halmazok és az ismétlődések
+A <code>set</code> az ismétlődéseket eldobja, ezért a különböző elemek száma a <code>len(set(lista))</code>. A <code>&</code> a metszetet, a <code>|</code> az uniót, a <code>-</code> a különbséget adja. Az eredmény halmaz, a sorrendje nem előre meghatározott, ezért kiíráskor érdemes rendezni.
+```python
+a = [1, 2, 3, 4, 3]
+b = [3, 4, 5, 6]
+print(len(set(a)))
+print(sorted(set(a) & set(b)))
+print(sorted(set(a) | set(b)))
+print(sorted(set(a) - set(b)))
+```
+
+## Fájlok rövidítései
+A fájl sorait is bejárhatja a listaértelmezés, így a beolvasás és a számmá alakítás egy sor. A <code>read().split()</code> az egész fájlt szavakra bontja, a sortörés is elválasztónak számít. Kiíráskor a <code>print(*lista, sep="\n", file=ki)</code> a lista minden elemét külön sorba írja.
+```python
+with open("szamok.txt", "w", encoding="utf-8") as f:
+    f.write("4\n8\n15\n16\n")
+
+with open("szamok.txt", encoding="utf-8") as f:
+    szamok = [int(sor) for sor in f]
+print(szamok)
+
+with open("ki.txt", "w", encoding="utf-8") as ki:
+    print(*szamok, sep="\n", file=ki)
+
+with open("ki.txt", encoding="utf-8") as f:
+    szavak = f.read().split()
+print(szavak)
+```
+
+## Rendezés és toplista
+A <code>sorted</code> és a szelet együtt adja a toplistát. A <code>reverse=True</code> csökkenő sorrendet kér, a <code>[::-1]</code> megfordítja a listát. A <code>sorted(set(lista))</code> a különböző elemeket rendezi, így a második legnagyobb érték (az ismétlődéseket nem számolva) a <code>[-2]</code> indexű elem. A <code>key=len</code> a szavakat hossz szerint rendezi.
+```python
+pontok = [12, 19, 7, 15, 19]
+print(sorted(pontok, reverse=True)[:3])
+print(sorted(set(pontok)))
+print(sorted(set(pontok))[-2])
+print(pontok[::-1])
+print(sorted(["körte", "fa", "alma"], key=len))
+```
+
+## Függvények és tesztelés rövidítései
+Egyszerű függvény törzse egyetlen <code>return</code> is lehet. A feltételes kifejezés kényelmes a kétféle visszatérési értékhez. Ha a függvény több értéket ad vissza, azok n-esként együtt térnek vissza, és a hívásnál szétbonthatók. Az <code>assert</code> a tesztelés legrövidebb módja: csak akkor szól, ha az állítás hamis.
+```python
+def nagyobb(a, b):
+    return a if a > b else b
+
+def paros(x):
+    return x % 2 == 0
+
+def min_max(lista):
+    return min(lista), max(lista)
+
+assert nagyobb(3, 8) == 8
+assert paros(4)
+assert not paros(7)
+legkisebb, legnagyobb = min_max([4, 9, 2])
+print(legkisebb, legnagyobb)
+```
+
+## Mikor ne rövidíts?
+- Ha a feladat kifejezetten az algoritmus (például egy rendezés vagy egy tétel) megírását kéri, a ciklusos megoldás mutatja meg, hogy értesz hozzá.
+- Ha egy bejárás közben több eredményt is számolsz (összeg, darabszám, maximum), egy ciklus gyorsabb és áttekinthetőbb, mint három rövid kifejezés három bejárással.
+- Ha a rövid kifejezés már nehezen olvasható (túl hosszú, vagy listaértelmezés a listaértelmezésben), bontsd szét. A cél a helyes és érthető megoldás, nem a legrövidebb.
+- Üres adatra a <code>max</code> és a <code>min</code> hibát ad, ezt a szélső esetet külön kezeld.
+
+## Összefoglalás
+Szótár: <code>get</code>, <code>values</code>, <code>items</code>, szótárértelmezés. Halmaz: <code>set</code>, <code>&</code>, <code>|</code>, <code>-</code>. Fájl: listaértelmezés a beolvasáshoz, <code>read().split()</code>, <code>print(..., sep="\n", file=ki)</code>. Rendezés: <code>sorted</code>, <code>reverse=True</code>, szelet a toplistához. Teszt: <code>assert</code>.
+
+### teszt
+kerdes: Mikor érdemesebb a rövid kifejezés helyett hagyományos ciklust használni?
+valaszok:
+- ha egy bejárás közben többféle eredményt is számolsz, vagy a feladat a lépések megírását kéri
+- soha, a rövid kifejezés mindig jobb
+- csak akkor, ha a lista üres
+jo: 0
+magyarazat: Egy ciklusban egy menetben kiszámolható több érték is, és ha az algoritmus lépéseit kell megmutatni, a ciklus az egyértelmű. A rövid írásmód nem mindig jobb.
+
+### mikiir
+kod: |
+  print(sorted(set([5, 3, 5, 1, 3])))
+segitseg: A set eldobja az ismétlődéseket, a sorted pedig rendezett listát készít.
+
+### sorrend
+kerdes: Állítsd sorba a programot, amely a <code>szamok.txt</code> fájlból kiírja a két legnagyobb számot (előbb a legnagyobbat).
+fajlok:
+- szamok.txt || 4\n15\n8\n23
+sorok: |
+  with open("szamok.txt", encoding="utf-8") as f:
+      szamok = [int(sor) for sor in f]
+  rendezett = sorted(szamok, reverse=True)
+  print(rendezett[0])
+  print(rendezett[1])
+tesztek:
+-
+- || files: szamok.txt=1\n9\n5
+segitseg: Először be kell olvasni a számokat, utána rendezni, végül kiírni az első két elemet.
+
+### kod
+kerdes: Egy sorban szóközzel elválasztva szavakat kapsz. Írd ki egymás alá, hány <b>különböző</b> szó van, és hányszor szerepel a leggyakoribb szó.
+kezdokod: |
+  szavak = input().split()
+megoldas: |
+  szavak = input().split()
+  gyak = {}
+  for szo in szavak:
+      gyak[szo] = gyak.get(szo, 0) + 1
+  print(len(gyak))
+  print(max(gyak.values()))
+tesztek:
+- alma körte alma szilva alma
+- a a a
+- x y z
+segitseg: A gyakorisági szótár kulcsainak száma a különböző szavak száma, az értékek maximuma a leggyakoribb szó előfordulása.
+
+### kod
+kerdes: Két sorban szóközzel elválasztva egész számokat kapsz. Írd ki az első sorba a két lista közös elemeit növekvő sorrendben (szóközzel elválasztva), a másodikba az összes különböző szám darabszámát (a két listát együtt nézve).
+kezdokod: |
+  a = [int(x) for x in input().split()]
+  b = [int(x) for x in input().split()]
+megoldas: |
+  a = [int(x) for x in input().split()]
+  b = [int(x) for x in input().split()]
+  print(*sorted(set(a) & set(b)))
+  print(len(set(a) | set(b)))
+tesztek:
+- 1 2 3 4\n3 4 5
+- 5 5 6\n6 7
+- 1 2\n2 3
+segitseg: A közös elemek a halmazok metszete, a különböző számok pedig az unió elemei.
+
+### kod
+kerdes: A <code>szamok.txt</code> fájl soronként egy egész számot tartalmaz. Írd ki egy sorban, szóközzel elválasztva a három legnagyobb számot csökkenő sorrendben. Ha kevesebb mint három szám van, az összeset írd ki.
+fajlok:
+- szamok.txt || 5\n12\n7\n12\n1
+kezdokod: |
+  # Írd ide a programot
+megoldas: |
+  with open("szamok.txt", encoding="utf-8") as f:
+      szamok = [int(sor) for sor in f]
+  print(*sorted(szamok, reverse=True)[:3])
+tesztek:
+-
+- || files: szamok.txt=4
+- || files: szamok.txt=9\n8\n7\n6
+segitseg: Olvasd be a számokat listaértelmezéssel, rendezd csökkenően, és vedd az első hármat (szelet).
+
+### hiba
+kerdes: A program a számokat növekvő sorrendben szeretné kiírni, de hibaüzenetet ad. Javítsd ki!
+kezdokod: |
+  a = [int(x) for x in input().split()]
+  rendezett = a.sort()
+  print(*rendezett)
+megoldas: |
+  a = [int(x) for x in input().split()]
+  rendezett = sorted(a)
+  print(*rendezett)
+tesztek:
+- 5 3 8
+- 1
+- 2 1
+segitseg: A sort() metódus helyben rendez, és None-t ad vissza. Melyik függvény ad új, rendezett listát?

@@ -36,7 +36,7 @@ Kövessük az <code>index</code> értékét a fenti példában:
 - index = 2: a jegy 1, a ciklus megáll
 - az index = 2 kisebb, mint a lista hossza (4), tehát van elégtelen jegy
 Ha nem lenne 1-es jegy, az index eljutna 4-ig, és a feltétel a lista végén hamissá válna.
-<b>Tipp:</b> a Játszótéren (vagy bármelyik <b>▶ Kipróbálom</b> szerkesztőben) a <b>🔍 Lépésenként</b> gomb pontosan ezt csinálja: soronként végigköveti a programot, és megmutatja a változók értékét.
+<b>Tipp:</b> a Kódszerkesztőben (vagy bármelyik <b>▶ Kipróbálom</b> szerkesztőben) a <b>🔍 Lépésenként</b> gomb pontosan ezt csinálja: soronként végigköveti a programot, és megmutatja a változók értékét.
 
 ## A feltétel sorrendje számít
 A ciklusfeltételben az <code>index &lt; len(l)</code> vizsgálatnak <b>előbb</b> kell szerepelnie, mint az elem vizsgálatának. Az <code>and</code> ugyanis balról jobbra értékel, és ha az első rész hamis, a másodikat már meg sem vizsgálja. Fordított sorrendnél, amikor az index már a lista végén van, a <code>l[index]</code> IndexError-t okozna.

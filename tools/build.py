@@ -160,7 +160,7 @@ INPUT_PRE = (
 )
 
 
-def run_try(code, stdin, seed=None, timeout=2, disp=False, files=None):
+def run_try(code, stdin, seed=None, timeout=2, disp=False, files=None, wr=None):
     """A megoldás futtatása. Az input() kérdése nem kerül a kimenetbe (disp=True: a kérdés és a beírt érték is, mint a konzolon).
     files: [[név, tartalom], ...]: a futtatás előtt létrejövő szövegfájlok (üres ideiglenes mappában fut a program)."""
     pre = 'import random\nrandom.seed(%d)\n' % seed if seed is not None else ''
@@ -175,11 +175,17 @@ def run_try(code, stdin, seed=None, timeout=2, disp=False, files=None):
                                env=dict(os.environ, PYTHONIOENCODING='utf-8', PYTHONUTF8='1'))
         except subprocess.TimeoutExpired:
             return None, 'timeout'
+        if wr is not None:   # a program által létrehozott szövegfájlok (a bemeneti fájlok nélkül)
+            ins = {n for n, c in files or []}
+            for n in sorted(os.listdir(tmp)):
+                if n not in ins and os.path.isfile(os.path.join(tmp, n)):
+                    with open(os.path.join(tmp, n), encoding='utf-8', newline='') as fh:
+                        wr[n] = fh.read()
     return (r.stdout if r.returncode == 0 else None), r.stderr
 
 
-def run_sol(code, stdin, seed=None, disp=False, files=None):
-    out, err = run_try(code, stdin, seed, 5, disp, files)
+def run_sol(code, stdin, seed=None, disp=False, files=None, wr=None):
+    out, err = run_try(code, stdin, seed, 5, disp, files, wr)
     if out is None:
         raise BuildError('a megoldás hibás:\n%s\n--- bemenet: %r\n%s' % (code, stdin, err))
     return out
@@ -217,13 +223,15 @@ def parse_tests(items, where):
         parts = re.split(r'\s*\|\|\s*', it) if '||' in it else [it]
         t = {'i': parts[0].replace('\\n', '\n')}
         for p in parts[1:]:
-            m = re.match(r'^(pre|seed|files):\s*(.*)$', p)
+            m = re.match(r'^(pre|seed|files|gen):\s*(.*)$', p)
             if not m:
                 raise BuildError('%s: ismeretlen tesztmező: %r' % (where, p))
             if m.group(1) == 'pre':
                 t['pre'] = m.group(2).replace('\\n', '\n')
             elif m.group(1) == 'files':
                 t['files'] = parse_files(re.split(r'\s*;;\s*', m.group(2)), where)
+            elif m.group(1) == 'gen':
+                t['gen'] = int(m.group(2))
             else:
                 t['seed'] = int(m.group(2))
         T.append(t)
@@ -379,6 +387,14 @@ def build_exam(path, num, group='e'):
     title = lines[k][2:].strip()
     f = parse_fields(lines[k + 1:], where)
     need(f, ['ido', 'leiras', 'megoldas', 'reszek', 'tesztek'], where)
+    emelt = group == 'm'
+    gen = None      # emelt: a bemeneti fájlokat előállító gen(n) függvény (n = 0: a minta)
+    if emelt:
+        need(f, ['generalo'], where)
+        ns = {}
+        exec(f['generalo'], ns)
+        if 'gen' not in ns: raise BuildError('%s: a „generalo” mezőben gen(n) függvény kell' % where)
+        gen = ns['gen']
     sol = f['megoldas']
     adat = f.get('adat', '')
     if not sol.startswith(adat):
@@ -407,8 +423,11 @@ def build_exam(path, num, group='e'):
     crit = {p['n']: [] for p in parts}
     crit[0] = []
     KEY = re.compile(r'^(blokk|sor[1-9]|szam[1-9]|felirat):(minta|rejtett|mind)$')
+    # emelt, kimenet nélküli (statikus) szempontok és a kimeneti fájlok szempontjai
+    SKEY = re.compile(r'^(beolv|tab|tarol:\d+(?:\.\d+)*|fv:[a-z_0-9]+:\d+|fnev:[\w.]+|fsor:[\w.]+|ftab:[\w.]+|ftart:[\w.]+:(minta|rejtett|mind))$')
+    STATIC = ('adat', 'kerdes', 'beolv', 'tarol', 'fv', 'fnev', 'fsor', 'ftab', 'ftart')
     for it in f.get('pontozas', []):
-        m = re.match(r'^(\d+)\s*\|\|\s*(\d+)\s*\|\|\s*([a-z0-9:]+)\s*\|\|\s*(.+)$', it, re.S)
+        m = re.match(r'^(\d+)\s*\|\|\s*(\d+)\s*\|\|\s*([a-z0-9:_.]+)\s*\|\|\s*(.+)$', it, re.S)
         if not m or int(m.group(1)) not in crit:
             raise BuildError('%s: a pontozási szempont „részfeladat || pont || kulcs || megnevezés” alakú legyen: %r' % (where, it))
         n0, key = int(m.group(1)), m.group(3)
@@ -416,16 +435,16 @@ def build_exam(path, num, group='e'):
         if n0 == 0:
             if key not in ('fut', 'fejlec'):
                 raise BuildError('%s: az általános (0.) szempont kulcsa fut vagy fejlec lehet: %r' % (where, key))
-        elif key not in ('adat', 'kerdes') and not KEY.match(key):
+        elif key not in ('adat', 'kerdes') and not KEY.match(key) and not (emelt and SKEY.match(key)):
             raise BuildError('%s: ismeretlen pontozási kulcs: %r (adat, kerdes, minta, rejtett, mind, blokk/sorK/szamK/felirat:minta|rejtett|mind)' % (where, key))
         if key == 'adat' and not cols:
             raise BuildError('%s: „adat” szempont csak adatot megadó feladatsorban lehet' % where)
         if key == 'kerdes' and 'q' not in [p for p in parts if p['n'] == n0][0]:
             raise BuildError('%s: „kerdes” szempont csak a „kerdesek” mezőben szereplő részfeladathoz lehet (%d.)' % (where, n0))
         crit[n0].append({'p': int(m.group(2)), 'k': key, 't': m.group(4).strip()})
-    gen = None
+    gen_ = None
     if crit[0]:
-        gen = {'p': sum(c['p'] for c in crit[0]), 'k': crit[0]}
+        gen_ = {'p': sum(c['p'] for c in crit[0]), 'k': crit[0]}
     for p in parts:
         cs = crit[p['n']]
         if not cs:   # alapértelmezés: a mintára, majd más adatokra helyes kimenet
@@ -438,13 +457,25 @@ def build_exam(path, num, group='e'):
         if sum(c['p'] for c in cs) != p['p']:
             raise BuildError('%s: a(z) %d. részfeladat szempontjainak pontjai (%d) nem adják ki a részfeladat pontját (%d)' % (where, p['n'], sum(c['p'] for c in cs), p['p']))
         p['k'] = cs
-        p['h'] = 1 if any(c['k'] not in ('adat', 'kerdes') for c in cs) else 0
-    total = sum(p['p'] for p in parts) + (gen['p'] if gen else 0)
-    if total != 15:
-        raise BuildError('%s: a részfeladatok és az általános szempontok pontjai együtt 15-öt tegyenek ki (most: %d)' % (where, total))
+        p['h'] = 1 if any(c['k'].split(':')[0] not in STATIC for c in cs) else 0
+    total = sum(p['p'] for p in parts) + (gen_['p'] if gen_ else 0)
+    if total != (50 if emelt else 15):
+        raise BuildError('%s: a részfeladatok és az általános szempontok pontjai együtt %d-et tegyenek ki (most: %d)' % (where, 50 if emelt else 15, total))
+    for p in parts:
+        for c in p['k']:
+            mm = re.match(r'^tarol:([\d.]+)$', c['k'])
+            if mm and not all(any(q['n'] == int(x) and q['h'] for q in parts) for x in mm.group(1).split('.')):
+                raise BuildError('%s: a tarol szempont olyan részfeladatra mutasson, amelynek van kimenete (%r)' % (where, c['k']))
     tests = parse_tests(f['tesztek'], where)
     ts = []
-    for t in tests:
+
+    def tfiles(t):
+        if not emelt: return None
+        if 'files' in t: return t['files']
+        return [[n, c if c.endswith('\n') else c + '\n'] for n, c in gen(t.get('gen', 0))]
+    if emelt and ('gen' in tests[0] or 'files' in tests[0]):
+        raise BuildError('%s: az első teszt a mintateszt (generalo: gen(0)), ahhoz nem adható meg gen/files' % where)
+    for ti, t in enumerate(tests):
         pre, seed = t.get('pre'), t.get('seed')
         hc = 0
         if pre:
@@ -453,15 +484,16 @@ def build_exam(path, num, group='e'):
             hc = data_cols(pre, where)
             if [len(c) for c in hc] and len(hc) != len(cols):
                 raise BuildError('%s: a teszt adatai más számú oszlopból állnak' % where)
-        out = norm(run_sol(apply_pre(sol, pre), t['i'], seed))
-        ts.append([t['i'], out, hc, seed])
+        fl, wr = tfiles(t), {}
+        out = norm(run_sol(apply_pre(sol, pre), t['i'], seed, False, fl, wr if emelt else None))
+        ts.append([t['i'], out, hc, seed] + ([fl if ti else 0, wr] if emelt else []))
     heads = {int(h) for h in re.findall(r'^(\d+)\. feladat$', ts[0][1], re.M)}
     if heads != {p['n'] for p in parts if p['h']}:
         raise BuildError('%s: a mintamegoldás minden, kimenettel értékelt részfeladat előtt írja ki az „N. feladat” fejlécet (talált: %s)' % (where, sorted(heads)))
     if any(c['k'].endswith(':rejtett') for p in parts for c in p['k']) and len(ts) < 2:
         raise BuildError('%s: „rejtett” szemponthoz legalább két teszt kell' % where)
     NUM = re.compile(r'-?\d+(?:[.,]\d+)?')
-    for t in ts:
+    for ti, t in enumerate(ts):
         B = {}
         cur = None
         for ln in t[1].split('\n'):
@@ -470,13 +502,25 @@ def build_exam(path, num, group='e'):
             elif cur is not None and ln.strip(): B[cur].append(ln)
         for p in parts:
             for c in p['k']:
+                if c['k'].endswith(':minta') and ti: continue
+                if c['k'].endswith(':rejtett') and not ti: continue
                 mm = re.match(r'^sor(\d):', c['k'])
                 if mm and len(B.get(p['n'], [])) < int(mm.group(1)):
                     raise BuildError('%s: a(z) %d. részfeladat kimenete az egyik tesztben rövidebb, mint a(z) %s szempont sora' % (where, p['n'], c['k']))
                 mm = re.match(r'^szam(\d):', c['k'])
                 if mm and len(NUM.findall(' '.join(B.get(p['n'], [])))) < int(mm.group(1)):
                     raise BuildError('%s: a(z) %d. részfeladat kimenetében az egyik tesztben kevesebb szám van, mint a(z) %s szempont sorszáma' % (where, p['n'], c['k']))
-    sm = norm(run_sol(sol, tests[0]['i'], tests[0].get('seed'), True))
+    if emelt:
+        for p in parts:
+            for c in p['k']:
+                mm = re.match(r'^(fnev|fsor|ftab|ftart):([\w.]+)', c['k'])
+                if mm:
+                    for t in ts:
+                        if mm.group(2) not in t[5]:
+                            raise BuildError('%s: a mintamegoldás nem hozza létre a(z) %s fájlt valamelyik tesztben' % (where, mm.group(2)))
+                    if mm.group(1) == 'ftab' and not all('\t' in ln for ln in ts[0][5][mm.group(2)].split('\n') if ln):
+                        raise BuildError('%s: az ftab szempont fájljának minden sorában tabulátor kell (%s)' % (where, mm.group(2)))
+    sm = norm(run_sol(sol, tests[0]['i'], tests[0].get('seed'), True, tfiles(tests[0])))
     for p in parts:
         if 'q' in p and p['q'].lower() not in sm.lower():
             raise BuildError('%s: a megoldás kérdései között nincs ez: %r (a minta kimenetében sem szerepel)' % (where, p['q']))
@@ -488,7 +532,9 @@ def build_exam(path, num, group='e'):
         st = '# A megoldásod ide kerül\n'
     r = {'id': '%02d' % num, 'g': group, 'n': title, 't': as_int(f['ido'], where), 'd': f['leiras'], 'c': cols, 'cl': labels, 'st': st,
          'parts': parts, 'ts': ts, 'm': sol}
-    if gen: r['gen'] = gen
+    if gen_: r['gen'] = gen_
+    if emelt:
+        r['fa'] = tfiles(tests[0])
     if sm != ts[0][1]: r['sm'] = sm
     return r
 
@@ -505,7 +551,7 @@ def js_val(v):
     if isinstance(v, bool): return 'true' if v else 'false'
     if isinstance(v, int): return str(v)
     if isinstance(v, list): return '[' + ','.join(js_val(x) for x in v) + ']'
-    if isinstance(v, dict): return '{' + ','.join(k + ':' + js_val(x) for k, x in v.items()) + '}'
+    if isinstance(v, dict): return '{' + ','.join((k if re.match(r'^[A-Za-z_]\w*$', k) else js_str(k)) + ':' + js_val(x) for k, x in v.items()) + '}'
     raise TypeError(v)
 
 
@@ -559,7 +605,7 @@ def grade_files():
 def exam_file():
     L = []
     files = {}
-    for sub, group in (('', 'e'), ('hosszu', 'h')):
+    for sub, group in (('', 'e'), ('hosszu', 'h'), ('emelt', 'm')):
         d = os.path.join(SRC, 'erettsegi', sub)
         if not os.path.isdir(d): continue
         for fn in sorted(x for x in os.listdir(d) if x.endswith('.txt')):
@@ -575,7 +621,7 @@ def exam_file():
                          'Ha egy régi verzió fájljai maradtak az erettsegi/ mappában (01–06), töröld őket: ezek a hosszu/ mappába kerültek.')
     out = ['/* GENERÁLT FÁJL – ne ezt szerkeszd! A forrás: tananyag/erettsegi/, újragenerálás: python3 tools/build.py\n'
            ' * Érettségi feladatsorok: {id, g (e: érettségi típusú, h: hosszabb gyakorló), n (cím), t (perc), d (leírás), c (a feladatban megadott adatok oszlopai), cl (az oszlopok címkéi), st (kezdőkód), parts: [{n, p (pont, csak beadás után látszik), t (szöveg), h (van-e kimenete), k: [{p, k (kulcs), t}] (pontozási szempontok)}],\n'
-           ' * ts: [[bemenet, várt kimenet, adat-oszlopok (a rejtett tesztekben, különben 0), seed (vagy null)]], m (mintamegoldás)} */',
+           ' * ts: [[bemenet, várt kimenet, adat-oszlopok (a rejtett tesztekben, különben 0), seed (vagy null), (emelt:) bemeneti fájlok [[név, tartalom]] (0: a minta, lásd fa), a mintamegoldás által írt fájlok {név: tartalom}]], m (mintamegoldás), fa (emelt: a minta bemeneti fájljai)} */',
            'var EX=[']
     out.append(',\n'.join(js_val(e) for e in L))
     out.append('];')
