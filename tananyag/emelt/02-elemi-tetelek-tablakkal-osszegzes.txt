@@ -119,7 +119,7 @@ kod: |
 segitseg: Számold meg, hány elem nagyobb 4-nél: 8, 5, 6.
 
 ### nyomkovetes
-kerdes: Töltsd ki a táblázatot: az <code>s += t[i][i]</code> sor minden végrehajtása előtt mi az <code>i</code> és az <code>s</code> értéke?
+kerdes: Töltsd ki a táblázatot: mi az <code>i</code> és az <code>s</code> értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a ciklus <b>minden lefutása után</b>? Az első sor (a kezdőállapot) példa.
 kod: |
   t = [[2, 7, 1], [3, 5, 8], [4, 6, 9]]
   s = 0

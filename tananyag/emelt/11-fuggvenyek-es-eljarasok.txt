@@ -143,7 +143,7 @@ kod: |
 segitseg: A függvényben létrehozott x lokális, nem módosítja a külsőt.
 
 ### nyomkovetes
-kerdes: Töltsd ki a táblázatot: az <code>s += negyzet(i)</code> sor minden végrehajtása előtt mi az <code>i</code> és az <code>s</code> értéke?
+kerdes: Töltsd ki a táblázatot: mi az <code>i</code> és az <code>s</code> értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a ciklus <b>minden lefutása után</b>? Az első sor (a kezdőállapot) példa.
 kod: |
   def negyzet(x):
       return x * x

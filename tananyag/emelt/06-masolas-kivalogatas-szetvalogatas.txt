@@ -146,7 +146,7 @@ elfogad:
 segitseg: A szétválogatásnál minden elem pontosan az egyik listába kerül.
 
 ### nyomkovetes
-kerdes: Töltsd ki a táblázatot: az <code>if x > 6:</code> sor minden végrehajtása előtt mi az <code>x</code> és a <code>nagyok</code> értéke?
+kerdes: Töltsd ki a táblázatot: mi az <code>x</code> és a <code>nagyok</code> értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a ciklus <b>minden lefutása után</b>? Az első sor (a kezdőállapot) példa.
 kod: |
   adat = [5, 12, 7, 20, 3]
   nagyok = []

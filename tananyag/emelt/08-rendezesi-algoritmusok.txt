@@ -122,7 +122,7 @@ elfogad:
 segitseg: A belső ciklus a külső ciklus egyes lépéseiben 4, 3, 2, majd 1-szer fut le.
 
 ### nyomkovetes
-kerdes: Töltsd ki a táblázatot: a csere sor (<code>t[i], t[m] = t[m], t[i]</code>) minden végrehajtása előtt mi az <code>i</code>, az <code>m</code> és a <code>t</code> értéke?
+kerdes: Töltsd ki a táblázatot: mi az <code>i</code>, az <code>m</code> és a <code>t</code> értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a <b>külső</b> ciklus <b>minden lefutása után</b>? Az első sor (a kezdőállapot) példa. (A belső ciklus ilyenkor végigfutott, és a csere is megtörtént.)
 kod: |
   t = [5, 3, 8, 1]
   for i in range(len(t) - 1):
@@ -131,7 +131,7 @@ kod: |
           if t[j] < t[m]:
               m = j
       t[i], t[m] = t[m], t[i]
-sor: 7
+sor: 2
 valtozok: i, m, t
 segitseg: Az m a hátralévő rész legkisebb elemének indexe. Ha az m egyenlő az i-vel, a csere nem változtat semmit.
 

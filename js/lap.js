@@ -1,6 +1,6 @@
 /*
  * Digitális feladatlap: a tanár a Feladatlap generátorból linket készít, a tanuló a linket megnyitva a lapot az oldalon oldja meg,
- * azonnali ellenőrzéssel. A link a lap beállításait tartalmazza (nincs szerver), a feladatok a generátor ugyanazon összeállításából jönnek.
+ * azonnali ellenőrzéssel (vagy, ha a tanár úgy kéri, csak a beadás után értékelve). A link a lap beállításait tartalmazza (nincs szerver), a feladatok a generátor ugyanazon összeállításából jönnek.
  * A feladatok egy virtuális témában (R["0-0"]) élnek, hogy a lecke-feladatok megjelenítői és ellenőrzői használhatók legyenek;
  * a válaszokat a rok() / bad() a lapOk() / lapBad() függvényekhez irányítja, a haladást, XP-t és jelvényeket nem érintik.
  */
@@ -9,7 +9,7 @@ var LAPQ = "0-0";
 
 /* ---- tanári oldal: link készítése ---- */
 function lapLink(gi) {
-  var c = SHC, o = { t: c.title, s: c.sub, g: c.g, n: c.n, p: c.p, grp: c.grp, ord: c.order, seed: c.seed, b: c.band, bd: c.bands, gi: gi || 0, pl: SHD ? SHD.pool.length : 0 };
+  var c = SHC, o = { t: c.title, s: c.sub, g: c.g, n: c.n, p: c.p, grp: c.grp, ord: c.order, seed: c.seed, b: c.band, bd: c.bands, gi: gi || 0, pl: SHD ? SHD.pool.length : 0, nf: c.nofb ? 1 : 0, nc: c.fcap === false ? 1 : 0 };
   return location.href.split("#")[0] + "#lap=" + b64e(JSON.stringify(o));
 }
 function lapCopy(gi) {
@@ -33,7 +33,7 @@ function lapOpen(b64) {
   var o;
   try { o = JSON.parse(b64d(b64)); } catch (e) { o = null; }
   if (!o || !Array.isArray(o.g) || !o.n || !o.p) { toast("A feladatlap linkje sérült."); return false; }
-  setV('<div class="card">' + pgHead("📝 Feladatlap", "home()", "Összes téma") + '<p class="mut" id="shld">A feladatok betöltése…</p></div>', "nar");
+  setV('<div class="card"><h2 class="pgt">📝 Feladatlap</h2><p class="mut" id="shld">A feladatok betöltése…</p></div>', "nar lap");
   var go = function () { SHL = true; lapStart(o); };
   if (typeof WB !== "undefined") go();
   else {
@@ -52,14 +52,14 @@ function lapStart(o, gi) {
   SHK.forEach(function (t) { if (typeof o.n[t.k] === "number") c.n[t.k] = Math.max(0, Math.min(30, o.n[t.k])); if (typeof o.p[t.k] === "number") c.p[t.k] = Math.max(0, Math.min(50, o.p[t.k])); });
   c.grp = o.grp > 1 ? 2 : 1; c.order = o.ord || "tipus"; c.seed = String(o.seed || c.seed).replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 12);
   if (Array.isArray(o.b) && o.b.length === 4) c.band = o.b.map(function (x) { return Math.max(1, Math.min(100, +x || 50)); });
-  c.bands = o.bd !== false;
+  c.bands = o.bd !== false; c.fcap = !o.nc;
   var D = shBuild(c);
   gi = gi == null ? (o.gi | 0) : gi;
   if (!D.groups[gi]) gi = 0;
   var L = D.groups[gi].L;
-  if (!L.length) { setV('<div class="card">' + pgHead("📝 Feladatlap", "home()", "Összes téma") + '<p>Ebből a linkből nem jött ki feladat. Kérj új linket a tanárodtól.</p></div>', "nar"); return; }
+  if (!L.length) { setV('<div class="card"><h2 class="pgt">📝 Feladatlap</h2><p>Ebből a linkből nem jött ki feladat. Kérj új linket a tanárodtól.</p><p class="acts"><button class="btn gh" onclick="home()">Az oldal kezdőlapja</button></p></div>', "nar lap"); return; }
   R[LAPQ] = { n: c.title, s: [], t: L.map(function (x) { return x.it.q; }) };
-  LAP = { c: c, D: D, gi: gi, L: L, o: o, ok: {}, bad: {}, name: (LAP && LAP.name) || "", fin: false };
+  LAP = { c: c, D: D, gi: gi, L: L, o: o, ok: {}, bad: {}, name: (LAP && LAP.name) || "", fin: false, nf: !!o.nf, sel: {} };
   lapView();
 }
 function lapPts(j) { return LAP.c.p[LAP.L[j].it.kind] || 0; }
@@ -80,6 +80,7 @@ function lapTask(x, j) {
   return taskHtml(q, LAPQ, j, j + 1).replace("</b></p><button", "</b>" + pill + "</p><button");
 }
 function lapKim(j) {
+  if (LAP.nf) return;
   var q = LAP.L[j].it.q, v = $("lk_" + j).value;
   if (rnNorm(v) === rnNorm(q.i[0])) return rok(LAPQ, j);
   bad(LAPQ, j);
@@ -88,21 +89,23 @@ function lapKim(j) {
 function lapView() {
   var c = LAP.c, N = LAP.L.length, g2 = LAP.D.groups.length > 1;
   var stale = LAP.o.pl && LAP.D.pool.length !== LAP.o.pl;
-  setV('<div class="card lapv">' + pgHead("📝 " + shEsc(c.title) + (g2 ? " – " + LAP.D.groups[LAP.gi].n + " csoport" : ""), "home()", "Kilépek") +
+  setV('<div class="card lapv"><h2 class="pgt">📝 ' + shEsc(c.title) + (g2 ? " – " + LAP.D.groups[LAP.gi].n + " csoport" : "") + "</h2>" +
     (c.sub ? '<p class="mut">' + shEsc(c.sub) + "</p>" : "") +
-    '<p>Oldd meg a feladatokat, és minden válaszod után azonnal látod, jó-e. A pontot az <b>elsőre helyes</b> megoldások érik. Ez a lap <b>nem számít bele</b> a tanulási haladásodba és az XP-dbe.</p>' +
+    (LAP.nf ? '<p>Oldd meg a feladatokat. A válaszaid helyességét <b>most még nem látod</b>: a lap végén a <b>Beadom</b> gombra kapod meg az értékelést, addig bármikor módosíthatod a válaszaidat. Ez a lap <b>nem számít bele</b> a tanulási haladásodba és az XP-dbe.</p>' :
+      '<p>Oldd meg a feladatokat, és minden válaszod után azonnal látod, jó-e. A pontot az <b>elsőre helyes</b> megoldások érik. Ez a lap <b>nem számít bele</b> a tanulási haladásodba és az XP-dbe.</p>') +
     (stale ? '<p class="fb shr">Az oldal feladatbankja azóta bővült, ezért ez a lap eltérhet attól, amit a tanár a link készítésekor látott.</p>' : "") +
     '<div class="lapbar"><label for="lapn">Neved:</label><input id="lapn" class="o shin" maxlength="40" autocomplete="off" value="' + shEsc(LAP.name) + '" oninput="LAP.name=this.value">' +
     (g2 ? '<div class="seg" role="radiogroup" aria-label="Csoport">' + LAP.D.groups.map(function (g, i) { return '<label><input type="radio" name="lapg" value="' + i + '"' + (i === LAP.gi ? " checked" : "") + ' onchange="lapGroup(' + i + ')"><span>' + g.n + " csoport</span></label>"; }).join("") + "</div>" : "") + "</div>" +
     '<p class="lapst" id="lapst" aria-live="polite"></p><div class="bar" aria-hidden="true"><i id="lapbar" style="width:0%"></i></div></div>' +
-    '<div class="card lapv" id="lapt">' + LAP.L.map(function (x, j) { return lapTask(x, j); }).join("") + "</div>" +
-    '<div class="card lapv" id="lapres"><button class="btn" onclick="lapFinish()">Befejezem, mutasd az eredményt</button><div id="lapout" aria-live="polite"></div></div>', "nar");
+    '<div class="card lapv" id="lapt">' + (FC_NOCAP = !c.fcap, LAP.L.map(function (x, j) { return '<div class="lapq" data-j="' + j + '">' + lapTask(x, j) + "</div>"; }).join("")) + "</div>" + (FC_NOCAP = false, "") +
+    '<div class="card lapv" id="lapres"><button class="btn" id="lapfin" onclick="lapFinish()">' + (LAP.nf ? "Beadom, mutasd az eredményt" : "Befejezem, mutasd az eredményt") + '</button><div id="lapout" aria-live="polite"></div></div>', "nar lap" + (LAP.nf ? " lapnf" : ""));
   rnInit();
+  if (LAP.nf) { var lt = $("lapt"); ["input", "click", "change"].forEach(function (ev) { lt.addEventListener(ev, function () { setTimeout(lapStatus, 0); }); }); }
   lapStatus();
 }
 function lapGroup(i) {
   if (i === LAP.gi) return;
-  if (lapDone() || Object.keys(LAP.bad).length) {
+  if (LAP.nf ? lapAnsN() : (lapDone() || Object.keys(LAP.bad).length)) {
     document.querySelector('input[name=lapg][value="' + LAP.gi + '"]').checked = true;
     toast("Már elkezdted a lapot, ezért a csoport nem váltható.");
     return;
@@ -110,8 +113,8 @@ function lapGroup(i) {
   lapStart(LAP.o, i);
 }
 function lapStatus() {
-  var N = LAP.L.length, d = lapDone();
-  var e = $("lapst"); if (e) e.textContent = d + " / " + N + " feladat megoldva · pont: " + lapEarned() + " / " + lapTotal();
+  var N = LAP.L.length, d = LAP.nf && !LAP.fin ? lapAnsN() : lapDone();
+  var e = $("lapst"); if (e) e.textContent = LAP.nf && !LAP.fin ? d + " / " + N + " feladatra van válaszod · összesen " + lapTotal() + " pont" : d + " / " + N + " feladat megoldva · pont: " + lapEarned() + " / " + lapTotal();
   var b = $("lapbar"); if (b) b.style.width = (d / N * 100) + "%";
 }
 function lapOk(j) {
@@ -127,16 +130,98 @@ function lapBad(j) {
   var b = $("f_" + fid(LAPQ, j));
   if (b && !reduced()) fxTask(b.parentNode, "shk");
 }
+/* ---- „csak a beadás után” mód: a válaszok a beadáskor értékelődnek ---- */
+function lapBox(j) { return document.querySelector('#lapt .lapq[data-j="' + j + '"]'); }
+function lapSel(j, k, b) {
+  LAP.sel[j] = k;
+  b.parentNode.querySelectorAll(".o").forEach(function (x) { x.classList.remove("sel"); x.setAttribute("aria-pressed", "false"); });
+  b.classList.add("sel"); b.setAttribute("aria-pressed", "true");
+}
+function lapNz(x) { return String(x).trim().toLowerCase().replace(/\s+/g, " "); }
+function lapAnswered(j) {
+  var q = LAP.L[j].it.q, b = lapBox(j), f = fid(LAPQ, j), e;
+  if (!b) return false;
+  if (q.k) { e = b.querySelector(".rn textarea"); return !!e && e.value.trim() !== (q.st || "").trim(); }
+  if (q.pz) return true;
+  if (q.tr) return [].some.call(b.querySelectorAll("input.tc"), function (i) { return i.value.trim() !== ""; });
+  if (q.o) return LAP.sel[j] != null;
+  e = $("lk_" + j) || $("in_" + f);
+  return !!e && e.value.trim() !== "";
+}
+function lapAnsN() { var n = 0; LAP.L.forEach(function (_, j) { if (lapAnswered(j)) n++; }); return n; }
+/* a tesztek sorban; igaz, ha mind sikerül */
+function lapTests(code, T, files) {
+  var run = function (k) {
+    if (k >= T.length) return Promise.resolve(true);
+    var t = T[k], c2 = t[2] ? t[2] + "\n" + code.split("\n").slice(t[2].split("\n").length).join("\n") : code;
+    return pyRun(c2, t[0], t[3], false, false, t[4] || files).then(function (x) {
+      return !x.err && rnNorm(x.out) === rnNorm(t[1]) ? run(k + 1) : false;
+    }, function () { return false; });
+  };
+  return run(0);
+}
+function lapEvalOne(j) {
+  var q = LAP.L[j].it.q, b = lapBox(j), f = fid(LAPQ, j), e;
+  if (!b) return Promise.resolve(false);
+  if (q.k) {
+    e = b.querySelector(".rn");
+    return e && RN[e.id] ? lapTests(e.querySelector("textarea").value, RN[e.id].tests, RN[e.id].files) : Promise.resolve(false);
+  }
+  if (q.pz) {
+    var tx = [].map.call($("pz_" + f).querySelectorAll(".pl"), function (x) { return x.textContent; });
+    if (tx.every(function (t, i) { return t === q.pz[i]; })) return Promise.resolve(true);
+    return q.ts ? lapTests(tx.join("\n"), q.ts, q.fl) : Promise.resolve(false);
+  }
+  if (q.tr) {
+    var nz = function (x) { return String(x).replace(/\s+/g, "").toLowerCase().replace(/'/g, '"'); };
+    return Promise.resolve([].every.call(b.querySelectorAll("input.tc"), function (i) { return nz(i.value) === nz(q.tr.rows[+i.dataset.r][+i.dataset.c]); }));
+  }
+  if (q.o) return Promise.resolve(LAP.sel[j] === q.a);
+  e = $("lk_" + j);
+  if (e) return Promise.resolve(rnNorm(e.value) === rnNorm(q.i[0]));
+  e = $("in_" + f);
+  return Promise.resolve(!!e && q.i.some(function (a) { return lapNz(a) === lapNz(e.value); }));
+}
+function lapEvalAll() {
+  var V = [], go = function (j) {
+    if (j >= LAP.L.length) return Promise.resolve(V);
+    return lapEvalOne(j).then(function (v) { V.push(!!v); return go(j + 1); });
+  };
+  return go(0);
+}
+function lapChips() {
+  return '<div class="lapchips" role="list" aria-label="Feladatonként">' + LAP.L.map(function (x, j) {
+    var ok = !!LAP.ok[j];
+    return '<span role="listitem" class="lapchip ' + (ok ? "y" : "n") + '"><b>' + (j + 1) + ".</b> " + (ok ? "✓ helyes" : "✗ nem jó") + "</span>";
+  }).join("") + "</div>";
+}
 function lapFinish() {
+  if (!LAP.nf || LAP.fin) return lapRender();
+  var b = $("lapfin"), out = $("lapout");
+  if (b) b.disabled = true;
+  out.textContent = "Értékelés… (a programokat le kell futtatni, ez pár másodperc is lehet)";
+  lapEvalAll().then(function (V) {
+    LAP.ok = {}; LAP.bad = {}; LAP.fin = true;
+    V.forEach(function (v, j) {
+      if (v) LAP.ok[j] = 1;
+      var fb = $("f_" + fid(LAPQ, j));
+      if (fb) fb.innerHTML = v ? "✅ Helyes" + (lapPts(j) ? " (+" + lapPts(j) + " pont)" : "") : "❌ Nem helyes";
+    });
+    var t = $("lapt"); if (t) t.inert = true;
+    if (b) b.hidden = true;
+    lapStatus(); lapRender();
+  }, function () { out.textContent = "Az értékelés nem sikerült (a Python nem töltődött be?). Próbáld újra."; if (b) b.disabled = false; });
+}
+function lapRender() {
   var tot = lapTotal(), got = lapEarned(), pc = tot ? Math.round(got / tot * 100) : 0, N = LAP.L.length, d = lapDone();
   var nm = (LAP.name || "").trim() || "(név nélkül)";
   var txt = LAP.c.title + (LAP.D.groups.length > 1 ? " – " + LAP.D.groups[LAP.gi].n + " csoport" : "") + " (azonosító: " + LAP.c.seed + ")\nNév: " + nm + "\nPont: " + got + " / " + tot + " (" + pc + "%)" +
-    (LAP.c.bands ? "\nJegy: " + lapGrade(pc) : "") + "\nMegoldott feladat: " + d + " / " + N;
+    (LAP.c.bands ? "\nJegy: " + lapGrade(pc) : "") + "\n" + (LAP.nf ? "Helyes válasz" : "Megoldott feladat") + ": " + d + " / " + N;
   LAP.txt = txt;
-  $("lapout").innerHTML = '<div class="lapres"><div class="lapbig">' + got + " / " + tot + " pont</div><p>" + pc + "%" + (LAP.c.bands ? " · érdemjegy: <b>" + lapGrade(pc) + "</b>" : "") + " · megoldott feladat: " + d + " / " + N +
-    (d < N ? ' <span class="mut">(' + (N - d) + " feladat megoldatlan)</span>" : "") + "</p>" +
+  $("lapout").innerHTML = '<div class="lapres"><div class="lapbig">' + got + " / " + tot + " pont</div><p>" + pc + "%" + (LAP.c.bands ? " · érdemjegy: <b>" + lapGrade(pc) + "</b>" : "") + " · " + (LAP.nf ? "helyes válasz" : "megoldott feladat") + ": " + d + " / " + N +
+    (d < N && !LAP.nf ? ' <span class="mut">(' + (N - d) + " feladat megoldatlan)</span>" : "") + "</p>" +
     '<p class="mut">Az eredményt a tanárod kérésére küldd el neki: másold ki a szöveget, vagy készíts róla képernyőképet.</p>' +
-    '<pre class="lapt">' + esc(txt) + '</pre><button class="btn" onclick="lapCopyRes()">📋 Eredmény másolása</button> <button class="btn gh" onclick="home()">Kilépek a feladatlapból</button></div>';
+    '<pre class="lapt">' + esc(txt) + '</pre><button class="btn" onclick="lapCopyRes()">📋 Eredmény másolása</button> <button class="btn gh" onclick="home()">Kilépek a feladatlapból</button></div>' + (LAP.nf ? lapChips() : "");
   $("lapout").scrollIntoView({ block: "nearest" });
 }
 function lapCopyRes() {

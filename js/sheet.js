@@ -67,6 +67,14 @@ function shGiven(q) {
   return real.length ? q.st.replace(/\n+$/, "") : "";
 }
 function shCode(c) { return "<pre>" + hl(dq(c.replace(/\n+$/, ""))) + "</pre>"; }
+/* nyomkövetési feladat kódja: sorszámokkal, a figyelt sor megjelölve */
+function shTraceCode(q) {
+  var at = q.tr && q.tr.at;
+  if (!at) return shCode(q.c);
+  return '<pre class="shtrc">' + dq(q.c.replace(/\n+$/, "")).split("\n").map(function (s, i) {
+    return '<span class="shl' + (i + 1 === at ? " on" : i + 1 > at && i + 1 <= (q.tr.to || at) ? " lp" : "") + '"><i>' + (i + 1) + "</i>" + (hl(s) || "&#8203;") + "</span>";
+  }).join("") + "</pre>";
+}
 
 /* ---- beállítások ---- */
 function shDefault() {
@@ -75,7 +83,7 @@ function shDefault() {
   var n = {}, p = {};
   SHK.forEach(function (t) { n[t.k] = t.c; p[t.k] = t.p; });
   return { title: "Python gyakorló feladatlap", sub: "", g: g, n: n, p: p, name: true, tag: false, pts: true, bands: true, band: [40, 55, 70, 85],
-    grp: 1, order: "tipus", key: "sep", space: "m", size: "m", bw: false, seed: shSeed() };
+    grp: 1, order: "tipus", key: "sep", space: "m", size: "m", bw: false, nofb: false, fcap: true, seed: shSeed() };
 }
 function shLoadCfg() {
   var d = shDefault(), s = null;
@@ -213,13 +221,13 @@ function shTable(q, key) {
   T.hid.forEach(function (h) { hid[h[0] + "," + h[1]] = 1; });
   return '<table class="shtr"><tr><th>' + shEsc(T.h || "") + "</th>" + T.cols.map(function (cc) { return "<th>" + shEsc(cc) + "</th>"; }).join("") + "</tr>" +
     T.rows.map(function (r, ri) {
-      return "<tr><th>" + (ri + 1) + ".</th>" + r.map(function (v, ci) { return hid[ri + "," + ci] && !key ? "<td></td>" : "<td>" + shEsc(dq(v)) + "</td>"; }).join("") + "</tr>";
+      return "<tr><th>" + trLabel(ri) + "</th>" + r.map(function (v, ci) { return hid[ri + "," + ci] && !key ? "<td></td>" : "<td>" + shEsc(dq(v)) + "</td>"; }).join("") + "</tr>";
     }).join("") + "</table>";
 }
 function shTask(x, num, c) {
   var q = x.it.q, kind = x.it.kind, pt = c.p[kind] || 0, h = "", body = "";
   if (q.g) h += '<div class="shfig">' + fig(q.g) + "</div>";
-  if (kind === "kimenet" || kind === "teszt" || kind === "nyomk") { if (q.c) h += shCode(q.c); }
+  if (kind === "kimenet" || kind === "teszt" || kind === "nyomk") { if (q.c) h += kind === "nyomk" ? shTraceCode(q) : shCode(q.c); }
   if (kind === "kimenet") {
     if (q.bm !== undefined) h += "<div><b>Bemenet</b> (a billentyűzetről, soronként):<pre>" + shEsc(q.bm) + "</pre></div>";
     var lines = (q.i[0].match(/\n/g) || []).length + 1;
@@ -388,7 +396,9 @@ function shUi() {
     shRow("shsz", "Betűméret", "", shSeg("shsz", c.size, S3)) +
     '<div class="shsws">' + shSw("shnm", c.name, "Név, osztály, dátum sor") + shSw("shpts", c.pts, "Pontszám a feladatok mellett") +
     shSw("shtg", c.tag, "Téma neve a feladat mellett", "a tanulók látnák, így tippet adhat") + shSw("shbw", c.bw, "Fekete-fehér kód", "színek nélkül, fekete-fehér nyomtatóhoz") +
-    shSw("shbd", c.bands, "Érdemjegy-táblázat a lap alján") + "</div>" +
+    shSw("shbd", c.bands, "Érdemjegy-táblázat a lap alján") +
+    shSw("shfc", c.fcap, "Magyarázó feliratok az ábrákon", "típusnevek, jelmagyarázatok; kikapcsolva kevesebb segítséget adnak") +
+    shSw("shnf", c.nofb, "Digitális változat: az eredmény csak a beadás után látszik", "a tanuló nem látja azonnal, jó-e a válasza; módosíthat, a Beadom gombra kap értékelést") + "</div>" +
     shRow("shband", "Érdemjegy-határok", "a pontok százaléka, ettől kezdve", '<div class="shbands">' + ["2", "3", "4", "5"].map(function (g, i) {
       return '<label><span>' + g + '-es</span><input class="o shnum" type="number" min="1" max="100" id="shb' + i + '" value="' + c.band[i] + '" oninput="shUpd()" aria-label="Az ' + g + '-es alsó határa százalékban"><i>%</i></label>';
     }).join("") + "</div>") +
@@ -409,7 +419,7 @@ function shRead() {
   c.title = $("shti").value; c.sub = $("shsu").value;
   SHK.forEach(function (t) { c.n[t.k] = num("shn_" + t.k, 0, 0, 30); c.p[t.k] = num("shp_" + t.k, 0, 0, 50); });
   c.grp = +shRv("shgrp", "1"); c.order = shRv("shord", "tipus"); c.key = shRv("shkey", "sep"); c.space = shRv("shsp", "m"); c.size = shRv("shsz", "m");
-  c.name = $("shnm").checked; c.pts = $("shpts").checked; c.tag = $("shtg").checked; c.bw = $("shbw").checked; c.bands = $("shbd").checked;
+  c.name = $("shnm").checked; c.pts = $("shpts").checked; c.tag = $("shtg").checked; c.bw = $("shbw").checked; c.bands = $("shbd").checked; c.nofb = $("shnf").checked; c.fcap = $("shfc").checked;
   c.band = [0, 1, 2, 3].map(function (i) { return num("shb" + i, c.band[i], 1, 100); });
   c.seed = ($("shsd").value || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase() || c.seed;
 }
@@ -429,7 +439,8 @@ function shUpd() {
   $("shwarn").innerHTML = W.length ? '<div class="card shwn" role="status"><b>Figyelem</b><ul>' + W.map(function (w) { return "<li>" + shEsc(w) + "</li>"; }).join("") + "</ul></div>" : "";
   var d = $("shdoc");
   d.className = "shdoc sz" + c.size + (c.bw ? " bw" : "");
-  d.innerHTML = nt ? shDoc(D, c) : "";
+  FC_NOCAP = !c.fcap;
+  try { d.innerHTML = nt ? shDoc(D, c) : ""; } finally { FC_NOCAP = false; }
   if (window.lapLinks) lapLinks();
 }
 function shTog(y) {

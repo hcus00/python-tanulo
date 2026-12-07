@@ -127,7 +127,7 @@ elfogad:
 segitseg: A szótár kulcsainak számát keressük, minden betű csak egyszer számít.
 
 ### nyomkovetes
-kerdes: Töltsd ki a táblázatot: az <code>ossz[nev] = ...</code> sor minden végrehajtása előtt mi a <code>nev</code>, a <code>db</code> és az <code>ossz</code> értéke?
+kerdes: Töltsd ki a táblázatot: mi a <code>nev</code>, a <code>db</code> és az <code>ossz</code> értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a ciklus <b>minden lefutása után</b>? Az első sor (a kezdőállapot) példa.
 kod: |
   arak = [("alma", 3), ("körte", 5), ("alma", 4)]
   ossz = {}

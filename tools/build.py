@@ -16,7 +16,7 @@ SRC = os.path.join(ROOT, 'tananyag')
 OUT = os.path.join(ROOT, 'js', 'data')
 
 MIKIIR_Q = 'Mit ír ki a program? (A kimenetet írd be.)'
-TRACE_COL = 'Lépés'
+TRACE_COL = 'Állapot'
 
 
 class BuildError(Exception):
@@ -270,13 +270,31 @@ def rp(v):
     return str(v)
 
 
-def trace_rows(code, at, names):
+def trace_loop(code, at, where):
+    """A nyomkövetési táblázat ciklusa. Ha a megadott sor egy for / while ciklus feje, az a ciklus; ha a ciklus belsejében van,
+    a legbelső, azt tartalmazó ciklus. Vissza: (a ciklusfej sora, a ciklus utolsó sora)."""
+    tree = ast.parse(code)
+    loops = [n for n in ast.walk(tree) if isinstance(n, (ast.For, ast.While))]
+    head = [n for n in loops if n.lineno == at]
+    inside = [n for n in loops if n.lineno < at <= n.end_lineno]
+    if head: n = head[0]
+    elif inside: n = max(inside, key=lambda x: x.lineno)
+    else: raise BuildError('%s: a „sor” (%d.) nincs ciklusban, a nyomkövetési táblázat ciklus futásaihoz kötődik' % (where, at))
+    for m in ast.walk(n):
+        if isinstance(m, ast.Break) and any(m in ast.walk(c) for c in n.body) and not any(isinstance(o, (ast.For, ast.While)) and o is not n and m in ast.walk(o) for o in ast.walk(n)):
+            raise BuildError('%s: a ciklusban break van, ezért a „ciklus utáni állapot” nem követhető egyértelműen' % where)
+    return n.lineno, n.end_lineno
+
+
+def trace_rows(code, head, names):
+    """A ciklusfej minden elérésekor a változók értéke: az első a kezdőállapot (a ciklus előtt), a többi sorban az 1., 2., ...
+    lefutás utáni állapot. Amelyik változó még nem létezik (például a for ciklus változója), azt „–” jelzi."""
     rows = []
 
     def tracer(frame, ev, arg):
         if frame.f_code.co_filename != '<tr>': return None
-        if ev == 'line' and frame.f_lineno == at:
-            rows.append([rp(frame.f_globals[v]) for v in names])
+        if ev == 'line' and frame.f_lineno == head:
+            rows.append([rp(frame.f_globals[v]) if v in frame.f_globals else '–' for v in names])
         return tracer
     g = {'__name__': 'tr'}
     sys.settrace(tracer)
@@ -425,12 +443,13 @@ def build_task(kind, f, where):
         need(f, ['kerdes', 'kod', 'sor', 'valtozok'], where)
         names = [x.strip() for x in f['valtozok'].split(',')]
         buf = io.StringIO()
+        head, tail = trace_loop(f['kod'], as_int(f['sor'], where), where)
         with contextlib.redirect_stdout(buf):
-            rows = trace_rows(f['kod'], as_int(f['sor'], where), names)
-        if not 3 <= len(rows) <= 9:
-            raise BuildError('%s: a nyomkövetési táblázat %d soros, 3 és 9 között jó' % (where, len(rows)))
+            rows = trace_rows(f['kod'], head, names)
+        if not 4 <= len(rows) <= 10:
+            raise BuildError('%s: a nyomkövetési táblázat %d soros (kezdőállapot + a ciklus lefutásai), 4 és 10 között jó' % (where, len(rows)))
         hid = [[r, c] for r in range(1, len(rows)) for c in range(len(names))]
-        copy('kerdes', 'q'); t['c'] = f['kod']; t['tr'] = {'h': TRACE_COL, 'cols': names, 'rows': rows, 'hid': hid}
+        copy('kerdes', 'q'); t['c'] = f['kod']; t['tr'] = {'h': TRACE_COL, 'cols': names, 'rows': rows, 'hid': hid, 'at': head, 'to': tail}
         copy('segitseg', 'h')
     elif kind == 'kimenet':
         # feladatlap-bank: „Mit ír ki a program?”, a kimenet több soros is lehet; a bemenet (stdin) megadható

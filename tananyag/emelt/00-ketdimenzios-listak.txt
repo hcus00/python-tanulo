@@ -183,14 +183,14 @@ jo: 1
 magyarazat: A szorzás nem másolja a belső listát, csak háromszor hivatkozza ugyanazt. Egyetlen sort módosítasz, de az mindhárom helyen látszik.
 
 ### nyomkovetes
-kerdes: Töltsd ki a táblázatot: az <code>s += tabla[sor][oszlop]</code> sor minden végrehajtása előtt mi az értéke a változóknak?
+kerdes: Töltsd ki a táblázatot: mi a <code>sor</code>, az <code>oszlop</code> és az <code>s</code> értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a <b>külső</b> ciklus <b>minden lefutása után</b>? Az első sor (a kezdőállapot) példa. (A belső ciklus ilyenkor végigfutott.)
 kod: |
-  tabla = [[1, 2], [3, 4]]
+  tabla = [[1, 2], [3, 4], [5, 6]]
   s = 0
-  for sor in range(2):
+  for sor in range(3):
       for oszlop in range(2):
           s += tabla[sor][oszlop]
-sor: 5
+sor: 3
 valtozok: sor, oszlop, s
 segitseg: A külső ciklus a sort, a belső az oszlopot változtatja. Az s a már hozzáadott elemek összege.
 

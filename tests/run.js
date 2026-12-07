@@ -553,13 +553,13 @@ const section = (s) => console.log('\n== ' + s);
     await page.reload(); await page.waitForSelector('.side .tools');
     /* kezdőlap és fejléc-menü */
     const hb = await page.$$eval('.side .tools .btn', e => e.map(x => x.textContent.trim()));
-    if (hb.length > 5 || hb.some(t => /Eredmények|Információ|Offline/.test(t))) bad('kezdőlap: túl sok vagy nem oda való gomb:', hb.join(' | '));
+    if (hb.length > 5 || hb.some(t => /Eredmények|Információ|Offline|generátor/.test(t)) || !hb.some(t => /Puska/.test(t))) bad('kezdőlap: túl sok vagy nem oda való gomb:', hb.join(' | '));
     await page.click('#mnb');
     const mi = await page.$$eval('#mnl button', e => e.map(x => x.textContent.trim()));
     if (mi.length !== 4 || !(await page.$eval('#mnb', e => e.getAttribute('aria-expanded') === 'true'))) bad('menü: elemek / aria-expanded', mi.join('|'));
     await page.keyboard.press('Escape');
     if (!(await page.$eval('#mnl', e => e.hidden)) || (await page.evaluate(() => document.activeElement.id)) !== 'mnb') bad('menü: az Esc nem zárja be / nem ad vissza fókuszt');
-    for (const [i, re] of [[0, /Eredmények|Jelvény|Szint/], [1, /Szószedet/], [2, /Puska/], [3, /Információ/]]) {
+    for (const [i, re] of [[0, /Eredmények|Jelvény|Szint/], [1, /Szószedet/], [2, /Feladatlap generátor/], [3, /Információ/]]) {
       await page.click('#mnb'); await page.click('#mnl button:nth-child(' + (i + 1) + ')');
       const h = await page.$eval('#v h2', e => e.textContent).catch(() => '');
       if (!re.test(h)) bad('menü: a(z) ' + (i + 1) + '. elem rossz oldalt nyit:', h);
@@ -651,6 +651,34 @@ const section = (s) => console.log('\n== ' + s);
     if (got !== code || (await page.evaluate(() => location.hash)) !== '') bad('megosztás: a kód vagy a hash nem megfelelő', JSON.stringify(got));
     await page.evaluate(() => { location.hash = '#k=%%%'; });
     await page.waitForTimeout(300);
+    /* nyomkövetési táblázat: kezdőállapot + a ciklus lefutásai utáni állapot, kiemelt ciklus, „előző sor” diagnózis */
+    const trc = await page.evaluate(() => {
+      Y = 9; lesson(9);
+      const t = R['9-9'].t, j = t.findIndex(x => x.tr), q = t[j], o = {};
+      o.has = j >= 0; if (j < 0) return o;
+      const box = document.getElementById('f_9-9-' + j).parentNode;
+      o.on = box.querySelectorAll('.trpre .tl.on').length; o.lp = box.querySelectorAll('.trpre .tl.lp').length; o.cap = !!box.querySelector('.trcap');
+      o.ex = box.querySelectorAll('tr.ex').length; o.lab = [...box.querySelectorAll('tbody th')].map(x => x.textContent).join('|');
+      o.at = q.tr.at; o.to = q.tr.to;
+      box.querySelectorAll('input.tc').forEach(i => { i.value = q.tr.rows[+i.dataset.r - 1][+i.dataset.c]; });
+      trCheck('9-9', j); o.msg = document.getElementById('f_9-9-' + j).textContent;
+      box.querySelectorAll('input.tc').forEach(i => { i.value = '999'; });
+      trCheck('9-9', j); o.msg2 = document.getElementById('f_9-9-' + j).textContent;
+      box.querySelectorAll('input.tc').forEach(i => { i.value = q.tr.rows[+i.dataset.r][+i.dataset.c]; });
+      trCheck('9-9', j); o.okc = box.querySelectorAll('input.tc.ok').length === box.querySelectorAll('input.tc').length;
+      return o;
+    });
+    if (!trc.has || trc.on !== 1 || !trc.lp || !trc.cap || trc.ex !== 1 || !/^Kezdet(minta)?\|1\. futás után\|2\. futás után/.test(trc.lab)) bad('nyomkövetés: a figyelt ciklus / a sorok címkéi nem jók', JSON.stringify(trc));
+    if (!/előző/.test(trc.msg) || /előző/.test(trc.msg2) || !trc.okc) bad('nyomkövetés: az „előző sor” magyarázat vagy az ellenőrzés hibás', JSON.stringify(trc));
+    /* minden nyomkövetési feladat: a figyelt sor ciklusban van, a mintasor a kezdőállapot (a ciklus előtti értékek) */
+    const trAll = await page.evaluate(() => {
+      const bad = [];
+      for (const y of [9, 10, 11, 12]) for (let i = 0; R[y + '-' + i]; i++) R[y + '-' + i].t.forEach((q, j) => { if (q.tr && (!q.tr.at || !q.tr.to || q.tr.to < q.tr.at || q.tr.rows.length < 4 || q.tr.hid.some(h => h[0] === 0))) bad.push(y + '-' + i + '-' + j); });
+      return bad;
+    });
+    if (trAll.length) bad('nyomkövetés: hibás táblázat az adatokban', trAll.join(', '));
+    const trs = await page.evaluate(() => typeof shTraceCode === 'function' && typeof trLabel === 'function');
+    if (!trs) bad('nyomkövetés: a nyomtatott lapon nincs jelölt kód');
     /* digitális feladatlap: link, megnyitás, megoldás, pontozás, a haladást nem érinti */
     await page.setViewportSize({ width: 1400, height: 900 });
     await page.evaluate(() => { SHC = null; Y = 9; sheet(); });
@@ -670,6 +698,8 @@ const section = (s) => console.log('\n== ' + s);
     const info = await page.evaluate(() => ({ ids: LAP.L.map(x => x.it.id), kinds: LAP.L.map(x => x.it.kind), tot: lapTotal(), hash: location.hash }));
     if (JSON.stringify(info.ids) !== JSON.stringify(lk.ids)) bad('digitális lap: eltér a generátor feladataitól');
     if (info.hash !== '') bad('digitális lap: a hash megmaradt');
+    const lh = await page.evaluate(() => ({ vis: [...document.querySelectorAll('.st>*')].filter(x => x.offsetParent).map(x => x.id), back: document.querySelectorAll('#v .pback').length, lm: document.body.classList.contains('lapmode') }));
+    if (lh.vis.join() !== 'th' || lh.back || !lh.lm) bad('digitális lap: a lap felett csak a téma váltó gomb jelenhet meg', JSON.stringify(lh));
     /* a feladatok megoldása a felületen át */
     const j0 = info.kinds.indexOf('teszt');
     const ids = await page.evaluate(j0 => { const q = LAP.L[j0].it.q; const bts = [...document.querySelectorAll('#f_0-0-' + j0)][0].parentNode.querySelectorAll('button.o'); return [...bts].map(b => +b.dataset.i === q.a); }, j0);
@@ -693,7 +723,50 @@ const section = (s) => console.log('\n== ' + s);
     if (fin.got !== fin.tot - fin.pt0) bad('digitális lap: az elsőre nem jó feladat is kapott pontot', JSON.stringify(fin));
     if (!/pont/.test(fin.txt) || fin.xp !== xpA[0] || fin.tk !== xpA[1] || fin.w) bad('digitális lap: az eredmény vagy a haladás hibás', JSON.stringify([fin, xpA]));
     if (!(await page.$('.lapv .fbi:not([style])')) && false) bad('');
-    await page.evaluate(() => home());
+    const after = await page.evaluate(() => { home(); return { vis: [...document.querySelectorAll('.st>*')].filter(x => x.offsetParent).map(x => x.id || x.className).join(), lm: document.body.classList.contains('lapmode') }; });
+    if (after.lm || !/lv/.test(after.vis) || !/mw/.test(after.vis)) bad('digitális lap: kilépés után nem tér vissza a teljes fejléc', JSON.stringify(after));
+    /* „csak a beadás után” mód */
+    await page.evaluate(() => { SHC = null; Y = 9; sheet(); });
+    await page.waitForSelector('#shdoc .shp');
+    const lk2 = await page.evaluate(() => {
+      SHC.g = ['9-5', '9-7', '9-9']; SHC.grp = 1; SHC.seed = 'NOFB1';
+      SHK.forEach(t => { SHC.n[t.k] = ({ teszt: 3, rovid: 2, kimenet: 1, nyomk: 1, sorrend: 1, hiba: 1, program: 1 })[t.k]; });
+      document.getElementById('shsd').value = 'NOFB1'; document.getElementById('shnf').click();
+      return { url: lapLink(0), nf: SHC.nofb };
+    });
+    if (!lk2.nf || !/#lap=/.test(lk2.url)) bad('digitális lap: a „csak beadás után” kapcsoló nem kerül a beállításba');
+    await page.evaluate(u => { location.hash = u.slice(u.indexOf('#')); }, lk2.url);
+    await page.waitForSelector('#lapt .lapq', { timeout: 15000 }).catch(() => bad('digitális lap (beadás után): nem nyílt meg'));
+    const nf = await page.evaluate(() => ({ nf: LAP.nf, kinds: LAP.L.map(x => x.it.kind), lapnf: document.getElementById('v').classList.contains('lapnf'), tot: lapTotal(), xp: S.xp, tk: Object.keys(S.t).length }));
+    if (!nf.nf || !nf.lapnf) bad('digitális lap (beadás után): a mód nem kapcsol be', JSON.stringify(nf));
+    const jt = nf.kinds.indexOf('teszt');
+    await page.evaluate(j => { const q = LAP.L[j].it.q, bts = [...document.getElementById('f_0-0-' + j).parentNode.querySelectorAll('button.o')]; bts.find(b => +b.dataset.i !== q.a).click(); }, jt);
+    const wrongPt = await page.evaluate(j => lapPts(j), jt);
+    for (let j = 0; j < nf.kinds.length; j++) {
+      const kind = nf.kinds[j];
+      if (kind === 'teszt') { if (j !== jt) await page.evaluate(j => { const q = LAP.L[j].it.q; document.getElementById('f_0-0-' + j).parentNode.querySelector('button.o[data-i="' + q.a + '"]').click(); }, j); }
+      else if (kind === 'rovid' || (kind === 'kimenet' && !(await page.$('#lk_' + j)))) await page.evaluate(j => { const q = LAP.L[j].it.q; document.getElementById('in_0-0-' + j).value = q.i[0]; rin('0-0', j); }, j);
+      else if (kind === 'kimenet') await page.evaluate(j => { document.getElementById('lk_' + j).value = LAP.L[j].it.q.i[0]; lapKim(j); }, j);
+      else if (kind === 'nyomk') await page.evaluate(j => { const q = LAP.L[j].it.q; document.getElementById('f_0-0-' + j).parentNode.querySelectorAll('input.tc').forEach(i => { i.value = q.tr.rows[+i.dataset.r][+i.dataset.c]; }); trCheck('0-0', j); }, j);
+      else if (kind === 'sorrend') await page.evaluate(j => { const q = LAP.L[j].it.q, ol = document.getElementById('pz_0-0-' + j), li = [...ol.children]; q.pz.forEach(l => { const k = li.findIndex(x => x.querySelector('.pl').textContent === dq(l)); ol.appendChild(li.splice(k, 1)[0]); }); pzCheck('0-0', j); }, j);
+      else await page.evaluate(j => { const box = document.getElementById('f_0-0-' + j).parentNode; box.querySelector('.rn textarea').value = LAP.L[j].it.q.m; rnCheck(box.querySelector('.rn').id); }, j);
+    }
+    await page.waitForTimeout(300);
+    const mid = await page.evaluate(() => (lapStatus(), {
+      mark: [...document.querySelectorAll('#lapt .o.ok, #lapt .o.bad, #lapt input.tc.ok, #lapt input.tc.no, #lapt .rres .gd, #lapt .rres .bd')].map(x => x.className + ':' + x.textContent.slice(0, 30)).join('|'),
+      fbtxt: [...document.querySelectorAll('#lapt .fb')].map(x => x.textContent.trim()).filter(t => t && !/helyén áll/.test(t)).join('|'),
+      hidden: [...document.querySelectorAll('#lapt .rb .btn.ck, #lapt button[onclick^="rin("], #lapt button[onclick^="trCheck("], #lapt button[onclick^="pzCheck("]')].filter(b => b.offsetParent).length,
+      ok: Object.keys(LAP.ok).length, st: document.getElementById('lapst').textContent, sel: document.querySelectorAll('#lapt .o.sel').length
+    }));
+    if (mid.mark.length || mid.fbtxt || mid.hidden || mid.ok) bad('digitális lap (beadás után): a helyesség előbb látszik, mint kellene', JSON.stringify(mid));
+    if (mid.sel < 3 || !/van válaszod/.test(mid.st)) bad('digitális lap (beadás után): a válasz jelölése vagy az állapotsor hibás', JSON.stringify(mid));
+    await page.evaluate(() => lapFinish());
+    await page.waitForFunction(() => LAP.fin, null, { timeout: 90000 }).catch(() => bad('digitális lap (beadás után): nem készül el az értékelés'));
+    const end = await page.evaluate(() => ({ ok: Object.keys(LAP.ok).length, n: LAP.L.length, got: lapEarned(), tot: lapTotal(), chips: document.querySelectorAll('.lapchip').length, ny: document.querySelectorAll('.lapchip.n').length, inert: document.getElementById('lapt').inert, txt: document.getElementById('lapout').textContent, xp: S.xp, tk: Object.keys(S.t).length }));
+    if (end.ok !== end.n - 1 || end.ny !== 1 || end.chips !== end.n) bad('digitális lap (beadás után): hibás értékelés', JSON.stringify(end));
+    if (end.got !== end.tot - wrongPt) bad('digitális lap (beadás után): hibás pontszám', JSON.stringify([end, wrongPt]));
+    if (!end.inert || !/pont/.test(end.txt) || end.xp !== nf.xp || end.tk !== nf.tk) bad('digitális lap (beadás után): a lap nem záródik le, vagy a haladás változott', JSON.stringify(end));
+    await page.evaluate(() => { SHC = null; home(); });
   }
 
   /* ---------- 4f2. egységes felület: oldalfej, Vissza gomb, méretek ---------- */
@@ -745,6 +818,16 @@ const section = (s) => console.log('\n== ' + s);
     section('Feladatlap generátor');
     await page.setViewportSize({ width: 1400, height: 900 });
     await page.evaluate(() => { try { localStorage.removeItem('pyt-lap'); } catch (e) {} SHC = null; Y = 9; sheet(); });
+    /* ábrák magyarázó felirata: a kapcsoló kihagyja a halvány feliratokat, az adatot (számokat, igen/nem) nem */
+    const cp = await page.evaluate(() => {
+      const keys = Object.keys(FCD), o = { n: keys.length, fewer: 0, same: 0, data: true };
+      const txt = h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent.length; };
+      keys.forEach(k => { let a, b; try { FC_NOCAP = false; a = txt(fig(k, "")); FC_NOCAP = true; b = txt(fig(k, "")); } catch (e) { o.err = k + ': ' + e.message; } finally { FC_NOCAP = false; } if (b < a) o.fewer++; else o.same++; if (b > a) o.data = false; });
+      SHC = null; Y = 9; sheet(); const c = SHC; return Object.assign(o, { has: !!document.getElementById('shfc'), def: c.fcap === true });
+    });
+    if (cp.err || !cp.has || !cp.def || !cp.data || cp.fewer < 5) bad('ábrafelirat: a kapcsoló hiányzik / nem csökkenti a feliratokat', JSON.stringify(cp));
+    const lk = await page.evaluate(() => { SHC.fcap = false; const l = lapLink(); SHC.fcap = true; return JSON.parse(b64d(l.split('#lap=')[1])).nc; });
+    if (lk !== 1) bad('ábrafelirat: a digitális link nem viszi át a beállítást', String(lk));
     await page.waitForSelector('#shdoc .shp', { timeout: 8000 }).catch(() => bad('feladatlap: a lap nem jelent meg'));
     const r = await page.evaluate(() => {
       const o = {}, cnt = k => SHD.groups[0].L.filter(x => x.it.kind === k).length;

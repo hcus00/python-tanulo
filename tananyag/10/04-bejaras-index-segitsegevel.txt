@@ -211,7 +211,7 @@ tesztek:
 segitseg: Mi az utolsó érvényes index? Mit ér el a <code>lista[i + 1]</code>, ha <code>i</code> az utolsó?
 
 ### nyomkovetes
-kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke minden alkalommal, amikor a program a(z) 3. sorhoz ér (a sor végrehajtása <b>előtt</b>). Az első sor példa. Segít a 🔍 Lépésenként gomb a Játszótéren.
+kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a ciklus <b>minden lefutása után</b>. Az első sor (a kezdőállapot) példa. Segít a 🔍 Lépésenként gomb a Játszótéren.
 kod: |
   lista = [3, 8, 5]
   for i in range(len(lista)):

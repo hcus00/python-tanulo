@@ -28,11 +28,11 @@ kod: |
 
 ### nyomkovetes
 valtozatok:
-- l=3, 5, 8, 2, 9; k=8
-- l=1, 4, 6, 8, 3; k=6
+- l=3, 5, 8, 2, 9; k=2
+- l=1, 4, 6, 8, 3; k=8
 - l=9, 7, 5, 3, 1; k=3
 - l=2, 2, 2, 4, 5, 6; k=4
-kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke minden alkalommal, amikor a program a(z) 3. sorhoz ér (a sor végrehajtása <b>előtt</b>). Az első sor példa.
+kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a ciklus <b>minden lefutása után</b>. Az első sor (a kezdőállapot) példa.
 kod: |
   lista = [${l}]
   i = 0

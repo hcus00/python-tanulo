@@ -100,7 +100,13 @@ function pgBack(fn, label, cls) {
   return '<div class="pgb noprint' + (cls ? " " + cls : "") + '"><button type="button" class="pback" onclick="' + fn + '"><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span><span class="bt">' + label + '</span></button></div>';
 }
 function pgHead(title, fn, label) { return pgBack(fn, label) + '<h2 class="pgt">' + title + "</h2>"; }
-function setV(html, cls) { var v = $("v"); v.className = cls || ""; v.innerHTML = html; document.body.classList.remove("typing"); }
+function setV(html, cls) {
+  var v = $("v"), lm = /(^| )lap( |$)/.test(cls || ""), lg = $("logo");
+  v.className = cls || ""; v.innerHTML = html; document.body.classList.remove("typing");
+  /* a digitális feladatlapon a fejlécben csak a téma váltó gomb marad, a logó nem visz el a lapról */
+  document.body.classList.toggle("lapmode", lm);
+  if (lg) { lg.tabIndex = lm ? -1 : 0; if (lm) lg.setAttribute("aria-disabled", "true"); else lg.removeAttribute("aria-disabled"); }
+}
 
 /* ---- napi sorozat ---- */
 function today(d) {
@@ -220,7 +226,7 @@ function home() {
     '<div class="prog"><span>' + GL[Y] + "</span><span>" + n + "/" + L.length + " téma kész</span></div>" +
     '<div class="bar"><i style="width:' + n / L.length * 100 + '%"></i></div>' +
     (nx >= 0 ? '<button class="btn go" onclick="lesson(' + nx + ')">▶ ' + (n ? "Folytatás" : "Kezdés") + ": " + (nx + 1) + ". " + L[nx].n + "</button>" : "") +
-    '<div class="tools"><button class="btn gh" onclick="play()">⌨️ Kódszerkesztő</button><button class="btn gh" onclick="projects()">🧩 Mini-projektek</button><button class="btn gh" onclick="exams()">🎓 Érettségi mód</button><button class="btn gh" onclick="sheet()">📝 Feladatlap generátor</button>' +
+    '<div class="tools"><button class="btn gh" onclick="play()">⌨️ Kódszerkesztő</button><button class="btn gh" onclick="projects()">🧩 Mini-projektek</button><button class="btn gh" onclick="exams()">🎓 Érettségi mód</button><button class="btn gh" onclick="cheat()">🧾 Puska</button>' +
     (mk ? '<button class="btn gh" onclick="review()">🔁 Ismétlő (' + mk + ")</button>" : "") + "</div></div></aside>" +
     '<div class="mn"><h2 class="mh">' + GL[Y] + "</h2>" + '<div id="sr"></div><div id="tl"><div class="tgrid col" style="--rows:' + Math.ceil(L.length / 2) + '">' +
     L.map(function (e, i) { var d = S.done[Y + "-" + i]; return '<button class="tp' + (d ? " d" : "") + '" onclick="lesson(' + i + ')"><b aria-hidden="true">' + (d ? "✓" : i + 1) + "</b>" + (d ? '<span class="sr">Kész: </span>' : "") + "<span>" + e.n + "</span></button>"; }).join("") + "</div></div></div></div>");
@@ -301,6 +307,7 @@ function pzMove(b, d) {
   if (fb) fb.textContent = "A sor most a(z) " + (Array.prototype.indexOf.call(o.children, li) + 1) + ". helyen áll a(z) " + o.children.length + " közül.";
 }
 function pzCheck(p, j) {
+  if (p === "0-0" && LAP && LAP.nf) return;
   var q = R[p].t[j], box = $("f_" + fid(p, j));
   var tx = [].map.call($("pz_" + fid(p, j)).querySelectorAll(".pl"), function (e) { return e.textContent; });
   var good = tx.filter(function (t, i) { return t === q.pz[i]; }).length;
@@ -322,29 +329,42 @@ function pzBad(p, j, good, n) {
   $("f_" + fid(p, j)).textContent = "Még nem jó a sorrend (" + good + " sor van a helyén a(z) " + n + "-ból). Gondold végig, mi az, ami előbb kell, hogy létezzen!";
 }
 
-/* Nyomkövetési táblázat: a rejtett cellákat kell kitölteni. */
+/* Nyomkövetési táblázat: a rejtett cellákat kell kitölteni. Az első sor a kezdőállapot (a ciklus előtt, ez a minta),
+   a többi a ciklus 1., 2., ... lefutása UTÁNI állapot. A kód sorszámozva látszik, a ciklus ki van emelve. */
+function trLabel(ri) { return ri === 0 ? "Kezdet" : ri + ". futás után"; }
+function trPre(q) {
+  var L = dq(q.c).replace(/\n$/, "").split("\n"), T = q.tr;
+  return '<pre class="trpre" aria-label="A program, a figyelt ciklus a(z) ' + T.at + '. sorban kezdődik.">' + L.map(function (s, i) {
+    var n = i + 1;
+    return '<span class="tl' + (n === T.at ? " on" : n > T.at && n <= (T.to || T.at) ? " lp" : "") + '">' + (hl(s) || "&#8203;") + "</span>";
+  }).join("") + "</pre>";
+}
 function traceHtml(q, p, j) {
-  var T = q.tr, hid = {};
-  T.hid.forEach(function (h) { hid[h[0] + "," + h[1]] = 1; });
-  return '<div class="tw"><table class="trt"><tr><th>' + esc(T.h || "") + "</th>" + T.cols.map(function (c) { return "<th>" + esc(c) + "</th>"; }).join("") + "</tr>" +
+  var T = q.tr, hid = {}, rowHid = {}, id = fid(p, j);
+  T.hid.forEach(function (h) { hid[h[0] + "," + h[1]] = 1; rowHid[h[0]] = 1; });
+  return (T.at ? '<p class="trcap" id="trc_' + id + '"><b>🔍 Figyelt ciklus: ' + T.at + '. sor.</b> A táblázat a ciklus <b>lefutásai utáni</b> állapotot mutatja. Az 1. sor a kezdőállapot (a ciklus előtt), ez a minta.</p>' : "") +
+    '<div class="tw"><table class="trt"' + (T.at ? ' aria-describedby="trc_' + id + '"' : "") + '><thead><tr><th scope="col">' + esc(T.h || "") + "</th>" + T.cols.map(function (c) { return '<th scope="col">' + esc(c) + "</th>"; }).join("") + "</tr></thead><tbody>" +
     T.rows.map(function (r, ri) {
-      return "<tr><th>" + (ri + 1) + ".</th>" + r.map(function (v, ci) {
-        return hid[ri + "," + ci] ? '<td><input class="tc" data-r="' + ri + '" data-c="' + ci + '" aria-label="' + esc(T.cols[ci]) + ", " + (ri + 1) + '. lépés" autocomplete="off" autocapitalize="off" spellcheck="false"></td>' : "<td>" + esc(v) + "</td>";
+      return '<tr' + (rowHid[ri] ? "" : ' class="ex"') + '><th scope="row">' + trLabel(ri) + (rowHid[ri] ? "" : '<span class="trm">minta</span>') + "</th>" + r.map(function (v, ci) {
+        return hid[ri + "," + ci] ? '<td><input class="tc" data-r="' + ri + '" data-c="' + ci + '" aria-label="' + esc(T.cols[ci]) + ", " + trLabel(ri) + '" autocomplete="off" autocapitalize="off" spellcheck="false"></td>' : "<td>" + esc(v) + "</td>";
       }).join("") + "</tr>";
-    }).join("") + '</table></div><button class="btn" onclick="trCheck(\'' + p + "'," + j + ')">Ellenőrzés</button>';
+    }).join("") + '</tbody></table></div><button class="btn" onclick="trCheck(\'' + p + "'," + j + ')">Ellenőrzés</button>';
 }
 function trCheck(p, j) {
+  if (p === "0-0" && LAP && LAP.nf) return;
   var q = R[p].t[j], T = q.tr, nz = function (x) { return String(x).replace(/\s+/g, "").toLowerCase().replace(/'/g, '"'); };
-  var tb = $("f_" + fid(p, j)).parentNode, wrong = 0, empty = 0;
+  var tb = $("f_" + fid(p, j)).parentNode, wrong = 0, empty = 0, shifted = true;
   tb.querySelectorAll("input.tc").forEach(function (inp) {
-    var ok = nz(inp.value) === nz(T.rows[+inp.dataset.r][+inp.dataset.c]);
+    var r = +inp.dataset.r, c = +inp.dataset.c, ok = nz(inp.value) === nz(T.rows[r][c]);
     if (inp.value.trim() === "") empty++;
+    if (nz(inp.value) !== nz(T.rows[r - 1][c])) shifted = false;   /* mindenhová az előző sor értéke került: a futás ELŐTTI állapotot írta be */
     inp.classList.toggle("ok", ok); inp.classList.toggle("no", !ok);
     if (!ok) wrong++;
   });
   if (!wrong) return rok(p, j);
   bad(p, j);
-  $("f_" + fid(p, j)).innerHTML = wrong + " cella nem jó" + (empty ? " (ebből " + empty + " üres)" : "") + ". " + (q.h || "Kövesd végig a programot lépésenként!");
+  $("f_" + fid(p, j)).innerHTML = wrong + " cella nem jó" + (empty ? " (ebből " + empty + " üres)" : "") + ". " +
+    (shifted ? "Úgy látom, minden sorba az <b>előző</b> sor értékét írtad be, vagyis a futás <b>előtti</b> állapotot. A táblázat a futás <b>utáni</b> állapotot kéri: az <i>k.</i> sorba az kerül, amit a változók a ciklus <i>k.</i> lefutásának a végén tárolnak." : (q.h || "Kövesd végig a programot lépésenként!"));
 }
 
 /* Válaszlehetőség szövege: ha a szerző HTML-t írt bele (<code>, &lt; ...), azt megjelenítjük, különben szövegként kezeljük. */
@@ -375,7 +395,7 @@ function taskHtml(q, p, j, n) {
   return '<div style="margin-bottom:20px"><div class="qh"><p><b>' + n + ". " + (q.lp ? '<span class="lpill" title="Lépcsős feladatsor: egyre kevesebb segítséggel">🪜 ' + q.lp + " lépcső</span>" : "") + (q.bug ? "🐞 " : q.pz ? "🧩 " : q.tr ? "🔍 " : "") + q.q + "</b></p>" +
     '<button class="fbi" aria-label="Visszajelzés erről a feladatról" title="Visszajelzés erről a feladatról" onclick="fbOpen(\'' + fid(p, j) + '\')">💬</button></div>' +
     (q.g ? '<div class="task-fig">' + fig(q.g) + "</div>" : "") +
-    (q.c ? "<pre>" + hl(dq(q.c)) + "</pre>" : "") + (q.k ? "" : flHtml(q.fl)) + body +
+    (q.c ? (q.tr && q.tr.at ? trPre(q) : "<pre>" + hl(dq(q.c)) + "</pre>") : "") + (q.k ? "" : flHtml(q.fl)) + body +
     '<div class="fb" id="f_' + fid(p, j) + '" aria-live="polite"></div></div>';
 }
 
@@ -575,6 +595,7 @@ function rok(p, j) {
 }
 
 function rans(p, j, k, b) {
+  if (p === "0-0" && LAP && LAP.nf) return lapSel(j, k, b);
   if (k !== R[p].t[j].a) { b.classList.add("bad"); b.disabled = true; bad(p, j); $("f_" + fid(p, j)).textContent = "Nem egészen, gondold át újra!"; return; }
   b.classList.add("ok");
   b.parentNode.querySelectorAll(".o").forEach(function (x) { x.disabled = true; });
@@ -583,6 +604,7 @@ function rans(p, j, k, b) {
 
 /* Beírt válasz: kis-nagybetű és a szóközök száma nem számít. */
 function rin(p, j) {
+  if (p === "0-0" && LAP && LAP.nf) return;
   var nz = function (x) { return x.trim().toLowerCase().replace(/\s+/g, " "); };
   var q = R[p].t[j], v = nz($("in_" + fid(p, j)).value);
   if (q.i.some(function (a) { return nz(a) === v; })) rok(p, j);
@@ -609,7 +631,7 @@ function fixScroll() {
 })();
 
 /* ---- fejléc-menü: Eredmények, Szószedet, Puska, Információ ---- */
-var MENU = [["🏅", "Eredmények", "awards()"], ["📖", "Szószedet és hibakártyák", "gloss()"], ["🧾", "Puska (nyomtatható)", "cheat()"], ["ℹ️", "Információ", "info()", "inf"]];
+var MENU = [["🏅", "Eredmények", "awards()"], ["📖", "Szószedet és hibakártyák", "gloss()"], ["📝", "Feladatlap generátor", "sheet()"], ["ℹ️", "Információ", "info()", "inf"]];
 function menuDot() {
   var n = false; try { n = infoNew(); } catch (e) {}
   var b = $("mnb"); if (b) b.classList.toggle("nw", n);

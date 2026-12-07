@@ -695,3 +695,47 @@ select.o,input.o{min-height:var(--h)}
 @media(max-width:560px){.itabs{display:grid;grid-template-columns:1fr 1fr}.itabs button:last-child:nth-child(odd){grid-column:1/-1}}
 @media(min-width:960px){.side .tools{grid-template-columns:1fr}.side .tools .btn{justify-content:flex-start;padding:0 14px;font-size:15px;text-align:left}}
 @media print{.pgb{display:none!important}}
+
+/* ---- nyomkövetési táblázat: kiemelt figyelt sor, rendezett táblázat ---- */
+.trpre{counter-reset:ln;padding:12px 0}
+.trpre .tl{display:block;position:relative;padding:0 14px 0 3.4em;min-height:1.5em;border-left:4px solid transparent}
+.trpre .tl::before{counter-increment:ln;content:counter(ln);position:absolute;left:0;width:2.6em;padding-right:.7em;text-align:right;color:var(--cc);user-select:none}
+.trpre .tl.lp{background:color-mix(in srgb,var(--ac) 1%,transparent);border-left-color:color-mix(in srgb,var(--ac) 45%,transparent)}
+.trpre .tl.on{background:color-mix(in srgb,var(--ac) 2%,transparent);border-left-color:var(--ac)}
+.trpre .tl.on::before{color:var(--ac);font-weight:700}
+.trpre .tl.on::after{content:"◀ ezt a ciklust követed";margin-left:1.2em;font:600 12px system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ac);white-space:nowrap}
+@media(max-width:520px){.trpre .tl.on::after{content:"◀ ciklus";margin-left:.8em}}
+.trcap{margin:10px 0 0;padding:8px 12px;border-radius:var(--r);background:color-mix(in srgb,var(--ac) 8%,var(--card));border:1px solid color-mix(in srgb,var(--ac) 30%,var(--bd))}
+.tw{margin:8px 0 12px}
+table.trt{width:100%;max-width:560px;margin:0;border-collapse:separate;border-spacing:0;border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;background:var(--card);font:15px ui-monospace,Consolas,monospace}
+table.trt th,table.trt td{height:46px;padding:0 10px;border:0;border-right:1px solid var(--bd);border-bottom:1px solid var(--bd);text-align:center}
+table.trt tr>*:last-child{border-right:0}
+table.trt tbody tr:last-child>*{border-bottom:0}
+table.trt thead th{background:color-mix(in srgb,var(--ac) 10%,var(--card));font-weight:700}
+table.trt tbody th{width:1%;min-width:96px;padding:0 12px;background:var(--bg);color:var(--mut);font-weight:600;white-space:nowrap}
+table.trt tr.ex td{background:var(--bg);color:var(--mut)}
+table.trt .trm{display:block;font:600 11px system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.03em;text-transform:uppercase;line-height:1.1}
+table.trt td:has(input){padding:0}
+input.tc{display:block;width:100%;height:46px;padding:0 8px;border:0;border-radius:0;background:transparent;color:var(--tx);font:inherit;text-align:center}
+input.tc:hover{background:color-mix(in srgb,var(--ac) 6%,transparent)}
+input.tc:focus{outline:2px solid var(--ac);outline-offset:-2px;background:var(--card)}
+input.tc.ok{border:0;background:color-mix(in srgb,var(--ok) 18%,var(--card));color:var(--ok);font-weight:700}
+input.tc.no{border:0;background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--bad);font-weight:700}
+/* a nyomtatott feladatlapon is sorszámozott, jelölt kód */
+.shtrc{padding:8px 0}
+.shtrc .shl{display:block;padding:0 8px}
+.shtrc .shl i{display:inline-block;width:2em;margin-right:.6em;color:#666;font-style:normal;text-align:right;user-select:none}
+.shtrc .shl.lp{box-shadow:inset 3px 0 0 #9aa3b8}
+.shtrc .shl.on{background:#f3f5fb;font-weight:700;box-shadow:inset 3px 0 0 #111}
+.shtrc .shl.on::after{content:"  ◀ ciklus";font:600 .8em system-ui,sans-serif}
+
+/* ---- digitális feladatlap ---- */
+body.lapmode .st>:not(#th){display:none}
+body.lapmode header{flex-direction:row;align-items:center;flex-wrap:nowrap}
+body.lapmode #logo{pointer-events:none;cursor:default}
+.lapnf .rb .btn.ck,.lapnf button[onclick^="rin("],.lapnf button[onclick^="trCheck("],.lapnf button[onclick^="pzCheck("],.lapnf button[onclick^="lapKim("]{display:none}
+.o.sel{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--bg));font-weight:600}
+.lapchips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.lapchip{padding:4px 10px;border-radius:999px;border:1px solid var(--bd);font-size:14px}
+.lapchip.y{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
+.lapchip.n{border-color:var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--card))}

@@ -49,7 +49,7 @@ valtozatok:
 - s=10; n=5; m=2
 - s=1; n=6; m=3
 - s=0; n=7; m=2
-kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke minden alkalommal, amikor a program a(z) 3. sorhoz ér (a sor végrehajtása <b>előtt</b>). Az első sor példa.
+kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a ciklus <b>minden lefutása után</b>. Az első sor (a kezdőállapot) példa.
 kod: |
   osszeg = ${s}
   for i in range(1, ${n}):
@@ -64,7 +64,7 @@ valtozatok:
 - a=2; n=5
 - a=3; n=6
 - a=1; n=7
-kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke minden alkalommal, amikor a program a(z) 4. sorhoz ér (a sor végrehajtása <b>előtt</b>). Az első sor példa.
+kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a ciklus <b>minden lefutása után</b>. Az első sor (a kezdőállapot) példa.
 kod: |
   p = ${a}
   q = 0

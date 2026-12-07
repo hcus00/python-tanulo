@@ -7,6 +7,8 @@
  * Új ábra: vegyél fel egy kulcsot az FCD objektumba az fcBuild() segítségével.
  */
 var FC_N = 0;
+/* Ha igaz, az ábrák magyarázó feliratai (a halvány „mu” szövegek: típusnevek, jelmagyarázatok) elmaradnak. A feladatlap generátor kapcsolja. */
+var FC_NOCAP = false;
 
 function fcBuild(H, alt, draw) {
   var id = "fcah" + (++FC_N), el = [];
@@ -14,6 +16,7 @@ function fcBuild(H, alt, draw) {
   var n1 = function (n) { return Math.round(n * 10) / 10; };
 
   function txt(x, y, s, cls, anchor) {
+    if (FC_NOCAP && /(^|\s)mu(\s|$)/.test(cls || "") && !/^[−-]?\d+$/.test(String(s).trim())) return "";
     var L = String(s).split("\n"), n = L.length;
     var out = '<text x="' + x + '" y="' + y + '" class="' + (cls || "ft") + '"' + (anchor ? ' text-anchor="' + anchor + '"' : "") + ">";
     for (var i = 0; i < n; i++) {
@@ -83,7 +86,7 @@ function fcBuild(H, alt, draw) {
   };
 
   draw(f);
-  return '<svg class="fcsvg" viewBox="0 0 360 ' + H + '" role="img" aria-label="' + q(alt) + '">' +
+  return '<svg class="fcsvg" viewBox="0 0 360 ' + H + '" role="img" aria-label="' + (FC_NOCAP ? "Ábra" : q(alt)) + '">' +
     '<defs><marker id="' + id + '" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" class="ahd"/></marker></defs>' +
     el.join("") + "</svg>";
 }

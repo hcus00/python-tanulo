@@ -51,7 +51,7 @@ valtozatok:
 - l=1, 9, 4, 7, 2, 8; k=5
 - l=10, 2, 14, 6; k=8
 - l=7, 7, 3, 9, 1; k=4
-kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke minden alkalommal, amikor a program a(z) 4. sorhoz ér (a sor végrehajtása <b>előtt</b>). Az első sor példa.
+kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a ciklus <b>minden lefutása után</b>. Az első sor (a kezdőállapot) példa.
 kod: |
   lista = [${l}]
   db = 0

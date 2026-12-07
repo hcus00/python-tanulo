@@ -34,7 +34,7 @@ valtozatok:
 - l=8, 1, 6, 3; k=2
 - l=3, 5, 7, 9, 2, 4; k=4
 - l=6, 6, 1, 8; k=5
-kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke minden alkalommal, amikor a program a(z) 5. sorhoz ér (a sor végrehajtása <b>előtt</b>). Az első sor példa.
+kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a ciklus <b>minden lefutása után</b>. Az első sor (a kezdőállapot) példa.
 kod: |
   szamok = [${l}]
   s = 0

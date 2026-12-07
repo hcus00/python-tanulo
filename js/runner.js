@@ -399,6 +399,7 @@ function rnFile(e, id) {
 
 /* A feladat tesztjeinek lefuttatása sorban. */
 function rnCheck(id) {
+  if (RN[id] && RN[id].task && RN[id].task[0] === "0-0" && LAP && LAP.nf) return;
   var r = $(id), st = RN[id], code = r.querySelector("textarea").value, res = r.querySelector(".rres");
   var T = st.tests, k = 0;
   rnMsg(r, !PY.fn ? "A Python betöltődik…" : "Tesztelés…");

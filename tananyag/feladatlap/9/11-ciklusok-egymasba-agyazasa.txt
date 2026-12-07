@@ -37,18 +37,18 @@ kod: |
 
 ### nyomkovetes
 valtozatok:
-- a=2; b=3
 - a=3; b=3
-- a=2; b=4
-- a=3; b=2
-kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke minden alkalommal, amikor a program a(z) 4. sorhoz ér (a sor végrehajtása <b>előtt</b>). Az első sor példa.
+- a=4; b=2
+- a=3; b=4
+- a=4; b=3
+kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a <b>külső</b> ciklus <b>minden lefutása után</b> (a belső ciklus ilyenkor végigfutott). Az első sor (a kezdőállapot) példa.
 kod: |
   db = 0
   for i in range(${a}):
       for j in range(${b}):
           db += i + j
   print(db)
-sor: 4
+sor: 2
 valtozok: i, j, db
 
 ### kod
