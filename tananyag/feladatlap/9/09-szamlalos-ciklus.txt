@@ -1,0 +1,125 @@
+# Számlálós ciklus (for) (feladatlap-bank)
+
+### kimenet
+valtozatok:
+- a=1; b=6
+- a=3; b=8
+- a=0; b=5
+- a=5; b=9
+- a=2; b=4
+kod: |
+  for i in range(${a}, ${b}):
+      print(i, end=" ")
+
+### kimenet
+valtozatok:
+- n=4
+- n=5
+- n=6
+- n=10
+kod: |
+  s = 0
+  for i in range(1, ${n} + 1):
+      s += i
+  print(s)
+
+### kimenet
+valtozatok:
+- a=1; b=12; k=4
+- a=0; b=10; k=3
+- a=2; b=15; k=5
+- a=5; b=20; k=6
+kod: |
+  for i in range(${a}, ${b}, ${k}):
+      print(i)
+
+### kimenet
+valtozatok:
+- a=10; b=0; k=3
+- a=20; b=5; k=5
+- a=9; b=-1; k=2
+- a=15; b=3; k=4
+kod: |
+  for i in range(${a}, ${b}, -${k}):
+      print(i, end=" ")
+
+### nyomkovetes
+valtozatok:
+- s=0; n=5; m=1
+- s=10; n=5; m=2
+- s=1; n=6; m=3
+- s=0; n=7; m=2
+kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke minden alkalommal, amikor a program a(z) 3. sorhoz ér (a sor végrehajtása <b>előtt</b>). Az első sor példa.
+kod: |
+  osszeg = ${s}
+  for i in range(1, ${n}):
+      osszeg += i * ${m}
+  print(osszeg)
+sor: 3
+valtozok: i, osszeg
+
+### nyomkovetes
+valtozatok:
+- a=1; n=5
+- a=2; n=5
+- a=3; n=6
+- a=1; n=7
+kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke minden alkalommal, amikor a program a(z) 4. sorhoz ér (a sor végrehajtása <b>előtt</b>). Az első sor példa.
+kod: |
+  p = ${a}
+  q = 0
+  for i in range(${n}):
+      q = q + p
+      p = p * 2
+  print(q)
+sor: 4
+valtozok: i, p, q
+
+### kod
+valtozatok:
+- k=3
+- k=4
+- k=5
+- k=6
+- k=7
+kerdes: Olvass be egy pozitív egész számot (n), amely legalább <code>${k}</code>. Írd ki egy sorban, szóközzel elválasztva az n-nél nem nagyobb pozitív egészek közül a(z) <code>${k}</code> többszöröseit.
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  for i in range(${k}, n + 1, ${k}):
+      print(i, end=" ")
+  print()
+tesztek:
+- 20
+- 30
+- 12
+- ${k}
+
+### kod
+kerdes: Olvass be egy pozitív egész számot (n), és írd ki a négyzetszámait 1-től n-ig, mindegyiket külön sorba (1², 2², …, n²).
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  for i in range(1, n + 1):
+      print(i * i)
+tesztek:
+- 5
+- 1
+- 8
+
+### kod
+kerdes: Olvass be egy pozitív egész számot (n), majd n darab egész számot (mindegyiket külön sorba). Írd ki az n szám összegét.
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  osszeg = 0
+  for i in range(n):
+      osszeg += int(input())
+  print(osszeg)
+tesztek:
+- 3\n4\n5\n6
+- 1\n10
+- 4\n-2\n7\n0\n1

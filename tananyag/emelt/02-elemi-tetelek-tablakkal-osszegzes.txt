@@ -2,6 +2,7 @@
 
 ## Ugyanazok a tételek, más bejárás
 Az összegzés, a megszámlálás, az eldöntés, a keresés és a maximumkiválasztás tételét már ismered egydimenziós listákra. Kétdimenziós táblán <b>ugyanazok az algoritmusok</b> működnek, csak a bejárás változik: egy ciklus helyett kettő kell, egy a sorokhoz, egy az oszlopokhoz. A kezdőérték a ciklusok <b>előtt</b>, az eredmény kiírása a ciklusok <b>után</b> van, a ciklusokon belül pedig a tétel jól ismert lépése.
+@kulcs A tételek kétdimenziós listán is ugyanazok, csak a bejárás lesz egymásba ágyazott ciklus.
 
 ## A feladatokban használt adatformátum
 A táblát a feladatok többségében így kapod: az első sorban a sorok (<code>n</code>) és az oszlopok (<code>m</code>) száma, majd <code>n</code> sorban a számok szóközzel elválasztva. A listaértelmezés <code>[int(x) for x in ...]</code> alakja egy sor szöveges darabjait alakítja számmá.

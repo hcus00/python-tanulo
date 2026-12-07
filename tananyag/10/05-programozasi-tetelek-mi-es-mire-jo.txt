@@ -2,6 +2,7 @@
 
 ## Mi az a programozási tétel?
 A <b>programozási tétel</b> egy gyakori feladattípusra kidolgozott, bevált megoldási minta. Nem matematikai tétel, inkább olyan, mint egy recept: ha felismered, melyik feladattípussal állsz szemben, a megoldás vázát már ismered. A tételek legtöbbje egy lista (sorozat) elemeit dolgozza fel.
+@kulcs A programozási tétel egy gyakori feladattípus bevált megoldási váza, amelyet a feladat szövegéből ismerhetsz fel.
 
 ## Miért hasznos?
 Az új feladatot nem a nulláról kell kitalálni. Azt kell eldönteni, melyik tétel illik rá, és a mintát az adott feladathoz igazítani. Ez gyorsabb, kevesebb hibát okoz, és az érettségin is ilyen feladatokat kapsz.

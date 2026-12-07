@@ -1,0 +1,59 @@
+# A tételek rövidítése: sum, count, in, index (feladatlap-bank)
+
+### kimenet
+valtozatok:
+- l=3, 8, 2, 7
+- l=10, 20, 30
+- l=1, 1, 2, 3, 5
+- l=9, 4, 6, 1, 7
+kod: |
+  lista = [${l}]
+  print(sum(lista))
+  print(max(lista))
+  print(min(lista))
+  print(len(lista))
+
+### kimenet
+valtozatok:
+- l=3, 8, 2, 8, 7; k=8
+- l=5, 5, 5, 1; k=5
+- l=4, 9, 6; k=1
+- l=7, 3, 7, 3, 7; k=3
+kod: |
+  lista = [${l}]
+  print(lista.count(${k}))
+  print(${k} in lista)
+
+### kimenet
+valtozatok:
+- l=3, 8, 2, 7; k=2
+- l=10, 20, 30, 20; k=20
+- l=4, 9, 6, 11; k=11
+- l=1, 5, 1, 5; k=5
+kod: |
+  lista = [${l}]
+  print(lista.index(${k}))
+  print(lista[lista.index(${k})] * 2)
+
+### kod
+valtozatok:
+- k=3
+- k=7
+- k=0
+kerdes: Olvass be egy egész számot (n), majd n darab egész számot, külön sorokba. Írd ki, hogy a <code>${k}</code> szerepel-e a számok között (<code>igen</code> vagy <code>nem</code>), majd külön sorban azt, hogy hányszor szerepel. Használd a Python rövidítéseit (<code>in</code>, <code>count</code>).
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  lista = []
+  for i in range(n):
+      lista.append(int(input()))
+  if ${k} in lista:
+      print("igen")
+  else:
+      print("nem")
+  print(lista.count(${k}))
+tesztek:
+- 5\n3\n7\n7\n0\n3
+- 3\n1\n2\n4
+- 2\n0\n0

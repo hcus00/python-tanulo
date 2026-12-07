@@ -5,6 +5,7 @@ A lista elemeit sorszám (index) alapján éred el. Sokszor azonban nem a sorsz�
 
 ## Szótár létrehozása és lekérdezése
 A szótárat kapcsos zárójelben adjuk meg, a párokat vessző választja el, a kulcsot és az értéket kettőspont. Az érték lekérdezése a kulccsal történik, a lista indexelésére hasonlító módon: <code>szotar[kulcs]</code>.
+@kulcs A szótár kulcs–érték párokat tárol: az érték a kulcs alapján azonnal elérhető.
 ```python
 pont = {"Anna": 12, "Bence": 9, "Cili": 15}
 print(pont["Anna"])    # 12
@@ -25,6 +26,7 @@ A Python a szótárat kapcsos zárójelben, szimpla idézőjellel jeleníti meg,
 
 ## Van-e ilyen kulcs?
 Ha olyan kulcsot kérdezel le, amely nincs a szótárban, <code>KeyError</code> hibaüzenet jön. Ezt kétféleképpen előzheted meg: az <code>in</code> művelettel megnézed, hogy a kulcs szerepel-e, vagy a <code>get</code> metódust használod, amely hiányzó kulcsnál egy általad megadott alapértéket ad vissza.
+@hiba KeyError: 'alma' | A szótárban nincs ilyen kulcs. | Előbb ellenőrizd: <code>if kulcs in szotar:</code>, vagy használd a <code>get()</code> metódust.
 ```python
 pont = {"Anna": 12, "Bence": 9}
 if "Eszter" in pont:
@@ -67,6 +69,7 @@ print(pont)
 
 ## Mi lehet kulcs?
 A kulcs csak <b>nem módosítható</b> típusú érték lehet: szám, szöveg vagy <b>n-es</b> (az előző szakaszban tanultad). A lista nem lehet kulcs, mert megváltozhatna. Az n-es kulcs jól jön, ha két adat együtt azonosít valamit, például egy mező sor- és oszlopszáma.
+@hiba TypeError: unhashable type: 'list' | Szótár kulcsa vagy halmaz eleme nem lehet módosítható érték, például lista. | Használj helyette n-est (tuple): <code>(1, 2)</code>, vagy szöveget, számot.
 ```python
 terkep = {(1, 2): "kincs", (0, 0): "start"}
 print(terkep[(1, 2)])

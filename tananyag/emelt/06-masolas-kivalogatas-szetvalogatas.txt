@@ -29,6 +29,7 @@ print(nagy)
 
 ## Kiválogatás
 A kiválogatásnál az <code>append</code> egy <code>if</code> belsejébe kerül: csak azok az elemek kerülnek az új listába, amelyekre a feltétel igaz. Az új lista rövidebb lehet az eredetinél, akár üres is.
+@kulcs Kiválogatáskor az eredménylistába csak a feltételnek megfelelő elemek kerülnek: <code>if feltétel: uj.append(elem)</code>.
 ```python
 szamok = [5, 12, 7, 20, 3, 18]
 nagyok = []

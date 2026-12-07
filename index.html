@@ -13,7 +13,7 @@
 <body>
 <a class="skip" href="#v">Ugrás a tartalomra</a>
 <div class="wrap">
-<header><h1><button id="logo" onclick="home()" title="Vissza a témák listájához">🐍 PyTanuló</button></h1><div class="st"><span id="sk" title="Napi sorozat"></span><button id="lv" onclick="awards()"></button><button id="xp" onclick="awards()"></button><button id="th" onclick="tgl()" aria-label="Világos / sötét téma váltása" title="Világos / sötét téma">🌓</button></div></header>
+<header><h1><button id="logo" onclick="home()" title="Vissza a témák listájához">🐍 PyTanuló</button></h1><div class="st"><span id="sk" title="Napi sorozat"></span><button id="lv" onclick="awards()"></button><button id="xp" onclick="awards()"></button><div class="mw"><button id="mnb" onclick="menu()" aria-haspopup="true" aria-expanded="false" aria-controls="mnl" aria-label="Menü" title="Menü">☰</button><div id="mnl" class="mnl" hidden></div></div><button id="th" onclick="tgl()" aria-label="Világos / sötét téma váltása" title="Világos / sötét téma">🌓</button></div></header>
 <main id="v" tabindex="-1"></main>
 <footer class="site"><p>© 2026 <b>Horváth Bence</b> · Az oldal a Claude AI segítségével készült. · <button class="fbl" onclick="info()">ℹ️ Információ</button> · <button class="fbl" onclick="fbOpen('')">💬 Visszajelzés</button></p></footer>
 </div>
@@ -23,6 +23,7 @@
 <script src="js/flowchart.js"></script>
 <script src="js/hibak.js"></script>
 <script src="js/data/analyzer.js"></script>
+<script src="js/turtle.js"></script>
 <script src="js/runner.js"></script>
 <script src="js/game.js"></script>
 <script src="js/data/grade9.js"></script>
@@ -30,9 +31,14 @@
 <script src="js/data/grade11.js"></script>
 <script src="js/data/grade12.js"></script>
 <script src="js/data/erettsegi.js"></script>
+<script src="js/data/szotar.js"></script>
 <script src="js/exam.js"></script>
 <script src="js/feedback.js"></script>
 <script src="js/info.js"></script>
+<script src="js/sheet.js"></script>
+<script src="js/ref.js"></script>
+<script src="js/proj.js"></script>
+<script src="js/lap.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

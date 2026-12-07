@@ -2,6 +2,7 @@
 
 ## Miért rövidíthető?
 A Python sok gyakori tételt egyetlen függvénnyel vagy művelettel megold. Ezek a rövidítések rövidebbek és olvashatóbbak, de csak akkor érdemes használni őket, ha a hosszú változatot már értjük. Az érettségi feladatban is mindig tudnod kell, mit csinál a rövid kód a háttérben. Fontos: a rövidítések csak <b>egyszerű esetekben</b> működnek, összetett feltételekhez ciklus kell.
+@kulcs A <code>sum</code>, <code>count</code>, <code>in</code>, <code>index</code>, <code>min</code> és <code>max</code> a tételek beépített rövid változatai, de értelmük a hosszú váz ismeretén múlik.
 
 ## Összegzés: sum
 A <code>sum(lista)</code> a lista elemeinek összegét adja.

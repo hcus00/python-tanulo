@@ -1,0 +1,83 @@
+# Szövegkezelő függvények (feladatlap-bank)
+
+### kimenet
+valtozatok:
+- s=Python Programozás
+- s=hello World
+- s=Szia Világ
+- s=aBc DeF
+kod: |
+  szoveg = "${s}"
+  print(szoveg.upper())
+  print(szoveg.lower())
+  print(len(szoveg))
+
+### kimenet
+valtozatok:
+- s=banán; k=a; c=o
+- s=kiskutya; k=k; c=g
+- s=mississippi; k=s; c=z
+- s=programozás; k=r; c=l
+kod: |
+  szo = "${s}"
+  print(szo.count("${k}"))
+  print(szo.find("${k}"))
+  print(szo.replace("${k}", "${c}"))
+
+### kimenet
+valtozatok:
+- s=alma; t=al
+- s=almafa; t=fa
+- s=kutya; t=ut
+- s=ablak; t=ak
+kod: |
+  szo = "${s}"
+  print(szo.startswith("${t}"))
+  print(szo.endswith("${t}"))
+  print("${t}" in szo)
+
+### kod
+valtozatok:
+- k=a
+- k=e
+- k=o
+kerdes: Olvass be egy szöveget. Írd ki, hányszor szerepel benne a(z) <code>${k}</code> betű (kisbetűs és nagybetűs előfordulást is számolj, ezért előbb alakítsd kisbetűssé a szöveget).
+kezdokod: |
+  szoveg = input()
+megoldas: |
+  szoveg = input()
+  print(szoveg.lower().count("${k}"))
+tesztek:
+- Alma a fa alatt
+- PROGRAM
+- hello world
+- xyz
+
+### kod
+kerdes: Olvass be egy szót, és írd ki úgy, hogy az első betűje nagy, a többi kicsi legyen. Például <code>kUTYA</code> → <code>Kutya</code>.
+kezdokod: |
+  szo = input()
+megoldas: |
+  szo = input()
+  print(szo.capitalize())
+tesztek:
+- kUTYA
+- ALMA
+- python
+- é
+
+### kod
+kerdes: Olvass be egy szöveget, és írd ki, hogy csak számjegyekből áll-e: <code>igen</code> vagy <code>nem</code>.
+kezdokod: |
+  szoveg = input()
+megoldas: |
+  szoveg = input()
+  if szoveg.isdigit():
+      print("igen")
+  else:
+      print("nem")
+tesztek:
+- 12345
+- 12a45
+- 007
+- abc

@@ -29,6 +29,7 @@ A két tétel szerkezete hasonló, de nem szabad összekevernünk őket:
 - az összegzésnél az <b>elem értékét</b> adjuk hozzá az összeghez (<code>osszeg += elem</code>)
 - a megszámlálásnál mindig csak <b>1-et</b> adunk a számlálóhoz (<code>db += 1</code>), és csak akkor, ha a feltétel igaz
 - az összegzés minden elemet felhasznál, a megszámlálás csak a megfelelőket számolja
+@kulcs Megszámláláskor nem az elemeket adjuk össze, hanem 1-gyel növeljük a számlálót minden megfelelő elemnél.
 
 ## Összetett feltételek
 A feltétel lehet összetett is: összehasonlító és logikai operátorokat kombinálhatsz. Ügyelj a feltétel pontos megfogalmazására, különösen a határoknál: a „10-nél nagyobb” <code>&gt; 10</code>, a „legalább 10” <code>&gt;= 10</code>.
@@ -58,6 +59,7 @@ Ezekre figyelj:
 - a <code>db += 1</code> kikerül az <code>if</code> ágból, így minden elemet megszámol
 - a <code>db += jegy</code> alakot írod <code>db += 1</code> helyett, így összegzést kapsz
 - a kezdőértéket a ciklusba teszed, ezért a számláló minden körben nullázódik
+@hiba Nincs hibaüzenet, csak túl nagy a darabszám | A <code>db += 1</code> sor az <code>if</code>-en kívülre került, ezért minden elemet megszámol. | Húzd be a <code>db += 1</code> sort az <code>if</code> alá.
 
 ## Összefoglalás
 A megszámlálás számlálót használ: kezdőértéke 0, és minden megfelelő elemnél eggyel nő. A feltételt elágazás vizsgálja. Összegzésnél az elem értékét, megszámlálásnál az 1-et adjuk hozzá.
@@ -275,3 +277,83 @@ kod: |
       if x > 5 and x < 14:
           db += 1
   print(db)
+
+### kod
+kerdes: Számold meg, hány 10-nél nagyobb elem van a listában. Töltsd ki a hiányzó részeket (<code>___</code>). <b>Az első sort ne módosítsd.</b>
+lepcso: 1/3
+kezdokod: |
+  lista = [4, 15, 10, 22, 7]
+  db = ___
+  for x in lista:
+      if x ___ 10:
+          db += 1
+  print(db)
+
+
+megoldas: |
+  lista = [4, 15, 10, 22, 7]
+  db = 0
+  for x in lista:
+      if x > 10:
+          db += 1
+  print(db)
+tesztek:
+- |
+     || pre: lista = [4, 15, 10, 22, 7]
+- |
+     || pre: lista = [1, 2, 3]
+- |
+     || pre: lista = [11, 12]
+
+### kod
+kerdes: Számold meg, hány páros elem van a listában. A váz adott, a hiányzó részeket (<code>___</code>) neked kell megírnod. <b>Az első sort ne módosítsd.</b>
+lepcso: 2/3
+kezdokod: |
+  lista = [3, 8, 6, 5, 2]
+  db = ___
+  for x in lista:
+      if ___:
+          ___
+  print(db)
+
+
+megoldas: |
+  lista = [3, 8, 6, 5, 2]
+  db = 0
+  for x in lista:
+      if x % 2 == 0:
+          db += 1
+  print(db)
+tesztek:
+- |
+     || pre: lista = [3, 8, 6, 5, 2]
+- |
+     || pre: lista = [1, 3, 5]
+- |
+     || pre: lista = [4]
+- |
+     || pre: lista = [0, -2, 7]
+
+### kod
+kerdes: Számold meg, hány kétjegyű pozitív szám (10 és 99 között, a határokat is beleértve) van a listában. <b>Az első sort ne módosítsd.</b>
+lepcso: 3/3
+kezdokod: |
+  lista = [5, 10, 99, 100, 42, -20]
+
+
+megoldas: |
+  lista = [5, 10, 99, 100, 42, -20]
+  db = 0
+  for x in lista:
+      if 10 <= x <= 99:
+          db += 1
+  print(db)
+tesztek:
+- |
+     || pre: lista = [5, 10, 99, 100, 42, -20]
+- |
+     || pre: lista = [1, 2, 3]
+- |
+     || pre: lista = [10]
+- |
+     || pre: lista = [100, 1000]

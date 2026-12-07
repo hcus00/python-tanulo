@@ -49,6 +49,7 @@ print(csak_a)
 
 ## Halmaz Pythonban
 A Pythonnak van beépített <b>halmaz</b> típusa is (<code>set</code>), amely az ismétlődéseket automatikusan kiszűri. A <code>&</code> metszetet, a <code>|</code> uniót, a <code>-</code> különbséget ad. A halmaz elemeinek nincs megbízható sorrendje, ezért kiíráskor érdemes rendezni a <code>sorted</code> függvénnyel.
+@kulcs A halmaz minden elemet legfeljebb egyszer tárol, és gyorsan megmondja, hogy egy elem benne van-e.
 ```python
 a = {1, 3, 5, 7, 9}
 b = {3, 4, 5, 6, 7}

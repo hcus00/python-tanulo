@@ -7,6 +7,7 @@ Egy hosszabb feladatnál ne kezdj rögtön kódolni. Haladj lépésről lépésr
 3. Írd le szavakkal vagy folyamatábrán.
 4. Programozd részenként, és mindegyiket próbáld ki.
 5. Tesztelj különleges esetekkel is.
+@kulcs Előbb gondold végig a bemenetet, a kimenetet és egy példát, és csak utána kezdj kódot írni.
 
 ## 1. feladat: számkitaláló
 A gép gondol egy számot 1 és 100 között, te tippelsz, ő pedig megmondja, hogy nagyobbra vagy kisebbre gondolt. Ez a feladat több tanult elemet használ: véletlen szám, feltételes ciklus, elágazás, számláló.

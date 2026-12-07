@@ -7,6 +7,7 @@ A valódi feladatok ritkán mondják meg, hogy „alkalmazz kiválogatást, majd
 - <b>Feldolgozás</b>: alkalmazd a tételeket, ha lehet, egy bejárással.
 - <b>Kimenet</b>: pontosan olyan formában írd ki az eredményt, ahogyan a feladat kéri.
 A fejezet példái ugyanazt a mintát követik, és kombinálják az eddig megtanult tételeket.
+@kulcs Bontsd részfeladatokra, és mindegyikre keresd meg a megfelelő tételt.
 
 ## Rekordok beolvasása fájlból
 A rekord egy adatsor összetartozó mezői, például egy versenyző neve, országa és ideje. Az egyik jó megoldás, ha minden sorból egy <b>szótárat</b> készítünk, így a mezőket névvel (<code>v["ido"]</code>) éred el, és kevésbé tévedsz. Az adatokat tartalmazó lista tehát szótárak listája.

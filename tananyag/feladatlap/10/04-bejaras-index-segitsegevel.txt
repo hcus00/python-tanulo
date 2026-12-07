@@ -1,0 +1,93 @@
+# Lista bejárása indexekkel (feladatlap-bank)
+
+### kimenet
+valtozatok:
+- l=2, 5, 3, 8
+- l=1, 1, 2, 3
+- l=9, 4, 6, 1, 7
+- l=4, 4, 4
+kod: |
+  lista = [${l}]
+  for i in range(len(lista)):
+      print(i, lista[i])
+
+### kimenet
+valtozatok:
+- l=3, 1, 4, 1, 5
+- l=2, 4, 6, 8
+- l=10, 7, 5, 3
+- l=1, 5, 2, 9, 3
+kod: |
+  lista = [${l}]
+  db = 0
+  for i in range(1, len(lista)):
+      if lista[i] > lista[i - 1]:
+          db += 1
+  print(db)
+
+### kimenet
+valtozatok:
+- l=5, 3, 8, 1, 9; k=1
+- l=4, 6, 2, 7, 3, 5; k=2
+- l=1, 2, 3, 4; k=1
+kod: |
+  lista = [${l}]
+  for i in range(0, len(lista), ${k} + 1):
+      print(lista[i], end=" ")
+
+### nyomkovetes
+valtozatok:
+- l=4, 7, 1, 9
+- l=2, 3, 5, 8, 6
+- l=6, 1, 8, 2
+- l=3, 3, 4, 5, 1, 2
+kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke minden alkalommal, amikor a program a(z) 4. sorhoz ér (a sor végrehajtása <b>előtt</b>). Az első sor példa.
+kod: |
+  lista = [${l}]
+  s = 0
+  for i in range(len(lista)):
+      s += lista[i] * i
+  print(s)
+sor: 4
+valtozok: i, s
+
+### kod
+kerdes: Olvass be egy egész számot (n), majd n darab egész számot, külön sorokba. Írd ki azoknak az elemeknek a sorszámát (0-tól számozva), amelyek nagyobbak a szomszédos előző elemnél, egy sorban, szóközzel elválasztva. Az első elemnek nincs előzője, azt nem kell vizsgálni.
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  lista = []
+  for i in range(n):
+      lista.append(int(input()))
+  for i in range(1, n):
+      if lista[i] > lista[i - 1]:
+          print(i, end=" ")
+  print()
+tesztek:
+- 5\n1\n3\n2\n5\n4
+- 3\n9\n8\n7
+- 4\n1\n2\n3\n4
+
+### kod
+valtozatok:
+- k=2
+- k=3
+- k=5
+kerdes: Olvass be egy egész számot (n), majd n darab egész számot, külön sorokba. Írd ki azoknak az elemeknek az összegét, amelyek a(z) <code>${k}</code> többszörösei.
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  lista = []
+  for i in range(n):
+      lista.append(int(input()))
+  osszeg = 0
+  for i in range(n):
+      if lista[i] % ${k} == 0:
+          osszeg += lista[i]
+  print(osszeg)
+tesztek:
+- 5\n10\n15\n20\n25\n7
+- 3\n1\n1\n1
+- 4\n6\n12\n9\n30

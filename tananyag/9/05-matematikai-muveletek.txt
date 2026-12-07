@@ -12,6 +12,7 @@ print(6 / 3)   # 2.0
 
 ## Egész osztás és maradék
 A <code>//</code> az egész osztás hányadosát, a <code>%</code> a maradékot adja. Mivel 17 = 3 · 5 + 2, ezért 17 // 5 = 3 és 17 % 5 = 2. Ezekkel dönthető el, hogy egy szám páros-e (<code>n % 2 == 0</code>), vagy ezekkel választható le egy szám utolsó számjegye.
+@kulcs A <code>//</code> a hányadost, a <code>%</code> a maradékot adja: 17 = 3 · 5 + 2, ezért 17 // 5 = 3 és 17 % 5 = 2.
 ```python
 print(17 // 5)     # 3
 print(17 % 5)      # 2
@@ -72,6 +73,7 @@ x **= 4    # x = x ** 4   → 1
 
 ## Tipikus hiba: osztás nullával
 Nullával osztani nem lehet. A <code>/</code>, a <code>//</code> és a <code>%</code> is <code>ZeroDivisionError</code> hibával áll le, ha a jobb oldalon 0 áll. Ha az osztó adatbekérésből jön, később elágazással ellenőrizheted, hogy nem nulla-e.
+@hiba ZeroDivisionError: division by zero | Nullával osztottál, az pedig nem értelmezett. | Osztás előtt ellenőrizd elágazással, hogy az osztó nem nulla.
 ```python
 nevezo = 0
 print(10 / nevezo)   # ZeroDivisionError

@@ -5,6 +5,7 @@ Sok feladat azt kérdezi, hogy <b>valamiből hány darab van</b>, vagy hogy <b>c
 
 ## Gyakoriság: megszámlálás csoportonként
 A szótár üresen indul. Minden elemnél megnézzük, szerepel-e már a kulcs. Ha igen, növeljük az értékét, ha nem, új párt veszünk fel 1-gyel. A <code>get(kulcs, 0)</code> mindkét esetet egyszerre kezeli: ha nincs kulcs, 0-t ad, és ahhoz adunk 1-et.
+@kulcs Gyakoriságnál ha a kulcs már szerepel a szótárban, növeld az értékét, különben vedd fel 1-gyel.
 ```python
 szo = "banán"
 gyak = {}

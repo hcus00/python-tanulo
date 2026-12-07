@@ -20,6 +20,7 @@ Ez a megoldás több szempontból is rossz:
 
 ## A megoldás: a lista
 A <b>lista</b> több összetartozó adatot egyetlen néven tárol. Szögletes zárójelben, vesszővel elválasztva adjuk meg az elemeit. Az üres lista <code>[]</code>.
+@kulcs A lista összetartozó adatok rendezett gyűjteménye egyetlen változó alatt: az elemek sorrendje számít.
 ```python
 jegyek = [4, 5, 3, 5, 4]
 print(jegyek)        # [4, 5, 3, 5, 4]

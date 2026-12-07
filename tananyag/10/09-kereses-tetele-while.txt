@@ -32,6 +32,7 @@ A feladat szövege dönti el, mit kell kiírni:
 - a <b>sorszám</b> a hétköznapi „hányadik”, 1-től indul, ezért <code>index + 1</code>
 - ha a szöveg azt kérdezi, „melyik indexen”, az <code>index</code> kell
 - ha azt kérdezi, „hányadik elem”, az <code>index + 1</code> kell
+@kulcs Az index 0-tól, a sorszám 1-től számol: sorszám = index + 1.
 ```python
 print("Indexe:", index)           # 2
 print("Sorszáma:", index + 1)     # 3

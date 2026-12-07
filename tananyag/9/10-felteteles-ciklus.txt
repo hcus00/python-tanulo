@@ -5,6 +5,7 @@ Néha nem tudjuk előre, hányszor kell ismételni, például amíg a felhaszná
 
 ## A while szerkezet
 A <code>while</code> ciklus a feltételt a törzs <b>előtt</b> vizsgálja. Ha igaz, lefut a törzs, aztán újra vizsgál. Ha a feltétel már az elején hamis, a törzs egyszer sem fut le. Három dolgra kell figyelni: kezdőérték, feltétel, léptetés.
+@kulcs A <code>while</code> addig ismétel, amíg a feltétel igaz. A ciklusmagban változtatni kell valamit, különben a ciklus sosem áll le.
 ```python
 n = 1                 # kezdőérték
 while n <= 5:         # feltétel
@@ -14,6 +15,7 @@ while n <= 5:         # feltétel
 
 ## Végtelen ciklus
 Ha a feltétel sosem válik hamissá, a ciklus sosem áll le. Ez a leggyakoribb while hiba. Szinte mindig az hiányzik, hogy a törzs megváltoztassa a feltételben szereplő változót.
+@hiba Túl sok kimenet: biztos, hogy nem végtelen ciklus van a programban? | A ciklusfeltétel sosem lesz hamis, ezért a program nem áll meg. | Gondoskodj róla, hogy a ciklusmagban az a változó változzon, amely a feltételben szerepel (például <code>i += 1</code>).
 ```python
 n = 1
 while n <= 5:
@@ -278,3 +280,77 @@ kod: |
   while x < 50:
       x *= 3
   print(x)
+
+### kod
+kerdes: Számokat olvasol be soronként addig, amíg 0-t nem kapsz. Írd ki a beolvasott számok összegét (a 0-t már nem számoljuk). Töltsd ki a hiányzó részeket (<code>___</code>).
+lepcso: 1/3
+kezdokod: |
+  osszeg = 0
+  szam = int(input())
+  while szam != ___:
+      osszeg += szam
+      szam = ___
+  print(osszeg)
+
+
+megoldas: |
+  osszeg = 0
+  szam = int(input())
+  while szam != 0:
+      osszeg += szam
+      szam = int(input())
+  print(osszeg)
+tesztek:
+- 3\n5\n0
+- 0
+- -2\n7\n10\n0
+
+### kod
+kerdes: Számokat olvasol be soronként addig, amíg 0-t nem kapsz. Írd ki, hány pozitív szám volt köztük. A váz adott, a hiányzó részeket (<code>___</code>) neked kell megírnod.
+lepcso: 2/3
+kezdokod: |
+  db = 0
+  szam = int(input())
+  while ___:
+      if ___:
+          db += 1
+      szam = int(input())
+  print(db)
+
+
+megoldas: |
+  db = 0
+  szam = int(input())
+  while szam != 0:
+      if szam > 0:
+          db += 1
+      szam = int(input())
+  print(db)
+tesztek:
+- 3\n-1\n8\n0
+- 0
+- -4\n-5\n0
+- 1\n2\n3\n0
+
+### kod
+kerdes: Olvass be egy pozitív egész számot (n). Az 1-ről indulva duplázd a számot addig, amíg el nem éri vagy túl nem lépi n-et. Írd ki, hányszor kellett duplázni.
+lepcso: 3/3
+kezdokod: |
+  n = int(input())
+
+
+megoldas: |
+  n = int(input())
+  x = 1
+  db = 0
+  while x < n:
+      x *= 2
+      db += 1
+  print(db)
+tesztek:
+- 1
+- 2
+- 5
+- 16
+- 17
+- 1000

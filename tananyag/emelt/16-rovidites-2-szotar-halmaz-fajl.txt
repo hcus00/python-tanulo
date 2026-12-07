@@ -82,6 +82,7 @@ print(legkisebb, legnagyobb)
 - Ha egy bejárás közben több eredményt is számolsz (összeg, darabszám, maximum), egy ciklus gyorsabb és áttekinthetőbb, mint három rövid kifejezés három bejárással.
 - Ha a rövid kifejezés már nehezen olvasható (túl hosszú, vagy listaértelmezés a listaértelmezésben), bontsd szét. A cél a helyes és érthető megoldás, nem a legrövidebb.
 - Üres adatra a <code>max</code> és a <code>min</code> hibát ad, ezt a szélső esetet külön kezeld.
+@kulcs A rövid kód csak akkor jó, ha olvasható marad: ha egy hét múlva sem értenéd, bontsd szét.
 
 ## Összefoglalás
 Szótár: <code>get</code>, <code>values</code>, <code>items</code>, szótárértelmezés. Halmaz: <code>set</code>, <code>&</code>, <code>|</code>, <code>-</code>. Fájl: listaértelmezés a beolvasáshoz, <code>read().split()</code>, <code>print(..., sep="\n", file=ki)</code>. Rendezés: <code>sorted</code>, <code>reverse=True</code>, szelet a toplistához. Teszt: <code>assert</code>.

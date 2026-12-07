@@ -5,6 +5,7 @@ Játékoknál (kockadobás, kártyahúzás), szimulációknál és tesztadatok k
 
 ## A randint függvény
 A <code>random.randint(a, b)</code> egy <b>a és b közötti egész számot</b> ad, és mindkét határ szerepelhet az eredmények között. A <code>randint(1, 6)</code> tehát 1, 2, 3, 4, 5 vagy 6 lehet, ahogy egy dobókockán. Minden futtatáskor más értéket kaphatsz.
+@kulcs A <code>random.randint(a, b)</code> mindkét határt tartalmazza: a <code>randint(1, 6)</code> eredménye a 6 is lehet.
 ```python
 import random
 kocka = random.randint(1, 6)
@@ -24,6 +25,7 @@ paros = random.randint(1, 50) * 2    # 2, 4, ..., 100 valamelyike
 
 ## Gyakori hibák
 Ha elfelejted az importot, <code>NameError: name "random" is not defined</code> hibát kapsz. Ha a kisebb szám áll hátul (<code>randint(6, 1)</code>), <code>ValueError</code> keletkezik. Fontos még: ha ugyanarra a véletlen értékre többször is szükséged van, tárold változóban, mert a <code>randint</code> minden hívásnál új számot ad.
+@hiba NameError: name "random" is not defined | Elmaradt az <code>import</code>, ezért a Python nem ismeri a <code>random</code> modult. | Írd a program elejére: <code>import random</code>, és így hívd: <code>random.randint(1, 6)</code>.
 
 ## Összefoglalás
 A random modult importálni kell. A randint(a, b) a-tól b-ig ad egész számot, mindkét határt beleértve. A kisebb szám áll elöl. Minden hívás új értéket ad, ezért az eredményt érdemes változóban tárolni.

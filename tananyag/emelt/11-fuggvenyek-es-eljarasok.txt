@@ -33,6 +33,8 @@ print(hatvany(kitevo=3, alap=2))   # 8
 
 ## Visszatérési érték
 A <code>return</code> azonnal befejezi a függvény futását, és visszaadja az értéket. Ha a függvényben nincs <code>return</code> (vagy üres), a hívás értéke <code>None</code>. Egy függvény <b>több értéket</b> is visszaadhat, ezeket n-esként (tuple) kapod meg, és egyből két változóba bonthatod.
+@kulcs A <code>return</code> visszaadja az eredményt, a <code>print</code> csak kiírja. Továbbvinni csak a visszaadott értéket lehet.
+@hiba TypeError: unsupported operand type(s) for +: 'NoneType' and 'int' | A függvényből hiányzik a <code>return</code>, ezért <code>None</code>-t adott vissza, és azzal nem lehet számolni. | Add vissza az eredményt: <code>return eredmeny</code>.
 ```python
 def min_max(lista):
     kicsi = lista[0]

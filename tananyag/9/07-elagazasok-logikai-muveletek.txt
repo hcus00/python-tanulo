@@ -5,6 +5,7 @@ Eddig a programjaink mindig ugyanazokat a lépéseket hajtották végre. Az elá
 
 ## Az if-else szerkezet
 Az <code>if</code> után áll a feltétel, majd kettőspont. Ha a feltétel igaz, a beljebb húzott utasítások futnak le. Az <code>else</code> ág akkor fut le, ha a feltétel hamis, ez az ág elhagyható. A <b>behúzás</b> (négy szóköz) jelzi, mely utasítások tartoznak az ághoz.
+@kulcs Az <code>if</code> feltétele igaz vagy hamis, és ettől függ, melyik ág fut le. A feltétel után kettőspont és behúzott blokk kell.
 ```python
 szam = int(input("Adj meg egy számot: "))
 if szam % 2 == 0:
@@ -19,6 +20,7 @@ Ugyanez az elágazás folyamatábrán. A rombusz két kimenete az <code>if</code
 
 ## Összehasonlító operátorok
 A feltétel mindig logikai értéket (<code>True</code> vagy <code>False</code>) ad. Az összehasonlító operátorok: <code>==</code> (egyenlő), <code>!=</code> (nem egyenlő), <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>. Ne keverd össze az <code>=</code> jelet (értékadás) a <code>==</code> jellel (összehasonlítás)!
+@hiba TypeError: '>' not supported between instances of 'str' and 'int' | Szöveget hasonlítottál számhoz: az <code>input()</code> értéke szöveg maradt. | Alakítsd át az értéket: <code>szam = int(input())</code>, és csak utána hasonlítsd.
 ```python
 print(5 == 5)             # True
 print(5 != 5)             # False
@@ -39,6 +41,7 @@ print(12 <= kor <= 18)           # True, rövidebb alak
 
 ## Gyakori hibák
 Három tipikus hiba: <code>=</code> írása <code>==</code> helyett, a kettőspont elhagyása, és a rossz behúzás. Az első és a második SyntaxError-t okoz, a hiányzó behúzás IndentationError-t.
+@hiba SyntaxError: invalid syntax. Maybe you meant '==' or ':=' instead of '='? | A feltételben egyetlen <code>=</code> áll, az pedig az értékadás jele. | Összehasonlításhoz két egyenlőségjel kell: <code>==</code>.
 ```python
 if szam = 5:     # hibás: = helyett ==
 if szam == 5     # hibás: hiányzik a kettőspont
@@ -259,3 +262,71 @@ kod: |
   a = 5
   b = 8
   print(a > 3 and b < 8)
+
+### kod
+kerdes: Olvass be egy egész számot. Ha osztható 5-tel, írd ki: <code>igen</code>, különben: <code>nem</code>. A hiányzó részeket (<code>___</code>) töltsd ki. Az oszthatóságot a maradék dönti el.
+lepcso: 1/3
+kezdokod: |
+  szam = int(input())
+  if szam % 5 == ___:
+      print("igen")
+  else:
+      print(___)
+
+
+megoldas: |
+  szam = int(input())
+  if szam % 5 == 0:
+      print("igen")
+  else:
+      print("nem")
+tesztek:
+- 10
+- 7
+- 0
+- 23
+segitseg: Ha egy szám osztható 5-tel, a 5-tel osztva a maradék 0.
+
+### kod
+kerdes: Olvass be egy egész számot. Ha pozitív, írd ki a négyzetét, különben azt, hogy <code>nem pozitív</code>. A szerkezet adott, a három hiányzó részt (<code>___</code>) neked kell megírnod.
+lepcso: 2/3
+kezdokod: |
+  szam = int(input())
+  if ___:
+      ___
+  else:
+      ___
+
+
+megoldas: |
+  szam = int(input())
+  if szam > 0:
+      print(szam ** 2)
+  else:
+      print("nem pozitív")
+tesztek:
+- 5
+- -3
+- 0
+- 12
+
+### kod
+kerdes: Olvass be két egész számot külön sorban, és írd ki a nagyobbikat. Egyenlő számoknál bármelyiket (ugyanaz az érték).
+lepcso: 3/3
+kezdokod: |
+  a = int(input())
+  b = int(input())
+
+
+megoldas: |
+  a = int(input())
+  b = int(input())
+  if a > b:
+      print(a)
+  else:
+      print(b)
+tesztek:
+- 3\n9
+- 9\n3
+- 5\n5
+- -1\n-7

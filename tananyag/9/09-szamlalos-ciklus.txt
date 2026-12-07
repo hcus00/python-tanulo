@@ -5,6 +5,7 @@ Sok feladatban ugyanazt a tevékenységet kell többször elvégezni. Ha tízsze
 
 ## A for ciklus és a range
 A <code>for i in range(n):</code> sor után kettőspont áll, a ciklus <b>törzse</b> pedig beljebb húzott. A törzs n-szer fut le, közben az <code>i</code> ciklusváltozó sorban 0-tól n-1-ig veszi fel az értékeket.
+@kulcs A <code>range(n)</code> 0-tól n-1-ig összesen n számot ad: az utolsó határ már nincs benne.
 ```python
 for i in range(5):
     print("Szia!")      # ötször írja ki
@@ -12,6 +13,7 @@ for i in range(5):
 
 ## A range három alakja
 A <code>range(n)</code> 0-tól n-1-ig számol. A <code>range(a, b)</code> a-tól b-1-ig, a <code>range(a, b, l)</code> pedig l lépésközzel halad. A felső határ <b>sosem</b> szerepel az értékek között. A lépésköz negatív is lehet, ekkor visszafelé számolunk.
+@hiba TypeError: 'str' object cannot be interpreted as an integer | A <code>range</code> egész számot vár, de szöveget kapott, például az <code>input()</code> értékét. | Alakítsd át előbb: <code>range(int(input()))</code>.
 ```python
 for i in range(3):           # 0 1 2
     print(i)
@@ -41,6 +43,7 @@ A számlálós ciklus a folyamatábrán is a már ismert visszacsatolás: az <co
 
 ## Gyakori hibák
 A leggyakoribb hiba a határ elrontása: a <code>range(1, n)</code> már nem éri el az n-et. Másik hiba a hiányzó kettőspont vagy behúzás. Ha a ciklusváltozóra nincs szükséged, nyugodtan használhatod csak az ismétlésre, ekkor sem szükséges külön elnevezni a lépéseket.
+@hiba TypeError: 'int' object is not iterable | A <code>for</code> ciklus egy számon próbált végigmenni, de számon nem lehet. | Használj <code>range</code>-et: <code>for i in range(n):</code>.
 
 ## Összefoglalás
 A for i in range(...) számlálós ciklus. A range(n) 0-tól n-1-ig, a range(a, b) a-tól b-1-ig számol, a harmadik paraméter a lépésköz. A törzset behúzás jelöli. A felső határ soha nem tartozik bele.
@@ -251,3 +254,64 @@ kod: |
       if i % 3 == 0:
           db += 1
   print(db)
+
+### kod
+kerdes: Olvass be egy egész számot (n), és írd ki az n szorzótábláját: a szám szorozva 1-től 10-ig, soronként például <code>5 * 3 = 15</code>. Töltsd ki a hiányzó részeket (<code>___</code>).
+lepcso: 1/3
+kezdokod: |
+  n = int(input())
+  for i in range(1, ___):
+      print(n, "*", i, "=", ___)
+
+
+megoldas: |
+  n = int(input())
+  for i in range(1, 11):
+      print(n, "*", i, "=", n * i)
+tesztek:
+- 5
+- 1
+- 12
+
+### kod
+kerdes: Olvass be egy pozitív egész számot (n), és írd ki az 1-től n-ig (n is) terjedő egész számok összegét. A váz adott, a hiányzó részeket (<code>___</code>) neked kell megírnod.
+lepcso: 2/3
+kezdokod: |
+  n = int(input())
+  osszeg = ___
+  for i in range(___):
+      osszeg ___ i
+  print(osszeg)
+
+
+megoldas: |
+  n = int(input())
+  osszeg = 0
+  for i in range(1, n + 1):
+      osszeg += i
+  print(osszeg)
+tesztek:
+- 1
+- 5
+- 10
+- 100
+
+### kod
+kerdes: Olvass be egy pozitív egész számot (n), és írd ki az 1-től n-ig (n is) terjedő <b>páratlan</b> számok összegét.
+lepcso: 3/3
+kezdokod: |
+  n = int(input())
+
+
+megoldas: |
+  n = int(input())
+  osszeg = 0
+  for i in range(1, n + 1, 2):
+      osszeg += i
+  print(osszeg)
+tesztek:
+- 1
+- 2
+- 9
+- 10
+- 100

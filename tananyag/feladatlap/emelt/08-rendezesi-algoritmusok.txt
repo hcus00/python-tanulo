@@ -1,0 +1,85 @@
+# Rendezési algoritmusok (feladatlap-bank)
+
+### kimenet
+valtozatok:
+- l=5, 3, 8, 1
+- l=2, 9, 4, 7, 1
+- l=4, 3, 2, 1
+- l=1, 2, 3, 5, 4
+kod: |
+  lista = [${l}]
+  for i in range(len(lista) - 1):
+      for j in range(len(lista) - 1 - i):
+          if lista[j] > lista[j + 1]:
+              lista[j], lista[j + 1] = lista[j + 1], lista[j]
+  print(lista)
+
+### kimenet
+valtozatok:
+- l=5, 3, 8, 1
+- l=2, 9, 4, 7
+- l=6, 2, 5, 1, 4
+- l=3, 1, 2
+kod: |
+  lista = [${l}]
+  for i in range(len(lista) - 1):
+      min_hely = i
+      for j in range(i + 1, len(lista)):
+          if lista[j] < lista[min_hely]:
+              min_hely = j
+      lista[i], lista[min_hely] = lista[min_hely], lista[i]
+      print(lista)
+
+### kimenet
+valtozatok:
+- l=4, 2, 7, 1
+- l=9, 8, 7
+- l=1, 3, 2, 5, 4
+kod: |
+  lista = [${l}]
+  csere = 0
+  for i in range(len(lista) - 1):
+      for j in range(len(lista) - 1 - i):
+          if lista[j] > lista[j + 1]:
+              lista[j], lista[j + 1] = lista[j + 1], lista[j]
+              csere += 1
+  print(csere)
+
+### nyomkovetes
+valtozatok:
+- l=4, 2, 7, 1
+- l=3, 1, 4, 2, 5
+- l=9, 5, 6, 2
+kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke minden alkalommal, amikor a program a(z) 4. sorhoz ér (a sor végrehajtása <b>előtt</b>, azaz az összehasonlításnál). Az első sor példa.
+kod: |
+  lista = [${l}]
+  csere = 0
+  for j in range(len(lista) - 1):
+      if lista[j] > lista[j + 1]:
+          lista[j], lista[j + 1] = lista[j + 1], lista[j]
+          csere += 1
+  print(lista)
+sor: 4
+valtozok: j, csere
+
+### kod
+kerdes: Olvass be egy egész számot (n), majd n darab egész számot, külön sorokba. Rendezd növekvő sorrendbe a számokat <b>buborékrendezéssel</b> (saját ciklusokkal, a beépített rendezés használata nélkül), és írd ki őket egy sorban, szóközzel elválasztva.
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  lista = []
+  for i in range(n):
+      lista.append(int(input()))
+  for i in range(n - 1):
+      for j in range(n - 1 - i):
+          if lista[j] > lista[j + 1]:
+              lista[j], lista[j + 1] = lista[j + 1], lista[j]
+  for x in lista:
+      print(x, end=" ")
+  print()
+tesztek:
+- 5\n3\n12\n7\n2\n9
+- 1\n5
+- 4\n8\n8\n3\n3
+- 3\n-1\n-5\n-3

@@ -7,6 +7,7 @@ A <b>növekvő</b> sorrendben minden elem legalább akkora, mint az előtte áll
 
 ## Két elem cseréje
 A rendezések alapművelete két elem felcserélése. Pythonban ezt egyetlen sorban megteheted, mert a jobb oldal előbb kiértékelődik, mint az értékadás. Ha a cserét két külön értékadással írnád (<code>a = b</code>, majd <code>b = a</code>), az első érték elveszne, ezért más nyelvekben egy harmadik, segédváltozó kell.
+@kulcs Két változó értékét segédváltozó nélkül is felcserélheted: <code>a, b = b, a</code>.
 ```python
 t = [5, 3, 8]
 t[0], t[2] = t[2], t[0]

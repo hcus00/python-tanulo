@@ -1,0 +1,59 @@
+# Rendezés Pythonban (feladatlap-bank)
+
+### kimenet
+valtozatok:
+- l=5, 3, 8, 1
+- l=2, 9, 4, 7, 1
+- l=10, 9, 8
+kod: |
+  lista = [${l}]
+  masolat = sorted(lista)
+  print(lista)
+  print(masolat)
+  lista.sort(reverse=True)
+  print(lista)
+
+### kimenet
+valtozatok:
+- s=körte alma szilva dió
+- s=banán kiwi alma cseresznye
+- s=zöld piros kék sárga
+kod: |
+  szavak = "${s}".split()
+  szavak.sort()
+  print(szavak[0], szavak[-1])
+  szavak.sort(key=len)
+  print(szavak[0])
+
+### kod
+kerdes: Olvass be egy egész számot (n), majd n sort. Minden sorban egy név és egy pontszám áll szóközzel elválasztva. Írd ki a neveket pontszám szerint csökkenő sorrendben, mindegyiket külön sorba (azonos pontszámnál a beolvasás sorrendje maradjon).
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  adat = []
+  for i in range(n):
+      nev, p = input().split()
+      adat.append((-int(p), i, nev))
+  adat.sort()
+  for x in adat:
+      print(x[2])
+tesztek:
+- 4\nAnna 5\nBence 9\nCili 5\nDóri 7
+- 1\nZoli 3
+- 3\nA 1\nB 1\nC 1
+
+### kod
+kerdes: Olvass be egy szöveget (szavak szóközzel elválasztva). Írd ki a szavakat hosszúság szerint növekvő sorrendben, egy sorban, szóközzel elválasztva. Azonos hosszúságú szavak sorrendje a beolvasás sorrendjével egyezzen meg.
+kezdokod: |
+  szoveg = input()
+megoldas: |
+  szavak = input().split()
+  szavak.sort(key=len)
+  for sz in szavak:
+      print(sz, end=" ")
+  print()
+tesztek:
+- alma fa körte ég
+- egy
+- ab cd ef abc

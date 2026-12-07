@@ -26,6 +26,7 @@ Törlésre több módszer van:
 - <code>l.pop(index)</code> az adott helyen lévő elemet törli, és vissza is adja
 - <code>del l[index]</code> az adott helyen lévő elemet törli
 - <code>l.clear()</code> az összes elemet törli
+@hiba ValueError: list.remove(x): x not in list | A <code>remove()</code> olyan elemet akart törölni, amely nincs a listában. | Törlés előtt ellenőrizd: <code>if x in lista:</code>.
 ```python
 l = [5, 8, 5, 3, 9]
 l.remove(5)        # az első 5-öst törli
@@ -62,6 +63,7 @@ print(sorted(nevek))   # Bence, Csilla, anna sorrendben
 
 ## Másolás: az = nem másol
 Ha egy listát egyszerűen egy másik változónak adsz értékül (<code>m = l</code>), nem készül új lista: a két név <b>ugyanarra</b> a listára mutat, ezért az egyiken végzett módosítás a másikon is látszik. Valódi másolatot az <code>l.copy()</code> készít.
+@kulcs A <code>b = a</code> nem másolja a listát, csak egy második nevet ad ugyanannak a listának. Másoláshoz <code>a.copy()</code> vagy <code>a[:]</code> kell.
 ```python
 l = [1, 2, 3]
 m = l            # ugyanaz a lista, két névvel
@@ -91,6 +93,7 @@ Ezekre figyelj:
 - <code>l.pop()</code> üres listán: <code>IndexError</code>
 - <code>m = l</code> másolás helyett: a két név ugyanazt a listát jelöli
 - lista elemeinek törlése bejárás közben: kimaradhatnak elemek, ilyenkor inkább új listát építs
+@hiba TypeError: 'NoneType' object is not iterable | A <code>l = l.sort()</code> után a lista értéke <code>None</code> lett, mert a <code>sort()</code> helyben rendez, és nem ad vissza listát. | Csak hívd meg: <code>l.sort()</code>, az eredményt ne tedd értékül.
 ```python
 l = [3, 1, 2]
 l = l.sort()

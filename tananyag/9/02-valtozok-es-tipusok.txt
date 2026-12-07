@@ -11,6 +11,7 @@ print(kor)       # 17
 
 ## A változó mint doboz
 Képzeld el a változót egy <b>címkézett dobozként</b>: a címke a neve, a doboz tartalma az értéke. A Python azt is nyilvántartja, hogy milyen <b>típusú</b> az érték. A doboz tartalma bármikor kicserélhető, ilyenkor a régi érték elvész.
+@kulcs A <code>=</code> nem egyenlőséget, hanem értékadást jelent: a jobb oldal értékét a bal oldali nevű „dobozba” teszi.
 @abra valtozo
 
 ## Az értékadás képben
@@ -35,6 +36,7 @@ A tizedestört Pythonban <b>tizedesponttal</b> íródik: 2.5, nem 2,5. A <code>3
 
 ## Tipikus hiba: NameError
 Ha olyan változót használsz, amelynek még nem adtál értéket (vagy elírtad a nevét), a Python <code>NameError</code> hibát jelez: a név nem létezik. Próbáld ki, majd javítsd ki: add meg az értéket a használat előtt!
+@hiba NameError: name 'szam' is not defined | A Python nem találja a(z) <code>szam</code> nevű változót: még nem kapott értéket, vagy elírtad a nevét. | Adj neki értéket, mielőtt használod, és nézd meg a kis- és nagybetűket is.
 ```python
 pont = 7
 print(pontt)   # elírtuk a nevet: NameError

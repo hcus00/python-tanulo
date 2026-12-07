@@ -48,6 +48,7 @@ else:
 
 ## Kilépés a ciklusból: break
 A <code>break</code> azonnal befejezi a <b>legbelsőbb</b> ciklust, a program a ciklus utáni sorral folytatódik. Keresésnél és eldöntésnél ezzel spórolsz: ha megtaláltad, amit kerestél, nem kell tovább menni. Táblánál vigyázz: a belső ciklusban kiadott <code>break</code> a külső ciklust nem állítja meg.
+@kulcs A <code>break</code> azonnal kilép a ciklusból, a <code>continue</code> csak az aktuális lépést hagyja ki.
 ```python
 szamok = [4, 8, -3, 15, -7]
 for i in range(len(szamok)):

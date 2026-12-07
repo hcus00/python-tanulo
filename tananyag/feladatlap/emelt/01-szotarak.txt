@@ -1,0 +1,82 @@
+# Szótárak (feladatlap-bank)
+
+### kimenet
+valtozatok:
+- k=Anna
+- k=Bence
+- k=Cili
+kod: |
+  pont = {"Anna": 12, "Bence": 9, "Cili": 15}
+  print(pont["${k}"])
+  pont["${k}"] += 5
+  print(pont["${k}"])
+  print(len(pont))
+
+### kimenet
+valtozatok:
+- k=Eszter; v=3
+- k=Anna; v=100
+- k=Zoli; v=0
+kod: |
+  pont = {"Anna": 12, "Bence": 9}
+  pont["${k}"] = ${v}
+  print(len(pont))
+  print(pont.get("Cili", -1))
+  print(pont["${k}"])
+
+### kimenet
+valtozatok:
+- s=alma körte alma szilva alma körte
+- s=a b a a c b
+- s=ló kutya ló macska ló
+kod: |
+  db = {}
+  for sz in "${s}".split():
+      if sz in db:
+          db[sz] += 1
+      else:
+          db[sz] = 1
+  for kulcs in db:
+      print(kulcs, db[kulcs])
+
+### kod
+kerdes: Olvass be egy mondatot (szavak szóközzel elválasztva). Számold meg szótárral, melyik szó hányszor fordul elő, és írd ki a szavakat az első előfordulásuk sorrendjében, mindegyiket külön sorban, a szó után szóközzel az előfordulások számával.
+kezdokod: |
+  mondat = input()
+megoldas: |
+  mondat = input()
+  db = {}
+  for sz in mondat.split():
+      if sz in db:
+          db[sz] += 1
+      else:
+          db[sz] = 1
+  for sz in db:
+      print(sz, db[sz])
+tesztek:
+- alma körte alma
+- a a a
+- egy ketto harom
+
+### kod
+kerdes: Olvass be egy egész számot (n), majd n sort. Minden sorban egy név és egy pontszám áll szóközzel elválasztva. A neveknek lehetnek ismétlődései: add össze az azonos nevűek pontjait. Írd ki a legtöbb pontot elért név és pontszám szóközzel elválasztva (döntetlennél az előbb szereplő név legyen).
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  pont = {}
+  for i in range(n):
+      nev, p = input().split()
+      if nev in pont:
+          pont[nev] += int(p)
+      else:
+          pont[nev] = int(p)
+  legjobb = None
+  for nev in pont:
+      if legjobb is None or pont[nev] > pont[legjobb]:
+          legjobb = nev
+  print(legjobb, pont[legjobb])
+tesztek:
+- 4\nAnna 5\nBence 7\nAnna 4\nCili 3
+- 1\nZoli 10
+- 3\nA 5\nB 5\nA 0

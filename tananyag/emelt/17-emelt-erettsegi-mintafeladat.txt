@@ -65,6 +65,7 @@ Egy hosszabb feladat megoldását érdemes módszeresen szervezni:
 - <b>Használj függvényeket</b>, ha egy számítást többször is el kell végezni.
 - <b>Pontosan azt írd ki, amit kérnek</b>: a szöveget, a sorrendet, a kerekítést, a fájl nevét.
 - Ha elakadsz, <b>ugord át</b>, és folytasd a következővel.
+@kulcs A vizsgán a részpont is pont: írd meg a megoldható részeket, és ne akadj el egyetlen feladatrészen.
 @abra munkafolyamat
 
 ## A mintafeladat: Tanulmányi verseny

@@ -106,7 +106,7 @@ function exams(tab) {
   if (!S.ex) S.ex = {};
   if (tab) EXTAB = tab;
   var hasM = EX.some(function (e) { return e.g === "m"; }), m = EXTAB === "m" && hasM;
-  var h = '<div class="card"><h2 style="margin-top:0">🎓 Érettségi mód</h2>' +
+  var h = '<div class="card">' + pgHead("🎓 Érettségi mód", "home()", "Összes téma") +
     (hasM ? '<div class="tabs" role="group" aria-label="Szint">' +
       [["k", "Középszint"], ["m", "Emelt szint"]].map(function (t) { return '<button class="' + (t[0] === (m ? "m" : "k") ? "on" : "") + '" aria-pressed="' + (t[0] === (m ? "m" : "k")) + '" onclick="exams(\'' + t[0] + '\')">' + t[1] + "</button>"; }).join("") + "</div>" : "");
   if (!m) {
@@ -135,20 +135,20 @@ function exams(tab) {
     var k = 0;
     h += "<h3>Emelt szintű programozási feladatok</h3>" + EX.map(function (e, i) { return e.g === "m" ? exItem(e, i, ++k) : ""; }).join("");
   }
-  $("v").innerHTML = h + '<button class="btn gh" onclick="home()">← Vissza a témákhoz</button></div>';
+  setV(h + "</div>", "nar");
 }
 
 /* ---- beállítások a kezdés előtt ---- */
 function exSetup(i) {
   var e = EX[i], r = exInfo(e.id), opts = (e.g === "m" ? [60, 90, 100, 120, 150] : [20, 30, 45, 60]).filter(function (m) { return m !== e.t; }).concat([e.t]).sort(function (a, b) { return a - b; });
   scrollTo(0, 0);
-  $("v").innerHTML = '<div class="card"><h2 style="margin-top:0">🎓 ' + esc(e.n) + '</h2><div class="tx"><p>' + exTotal(e) + " pontos " + (e.g === "m" ? "emelt szintű programozási feladat" : "feladatsor") + ", " + e.parts.length + " részfeladat. A feladat szövege az indítás után jelenik meg.</p></div>" +
+  setV('<div class="card">' + pgHead("🎓 " + esc(e.n), "exams()", "Érettségi mód") + '<div class="tx"><p>' + exTotal(e) + " pontos " + (e.g === "m" ? "emelt szintű programozási feladat" : "feladatsor") + ", " + e.parts.length + " részfeladat. A feladat szövege az indítás után jelenik meg.</p></div>" +
     '<p><label for="exmin"><b>Időkorlát</b></label><br><select id="exmin" class="o" style="width:auto">' +
     opts.map(function (m) { return '<option value="' + m + '"' + (m === e.t ? " selected" : "") + ">" + m + " perc" + (m === e.t ? " (ajánlott)" : "") + "</option>"; }).join("") +
     '<option value="0">időkorlát nélkül (gyakorlás)</option></select></p>' +
     '<p><label class="chk"><input type="checkbox" id="exacc" checked> Az ékezet nélküli kimenet is elfogadható (az érettségin is az)</label></p>' +
     (r ? '<p class="mut">Eddigi legjobb eredményed: <b>' + r.b + "/" + r.tot + "</b> pont.</p>" : "") +
-    '<button class="btn" onclick="exRun(' + i + ')">▶ Indítás</button> <button class="btn gh" onclick="exams()">← Vissza</button></div>';
+    '<p class="acts"><button class="btn" onclick="exRun(' + i + ')">▶ Indítás</button></p></div>', "nar");
 }
 
 /* A mintafájlok megjelenítése: az első sorok, alatta kinyitható a teljes tartalom. */

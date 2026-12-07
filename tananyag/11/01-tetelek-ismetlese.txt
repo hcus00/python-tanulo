@@ -8,6 +8,7 @@ A feladat szövegéből ismerhető fel a tétel:
 - <b>keresés</b>: „hol van az első ilyen, ha van?”
 - <b>kiválasztás</b>: „hol van az első ilyen, ha biztosan van?”
 A hatodik, a szélsőérték-kiválasztás a következő téma.
+@kulcs Az ismétlés célja nem a kód bemagolása, hanem az, hogy a feladatból felismerd a tételt.
 
 ## Melyik tételt válaszd?
 A feladat kérdéséből a tétel egy döntési ábrával is kitalálható. Kezdd felülről: az első kérdésre adott „igen” válasz már megadja a tételt, a „nem” a következő kérdéshez visz. A szélsőérték-kiválasztás a következő témában lesz részletes.

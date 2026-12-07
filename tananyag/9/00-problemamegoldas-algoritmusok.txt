@@ -9,6 +9,7 @@ Az <b>algoritmus</b> véges sok, egyértelműen megfogalmazott lépésből áll�
 - <b>Egyértelmű</b>: minden lépést csak egyféleképpen lehet érteni
 - <b>Általános</b>: nem egyetlen esetre, hanem a feladat minden hasonló esetére működik.
 Hétköznapi algoritmus a sütirecept, a mosógép programja vagy az útvonal a buszmegállóig.
+@kulcs Az algoritmus véges sok, egyértelmű lépésből álló utasítássor, amely minden megengedett bemenetre megoldást ad.
 
 ## Példa: teafőzés szavakkal
 Az algoritmust először mindig szavakkal is leírhatjuk. Figyeld meg a 3. lépést: ott egy feltételtől függ, hogy meddig kell várni. Ez a későbbi ciklusok előképe.

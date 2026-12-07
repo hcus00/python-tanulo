@@ -2,6 +2,7 @@
 
 ## Mit jelent a bejárás?
 A <b>bejárás</b> azt jelenti, hogy a lista minden elemét sorban, egyszer megvizsgáljuk. Szinte minden listás feladat bejárással kezdődik. A legegyszerűbb módja a <code>for elem in lista:</code> szerkezet: a ciklusváltozó minden körben a lista következő elemét kapja meg, a törzs pedig pontosan annyiszor fut le, ahány eleme van a listának.
+@kulcs Bejáráskor a lista minden elemét pontosan egyszer vesszük sorra: <code>for elem in lista:</code>.
 ```python
 jegyek = [4, 5, 3, 5, 4]
 for jegy in jegyek:
@@ -53,6 +54,7 @@ for betu in "alma":
 
 ## Gyakori tévedés
 Bejárás közben a ciklusváltozó az elem <b>másolatát</b> kapja meg. Ha megváltoztatod, a lista nem változik. A lista elemeinek módosításához index kell, erről a következő témák szólnak.
+@hiba Nincs hibaüzenet, a lista mégsem változik | A ciklusváltozó az elem másolatát kapja, így az átírása nem érinti a listát. | Ha módosítani akarsz, indexszel járd be a listát: <code>for i in range(len(lista)):</code>.
 ```python
 l = [1, 2, 3]
 for x in l:

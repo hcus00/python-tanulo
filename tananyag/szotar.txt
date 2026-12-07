@@ -1,0 +1,90 @@
+# Szószedet: „kifejezés | meghatározás | téma”, a téma azonosítója: évfolyam-sorszám (emeltnél 12-N). A # kezdetű sorok megjegyzések.
+algoritmus | Véges sok, egyértelmű lépésből álló utasítássor, amely a megengedett bemenetekre megoldást ad egy feladatra. | 9-0
+bemenet | Az az adat, amelyet a program feldolgozásra kap (például a felhasználó által beírt szám). | 9-0
+kimenet | A program eredménye, amelyet kiír vagy visszaad. | 9-0
+folyamatábra | Az algoritmus lépéseit jelképekkel (téglalap, rombusz, nyilak) ábrázoló rajz. | 9-0
+programozási nyelv | Mesterséges nyelv, amelyen a számítógépnek szóló utasításokat leírjuk. | 9-1
+értelmező | Olyan program, amely a forráskódot soronként értelmezi és végrehajtja; a Python ilyen. | 9-1
+szintaxis | A nyelv nyelvtani szabályai: hogyan kell leírni az utasításokat, hogy a program érthető legyen. | 9-1
+behúzás | A sor elején lévő szóközök, amelyek a Pythonban megmutatják, mely sorok tartoznak egy blokkhoz. | 9-1
+megjegyzés | A kód mellé írt magyarázat, amelyet a Python figyelmen kívül hagy; # jellel kezdődik. | 9-1
+változó | Névvel ellátott tárolóhely, amelyben a program egy értéket tart. | 9-2
+értékadás | Az a művelet, amely egy értéket a változóba tesz: nev = ertek. | 9-2
+adattípus | Megmondja, milyen fajta értéket tárol egy változó (például egész szám, szöveg), és mit lehet vele csinálni. | 9-2
+int | Egész szám adattípusa. | 9-2
+float | Tizedes tört (lebegőpontos szám) adattípusa. | 9-2
+str | Szöveg (karakterlánc) adattípusa. | 9-2
+bool | Logikai adattípus, értéke True vagy False. | 9-2
+típusátalakítás | Egy érték átváltása másik típusra, például int("12") vagy str(5). | 9-3
+karakterlánc | Karakterek sorozata, a Pythonban a szöveg; idézőjelek között írjuk. | 9-3
+index | Egy elem helye a sorozatban (szövegben, listában); 0-tól számozzuk. | 9-3
+összefűzés | Két szöveg egymás után illesztése a + művelettel. | 9-3
+print | Beépített függvény, amely kiírja az argumentumait a kimenetre. | 9-4
+input | Beépített függvény, amely beolvas egy sort a bemenetről; mindig szöveget ad vissza. | 9-4
+formázott szöveg | Olyan szöveg, amelybe változók értékét lehet beilleszteni, például f"{nev} {kor}". | 9-4
+egész osztás | A // művelet, amely az osztás hányadosát adja maradék nélkül. | 9-5
+maradék | A % művelet eredménye: az osztás után megmaradó rész. | 9-5
+hatványozás | A ** művelet: a 2 ** 3 értéke 8. | 9-5
+modul | Más programozók által megírt függvények gyűjteménye, amelyet az import utasítással használunk. | 9-5
+véletlen szám | A random modul függvényeivel kapott, előre nem megjósolható szám. | 9-6
+feltétel | Olyan kifejezés, amelynek értéke igaz (True) vagy hamis (False). | 9-7
+elágazás | A program két vagy több ága közül a feltétel alapján választ (if, elif, else). | 9-7
+összehasonlító operátor | Két érték összehasonlítására szolgáló jel: ==, !=, <, >, <=, >=. | 9-7
+logikai művelet | Feltételeket összekapcsoló művelet: and, or, not. | 9-7
+elif | Az if utáni további feltétel: akkor vizsgálja, ha az előzők hamisak voltak. | 9-8
+egymásba ágyazott elágazás | Elágazás egy másik elágazás ágában. | 9-8
+ciklus | Utasítások ismételt végrehajtása. | 9-9
+for ciklus | Számlálós ciklus: előre ismert számú ismétlésre vagy egy sorozat bejárására való. | 9-9
+range | Beépített függvény, amely egész számok sorozatát adja a for ciklushoz; a felső határ nincs benne. | 9-9
+ciklusváltozó | A for ciklus változója, amely minden körben a következő értéket veszi fel. | 9-9
+while ciklus | Feltételes ciklus: addig ismétel, amíg a feltétel igaz. | 9-10
+végtelen ciklus | Olyan ciklus, amely sosem áll le, mert a feltétele mindig igaz marad. | 9-10
+ciklusmag | A ciklus belsejében lévő, behúzott utasítások. | 9-10
+egymásba ágyazott ciklus | Ciklus egy másik ciklus magjában: a belső ciklus a külső minden lépésére lefut. | 9-11
+hibaüzenet | A Python tájékoztatása arról, mi és melyik sorban ment félre. | 9-12
+szintaktikai hiba | Nyelvtani hiba, amely miatt a program el sem indul (például hiányzó kettőspont). | 9-12
+futásidejű hiba | A program futás közben áll le (például nullával osztás). | 9-12
+logikai hiba | A program lefut, de nem azt csinálja, amit szerettünk volna; nincs hibaüzenet. | 9-12
+lista | Összetartozó adatok rendezett gyűjteménye egyetlen változóban, szögletes zárójellel írjuk. | 10-1
+elem | A lista egy értéke. | 10-1
+bejárás | A lista (vagy más sorozat) minden elemének egyenkénti végignézése. | 10-2
+negatív index | Hátulról számoló index: a -1 az utolsó elem. | 10-3
+IndexError | Hiba, amely akkor keletkezik, ha olyan indexet kérünk, amilyen elem nincs. | 10-3
+programozási tétel | Gyakori feladattípus bevált megoldási váza, például összegzés vagy keresés. | 10-5
+összegzés | Tétel: a lista elemeinek összeadása, 0 kezdőértékről indulva. | 10-6
+megszámlálás | Tétel: hány elem felel meg egy feltételnek; a számláló 0-ról indul. | 10-7
+eldöntés | Tétel: van-e a listában a feltételnek megfelelő elem (igen vagy nem). | 10-8
+keresés | Tétel: hol van az első, a feltételnek megfelelő elem. | 10-9
+kiválasztás | Tétel: hol van a feltételnek megfelelő elem, ha biztosan van ilyen. | 10-10
+sorszám | Az elem helye 1-től számolva: sorszám = index + 1. | 10-9
+szélsőérték | A legnagyobb (maximum) vagy a legkisebb (minimum) érték. | 11-2
+metódus | Egy típushoz tartozó függvény, amelyet ponttal hívunk: lista.append(5). | 11-3
+szeletelés | Sorozat egy részének kivágása: s[a:b], a b. elem már nincs benne. | 11-4
+split | Szövegmetódus, amely a szöveget részekre bontja és listát ad. | 11-4
+join | Szövegmetódus, amely egy lista elemeit egyetlen szöveggé fűzi össze. | 11-4
+karakterkód | A karakterhez rendelt szám; az ord() megadja, a chr() visszaalakítja. | 11-5
+kétdimenziós lista | Lista, amelynek elemei maguk is listák (táblázat): tabla[sor][oszlop]. | 12-0
+szótár | Kulcs–érték párokat tároló adatszerkezet, kapcsos zárójellel írjuk. | 12-1
+kulcs | A szótárban az érték azonosítója, amelynek alapján megkeressük. | 12-1
+n-es (tuple) | Rögzített, nem módosítható elemsorozat, kerek zárójellel írjuk. | 12-1
+break | Azonnal kilép a ciklusból. | 12-3
+continue | A ciklus aktuális lépését befejezi, és a következővel folytatja. | 12-3
+gyakoriság | Megszámolja, hogy az egyes értékek hányszor fordulnak elő; szótárral könnyű megoldani. | 12-4
+fájlkezelés | Adatok olvasása fájlból és írása fájlba. | 12-5
+kiválogatás | Tétel: a feltételnek megfelelő elemekből új listát készítünk. | 12-6
+halmaz | Elemek ismétlődés nélküli gyűjteménye; metszet és unió műveleteket tud. | 12-7
+metszet | Két halmaz (vagy lista) közös elemei. | 12-7
+unió | Két halmaz (vagy lista) elemei együtt, ismétlődés nélkül. | 12-7
+rendezés | Az elemek sorba állítása nagyság szerint. | 12-8
+buborékrendezés | Rendezési algoritmus: a szomszédos elemeket cseréli, amíg sorba nem kerülnek. | 12-8
+sorted | Beépített függvény, amely új, rendezett listát ad vissza. | 12-9
+függvény | Névvel ellátott, többször használható programrész; def-fel adjuk meg. | 12-11
+paraméter | A függvény bemenő adata, amelyet a hívás ad át. | 12-11
+visszatérési érték | A függvény eredménye, amelyet a return ad vissza. | 12-11
+hatókör | Megmutatja, hol látható egy változó: a függvény belső változói kívülről nem érhetők el. | 12-11
+rekurzió | Az a megoldás, amikor a függvény önmagát hívja kisebb feladattal; alapeset kell hozzá. | 12-12
+assert | Utasítás, amely hamis feltétel esetén hibát jelez; teszteléshez használjuk. | 12-13
+peremeset | Szélsőséges tesztadat, például üres lista vagy nulla, amelyen gyakran elromlik a program. | 12-13
+kivétel | Futás közben keletkező hiba, amelyet try és except segítségével lekezelhetünk. | 12-13
+mondatszerű leírás | Az algoritmus nyelvtől független, szöveges leírása. | 12-14
+listaértelmezés | Rövid írásmód, amellyel egy sorban készíthetünk új listát egy másikból. | 12-15

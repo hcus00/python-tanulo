@@ -1,0 +1,71 @@
+# Típusátalakítás és karakterláncok (feladatlap-bank)
+
+### kimenet
+valtozatok:
+- s=alma
+- s=python
+- s=iskola
+- s=számítógép
+- s=tanterem
+kod: |
+  szo = "${s}"
+  print(len(szo))
+  print(szo[0])
+  print(szo[-1])
+
+### kimenet
+valtozatok:
+- a=12; b=5
+- a=7; b=30
+- a=100; b=1
+- a=45; b=45
+- a=3; b=21
+kod: |
+  a = "${a}"
+  b = "${b}"
+  print(a + b)
+  print(len(a + b))
+
+### kimenet
+valtozatok:
+- x=4; y=2.5
+- x=10; y=0.5
+- x=7; y=1.25
+- x=20; y=3.5
+- x=1; y=8.5
+kod: |
+  x = int("${x}")
+  y = float("${y}")
+  print(x + y)
+  print(x * 2)
+
+### kimenet
+valtozatok:
+- s=ab; n=3
+- s=xo; n=4
+- s=la; n=2
+- s=Py; n=3
+kod: |
+  s = "${s}"
+  print(s * ${n})
+  print(len(s * ${n}))
+  print(s + str(${n}))
+
+### kod
+valtozatok:
+- k=0
+- k=1
+- k=2
+- k=3
+kerdes: Olvass be egy legalább négybetűs szót. Írd ki a hosszát, majd külön sorba azt a betűjét, amelynek az indexe <code>${k}</code> (az indexelés 0-tól indul).
+kezdokod: |
+  szo = input()
+megoldas: |
+  szo = input()
+  print(len(szo))
+  print(szo[${k}])
+tesztek:
+- alma
+- informatika
+- python
+- iskola

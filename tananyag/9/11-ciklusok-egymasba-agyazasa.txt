@@ -14,6 +14,7 @@ for i in range(1, 4):
 
 ## A végrehajtás sorrendje
 A külső ciklus egy lépésére a belső ciklus <b>végigfut</b>. Az ábrán a számok a végrehajtás sorrendjét mutatják: az első sor (<code>i = 0</code>) mind a négy oszlopát kitöltjük, és csak utána jön a következő sor.
+@kulcs A külső ciklus egyetlen lépésére a belső ciklus teljesen lefut.
 @abra egymasba
 
 ## Hogyan kövesd nyomon?
@@ -43,6 +44,7 @@ print(db)       # 6, hiszen 3, 6, 9, 12, 15, 18
 
 ## Tipikus hiba: rossz behúzási szint
 Egymásba ágyazott ciklusnál a behúzás dönti el, melyik ciklushoz tartozik egy utasítás. Itt a <code>print()</code> a belső ciklus törzsében van, ezért minden csillag után sort vált, és a 3×3-as négyzet helyett egyetlen oszlopba írja a kilenc csillagot. A program hibaüzenet nélkül fut, tehát ez <b>logikai hiba</b>. Hozd az utasítást egy szinttel kijjebb, hogy a külső ciklushoz tartozzon!
+@hiba Nincs hibaüzenet, csak rossz alakzat | A <code>print()</code> egy szinttel beljebb került, ezért máskor fut le, mint szeretnéd. | Döntsd el, melyik ciklushoz tartozik a sor, és ahhoz igazítsd a behúzását.
 ```python
 for sor in range(3):
     for oszlop in range(3):
@@ -229,3 +231,69 @@ kod: |
       for j in range(1, 3):
           s += i * j
   print(s)
+
+### kod
+kerdes: Olvass be egy pozitív egész számot (n), és rajzolj 3 sorból és n oszlopból álló téglalapot <code>#</code> jelekkel. Töltsd ki a hiányzó részeket (<code>___</code>).
+lepcso: 1/3
+kezdokod: |
+  n = int(input())
+  for sor in range(3):
+      for oszlop in range(___):
+          print("#", end="")
+      ___
+
+
+megoldas: |
+  n = int(input())
+  for sor in range(3):
+      for oszlop in range(n):
+          print("#", end="")
+      print()
+tesztek:
+- 5
+- 1
+- 8
+
+### kod
+kerdes: Olvass be egy pozitív egész számot (n), és rajzolj fordított háromszöget: az első sorban n, a másodikban n - 1, …, az utolsóban 1 csillag. A váz adott, a hiányzó részeket (<code>___</code>) neked kell megírnod.
+lepcso: 2/3
+kezdokod: |
+  n = int(input())
+  for i in range(___, 0, -1):
+      for j in range(___):
+          print("*", end="")
+      print()
+
+
+megoldas: |
+  n = int(input())
+  for i in range(n, 0, -1):
+      for j in range(i):
+          print("*", end="")
+      print()
+tesztek:
+- 3
+- 1
+- 5
+
+### kod
+kerdes: Olvass be egy pozitív egész számot (n), és rajzolj n × n-es sakktáblamintát: a bal felső mező <code>#</code>, a vele szomszédos mezők <code>.</code>, és így váltakoznak (a sorokban és az oszlopokban is).
+lepcso: 3/3
+kezdokod: |
+  n = int(input())
+
+
+megoldas: |
+  n = int(input())
+  for i in range(n):
+      for j in range(n):
+          if (i + j) % 2 == 0:
+              print("#", end="")
+          else:
+              print(".", end="")
+      print()
+tesztek:
+- 3
+- 4
+- 1
+- 6

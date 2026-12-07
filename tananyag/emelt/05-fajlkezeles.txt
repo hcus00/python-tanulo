@@ -7,6 +7,7 @@ Az oldalunkon a feladatokhoz tartozó fájlt a feladat szövege mutatja, a futta
 
 ## Fájl írása és olvasása
 Az <code>open(fájlnév, mód, encoding="utf-8")</code> megnyitja a fájlt. A mód lehet <code>"w"</code> (írás, a fájl tartalma törlődik), <code>"a"</code> (hozzáfűzés a végéhez) vagy <code>"r"</code> (olvasás, ez az alapértelmezett). Az <code>encoding="utf-8"</code> biztosítja, hogy az ékezetes betűk helyesek maradnak. A <code>with</code> szerkezet gondoskodik róla, hogy a fájl a blokk végén <b>lezáródjon</b>. A <code>write</code> nem tesz sortörést, azt neked kell kiírnod: <code>"\n"</code>.
+@kulcs A <code>with open(...)</code> blokk a végén automatikusan lezárja a fájlt.
 ```python
 with open("nevek.txt", "w", encoding="utf-8") as f:
     f.write("Anna\n")
@@ -87,6 +88,7 @@ Az <code>"a"</code> módú megnyitás nem törli a fájl tartalmát, hanem a vé
 
 ## Tipikus hibák
 Ha a fájl nem létezik (vagy rosszul adtad meg a nevét), <code>FileNotFoundError</code> jön. Fontos, hogy a névben a kis- és nagybetű, valamint a kiterjesztés is számít. Az <code>"r"</code> módban megnyitott fájlba nem írhatsz, a <code>"w"</code> módban megnyitottat nem olvashatod, és a <code>"w"</code> mód a fájl meglévő tartalmát törli. Soha ne nyiss meg olvasásra szánt fájlt <code>"w"</code> móddal!
+@hiba FileNotFoundError: [Errno 2] No such file or directory: 'adatok.txt' | A Python nem találja a fájlt a program mappájában. | Ellenőrizd a fájl nevét és helyét, a kis- és nagybetűket is.
 
 ## Összefoglalás
 A fájlt az <code>open</code> nyitja meg a <code>with</code> szerkezettel, így biztosan lezáródik. A módok: <code>"r"</code> olvasás, <code>"w"</code> írás (töröl), <code>"a"</code> hozzáfűzés. A sorok sorvége jelet is tartalmaznak, ezt a <code>strip()</code> távolítja el. A számokat át kell alakítani, a mezőket a <code>split</code> bontja szét, a fejlécsort külön kell olvasni. Fájlba a <code>write</code> vagy a <code>print(..., file=f)</code> ír.

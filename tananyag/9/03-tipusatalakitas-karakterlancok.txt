@@ -2,6 +2,7 @@
 
 ## Miért kell átalakítani?
 A Python nem keveri a típusokat: egy szöveghez nem adhatsz hozzá számot. Ilyenkor az értéket át kell alakítani. Az átalakító függvények: <code>int()</code> egész számmá, <code>float()</code> tizedes törtté, <code>str()</code> szöveggé alakít.
+@kulcs Az <code>input()</code> mindig szöveget ad vissza. Számoláshoz előbb alakítsd számmá: <code>int(input())</code>.
 ```python
 szam = int("42")      # szöveg → egész: 42
 ar = float("2.5")     # szöveg → tizedes tört: 2.5
@@ -12,6 +13,7 @@ print(float(5))       # 5.0
 
 ## Mikor nem sikerül az átalakítás?
 Ha a szöveg nem számot tartalmaz, <code>ValueError</code> keletkezik: az <code>int("abc")</code> hibás. A tizedes törtet tartalmazó szöveget sem lehet közvetlenül egésszé alakítani, ilyenkor előbb <code>float()</code>, utána <code>int()</code> kell.
+@hiba ValueError: invalid literal for int() with base 10: 'alma' | Az <code>int()</code> olyan szöveget kapott, amelyből nem lehet egész számot csinálni. | Az átalakítandó szövegben csak számjegyek (és esetleg egy mínusz jel) lehetnek.
 ```python
 print(int(float("2.5")))   # 2
 ```
@@ -28,6 +30,7 @@ print(5 + 3)                   # 8
 
 ## Hossz és karakterek elérése
 A <code>len()</code> megadja a karakterlánc hosszát. Az egyes karakterek <b>index</b> szerint érhetők el, az index 0-tól indul, a negatív index hátulról számol.
+@hiba IndexError: string index out of range | Olyan karaktert kértél, amilyen sorszámú nincs a szövegben. | A szöveg utolsó indexe <code>len(szoveg) - 1</code>; az utolsó karakter a <code>szoveg[-1]</code>.
 ```python
 szo = "Python"
 print(len(szo))   # 6
@@ -41,6 +44,7 @@ A szöveg karaktereit a Python <b>0-tól</b> kezdve sorszámozza. A negatív ind
 
 ## Szöveg és szám együtt
 A <code>print("Kor: " + 16)</code> TypeError-t ad, mert szöveghez számot adtunk. Két jó megoldás: átalakítjuk a számot, vagy vesszővel külön adjuk át.
+@hiba TypeError: can only concatenate str (not "int") to str | A <code>+</code> jel szöveget és számot nem tud összefűzni. | Alakítsd szöveggé a számot: <code>str(szam)</code>, vagy a <code>print</code>-ben vesszővel válaszd el a részeket.
 ```python
 print("Kor: " + str(16))   # Kor: 16
 print("Kor:", 16)          # Kor: 16

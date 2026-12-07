@@ -1,0 +1,100 @@
+# Matematikai műveletek (feladatlap-bank)
+
+### kimenet
+valtozatok:
+- a=17; b=5
+- a=20; b=6
+- a=9; b=4
+- a=100; b=7
+- a=45; b=9
+kod: |
+  a = ${a}
+  b = ${b}
+  print(a // b)
+  print(a % b)
+  print(a / b)
+
+### kimenet
+valtozatok:
+- a=2; b=3; c=4
+- a=5; b=2; c=3
+- a=10; b=3; c=2
+- a=1; b=6; c=5
+kod: |
+  print(${a} + ${b} * ${c})
+  print((${a} + ${b}) * ${c})
+  print(${a} ** ${b} + ${c})
+
+### kimenet
+valtozatok:
+- n=7
+- n=12
+- n=30
+- n=5
+- n=100
+kod: |
+  szam = ${n}
+  szam += 3
+  szam *= 2
+  szam -= 4
+  szam //= 3
+  print(szam)
+
+### kimenet
+valtozatok:
+- a=-7; b=2.5; c=9
+- a=-12; b=3.14159; c=4
+- a=5; b=-0.5; c=16
+kod: |
+  import math
+  print(abs(${a}))
+  print(round(${b}, 1))
+  print(math.sqrt(${c}))
+  print(max(${a}, ${c}, 3))
+
+### kod
+valtozatok:
+- k=3
+- k=5
+- k=7
+- k=10
+kerdes: Olvass be egy pozitív egész számot. Írd ki külön sorban azt, hogy a <code>${k}</code>-mal vett osztási maradéka mennyi, majd azt, hogy a <code>${k}</code>-mal való egész osztás hányadosa mennyi.
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  print(n % ${k})
+  print(n // ${k})
+tesztek:
+- 47
+- 3
+- 100
+- 0
+
+### kod
+kerdes: Egy téglalap két oldalát (egész számok, külön sorban) olvasd be. Írd ki a téglalap kerületét, majd a területét külön sorban.
+kezdokod: |
+  a = int(input())
+  b = int(input())
+megoldas: |
+  a = int(input())
+  b = int(input())
+  print(2 * (a + b))
+  print(a * b)
+tesztek:
+- 3\n4
+- 10\n1
+- 7\n7
+
+### kod
+kerdes: Olvass be egy háromjegyű pozitív egész számot. Írd ki a számjegyeinek összegét.
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  print(n // 100 + n // 10 % 10 + n % 10)
+tesztek:
+- 123
+- 905
+- 100
+- 999

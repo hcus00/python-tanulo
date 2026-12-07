@@ -1,0 +1,145 @@
+/*
+ * Digitális feladatlap: a tanár a Feladatlap generátorból linket készít, a tanuló a linket megnyitva a lapot az oldalon oldja meg,
+ * azonnali ellenőrzéssel. A link a lap beállításait tartalmazza (nincs szerver), a feladatok a generátor ugyanazon összeállításából jönnek.
+ * A feladatok egy virtuális témában (R["0-0"]) élnek, hogy a lecke-feladatok megjelenítői és ellenőrzői használhatók legyenek;
+ * a válaszokat a rok() / bad() a lapOk() / lapBad() függvényekhez irányítja, a haladást, XP-t és jelvényeket nem érintik.
+ */
+var LAP = null;
+var LAPQ = "0-0";
+
+/* ---- tanári oldal: link készítése ---- */
+function lapLink(gi) {
+  var c = SHC, o = { t: c.title, s: c.sub, g: c.g, n: c.n, p: c.p, grp: c.grp, ord: c.order, seed: c.seed, b: c.band, bd: c.bands, gi: gi || 0, pl: SHD ? SHD.pool.length : 0 };
+  return location.href.split("#")[0] + "#lap=" + b64e(JSON.stringify(o));
+}
+function lapCopy(gi) {
+  if (!SHD || !SHD.groups[0].L.length) { toast("Előbb jelölj be témákat és feladatokat."); return; }
+  var url = lapLink(gi), done = function () { toast("A link a vágólapra került. Küldd el a tanulóknak (például a naplóban vagy e-mailben)."); };
+  var fb = function () {
+    var e = $("shlkb");
+    if (e) { e.innerHTML = '<input class="o shin" readonly value="' + shEsc(url) + '" aria-label="A tanulóknak szánt link" onfocus="this.select()">'; var i = e.querySelector("input"); i.focus(); i.select(); }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fb); else fb();
+}
+function lapLinks() {
+  var e = $("shlk");
+  if (!e) return;
+  var g2 = SHC.grp > 1;
+  e.innerHTML = '<button class="btn gh" onclick="lapCopy(0)">🔗 Digitális változat' + (g2 ? " (A)" : "") + "</button>" + (g2 ? '<button class="btn gh" onclick="lapCopy(1)">🔗 Digitális változat (B)</button>' : "");
+}
+
+/* ---- tanulói oldal ---- */
+function lapOpen(b64) {
+  var o;
+  try { o = JSON.parse(b64d(b64)); } catch (e) { o = null; }
+  if (!o || !Array.isArray(o.g) || !o.n || !o.p) { toast("A feladatlap linkje sérült."); return false; }
+  setV('<div class="card">' + pgHead("📝 Feladatlap", "home()", "Összes téma") + '<p class="mut" id="shld">A feladatok betöltése…</p></div>', "nar");
+  var go = function () { SHL = true; lapStart(o); };
+  if (typeof WB !== "undefined") go();
+  else {
+    var s = document.createElement("script");
+    s.src = "js/data/lapbank.js";
+    s.onload = go;
+    s.onerror = function () { var e = $("shld"); if (e) e.textContent = "A feladatok nem tölthetők be (nincs kapcsolat?). Próbáld újra később."; };
+    document.head.appendChild(s);
+  }
+  return true;
+}
+function lapStart(o, gi) {
+  var c = shDefault();
+  c.title = String(o.t || c.title).slice(0, 80); c.sub = String(o.s || "").slice(0, 80);
+  c.g = o.g.filter(function (k) { return R[k]; });
+  SHK.forEach(function (t) { if (typeof o.n[t.k] === "number") c.n[t.k] = Math.max(0, Math.min(30, o.n[t.k])); if (typeof o.p[t.k] === "number") c.p[t.k] = Math.max(0, Math.min(50, o.p[t.k])); });
+  c.grp = o.grp > 1 ? 2 : 1; c.order = o.ord || "tipus"; c.seed = String(o.seed || c.seed).replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 12);
+  if (Array.isArray(o.b) && o.b.length === 4) c.band = o.b.map(function (x) { return Math.max(1, Math.min(100, +x || 50)); });
+  c.bands = o.bd !== false;
+  var D = shBuild(c);
+  gi = gi == null ? (o.gi | 0) : gi;
+  if (!D.groups[gi]) gi = 0;
+  var L = D.groups[gi].L;
+  if (!L.length) { setV('<div class="card">' + pgHead("📝 Feladatlap", "home()", "Összes téma") + '<p>Ebből a linkből nem jött ki feladat. Kérj új linket a tanárodtól.</p></div>', "nar"); return; }
+  R[LAPQ] = { n: c.title, s: [], t: L.map(function (x) { return x.it.q; }) };
+  LAP = { c: c, D: D, gi: gi, L: L, o: o, ok: {}, bad: {}, name: (LAP && LAP.name) || "", fin: false };
+  lapView();
+}
+function lapPts(j) { return LAP.c.p[LAP.L[j].it.kind] || 0; }
+function lapTotal() { return LAP.L.reduce(function (a, x) { return a + (LAP.c.p[x.it.kind] || 0); }, 0); }
+function lapEarned() { var s = 0; LAP.L.forEach(function (x, j) { if (LAP.ok[j] && !LAP.bad[j]) s += lapPts(j); }); return s; }
+function lapDone() { return Object.keys(LAP.ok).length; }
+function lapGrade(pc) { var b = LAP.c.band; return pc >= b[3] ? 5 : pc >= b[2] ? 4 : pc >= b[1] ? 3 : pc >= b[0] ? 2 : 1; }
+
+function lapTask(x, j) {
+  var q = x.it.q, kind = x.it.kind, pt = LAP.c.p[kind] || 0;
+  var pill = pt ? ' <span class="lappt">(' + pt + " pont)</span>" : "";
+  if (kind === "kimenet" && /\n/.test(q.i[0])) {
+    return '<div style="margin-bottom:20px"><p><b>' + (j + 1) + ". " + q.q + "</b>" + pill + "</p>" + (q.g ? '<div class="task-fig">' + fig(q.g) + "</div>" : "") + (q.c ? "<pre>" + hl(dq(q.c)) + "</pre>" : "") +
+      (q.bm !== undefined ? "<p><b>Bemenet</b> (soronként)</p><pre>" + esc(q.bm) + "</pre>" : "") +
+      '<label class="rl" for="lk_' + j + '">A program kimenete (soronként egy kiírás):</label><textarea class="rin" id="lk_' + j + '" rows="' + Math.min(10, (q.i[0].match(/\n/g) || []).length + 2) + '" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>' +
+      '<button class="btn" onclick="lapKim(' + j + ')">Ellenőrzés</button><div class="fb" id="f_' + fid(LAPQ, j) + '" aria-live="polite"></div></div>';
+  }
+  return taskHtml(q, LAPQ, j, j + 1).replace("</b></p><button", "</b>" + pill + "</p><button");
+}
+function lapKim(j) {
+  var q = LAP.L[j].it.q, v = $("lk_" + j).value;
+  if (rnNorm(v) === rnNorm(q.i[0])) return rok(LAPQ, j);
+  bad(LAPQ, j);
+  $("f_" + fid(LAPQ, j)).textContent = "Még nem egyezik a kimenet. Kövesd végig a programot sorról sorra!";
+}
+function lapView() {
+  var c = LAP.c, N = LAP.L.length, g2 = LAP.D.groups.length > 1;
+  var stale = LAP.o.pl && LAP.D.pool.length !== LAP.o.pl;
+  setV('<div class="card lapv">' + pgHead("📝 " + shEsc(c.title) + (g2 ? " – " + LAP.D.groups[LAP.gi].n + " csoport" : ""), "home()", "Kilépek") +
+    (c.sub ? '<p class="mut">' + shEsc(c.sub) + "</p>" : "") +
+    '<p>Oldd meg a feladatokat, és minden válaszod után azonnal látod, jó-e. A pontot az <b>elsőre helyes</b> megoldások érik. Ez a lap <b>nem számít bele</b> a tanulási haladásodba és az XP-dbe.</p>' +
+    (stale ? '<p class="fb shr">Az oldal feladatbankja azóta bővült, ezért ez a lap eltérhet attól, amit a tanár a link készítésekor látott.</p>' : "") +
+    '<div class="lapbar"><label for="lapn">Neved:</label><input id="lapn" class="o shin" maxlength="40" autocomplete="off" value="' + shEsc(LAP.name) + '" oninput="LAP.name=this.value">' +
+    (g2 ? '<div class="seg" role="radiogroup" aria-label="Csoport">' + LAP.D.groups.map(function (g, i) { return '<label><input type="radio" name="lapg" value="' + i + '"' + (i === LAP.gi ? " checked" : "") + ' onchange="lapGroup(' + i + ')"><span>' + g.n + " csoport</span></label>"; }).join("") + "</div>" : "") + "</div>" +
+    '<p class="lapst" id="lapst" aria-live="polite"></p><div class="bar" aria-hidden="true"><i id="lapbar" style="width:0%"></i></div></div>' +
+    '<div class="card lapv" id="lapt">' + LAP.L.map(function (x, j) { return lapTask(x, j); }).join("") + "</div>" +
+    '<div class="card lapv" id="lapres"><button class="btn" onclick="lapFinish()">Befejezem, mutasd az eredményt</button><div id="lapout" aria-live="polite"></div></div>', "nar");
+  rnInit();
+  lapStatus();
+}
+function lapGroup(i) {
+  if (i === LAP.gi) return;
+  if (lapDone() || Object.keys(LAP.bad).length) {
+    document.querySelector('input[name=lapg][value="' + LAP.gi + '"]').checked = true;
+    toast("Már elkezdted a lapot, ezért a csoport nem váltható.");
+    return;
+  }
+  lapStart(LAP.o, i);
+}
+function lapStatus() {
+  var N = LAP.L.length, d = lapDone();
+  var e = $("lapst"); if (e) e.textContent = d + " / " + N + " feladat megoldva · pont: " + lapEarned() + " / " + lapTotal();
+  var b = $("lapbar"); if (b) b.style.width = (d / N * 100) + "%";
+}
+function lapOk(j) {
+  if (!LAP.ok[j]) LAP.ok[j] = 1;
+  var box = $("f_" + fid(LAPQ, j));
+  if (box) { box.textContent = LAP.bad[j] ? "Helyes! (de nem elsőre, így nem jár érte pont)" : "Helyes! 🎉" + (lapPts(j) ? " +" + lapPts(j) + " pont" : ""); }
+  var q = LAP.L[j].it.q;
+  if (box && q.e && !q.k) box.innerHTML += '<br><span style="font-weight:400">' + q.e + "</span>";
+  lapStatus();
+}
+function lapBad(j) {
+  if (!LAP.ok[j]) LAP.bad[j] = (LAP.bad[j] || 0) + 1;
+  var b = $("f_" + fid(LAPQ, j));
+  if (b && !reduced()) fxTask(b.parentNode, "shk");
+}
+function lapFinish() {
+  var tot = lapTotal(), got = lapEarned(), pc = tot ? Math.round(got / tot * 100) : 0, N = LAP.L.length, d = lapDone();
+  var nm = (LAP.name || "").trim() || "(név nélkül)";
+  var txt = LAP.c.title + (LAP.D.groups.length > 1 ? " – " + LAP.D.groups[LAP.gi].n + " csoport" : "") + " (azonosító: " + LAP.c.seed + ")\nNév: " + nm + "\nPont: " + got + " / " + tot + " (" + pc + "%)" +
+    (LAP.c.bands ? "\nJegy: " + lapGrade(pc) : "") + "\nMegoldott feladat: " + d + " / " + N;
+  LAP.txt = txt;
+  $("lapout").innerHTML = '<div class="lapres"><div class="lapbig">' + got + " / " + tot + " pont</div><p>" + pc + "%" + (LAP.c.bands ? " · érdemjegy: <b>" + lapGrade(pc) + "</b>" : "") + " · megoldott feladat: " + d + " / " + N +
+    (d < N ? ' <span class="mut">(' + (N - d) + " feladat megoldatlan)</span>" : "") + "</p>" +
+    '<p class="mut">Az eredményt a tanárod kérésére küldd el neki: másold ki a szöveget, vagy készíts róla képernyőképet.</p>' +
+    '<pre class="lapt">' + esc(txt) + '</pre><button class="btn" onclick="lapCopyRes()">📋 Eredmény másolása</button> <button class="btn gh" onclick="home()">Kilépek a feladatlapból</button></div>';
+  $("lapout").scrollIntoView({ block: "nearest" });
+}
+function lapCopyRes() {
+  var done = function () { toast("Az eredmény a vágólapra került."); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(LAP.txt).then(done, function () { toast("A vágólap nem érhető el: jelöld ki és másold a szöveget."); }); else toast("A vágólap nem érhető el: jelöld ki és másold a szöveget.");
+}

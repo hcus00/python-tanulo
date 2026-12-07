@@ -1,0 +1,102 @@
+# Elágazás (if–else) és logikai műveletek (feladatlap-bank)
+
+### kimenet
+valtozatok:
+- a=8; b=5
+- a=3; b=9
+- a=6; b=6
+- a=-2; b=-7
+kod: |
+  a = ${a}
+  b = ${b}
+  if a > b:
+      print("A")
+  else:
+      print("B")
+  print(a - b)
+
+### kimenet
+valtozatok:
+- x=5; lo=1; hi=10
+- x=15; lo=1; hi=10
+- x=10; lo=1; hi=10
+- x=0; lo=1; hi=10
+- x=7; lo=8; hi=20
+kod: |
+  x = ${x}
+  if x > ${lo} and x < ${hi}:
+      print("benne van")
+  else:
+      print("kívül van")
+
+### kimenet
+valtozatok:
+- a=4; b=7
+- a=3; b=3
+- a=10; b=2
+- a=0; b=5
+kod: |
+  a = ${a}
+  b = ${b}
+  print(a > b)
+  print(a == b or a < 1)
+  print(not (a < b))
+
+### kod
+valtozatok:
+- k=3
+- k=4
+- k=7
+- k=9
+kerdes: Olvass be egy egész számot. Írd ki, hogy osztható-e a(z) <code>${k}</code> számmal: a kiírás <code>igen</code> vagy <code>nem</code> legyen.
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  if n % ${k} == 0:
+      print("igen")
+  else:
+      print("nem")
+tesztek:
+- 21
+- 20
+- 0
+- 36
+
+### kod
+valtozatok:
+- k=18
+- k=14
+- k=16
+- k=65
+kerdes: Olvass be egy életkort (egész szám). Ha legalább <code>${k}</code> éves, írd ki: <code>teljes árú</code>, különben: <code>kedvezményes</code>.
+kezdokod: |
+  kor = int(input())
+megoldas: |
+  kor = int(input())
+  if kor >= ${k}:
+      print("teljes árú")
+  else:
+      print("kedvezményes")
+tesztek:
+- 10
+- 17
+- 18
+- 70
+
+### kod
+kerdes: Olvass be két egész számot (külön sorban). Írd ki a nagyobbikat. Ha egyenlők, bármelyiket kiírhatod.
+kezdokod: |
+  a = int(input())
+  b = int(input())
+megoldas: |
+  a = int(input())
+  b = int(input())
+  if a > b:
+      print(a)
+  else:
+      print(b)
+tesztek:
+- 3\n8
+- 9\n2
+- -4\n-4

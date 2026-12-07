@@ -9,6 +9,7 @@ Az elemeket eddig közvetlenül, a <code>for elem in lista</code> alakkal jártu
 
 ## A range(len(lista)) szerkezet
 Az index szerinti bejárás kulcsa: a <code>len(lista)</code> megadja az elemek számát, a <code>range(len(lista))</code> pedig pontosan az érvényes indexeket adja, 0-tól len-1-ig. A ciklusváltozó itt az <b>index</b>, az elemet a <code>lista[i]</code> adja.
+@kulcs Ha az elem helyére (indexére) is szükséged van, vagy módosítani akarod a listát, indexekkel járd be: <code>for i in range(len(lista)):</code>.
 ```python
 l = [4, 7, 9]
 for i in range(len(l)):

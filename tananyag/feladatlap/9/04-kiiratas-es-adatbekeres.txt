@@ -1,0 +1,68 @@
+# Kiírás és adatbekérés (feladatlap-bank)
+
+### kimenet
+valtozatok:
+- a=alma; b=körte; s=-
+- a=Szia; b=világ; s=,
+- a=1; b=2; s=+
+- a=py; b=thon; s=
+- a=reggel; b=este; s= és 
+kod: |
+  print("${a}", "${b}", sep="${s}")
+  print("vége")
+
+### kimenet
+valtozatok:
+- n=3
+- n=5
+- n=2
+- n=4
+kod: |
+  for i in range(${n}):
+      print(i, end="-")
+  print("kész")
+
+### kimenet
+valtozatok:
+- nev=Anna; kor=16
+- nev=Bence; kor=17
+- nev=Cili; kor=15
+- nev=Dóri; kor=18
+kod: |
+  nev = "${nev}"
+  kor = ${kor}
+  print(f"{nev} {kor} éves.")
+  print(f"Jövőre {kor + 1} lesz.")
+
+### kod
+valtozatok:
+- ar=120
+- ar=250
+- ar=340
+- ar=85
+- ar=95
+kerdes: Egy zsemle ára <code>${ar}</code> Ft. Olvass be egy egész számot: ennyi zsemlét vásároltak. Írd ki a fizetendő összeget forintban, a szám után egy szóközzel és az <code>Ft</code> szóval, például <code>${ar} Ft</code> egy zsemlénél.
+kezdokod: |
+  db = int(input())
+megoldas: |
+  db = int(input())
+  print(db * ${ar}, "Ft")
+tesztek:
+- 1
+- 3
+- 10
+- 25
+
+### kod
+kerdes: Olvasd be egy ember nevét, majd az életkorát (külön sorban). Írd ki ebben a formában: <code>Anna 16 éves.</code> (a név és az életkor a beolvasott adat).
+kezdokod: |
+  nev = input()
+  kor = int(input())
+megoldas: |
+  nev = input()
+  kor = int(input())
+  print(nev, kor, "éves.")
+tesztek:
+- Anna\n16
+- Bence\n17
+- Dóra\n9

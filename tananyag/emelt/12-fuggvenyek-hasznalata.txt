@@ -71,6 +71,8 @@ print(atlag_felett([2, 4, 9]))
 
 ## Rekurzió
 A függvény önmagát is meghívhatja, ezt hívjuk <b>rekurziónak</b>. Két rész kell hozzá: egy <b>alapeset</b>, amelyben nincs további hívás, és egy <b>rekurzív eset</b>, amely egy kisebb feladatra vezeti vissza a problémát. Az <code>n</code> faktoriálisa például <code>n * (n-1)!</code>, az alapeset pedig, hogy az 1 faktoriálisa 1. Alapeset nélkül a függvény sosem áll le, és <code>RecursionError</code> jön.
+@kulcs A rekurzív függvénynek kell alapesete, amelynél már nem hívja önmagát, különben a hívások sosem érnek véget.
+@hiba RecursionError: maximum recursion depth exceeded | A függvény nem ér el alapesetet, ezért a végtelenségig hívja önmagát. | Adj meg alapesetet (például <code>if n == 0: return 1</code>), és gondoskodj róla, hogy minden hívás közelebb vigyen hozzá.
 ```python
 def faktorialis(n):
     if n <= 1:

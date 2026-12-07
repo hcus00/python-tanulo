@@ -15,6 +15,7 @@ Az ábrán látod, hogy a kezdőérték a ciklus <b>előtt</b> áll, a hozzáad�
 
 ## A program
 A kezdőértéket mindig a ciklus <b>előtt</b> adjuk meg, a hozzáadás pedig a ciklus törzsében történik. Az összevont <code>+=</code> operátor itt természetes választás.
+@hiba NameError: name 'osszeg' is not defined | Az <code>osszeg</code> változót használtad (<code>osszeg += x</code>), mielőtt értéket adtál volna neki. | A ciklus előtt add meg a kezdőértéket: <code>osszeg = 0</code>.
 ```python
 szamok = [3, 5, 2, 7]
 osszeg = 0
@@ -35,6 +36,7 @@ A nyomkövetés a hibakeresés legjobb eszköze: mindig írd fel egy kis példá
 
 ## Miért éppen 0 a kezdőérték?
 A 0 az összeadás semleges eleme: nem változtatja meg az eredményt. Ennek az az előnye, hogy az üres lista összege helyesen 0 lesz. (Szorzásnál, amikor szorzatot számolunk, a semleges elem az 1.) Gyakori hiba, ha a kezdőértéket a ciklus belsejébe írod: ilyenkor az összeg minden körben nullázódik, és az eredmény csak az utolsó elem lesz.
+@kulcs Az összegzés kezdőértéke 0, mert a 0 nem változtatja meg az összeget: a ciklus ehhez ad hozzá minden elemet.
 ```python
 osszeg = 0
 for szam in szamok:
@@ -298,3 +300,81 @@ kod: |
   for x in l:
       s += x - 4
   print(s)
+
+### kod
+kerdes: Írd ki a lista elemeinek összegét <code>for</code> ciklussal. Töltsd ki a hiányzó részeket (<code>___</code>). <b>Az első sort ne módosítsd.</b>
+lepcso: 1/3
+kezdokod: |
+  lista = [4, 9, 2, 7]
+  osszeg = ___
+  for x in lista:
+      osszeg ___ x
+  print(osszeg)
+
+
+megoldas: |
+  lista = [4, 9, 2, 7]
+  osszeg = 0
+  for x in lista:
+      osszeg += x
+  print(osszeg)
+tesztek:
+- |
+     || pre: lista = [4, 9, 2, 7]
+- |
+     || pre: lista = [-3, 3]
+- |
+     || pre: lista = [5]
+
+### kod
+kerdes: Írd ki a lista <b>pozitív</b> elemeinek összegét. A váz adott, a hiányzó részeket (<code>___</code>) neked kell megírnod. <b>Az első sort ne módosítsd.</b>
+lepcso: 2/3
+kezdokod: |
+  lista = [4, -9, 2, -7, 5]
+  osszeg = ___
+  for x in lista:
+      if ___:
+          ___
+  print(osszeg)
+
+
+megoldas: |
+  lista = [4, -9, 2, -7, 5]
+  osszeg = 0
+  for x in lista:
+      if x > 0:
+          osszeg += x
+  print(osszeg)
+tesztek:
+- |
+     || pre: lista = [4, -9, 2, -7, 5]
+- |
+     || pre: lista = [-1, -2]
+- |
+     || pre: lista = [10]
+- |
+     || pre: lista = [0, 3, 0]
+
+### kod
+kerdes: Írd ki a lista 3-mal osztható elemeinek összegét. <b>Az első sort ne módosítsd.</b>
+lepcso: 3/3
+kezdokod: |
+  lista = [3, 8, 12, 5, 9]
+
+
+megoldas: |
+  lista = [3, 8, 12, 5, 9]
+  osszeg = 0
+  for x in lista:
+      if x % 3 == 0:
+          osszeg += x
+  print(osszeg)
+tesztek:
+- |
+     || pre: lista = [3, 8, 12, 5, 9]
+- |
+     || pre: lista = [1, 2, 4]
+- |
+     || pre: lista = [6]
+- |
+     || pre: lista = [-3, 3, 7]

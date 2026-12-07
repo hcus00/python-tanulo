@@ -17,6 +17,7 @@ for betu in "abc":
 
 ## Szeletelés
 A <b>szeletelés</b> a sorozat egy részét adja vissza. Az <code>s[a:b]</code> az a indexű elemtől tart, de a <b>b indexű már nem tartozik bele</b>, a <code>range</code>-hez hasonlóan. Az eleje (0-tól) és a vége (az utolsóig) elhagyható. A harmadik paraméter a lépésköz, a <code>-1</code> lépésköz megfordítja a sorozatot.
+@kulcs A <code>[a:b]</code> szelet az a. indextől a b. indexig tart, de a b. elem már nincs benne.
 ```python
 szo = "programozas"
 print(szo[0:4])    # prog
@@ -43,6 +44,7 @@ print(l[::-1])   # [50, 40, 30, 20, 10]
 
 ## A szöveg nem módosítható
 A lista elemei átírhatók, a szöveg karakterei <b>nem</b>. Ha megpróbálod, <code>TypeError</code> keletkezik. Szöveg módosításához új szöveget kell készíteni, például szeletelés és összefűzés segítségével.
+@hiba TypeError: 'str' object does not support item assignment | A szövegnek nem írhatod át egy karakterét. | Építs új szöveget szeletekkel vagy a <code>replace()</code> metódussal.
 ```python
 szo = "alma"
 # szo[0] = "e"     # TypeError: a szöveg nem módosítható

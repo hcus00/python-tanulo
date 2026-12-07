@@ -117,7 +117,7 @@ def parse_topic(text, where):
 
 def parse_section(sec, where):
     title, lines = sec
-    text, code, diag = [], None, None
+    text, code, diag, kul, hib = [], None, None, [], []
     i = 0
     while i < len(lines):
         ln = lines[i]
@@ -132,15 +132,24 @@ def parse_section(sec, where):
             code = '\n'.join(blk)
         elif ln.startswith('@abra '):
             diag = ln[6:].strip()
+        elif ln.startswith('@kulcs '):
+            kul.append(ln[7:].strip())
+        elif ln.startswith('@hiba '):
+            parts = [x.strip() for x in ln[6:].split(' | ')]
+            if len(parts) != 3 or not all(parts):
+                raise BuildError('%s: a(z) „%s” szakasz @hiba sora „hibaüzenet | emberi nyelven | javítás” alakú legyen: %r' % (where, title, ln))
+            hib.append(parts)
         else:
             text.append(ln)
         i += 1
     s = '\n'.join(text).strip('\n')
     out = [title, s]
-    if code is not None or diag is not None:
+    if code is not None or diag is not None or kul or hib:
         out.append(code or '')
-    if diag is not None:
-        out.append(diag)
+    if diag is not None or kul or hib:
+        out.append(diag or '')
+    if kul or hib:
+        out.append({'k': kul, 'h': hib})
     return out
 
 
@@ -401,6 +410,10 @@ def build_task(kind, f, where):
         if isinstance(f.get('segitseg'), str): t['h'] = f['segitseg']
         if files: t['fl'] = files
         if kind == 'hiba': t['bug'] = 1
+        if 'lepcso' in f:
+            if not re.match(r'^[1-3]/[2-3]$', str(f['lepcso']).strip()):
+                raise BuildError('%s: a „lepcso” értéke „2/3” alakú legyen (a lépcső sorszáma / a lépcsők száma)' % where)
+            t['lp'] = str(f['lepcso']).strip()
     elif kind == 'sorrend':
         need(f, ['kerdes', 'sorok'], where)
         copy('kerdes', 'q'); copy('kod', 'c'); t['pz'] = f['sorok'].split('\n'); copy('segitseg', 'h')
@@ -419,6 +432,14 @@ def build_task(kind, f, where):
         hid = [[r, c] for r in range(1, len(rows)) for c in range(len(names))]
         copy('kerdes', 'q'); t['c'] = f['kod']; t['tr'] = {'h': TRACE_COL, 'cols': names, 'rows': rows, 'hid': hid}
         copy('segitseg', 'h')
+    elif kind == 'kimenet':
+        # feladatlap-bank: „Mit ír ki a program?”, a kimenet több soros is lehet; a bemenet (stdin) megadható
+        need(f, ['kod'], where)
+        out = norm(run_sol(f['kod'], f.get('bemenet', '').replace('\\n', '\n')))
+        if not out or len(out.split('\n')) > 10:
+            raise BuildError('%s: a „kimenet” feladat kimenete 1–10 soros legyen: %r' % (where, out))
+        t['q'] = f.get('kerdes', 'Mit ír ki a program?'); t['c'] = f['kod']; t['i'] = [out]; copy('segitseg', 'h')
+        if 'bemenet' in f: t['bm'] = f['bemenet'].replace('\\n', '\n')
     elif kind == 'mikiir':
         need(f, ['kod'], where)
         out = norm(run_sol(f['kod'], ''))
@@ -628,7 +649,7 @@ def js_val(v):
     raise TypeError(v)
 
 
-TASK_KEYS = ['q', 'g', 'c', 'o', 'a', 'e', 'i', 'h', 'k', 'st', 'ts', 'm', 'bug', 'hs', 'pz', 'tr', 'oc', 'fl']
+TASK_KEYS = ['q', 'g', 'c', 'o', 'a', 'e', 'i', 'h', 'k', 'st', 'ts', 'm', 'bug', 'hs', 'pz', 'tr', 'oc', 'fl', 'sb', 'bm', 'lp']
 
 
 def js_task(t):
@@ -639,6 +660,7 @@ def js_sec(s):
     parts = [js_str(s[0]), js_str(s[1])]
     if len(s) > 2 and (s[2] or len(s) > 3): parts.append(js_str(s[2] or ''))
     if len(s) > 3: parts.append(js_str(s[3]))
+    if len(s) > 4: parts.append(js_val(s[4]))
     return '[' + ','.join(parts) + ']'
 
 
@@ -675,6 +697,85 @@ def grade_files():
     return res
 
 
+# ======================= feladatlap-bank (tananyag/feladatlap/) =======================
+# A tanári feladatlap generátor feladatai. A fájlok neve megegyezik a lecke fájljának nevével (tananyag/<mappa>/NN-….txt),
+# és ugyanolyan feladatblokkokat tartalmaznak. Egy feladatblokk „sablon” is lehet: a `valtozatok:` lista minden eleme
+# (`- a=3; b=7`) egy külön feladatot ad, a ${a}, ${b} helyére az értékek kerülnek (a kimenetet, a nyomkövetési táblázatot
+# és a tesztek eredményét a build számolja ki). Az azonos sablonból jött feladatokat egy lapra csak egyet tesszük.
+
+def parse_variants(items, where):
+    out = []
+    for it in items:
+        d = {}
+        for part in it.split(';'):
+            part = part.strip()
+            if not part:
+                continue
+            if '=' not in part:
+                raise BuildError('%s: a változat „név=érték; név2=érték2” alakú legyen: %r' % (where, it))
+            k, v = part.split('=', 1)
+            d[k.strip()] = v.strip()
+        out.append(d)
+    return out
+
+
+def subst(v, d, where):
+    def one(x):
+        for k, val in d.items():
+            x = x.replace('${' + k + '}', val)
+        if '${' in x:
+            raise BuildError('%s: kitöltetlen sablonhely: %r' % (where, x[x.index('${'):x.index('${') + 20]))
+        return x
+    return one(v) if isinstance(v, str) else [one(x) for x in v]
+
+
+def expand_task(kind, f, where):
+    """-> [(kind, mezők, sablon-sorszám vagy None)]"""
+    if 'valtozatok' not in f:
+        return [(kind, f, False)]
+    vs = parse_variants(f['valtozatok'], where)
+    if len(vs) < 2:
+        raise BuildError('%s: a sablonnak legalább két változata legyen' % where)
+    base = {k: v for k, v in f.items() if k != 'valtozatok'}
+    res = []
+    for n, d in enumerate(vs):
+        res.append((kind, {k: subst(v, d, '%s %d. változat' % (where, n + 1)) for k, v in base.items()}, True))
+    return res
+
+
+def lapbank_file():
+    root = os.path.join(SRC, 'feladatlap')
+    L = ['/* GENERÁLT FÁJL – ne ezt szerkeszd! A forrás: tananyag/feladatlap/ (lásd a docs/tananyag.md-t), újragenerálás: python3 tools/build.py\n'
+         ' * A feladatlap generátor feladatbankja. WB["<évfolyam>-<téma sorszáma>"] = [feladatok]; a feladat alakja a leckékéivel megegyezik,\n'
+         ' * a sb mező azonos sablonból jött feladatokat jelöl (egy lapra csak egy kerül ilyen), a bm a „kimenet” feladat bemenete. */',
+         'var WB={};']
+    total = 0
+    for dn, g, label in GRADES:
+        d = os.path.join(root, dn)
+        if not os.path.isdir(d):
+            continue
+        topic_files = sorted(x for x in os.listdir(os.path.join(SRC, dn)) if x.endswith('.txt'))
+        for fn in sorted(x for x in os.listdir(d) if x.endswith('.txt')):
+            if fn not in topic_files:
+                raise BuildError('feladatlap/%s/%s: nincs ilyen nevű lecke a(z) %s mappában' % (dn, fn, dn))
+            idx = topic_files.index(fn)
+            where = 'feladatlap/%s/%s' % (dn, fn)
+            title, secs, tasks = parse_topic(open(os.path.join(d, fn), encoding='utf-8').read(), where)
+            if secs:
+                raise BuildError('%s: a feladatlap-bank fájljában csak feladatok lehetnek, szakasz („## …”) nem' % where)
+            T = []
+            for i, (kind, f) in enumerate(tasks):
+                for kd, ff, is_t in expand_task(kind, f, '%s %d. blokk (%s)' % (where, i + 1, kind)):
+                    t = build_task(kd, ff, '%s %d. blokk (%s)' % (where, i + 1, kd))
+                    t.pop('hs', None)
+                    if is_t:
+                        t['sb'] = '%s-%d-%d' % (g, idx, i + 1)
+                    T.append(t)
+            total += len(T)
+            L.append('WB[' + js_str(g + '-' + str(idx)) + ']=[\n' + ',\n'.join(js_task(t) for t in T) + '];')
+    return {'lapbank.js': '\n'.join(L) + '\n'}, total
+
+
 def exam_file():
     L = []
     files = {}
@@ -708,12 +809,47 @@ def analyzer_file():
     return '/* GENERÁLT FÁJL a tools/analyze.py-ból (python3 tools/build.py). Ne szerkeszd. */\nvar PY_ANALYZER = ' + js_str(src) + ';\n'
 
 
+# ======================= szószedet (tananyag/szotar.txt) =======================
+# Sorok: „kifejezés | meghatározás | téma” (a téma „9-2” alakú: évfolyam-azonosító és a téma sorszáma, emeltnél 12-N).
+# A „#” kezdetű sorok megjegyzések. A kifejezések egyediek.
+
+def glossary_file():
+    p = os.path.join(SRC, 'szotar.txt')
+    if not os.path.exists(p):
+        return {}
+    n = {}
+    for dn, g, _ in GRADES:
+        d = os.path.join(SRC, dn)
+        n[g] = len([x for x in os.listdir(d) if x.endswith('.txt')])
+    rows, seen = [], set()
+    for ln_no, ln in enumerate(open(p, encoding='utf-8').read().split('\n'), 1):
+        if not ln.strip() or ln.startswith('#'):
+            continue
+        parts = [x.strip() for x in ln.split(' | ')]
+        where = 'szotar.txt %d. sor' % ln_no
+        if len(parts) != 3 or not all(parts):
+            raise BuildError('%s: „kifejezés | meghatározás | téma” alakú legyen' % where)
+        term, de, top = parts
+        m = re.match(r'^(9|10|11|12)-(\d+)$', top)
+        if not m or int(m.group(2)) >= n[m.group(1)]:
+            raise BuildError('%s: ismeretlen téma: %s' % (where, top))
+        if term.lower() in seen:
+            raise BuildError('%s: a(z) „%s” kifejezés már szerepel' % (where, term))
+        seen.add(term.lower())
+        rows.append([term, de, top])
+    out = '/* GENERÁLT FÁJL – ne ezt szerkeszd! A forrás: tananyag/szotar.txt, újragenerálás: python3 tools/build.py\n * Szószedet: GLOS = [[kifejezés, meghatározás, téma-azonosító], ...] */\nvar GLOS=' + js_val(rows) + ';\n'
+    return {'szotar.js': out}
+
+
 def main():
     check = '--check' in sys.argv
     try:
         files = grade_files()
         files.update(exam_file())
+        lb, nlb = lapbank_file()
+        files.update(lb)
         files['analyzer.js'] = analyzer_file()
+        files.update(glossary_file())
     except BuildError as e:
         print('HIBA:', e)
         return 1
@@ -731,7 +867,7 @@ def main():
     if check:
         print('rendben' if not bad else 'hibák: %d' % bad)
         return 1 if bad else 0
-    print('kész:', ', '.join(sorted(files)))
+    print('kész:', ', '.join(sorted(files)), '(feladatlap-bank: %d feladat)' % nlb)
     return 0
 
 

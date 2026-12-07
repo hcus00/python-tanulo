@@ -1,0 +1,55 @@
+# Fájlkezelés (feladatlap-bank)
+
+### kod
+valtozatok:
+- k=10; f=1\n20\n5\n12\n8
+- k=0; f=-3\n4\n7\n-1\n9
+- k=100; f=50\n150\n250\n20
+kerdes: A <code>szamok.txt</code> fájl soronként egy egész számot tartalmaz. Olvasd be a fájlt, és írd ki, hány szám nagyobb <code>${k}</code>-nál.
+fajlok:
+- szamok.txt || ${f}
+kezdokod: |
+  # Írd ide a programot
+megoldas: |
+  db = 0
+  with open("szamok.txt", encoding="utf-8") as f:
+      for sor in f:
+          if int(sor) > ${k}:
+              db += 1
+  print(db)
+tesztek:
+-
+- || files: szamok.txt=${k}\n${k}
+- || files: szamok.txt=500\n-500\n${k}
+
+### kod
+kerdes: A <code>nevek.txt</code> fájl soronként egy nevet tartalmaz. Írd ki a nevek számát, majd azt a nevet, amelyik ábécé szerint (a Python szövegösszehasonlítása szerint) elsőként következne.
+fajlok:
+- nevek.txt || Dávid\nAnna\nEszter\nBence
+kezdokod: |
+  # Írd ide a programot
+megoldas: |
+  nevek = []
+  with open("nevek.txt", encoding="utf-8") as f:
+      for sor in f:
+          nevek.append(sor.strip())
+  print(len(nevek))
+  print(min(nevek))
+tesztek:
+-
+- || files: nevek.txt=Zoli\nÉva
+- || files: nevek.txt=Cili\nCila\nCilu
+
+### kod
+kerdes: Olvass be egy egész számot (n), majd írd a <code>negyzet.txt</code> fájlba az 1-től n-ig terjedő számok négyzetét, soronként egy számot. A képernyőre ne írj ki semmit, csak a fájlba.
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  with open("negyzet.txt", "w", encoding="utf-8") as f:
+      for i in range(1, n + 1):
+          f.write(str(i * i) + "\n")
+tesztek:
+- 3
+- 1
+- 5

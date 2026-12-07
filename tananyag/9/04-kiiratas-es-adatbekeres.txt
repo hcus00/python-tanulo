@@ -28,6 +28,7 @@ print("Szia, " + nev + "!")
 
 ## Számok beolvasása
 Ha számmal akarsz számolni, át kell alakítanod: <code>int(input())</code> egész, <code>float(input())</code> tizedes tört számot ad. Ha a felhasználó nem számot ír be, ValueError keletkezik.
+@hiba TypeError: unsupported operand type(s) for +: 'int' and 'str' | Számhoz szöveget próbáltál hozzáadni, mert az <code>input()</code> szöveget ad vissza. | Alakítsd át számmá: <code>int(input())</code>.
 ```python
 kor = int(input("Hány éves vagy? "))
 print("Jövőre", kor + 1, "éves leszel.")
@@ -36,6 +37,7 @@ print("Jövőre", kor + 1, "éves leszel.")
 
 ## Bemenet, feldolgozás, kimenet
 Az első fejezetben tanult három lépés itt jelenik meg programként: beolvasod az adatokat, kiszámolod az eredményt, kiírod. Így néz ki két szám összeadása:
+@kulcs A legtöbb program három részből áll: adatok beolvasása, feldolgozás, eredmény kiírása.
 ```python
 a = int(input("Első szám: "))
 b = int(input("Második szám: "))

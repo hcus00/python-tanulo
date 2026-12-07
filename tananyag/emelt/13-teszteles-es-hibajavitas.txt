@@ -2,6 +2,7 @@
 
 ## „Lefut” még nem jelenti, hogy jó
 Az, hogy a programod hibaüzenet nélkül lefutott, még nem bizonyítja, hogy helyes. Lehet, hogy csak egyetlen példára működik, és másra hibás eredményt ad. A <b>tesztelés</b> célja, hogy olyan bemeneteket találj, amelyekre a program hibázik, <b>mielőtt</b> az éles használat vagy az érettségi értékelése teszi ezt. A hibák három típusát már ismered: szintaktikai (a program el sem indul), futásidejű (menet közben megáll) és logikai (rossz az eredmény, de nincs üzenet). A tesztelés elsősorban a logikai hibákat és a ritka futásidejű hibákat keresi.
+@kulcs A program akkor jó, ha a peremeseteken is helyesen működik: üres lista, egyetlen elem, nulla.
 
 ## Hogyan válaszd ki a teszteseteket?
 Egy jó tesztkészletben többféle eset szerepel:
@@ -13,6 +14,7 @@ Minden tesztesethez <b>előre</b> le kell írni a várt eredményt, különben n
 
 ## Automatikus ellenőrzés: assert
 Ha a programod függvényekből áll, a teszteket magad is megírhatod programkóddal. Az <code>assert feltétel</code> utasítás megáll <code>AssertionError</code> hibával, ha a feltétel nem igaz. Ha minden <code>assert</code> teljesül, a program csendben továbbmegy. Az <code>assert</code> után vesszővel üzenet is írható.
+@hiba AssertionError | Az <code>assert</code> feltétele hamis lett: a függvény nem azt adta, amit vártál. | Nézd meg, melyik tesztesetnél bukott el, és javítsd a függvényt (vagy a tesztet, ha az volt hibás).
 ```python
 def maximum(lista):
     m = lista[0]

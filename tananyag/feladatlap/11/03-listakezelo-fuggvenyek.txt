@@ -1,0 +1,86 @@
+# Listakezelő függvények és metódusok (feladatlap-bank)
+
+### kimenet
+valtozatok:
+- l=4, 8, 15; x=16; y=23
+- l=3, 1, 2; x=5; y=4
+- l=10, 20; x=30; y=40
+kod: |
+  lista = [${l}]
+  lista.append(${x})
+  lista.insert(1, ${y})
+  print(lista)
+
+### kimenet
+valtozatok:
+- l=5, 3, 8, 1; r=3
+- l=2, 7, 7, 4; r=7
+- l=9, 6, 3; r=9
+kod: |
+  lista = [${l}]
+  lista.remove(${r})
+  lista.sort()
+  print(lista)
+  print(len(lista))
+
+### kimenet
+valtozatok:
+- l=3, 1, 2
+- l=9, 4, 6, 1
+- l=5, 5, 2, 8
+kod: |
+  lista = [${l}]
+  lista.sort(reverse=True)
+  print(lista)
+  lista.reverse()
+  print(lista[0])
+
+### kimenet
+valtozatok:
+- l=3, 5, 1; x=2
+- l=7, 7; x=1
+- l=9, 2, 4; x=3
+- l=1; x=8
+kod: |
+  a = [${l}]
+  b = a
+  b.append(${x})
+  print(a)
+  print(len(b))
+
+### kod
+kerdes: Olvass be egy egész számot (n), majd n darab egész számot, külön sorokba. Tárold őket listában, rendezd növekvő sorrendbe, és írd ki a rendezett listát egy sorban, szóközzel elválasztva.
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  lista = []
+  for i in range(n):
+      lista.append(int(input()))
+  lista.sort()
+  for x in lista:
+      print(x, end=" ")
+  print()
+tesztek:
+- 5\n3\n12\n7\n2\n9
+- 1\n5
+- 4\n8\n8\n3\n3
+
+### kod
+kerdes: Olvass be egy egész számot (n), majd n darab egész számot, külön sorokba. Töröld a listából az összes negatív számot (például egy új lista építésével), és írd ki a megmaradt elemeket egy sorban, szóközzel elválasztva.
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  lista = []
+  for i in range(n):
+      x = int(input())
+      if x >= 0:
+          lista.append(x)
+  for x in lista:
+      print(x, end=" ")
+  print()
+tesztek:
+- 5\n3\n-12\n7\n-2\n9
+- 2\n-1\n-2
+- 3\n0\n4\n5

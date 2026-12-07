@@ -1,0 +1,97 @@
+# Lista bejárása elemenként (feladatlap-bank)
+
+### kimenet
+valtozatok:
+- l=3, 8, 2, 7
+- l=10, 20, 30
+- l=5, 5, 5, 5, 5
+- l=1, 2, 3, 4, 5, 6
+- l=9, 4, 6
+kod: |
+  szamok = [${l}]
+  osszeg = 0
+  for x in szamok:
+      osszeg += x
+  print(osszeg)
+
+### kimenet
+valtozatok:
+- l=4, 9, 6, 11, 2; k=5
+- l=1, 3, 5, 7; k=4
+- l=10, 20, 30; k=15
+- l=2, 2, 2, 8; k=2
+kod: |
+  lista = [${l}]
+  db = 0
+  for x in lista:
+      if x > ${k}:
+          db += 1
+  print(db)
+
+### kimenet
+valtozatok:
+- l=1, 2, 3, 4
+- l=5, 10, 15
+- l=2, 7, 1, 8
+kod: |
+  lista = [${l}]
+  for x in lista:
+      print(x * x, end=" ")
+
+### nyomkovetes
+valtozatok:
+- l=3, 5, 2, 8
+- l=4, 1, 6, 3, 9
+- l=2, 2, 7, 1
+- l=10, 5, 3, 6, 4, 7
+kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke minden alkalommal, amikor a program a(z) 4. sorhoz ér (a sor végrehajtása <b>előtt</b>). Az első sor példa.
+kod: |
+  szamok = [${l}]
+  osszeg = 0
+  for x in szamok:
+      osszeg += x
+  print(osszeg)
+sor: 4
+valtozok: x, osszeg
+
+### kod
+valtozatok:
+- k=10
+- k=0
+- k=50
+- k=7
+kerdes: Olvass be egy egész számot (n), majd n darab egész számot, külön sorokba. Írd ki, hány olyan szám volt, amelyik nagyobb <code>${k}</code>-nál (nulla is lehet).
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  lista = []
+  for i in range(n):
+      lista.append(int(input()))
+  db = 0
+  for x in lista:
+      if x > ${k}:
+          db += 1
+  print(db)
+tesztek:
+- 5\n3\n12\n7\n20\n1
+- 3\n100\n-5\n50
+- 4\n0\n0\n0\n0
+- 1\n60
+
+### kod
+kerdes: Olvass be egy egész számot (n), majd n darab egész számot, külön sorokba. Írd ki a lista elemeit fordított sorrendben, egy sorban, szóközzel elválasztva.
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  lista = []
+  for i in range(n):
+      lista.append(int(input()))
+  for i in range(n - 1, -1, -1):
+      print(lista[i], end=" ")
+  print()
+tesztek:
+- 4\n1\n2\n3\n4
+- 1\n9
+- 3\n5\n-2\n8

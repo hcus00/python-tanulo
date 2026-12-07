@@ -15,6 +15,7 @@ print(len(tabla))    # a sorok száma: 3
 
 ## Sor és oszlop: két index
 Egy elemet két indexszel érsz el: először a <b>sor</b> indexét, utána az <b>oszlop</b> indexét adod meg: <code>tabla[sor][oszlop]</code>. Mint a listáknál, az indexelés itt is <b>0-tól</b> indul. A sorok száma <code>len(tabla)</code>, az oszlopok száma egy sor hossza, például <code>len(tabla[0])</code>.
+@kulcs <code>tabla[sor][oszlop]</code>: az első index a sort, a második az oszlopot adja meg.
 ```python
 tabla = [[1, 2, 3, 4],
          [5, 6, 7, 8],
@@ -89,6 +90,7 @@ for sor in nullak:
 
 ## Gyakori hiba: a sorok ugyanazok
 Az alábbi írásmód csalóka: a <code>[[0] * 3] * 3</code> nem három külön sort készít, hanem <b>ugyanazt a sort háromszor</b> hivatkozza. Ezért az egyik elem átírása mindhárom sorban látszik. Mindig külön listákat készíts, például a ciklusos vagy a listaértelmezéses módszerrel.
+@hiba Nincs hibaüzenet, csak furcsa eredmény | A <code>[[0] * 3] * 3</code> három azonos sort hoz létre: az egyik átírása mindhárom sorban látszik. | Hozd létre ciklussal vagy listaértelmezéssel: <code>[[0] * 3 for _ in range(3)]</code>.
 ```python
 rossz = [[0] * 3] * 3
 rossz[0][0] = 9

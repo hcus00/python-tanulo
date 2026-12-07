@@ -1,0 +1,60 @@
+# Összetartozó adatok kezelése: a lista (feladatlap-bank)
+
+### kimenet
+valtozatok:
+- l=4, 8, 15, 16; x=23
+- l=3, 1, 4, 1, 5; x=9
+- l=10, 20; x=30
+- l=7, 7, 7; x=1
+kod: |
+  lista = [${l}]
+  lista.append(${x})
+  print(lista)
+  print(len(lista))
+
+### kimenet
+valtozatok:
+- l=5, 9, 2, 7; i=0
+- l=5, 9, 2, 7; i=2
+- l=1, 2, 3, 4, 5; i=-1
+- l=10, 20, 30; i=1
+kod: |
+  szamok = [${l}]
+  print(szamok[${i}])
+  szamok[${i}] = 100
+  print(szamok)
+
+### kimenet
+valtozatok:
+- l=3, 6, 9, 12, 15
+- l=10, 5, 0, -5
+- l=2, 4, 6
+- l=1, 1, 2, 3, 5, 8
+kod: |
+  lista = [${l}]
+  print(lista[0] + lista[-1])
+  print(len(lista))
+  print(lista[1:3])
+
+### kod
+valtozatok:
+- k=3
+- k=4
+- k=5
+kerdes: Olvass be egy egész számot (n), majd n darab egész számot (külön sorokba), és tárold el őket listában. Írd ki a lista <code>${k}</code>. elemét (az első elem az 1.), ha van ilyen. Ha az n kisebb, mint <code>${k}</code>, írd ki: <code>nincs</code>.
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  lista = []
+  for i in range(n):
+      lista.append(int(input()))
+  if n >= ${k}:
+      print(lista[${k} - 1])
+  else:
+      print("nincs")
+tesztek:
+- 6\n10\n20\n30\n40\n50\n60
+- 2\n5\n6
+- 3\n9\n8\n7
+- 5\n1\n2\n3\n4\n5

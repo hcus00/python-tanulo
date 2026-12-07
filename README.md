@@ -8,11 +8,13 @@ Statikus oldal: sima HTML, CSS és JavaScript, **nincs szerver és nincs telepí
 
 | | |
 | --- | --- |
-| **Tananyag** | 9., 10., 11. évfolyam és emelt szintű fakultáció (18 fejezet), összesen több mint 650 feladat |
+| **Tananyag** | 9., 10., 11. évfolyam és emelt szintű fakultáció (18 fejezet), összesen több mint 650 feladat, plusz a feladatlap-bank |
 | **Feladattípusok** | teszt, beírós, „Mit ír ki?”, programozós (több tesztadattal ellenőrizve), hibakereső, sorbarendezős, nyomkövetési táblázat, ábra–kód párosítás |
-| **Kódszerkesztő** | színezett kód, `input()` a Bemenet mezőből, lépésenkénti nyomkövetés, magyar hibamagyarázat, `.py` mentés és betöltés, fájlkezelés |
+| **Kódszerkesztő** | színezett kód, `input()` a Bemenet mezőből, lépésenkénti nyomkövetés (a változók dobozokban), magyar hibamagyarázat, `.py` mentés és betöltés, fájlkezelés, **teknősgrafika** (`turtle`, PNG-mentéssel), **megosztás linkkel** |
+| **Tanulást segítő elemek** | 💡 Kulcsgondolat és ⚠️ Gyakori hiba dobozok a leckékben, 🪜 lépcsős feladatok, 🔮 tippelés futtatás előtt, **Szószedet**, **Hibakártyák**, nyomtatható **Puska**, 11 **mini-projekt** |
 | **Segítség** | lépcsőzetes tippek (szerkezet → hiba helye → megoldás eleje → teljes megoldás), **kódelemzés** sikeres megoldás után, **visszajelzés** gomb |
 | **Érettségi mód** | *Középszint*: 14 feladatsor (15 pont) időmérővel; *Emelt szint*: 5 programozási feladat (50 pont) bemeneti és kimeneti fájlokkal; pontozás a hivatalos javítási útmutatók logikai egységei szerint |
+| **Tanároknak** | **Feladatlap generátor**: téma, feladattípus és darabszám szerint nyomtatható feladatlap és megoldókulcs (A/B csoport, pontozás, érdemjegy-táblázat), PDF-be menthető, vagy **digitális változatként linkkel** kiosztható; a lecke-feladatok mellett több mint 530 sablonból készült feladatból válogat |
 | **Motiváció** | szintek, XP, napi cél, napi sorozat, 53 jelvény, ünneplő animációk, ismétlő az elrontott feladatokhoz |
 | **Egyebek** | **Információ** oldal újdonságokkal, világos/sötét téma, telefonbarát, billentyűzettel és képernyőolvasóval használható, offline is működik (PWA) |
 
@@ -41,6 +43,8 @@ index.html, css/, js/       az oldal (a js/data/ GENERÁLT, ne szerkeszd)
 tananyag/                   a tananyag szöveges forrásai (ezt szerkeszd)
   9/ 10/ 11/ emelt/           leckék, témánként egy fájl
   erettsegi/                  középszintű érettségi feladatsorok (+ hosszu/, emelt/)
+  feladatlap/                 a feladatlap generátor bankja (sablonos feladatok, lásd docs/tananyag.md)
+  szotar.txt                  a szószedet (kifejezés | meghatározás | téma)
 tools/build.py              a tananyag/ mappából legenerálja a js/data/*.js fájlokat
 tools/analyze.py            a kódelemzés szabályai (a build beágyazza a böngészőbe)
 tools/lektor.py             tartalmi ellenőrzés a tananyaghoz (stílus, következetesség)
@@ -50,7 +54,7 @@ sw.js, manifest.webmanifest, icons/    offline használat, telepíthető alkalma
 .github/workflows/          GitHub Actions: tesztek minden feltöltésnél
 ```
 
-A `js/` fájljai: `config.js` (**beállítások**: GitHub-tároló és e-mail a visszajelzéshez), `app.js` (témalista, leckék, haladás, tippek), `runner.js` (Python-futtató és szerkesztő), `exam.js` (érettségi mód), `game.js` (játékosítás), `feedback.js` (visszajelzés ablak), `info.js` (Információ oldal és **Újdonságok**), `flowchart.js` (SVG ábrák), `hibak.js` (hibaüzenet-magyarázó), `util.js` (segédfüggvények).
+A `js/` fájljai: `config.js` (**beállítások**: GitHub-tároló és e-mail a visszajelzéshez), `app.js` (témalista, leckék, haladás, tippek), `runner.js` (Python-futtató és szerkesztő), `exam.js` (érettségi mód), `game.js` (játékosítás), `feedback.js` (visszajelzés ablak), `info.js` (Információ oldal és **Újdonságok**), `flowchart.js` (SVG ábrák), `hibak.js` (hibaüzenet-magyarázó), `sheet.js` (feladatlap generátor), `lap.js` (digitális feladatlap), `ref.js` (szószedet, hibakártyák, puska), `proj.js` (mini-projektek), `turtle.js` (teknősgrafika), `util.js` (segédfüggvények).
 
 ## A tananyag bővítése
 

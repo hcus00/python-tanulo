@@ -41,6 +41,7 @@ Az oszlopok a lista elemei. Az alsó sorban az látszik, mennyi a <b>legnagyobb<
 
 ## Miért nem 0 a kezdőérték?
 Az összegzésnél a 0 jó kezdőérték volt, a maximumnál viszont <b>hibás</b> lehet. Ha minden szám negatív, a 0 nagyobb lenne bármelyiknél, és a program 0-t adna eredményül, pedig a 0 nincs is a listában. A kezdőértéknek mindig a lista egy eleme kell legyen, általában az első.
+@kulcs A szélsőérték kezdőértéke a lista első eleme, nem a 0, mert csupa negatív számnál a 0 hibás eredményt adna.
 ```python
 szamok = [-5, -2, -9]
 legnagyobb = 0                 # hibás kezdőérték
@@ -119,6 +120,7 @@ print(szamok.count(max(szamok)))     # 2
 
 ## Üres lista
 Üres listának nincs legnagyobb eleme. A <code>szamok[0]</code> <code>IndexError</code>-t, a <code>max([])</code> pedig <code>ValueError</code>-t okoz. Ha előfordulhat üres lista, előbb ellenőrizd a hosszát.
+@hiba ValueError: max() iterable argument is empty | A <code>max()</code> egy üres listát kapott, így nincs miből legnagyobbat választania. | Hívás előtt ellenőrizd: <code>if len(lista) &gt; 0:</code>.
 ```python
 szamok = []
 if len(szamok) > 0:

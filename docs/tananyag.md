@@ -45,6 +45,28 @@ magyarazat: A range(4) négy értéket ad.
 - Az első `### típus` sortól kezdve már feladatok vannak. Egy feladat `mező: érték` sorokból áll. Többsoros érték: `mező: |` és alatta két szóközzel beljebb húzott sorok. Lista: `mező:` és alatta `- elem` sorok (többsoros elem: `- |` és négy szóközzel beljebb húzott sorok).
 - A mezők nevei ékezet nélküliek. Az elhagyható mezőket nem kell kitölteni.
 
+### Magyarázó dobozok egy szakaszban: `@kulcs` és `@hiba`
+
+Egy szakasz szövege után (a kódblokk vagy az `@abra` sor elé, de bárhová a szakaszon belül írhatók) két külön sor adható meg:
+
+```
+@kulcs Az <code>input()</code> mindig szöveget ad vissza.
+@hiba TypeError: can only concatenate str (not "int") to str | A + jel szöveget és számot nem tud összefűzni. | Alakítsd szöveggé a számot: <code>str(szam)</code>.
+```
+
+- A `@kulcs` egyetlen mondatos **💡 Kulcsgondolat** doboz (szakaszonként több is lehet; a Puska is ezeket gyűjti).
+- A `@hiba` **⚠️ Gyakori hiba** doboz: `hibaüzenet | emberi nyelven | javítás` (pontosan három rész, ` | ` elválasztóval). A hibaüzenet a valódi Python 3.12 üzenet legyen. Ha nincs hibaüzenet, a hiba jelét írd (például „Nincs hibaüzenet, csak rossz alakzat”). Ezekből áll a menü **Hibakártyák** gyűjteménye is.
+- A szöveg HTML-t is tartalmazhat (`<code>`, `&lt;`). A kettős idézőjel a kódban és a szövegben egyaránt marad.
+- A build a szakasz 5. elemeként (`s[4] = {k: [...], h: [[...]]}`) írja ki.
+
+### Lépcsős feladatok: `lepcso`
+
+Egy `kod` vagy `hiba` feladat kaphat `lepcso: 1/3` mezőt (az alak: `sorszám/darabszám`, 1–3 lépcső). A feladat előtt „🪜 1/3 lépcső” jelzés látszik. A javasolt sor: 1/3 kitöltendő (`___` helyeket kell kitölteni), 2/3 adott váz, 3/3 önálló megoldás, mind ugyanabban a témában, egymás után. A `___` a kezdőkódban szintaktikai hibát ad, ez szándékos, az ellenőrzést a build a megoldás futtatásával végzi.
+
+### A szószedet: `tananyag/szotar.txt`
+
+Soronként egy bejegyzés: `kifejezés | meghatározás | téma`, ahol a téma azonosítója `évfolyam-sorszám` (`9-2`; az emelt fakultáció `12-N`). A `#` kezdetű sorok megjegyzések. A build ellenőrzi, hogy a téma létezik, és hogy a kifejezések egyediek; a kimenet a `js/data/szotar.js` (`GLOS`).
+
 ### Feladattípusok
 
 | típus | mezők | megjegyzés |
@@ -124,3 +146,39 @@ FCD.sajat = function () {
 ```
 
 Az ábrák inline SVG-ként készülnek, ezért a világos/sötét témaváltást automatikusan követik, képernyőolvasónak szöveges leírást adnak (`role="img"`), és minden képernyőméreten élesek.
+
+
+## A feladatlap-bank (a tanári feladatlap generátorhoz)
+
+A 📝 Feladatlap generátor a leckék feladatain kívül egy külön bankból is válogat: `tananyag/feladatlap/<mappa>/NN-….txt` (a fájl neve **megegyezik a lecke fájljának nevével**, így tudja a build, melyik témához tartozik). A fájl első sora `# Cím`, utána csak feladatblokkok jönnek (`### típus`), szakaszok (`## …`) nem. A blokkok a leckék blokkjaival megegyeznek, plusz egy új típus:
+
+| típus | mezők | megjegyzés |
+| --- | --- | --- |
+| `kimenet` | `kod`; elhagyható: `kerdes`, `bemenet` (stdin, `\n` a sortörés), `segitseg` | „Mit ír ki a program?”: a kimenet **több soros** is lehet (legfeljebb 10 sor), a választ a build a kód lefuttatásával számolja |
+
+Az eredmény a `js/data/lapbank.js` (`WB["<évfolyam>-<téma>"]`); a böngésző csak a feladatlap generátor megnyitásakor tölti be.
+
+### Sablonok: egy blokk, sok változat
+
+Bármelyik blokkból sablon lesz, ha van benne `valtozatok:` lista. Minden elem (`- a=3; b=7`) külön feladatot ad, a `${a}`, `${b}` helyére az érték kerül (minden mezőben, a tesztek bemenetében is). A kimenetet, a nyomkövetési táblázatot és a tesztek elvárt kimenetét a build számolja a behelyettesített kódból, ezért hibás sablon a buildnél kiderül.
+
+```
+### kimenet
+valtozatok:
+- a=4; b=9
+- a=12; b=5
+- a=7; b=30
+kod: |
+  a = ${a}
+  b = ${b}
+  c = a
+  a = b
+  b = c
+  print(a, b)
+```
+
+- Egy sablonnak legalább két változata legyen; a változat értékében nem lehet `;` és az elején/végén lévő szóköz elvész.
+- Az azonos sablonból jött feladatok közül **egy lapra egy kerül**, a B csoportban pedig ugyanannak a sablonnak egy másik változata. Ezért érdemes 4–6 változatot írni.
+- Nyomkövetésnél a táblázatnak 3–9 sorosnak kell lennie minden változatra (a build szól, ha nem).
+- Ugyanazok a szabályok érvényesek, mint a leckékben: kettős idézőjel a kódban, **lambda nincs**, és csak az adott témában tanult elemeket használd.
+- A leckékben szereplő, képernyőhöz kötött feladatok (gomb, szerkesztő, Játszótér említése) és a véletlenszámos tesztek nem kerülnek a feladatlapra.

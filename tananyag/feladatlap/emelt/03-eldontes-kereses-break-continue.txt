@@ -1,0 +1,89 @@
+# Eldöntés, keresés, kiválasztás: break, continue, for-else (feladatlap-bank)
+
+### kimenet
+valtozatok:
+- l=3, 8, 2, 7; k=2
+- l=5, 6, 7, 5; k=7
+- l=10, 20, 30; k=40
+- l=4, 4, 4, 1; k=4
+kod: |
+  lista = [${l}]
+  for i in range(len(lista)):
+      if lista[i] == ${k}:
+          print("megvan:", i)
+          break
+  else:
+      print("nincs")
+
+### kimenet
+valtozatok:
+- l=1, 2, 3, 4, 5, 6
+- l=5, 10, 15, 20
+- l=2, 3, 4, 5
+kod: |
+  osszeg = 0
+  for x in [${l}]:
+      if x % 2 == 0:
+          continue
+      osszeg += x
+  print(osszeg)
+
+### kimenet
+valtozatok:
+- l=3, 8, 2, 7; k=10
+- l=1, 2, 3, 4; k=5
+- l=5, 5, 5; k=12
+- l=10, 1, 1; k=10
+kod: |
+  s = 0
+  for x in [${l}]:
+      s += x
+      if s >= ${k}:
+          break
+  print(s)
+
+### kod
+valtozatok:
+- k=5
+- k=10
+- k=50
+kerdes: Olvass be egy egész számot (n), majd n darab egész számot, külön sorokba. Írd ki az első <code>${k}</code>-nál nagyobb szám sorszámát (a számozás 0-tól indul), vagy a <code>-1</code> értéket, ha nincs ilyen. A keresést <code>break</code>-kel állítsd le, amint megvan az eredmény.
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  lista = []
+  for i in range(n):
+      lista.append(int(input()))
+  hely = -1
+  for i in range(n):
+      if lista[i] > ${k}:
+          hely = i
+          break
+  print(hely)
+tesztek:
+- 5\n3\n12\n7\n200\n1
+- 3\n1\n2\n3
+- 4\n100\n1\n2\n3
+
+### kod
+kerdes: Olvass be egy egész számot (n, legalább 2). Írd ki, hogy <code>prím</code> vagy <code>nem prím</code>. A 2-től n-1-ig vizsgáld az osztókat, és állj le az első osztónál (<code>for … else</code> vagy <code>break</code> használható).
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  prim = True
+  for d in range(2, n):
+      if n % d == 0:
+          prim = False
+          break
+  if prim:
+      print("prím")
+  else:
+      print("nem prím")
+tesztek:
+- 7
+- 12
+- 2
+- 49
+- 97

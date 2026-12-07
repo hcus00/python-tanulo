@@ -5,6 +5,7 @@ Az előző fejezetben saját ciklusokkal írtál rendezéseket, hogy megértsd, 
 
 ## A Python beépített rendezése
 A listák <code>sort()</code> metódusa a listát helyben rendezi, a <code>sorted()</code> függvény új, rendezett listát ad, az eredeti változatlan marad. A <code>reverse=True</code> csökkenő sorrendet kér. A beépített rendezés gyors és stabil, ezért a gyakorlatban ezt használd, ha a feladat nem kifejezetten a saját algoritmus megírását kéri.
+@kulcs A <code>sorted()</code> új listát ad vissza, a <code>sort()</code> helyben rendez, és <code>None</code>-t ad vissza.
 ```python
 szamok = [5, 3, 8, 1]
 print(sorted(szamok))

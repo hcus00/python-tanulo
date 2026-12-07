@@ -4,6 +4,30 @@
  * és ettől látják a diákok a „új” jelzést az Információ gombon, amíg meg nem nyitják az Újdonságok lapot).
  */
 var NEWS = [
+  { v: "2026.12.07c", d: "2026. december 7.", t: "Egységesebb, rendezettebb felület", i: [
+    "↩️ Minden aloldalon (Eredmények, Információ, Szószedet, Puska, Mini-projektek, Kódszerkesztő, Érettségi mód, Feladatlap generátor) ugyanott, a cím felett van a <b>Vissza</b> gomb. A projektek részletező oldalán a Mini-projektekhez visz vissza.",
+    "🔘 A gombok, fülek és a fejléc elemei egyforma magasak és formájúak; telefonon a gombsorok két oszlopba rendeződnek, a fejléc két sorba.",
+    "📱 A lecke telefonos nézetében is van Vissza gomb, a kezdőlap oldalsávjában az eszközök egy oszlopban sorakoznak, a lábléc rövid oldalon is az oldal alján van."
+  ] },
+  { v: "2026.12.07b", d: "2026. december 7.", t: "Mini-projektek, rajzolás, szószedet és még sok más", i: [
+    "🧩 <b>Mini-projektek</b>: 11 kész, működő kis program (szimuláció, játék, titkosítás, rajzok), amelyeket átírhatsz, bővíthetsz, és <b>🔗 linkkel megoszthatsz</b>.",
+    "🐢 <b>Rajzolás</b>: a <code>turtle</code> modullal ábrákat rajzolhatsz a Kódszerkesztőben, újrajátszhatod és PNG-ként mentheted.",
+    "💡 <b>Kulcsgondolat</b> és ⚠️ <b>Gyakori hiba</b> dobozok a leckékben; a hibákhoz a hibaüzenet, az emberi nyelvű magyarázat és a javítás is ott van.",
+    "📖 <b>Szószedet</b>, ⚠️ <b>Hibakártyák</b> gyűjteménye és nyomtatható 🧾 <b>Puska</b>: a fejléc ☰ Menü gombja alatt. Ide került az Eredmények és az Információ is, így a kezdőlap gombsora rövidebb lett.",
+    "🔮 <b>Előbb tippelek</b>: a példák kimenetét megtippelheted futtatás előtt, és az oldal összeveti a valósággal. Két új jelvény is jár hozzá.",
+    "🔍 A <b>Lépésenként</b> nézet a változókat dobozokban mutatja (név, érték, típus; a változás kiemelve).",
+    "🪜 <b>Lépcsős feladatok</b> 7 témában: a kitöltendő feladattól az önállóig, egyre kevesebb segítséggel.",
+    "📝 A Feladatlap generátorból <b>digitális változat</b> is készíthető: a tanár linket küld, a tanuló az oldalon oldja meg a lapot, azonnali ellenőrzéssel és pontszámmal."] },
+  { v: "2026.12.07", d: "2026. december 7.", t: "Feladatlap generátor: finomítások", i: [
+    "📝 A gomb új neve <b>Feladatlap generátor</b>. A beállítások új, rendezettebb elrendezést kaptak: számozott szakaszok, választógombok és kapcsolók.",
+    "🎲 Az <b>Új sorsolás</b> gomb látványosan jelzi, hogy új lap készült (forgó kocka, felirat, üzenet), kis ablakban is; az <b>Az előnézethez</b> gomb odaugrik.",
+    "🔀 A feladatok sorrendje lehet <b>véletlenszerű</b> is.",
+    "🛠 Javítva: a „javítsd ki a programot” és az „első sort ne módosítsd” típusú feladatoknál a lapon most látszik az adott kód; a lecke korábbi példaprogramjára hivatkozó kérdések kimaradnak a lapról."] },
+  { v: "2026.12.06", d: "2026. december 6.", t: "Feladatlap generátor tanároknak", i: [
+    "📝 <b>Feladatlap generátor</b> a témalistán: téma, feladattípus és darabszám szerint nyomtatható feladatlap és megoldókulcs, PDF-be menthető. Részletek az Információ <b>Tanároknak</b> lapján.",
+    "👥 <b>A és B csoport:</b> párhuzamos feladatok más számokkal; pontozás, érdemjegy-táblázat, tanári példány.",
+    "📚 A feladatbank több mint 530 új, sablonból készült feladattal bővült (kódolvasás, nyomkövetés, programírás a 9–11. évfolyamon és az emelt anyagban).",
+    "↔️ A lecke melletti oldalsó panel teteje egy vonalban van a tartalommal, az összecsukott panel a lebegő lapozóhoz hasonló kerek sáv."] },
   { v: "2026.11.30-2", d: "2026. november 30.", t: "Összecsukható tartalomjegyzék, finomítások", i: [
     "☰ A lecke melletti <b>tartalomjegyzék összecsukható</b> (a « Összecsukás gombbal), a választásod megmarad.",
     "💬 A Visszajelzés gomb kisebb, az oldalhoz illő gombként jelenik meg.",
@@ -21,10 +45,10 @@ var NEWS = [
     "📚 Új README és részletes dokumentáció a tananyag és az érettségi feladatok bővítéséhez."] }
 ];
 
-var INFO_TABS = [["uj", "🆕 Újdonságok"], ["rol", "Az oldalról"], ["fel", "Felépítés"], ["sze", "Kódszerkesztő"], ["tip", "Tippek, elemzés"], ["adat", "Adatok"]];
+var INFO_TABS = [["uj", "🆕 Újdonságok"], ["rol", "Az oldalról"], ["fel", "Felépítés"], ["sze", "Kódszerkesztő"], ["tip", "Tippek, elemzés"], ["tan", "Tanároknak"], ["adat", "Adatok"]];
 
 function infoNew() { try { return !!(window.NEWS && NEWS.length && S.nv !== NEWS[0].v); } catch (e) { return false; } }
-function infoDot() { var b = $("infob"); if (b) b.classList.toggle("nw", infoNew()); }
+function infoDot() { var b = $("infob"); if (b) b.classList.toggle("nw", infoNew()); if (window.menuDot) menuDot(); }
 
 function infoPanel(id) {
   var nT = 0, nQ = 0, c = {};
@@ -41,17 +65,31 @@ function infoPanel(id) {
   if (id === "fel") return "<h3>Évfolyamok és témák</h3><p>A témalistán a <b>9.</b>, <b>10.</b>, <b>11.</b> évfolyam és az <b>Emelt</b> (emelt szintű fakultáció) között válthatsz. Egy téma: magyarázó szakaszok ábrákkal és kódpéldákkal, gyakorló feladatok, majd a <b>💻 Programozz!</b> blokk (ezek nem kötelezők a téma teljesítéséhez, de értékesek). A lecke alján lebegő <b>← Előző / Következő →</b> gombok léptetnek.</p>" +
     "<h3>Feladattípusok</h3><ul><li><b>Teszt:</b> válassz a lehetőségek közül (a sorrend minden megnyitáskor más).</li><li><b>Beírós és „Mit ír ki?”:</b> a választ be kell írnod.</li><li><b>💻 Programozós:</b> megírod a programot, az oldal több tesztadattal futtatja.</li><li><b>🐞 Hibakereső:</b> egy hibás programot kell kijavítanod.</li><li><b>🧩 Sorbarendezős:</b> az összekevert sorokat kell jó sorrendbe tenned.</li><li><b>🔍 Nyomkövetési táblázat:</b> kitöltöd, hogyan változnak a változók.</li><li><b>Ábra–kód párosítás:</b> a folyamatábrához a helyes kódot választod.</li></ul>" +
     "<h3>Érettségi mód</h3><p>Valódi vizsgahelyzetet gyakorolhatsz időmérővel, üres szerkesztővel és a hivatalos javítási útmutató logikája szerinti <b>részpontozással</b>. A feladatsorok <b>saját készítésűek</b>, a hivatalos feladatok mintájára (nem másolatok). Három fül van: <b>Középszint</b> (" + (c.e || 0) + " feladatsor, 15 pont), <b>Hosszabb gyakorló</b> (" + (c.h || 0) + ") és <b>Emelt szint</b> (" + (c.m || 0) + " programozási feladat, 50 pont, bemeneti és kimeneti állományokkal). A pontozás a rejtett adatokkal is lefuttatja a programodat, ezért a beégetett kimenet nem ad pontot.</p>" +
+    "<h3>Magyarázó dobozok a leckékben</h3><p>A leckékben <b>💡 Kulcsgondolat</b> dobozok foglalják össze egy mondatban a lényeget, a <b>⚠️ Gyakori hiba</b> dobozok pedig megmutatják a leggyakoribb hibaüzeneteket, azt, hogy mit jelentenek emberi nyelven, és hogyan javíthatod őket. A <b>🪜 Lépcsős feladatok</b> egyre kevesebb segítséggel vezetnek el az önálló megoldásig: először csak a hiányzó részeket (<code>___</code>) kell kitölteni, aztán a váz adott, végül egyedül írod meg a programot.</p>" +
+    "<h3>Menü: Szószedet, Puska, Eredmények</h3><p>A fejléc <b>☰ Menü</b> gombja alatt találod az <b>🏅 Eredmények</b> oldalt (jelvények, statisztika, érettségi próbák), a <b>📖 Szószedetet</b> (keresés a fogalmak közt, ugrás a leckére) és a <b>⚠️ Hibakártyák</b> gyűjteményét, a <b>🧾 Puskát</b> (a leckék összefoglalói és kulcsgondolatai évfolyamonként, nyomtatható) és az <b>ℹ️ Információt</b>.</p>" +
+    "<h3>🧩 Mini-projektek</h3><p>Kész, működő kis programok (szimulációk, játék, titkosító, rajzok), amelyeket futtathatsz, átírhatsz és bővíthetsz. Mindegyiknél ott a „Ezt próbáld ki” és a „Bővítsd!” lista, és a <b>🔗 Megosztás linkkel</b> gombbal elküldheted a saját változatodat egy barátodnak. A kibővített projekt XP-t és jelvényt ér.</p>" +
     "<h3>Eredmények és motiváció</h3><p>A helyes megoldás <b>XP-t</b> ér (elsőre megoldva bónusz jár), az XP-ből <b>szintek</b> lesznek, a fejlécben a <b>🎯 napi cél</b> és a <b>🔥 napi sorozat</b> mutatja a haladásod. Az <b>Eredmények</b> oldalon a jelvényeket, az érettségi próbák eredményét és a statisztikádat látod. Az elrontott feladatokat a <b>🔁 Ismétlő</b> gyűjti össze.</p>";
   if (id === "sze") return "<h3>Futtatás és bemenet</h3><p>A <b>▶ Futtatás</b> (vagy <kbd>Ctrl</kbd>+<kbd>Enter</kbd>) lefuttatja a programot. Ha a program <code>input()</code>-ot hív, a kért értékeket a szerkesztő alatti <b>Bemenet</b> mezőbe írd, <b>soronként egyet</b>, a program sorban ezeket olvassa be. A konzolon a kérdés után a beolvasott érték is látszik, mint egy valódi futásnál. Ha kevesebb értéket adsz meg, mint amennyit a program kér, érthető hibaüzenetet kapsz.</p>" +
-    "<h3>🔍 Lépésenként</h3><p>Soronként végigköveted a programot: kiemeli a következő sort, mutatja a változók értékét (a most megváltozottakat külön), és az addig kiírt szöveget. Léphetsz előre-hátra, vagy a csúszkával ugorhatsz. 400 lépés után megáll.</p>" +
+    "<h3>🔍 Lépésenként</h3><p>Soronként végigköveted a programot: kiemeli a következő sort, a változókat <b>dobozokban</b> mutatja (a nevük, az értékük és a típusuk látszik, a most megváltozottak kiemelve, az előző értékükkel), és az addig kiírt szöveget. Léphetsz előre-hátra, vagy a csúszkával ugorhatsz. 400 lépés után megáll.</p>" +
+    "<h3>🔮 Előbb tippelek</h3><p>A leckék kipróbálható példáinál a <b>🔮 Előbb tippelek</b> gomb elrejti a megjegyzésekben álló eredményt: először leírod, mit gondolsz, mit ír ki a program, aztán lefuttatod, és az oldal egymás mellett mutatja a tippedet és a valódi kimenetet. Ha eltaláltad, XP jár (példánként egyszer), ha nem, a <b>Nézzük lépésenként</b> gombbal megnézheted, hol tévedtél.</p>" +
+    "<h3>🐢 Rajzolás (turtle)</h3><p>A <code>import turtle</code> után a program rajzolhat is: a teknős a vászon közepéről indul, és követi az utasításokat (<code>forward</code>, <code>left</code>, <code>penup</code>, <code>goto</code>, <code>color</code>, <code>begin_fill</code>, <code>circle</code>, <code>dot</code>, <code>write</code> stb.). A rajz a kimenet alatt jelenik meg, <b>újrajátszhatod</b>, és <b>PNG-ként mentheted</b>. Ez a változat a tanult utasításokat tudja, nem a teljes Python-turtle modult.</p>" +
+    "<h3>🔗 Megosztás linkkel</h3><p>A Kódszerkesztőben és a mini-projekteknél a <b>🔗 Megosztás linkkel</b> gomb a programodat (és a bemenetet) a link végébe kódolja, így szerver nélkül is megosztható. Aki megnyitja a linket, a Kódszerkesztőben látja a programodat, és próbálkozhat vele, a tiédet nem írja át. Nagyon hosszú program nem fér a linkbe, ilyenkor mentsd .py fájlba.</p>" +
     "<h3>Hibák magyarázata</h3><p>Ha a program hibával áll le, az oldal <b>magyarul elmagyarázza</b>, mit jelent a hibaüzenet, melyik sorban van a baj, és mit érdemes kipróbálni. Elírt változónévnél javaslatot is tesz.</p>" +
     "<h3>Fájlok</h3><p>A fájlkezelős feladatoknál a megadott fájl létrejön a program mappájában, és a program által írt fájlokat a futtatás után a kimenet alatt megnézheted. A <b>💾 Mentés .py fájlba</b> letölti a kódod, a <b>📎 .py betöltése</b> a saját gépen (például Thonnyban) írt programot tölti be.</p>" +
     "<h3>Billentyűk</h3><ul><li><kbd>Tab</kbd> / <kbd>Shift</kbd>+<kbd>Tab</kbd>: behúzás, visszaléptetés</li><li><kbd>Esc</kbd>, majd <kbd>Tab</kbd>: kilépés a szerkesztőből (billentyűzettel is elhagyható)</li><li><kbd>Enter</kbd>: megtartja a behúzást, kettőspont után eggyel mélyebbre lép</li><li><kbd>Ctrl</kbd>+<kbd>Enter</kbd>: futtatás</li><li>Telefonon a szerkesztő alatti <b>gyorsbillentyű-sor</b> a gyakori jeleket (kettőspont, zárójel, idézőjel…) adja.</li></ul>" +
     "<h3>Korlátok</h3><ul><li>Egy futtatás legfeljebb 5 másodpercig tart, és legfeljebb 20 000 karaktert írhat ki (a végtelen ciklus ellen).</li><li>A szerkesztő sima Python 3.12-t futtat, külső csomagok (például numpy) és internet nélkül.</li><li>Az első futtatáskor a Python (kb. 10 MB) letöltődik; ehhez internet kell, utána gyorsítótárból megy.</li></ul>";
+  if (id === "tan") return "<h3>📝 Feladatlap generátor</h3><p>A témalistán a <b>📝 Feladatlap generátor</b> gombbal nyílik. Kiválasztod a <b>témákat</b>, a <b>feladattípusokat</b> és a <b>darabszámot</b>, a lap és a megoldókulcs azonnal megjelenik. A <b>Nyomtatás</b> gomb a böngésző nyomtatási ablakát nyitja: ott a <b>Mentés PDF-ként</b> célt választva PDF-fájl készül (a szöveg kijelölhető, a kód színes vagy fekete-fehér).</p>" +
+    "<h3>Mit tud?</h3><ul><li><b>Hét feladattípus:</b> tesztkérdés, rövid válasz, kódolvasás („mit ír ki?”), nyomkövetési táblázat, sorbarendezés, hibakeresés, programírás. Mindegyiknél megadod a darabszámot és a pontot.</li>" +
+    "<li><b>A és B csoport:</b> a B lap az A lap párhuzamos változata: ugyanazok a feladattípusok és témák, de más számokkal és adatokkal, így nem lehet lesni.</li>" +
+    "<li><b>Megoldókulcs:</b> külön oldalakon, jó válaszokkal, magyarázattal, mintamegoldással és programozásnál pontozási javaslattal (logikai egységenként). Kérhetsz csak megoldókulcsot is (tanári példány).</li>" +
+    "<li><b>Pontozás:</b> pontszám a feladatok mellett, összpontszám, érdemjegy-táblázat a határok szerint (alapból 40, 55, 70, 85%; átírhatod).</li>" +
+    "<li><b>Azonosító:</b> a lap alján látszik. Ugyanazzal az azonosítóval és beállításokkal ugyanaz a lap jön ki, de ha később bővül a feladatbank, a lap változhat, ezért a kész lapot érdemes PDF-ben is elmenteni. Egy típus darabszámát átírva a többi típus feladatai nem változnak.</li>" +
+    "<li><b>🔗 Digitális változat:</b> a gombbal linket kapsz, amelyet a tanulóknak küldhetsz (A és B csoportnak külön). A tanuló a lapot az oldalon oldja meg, azonnali ellenőrzéssel, és a végén látja a pontszámát és az érdemjegyét, amit szövegként elküldhet neked (az oldalnak nincs szervere, ezért az eredményt nem gyűjti). A pontot az <b>elsőre helyes</b> megoldások érik, a tippek nem érhetők el, és a lap nem számít bele a tanuló haladásába. A link a beállításokat tartalmazza, ezért ha később bővül a feladatbank, a lap eltérhet.</li><li><b>Sorrend:</b> típusonként (a tananyag sorrendjében), témánként vagy véletlenszerűen; az <b>Új sorsolás</b> gombbal új lap készül ugyanazokkal a beállításokkal.</li><li><b>Beállítások:</b> cím, alcím, név–osztály–dátum sor, a téma neve a feladat mellett, betűméret, írásterület mérete, fekete-fehér kód.</li></ul>" +
+    "<h3>Honnan jönnek a feladatok?</h3><p>A leckék gyakorló és programozós feladataiból, valamint egy külön <b>feladatlap-bankból</b>, amelyet sablonokból állítunk elő: egy sablon sok változatot ad (más számokkal), a kimenetet és a megoldásokat a program a kód lefuttatásával számolja ki, ezért hibátlanok. Nem kerül a lapra az, ami a képernyőhöz kötött (gombok, szerkesztő) vagy véletlentől függ. Ha egy típusból kevés a feladat, az oldal figyelmeztet.</p>";
   if (id === "tip") return "<h3>💡 Lépcsőzetes tippek</h3><p>A 💻 programozós és a 🐞 hibakereső feladatoknál a <b>Tipp</b> gomb mindig a következő szintet nyitja meg:</p><ol><li><b>Tipp</b> a szerzőtől (ha van);</li><li><b>A megoldás szerkezete:</b> hány ciklus, elágazás, kiírás van benne, a megoldás elárulása nélkül;</li><li>hibakeresőnél <b>a hiba helye</b> (melyik sorban van a baj);</li><li><b>A megoldás eleje</b> (hibakeresőnél a javított sorok);</li><li>végül a <b>teljes mintamegoldás</b>.</li></ol><p>Az első szintek ingyenesek. A <b>megoldás elejének</b> vagy a <b>teljes megoldásnak</b> a megnyitása után a feladat még megoldható és XP-t ér, de már nem számít „elsőre” megoldottnak: nincs elsőre-bónusz, és a kombó megszakad. A gomb a megnyitás előtt jelzi ezt.</p>" +
     "<h3>🔎 Kódelemzés</h3><p>Amikor a programod minden teszten átment (és az érettségi módban a beadás után), az oldal átnézi a kódodat, és <b>megjegyzéseket</b> ad. Nem pontoz, nem is kötelező megfogadni, a jó kód gyakran csak szebb vagy rövidebb lehet. Amit figyel:</p><ul><li>felesleges összehasonlítás (<code>== True</code>, <code>len(x) == 0</code>, <code>== None</code>);</li><li>beépített függvény nevének felülírása (<code>sum</code>, <code>list</code>, <code>max</code>…);</li><li>olyan <code>range(len(...))</code>, ahol közvetlenül is bejárható a lista;</li><li>soha fel nem használt változó, kilépés nélküli <code>while True</code>;</li><li>összevonható feltételek, <code>if … return True else return False</code>;</li><li>ismétlődő kódrészlet, túl mély beágyazás;</li><li>összevetés a mintamegoldással: sokkal hosszabb program, több egymásba ágyazott ciklus.</li></ul><p>Amit a mintamegoldás is így csinál, azt nem kifogásolja.</p>";
   if (id === "adat") return "<h3>Hol van a haladásom?</h3><p>A haladásod (megoldott feladatok, XP, jelvények, érettségi eredmények) <b>ebben a böngészőben, ezen az eszközön</b> van, a böngésző helyi tárolójában. Nincs fiók és nincs szerver, ezért <b>másik eszközön vagy böngészőben nem látszik</b>, és ha törlöd a böngésző adatait, elvész. Személyes adatot az oldal nem gyűjt.</p>" +
-    "<h3>Offline használat</h3><p>A témalistán a <b>📥 Offline használat</b> gombbal előre letöltheted az oldalt és a Python-futtatót, így internet nélkül is használható (telepíthető alkalmazásként is). Frissítés esetén az oldal internetkapcsolattal automatikusan megújul.</p>" +
+    "<h3>Offline használat</h3><p>Az alábbi <b>📥 Offline használat</b> gombbal előre letöltheted az oldalt és a Python-futtatót, így internet nélkül is használható (telepíthető alkalmazásként is). Frissítés esetén az oldal internetkapcsolattal automatikusan megújul.</p>" + (window.offBtn ? offBtn() : "") +
     "<h3>Visszajelzés</h3><p>A <b>💬 Visszajelzés</b> gomb minden feladatnál, leckénél és a láblécben ott van. Kiválasztod, miről szól, leírod, és a gép előre összeállítja az üzenetet (a hely, az azonosító, kérésre a kódod). Az oldal szerver nélkül működik, ezért az üzenetet <b>kimásolhatod</b>, és ha a készítő beállította, <b>GitHub-hibajegyként</b> vagy <b>e-mailben</b> is elküldheted.</p>" +
     "<h3>Hozzáférhetőség</h3><p>Az oldal billentyűzettel és képernyőolvasóval is használható, világos és sötét témával, telefonon és gépen egyaránt. A mozgásokat a rendszer „mozgáscsökkentés” beállítása kikapcsolja.</p>";
   return "";
@@ -61,12 +99,12 @@ function info(tab) {
   REV = false;
   scrollTo(0, 0);
   var cur = tab || (infoNew() ? "uj" : "rol");
-  setV('<div class="card info"><h2 style="margin-top:0">ℹ️ Információ</h2>' +
+  setV('<div class="card info">' + pgHead("ℹ️ Információ", "home()", "Összes téma") +
     '<div class="tabs itabs" role="group" aria-label="Az Információ lapjai">' + INFO_TABS.map(function (t) {
       return '<button id="it_' + t[0] + '" class="' + (t[0] === cur ? "on" : "") + (t[0] === "uj" && infoNew() ? " nw" : "") + '" aria-pressed="' + (t[0] === cur) + '" onclick="infoTab(\'' + t[0] + '\')">' + t[1] + "</button>";
     }).join("") + "</div>" +
     INFO_TABS.map(function (t) { return '<div class="tx ipn" id="ip_' + t[0] + '"' + (t[0] === cur ? "" : " hidden") + ">" + infoPanel(t[0]) + "</div>"; }).join("") +
-    '<button class="btn" onclick="home()">Vissza a témákhoz</button></div>', "nar");
+    '</div>', "nar");
   if (cur === "uj") infoSeen();
 }
 function infoTab(id) {
@@ -78,6 +116,6 @@ function infoTab(id) {
   if (id === "uj") infoSeen();
 }
 function infoSeen() {
-  if (NEWS.length && S.nv !== NEWS[0].v) { S.nv = NEWS[0].v; save(); }
+  if (NEWS.length && S.nv !== NEWS[0].v) { S.nv = NEWS[0].v; save(); menuDot(); }
   var b = $("it_uj"); if (b) b.classList.remove("nw");
 }

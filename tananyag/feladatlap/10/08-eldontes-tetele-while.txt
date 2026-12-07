@@ -1,0 +1,91 @@
+# Eldöntés tétele (feladatlap-bank)
+
+### kimenet
+valtozatok:
+- l=3, 8, 2, 7; k=2
+- l=5, 6, 7; k=9
+- l=10, 20, 30; k=30
+- l=4, 4, 4, 1; k=1
+kod: |
+  lista = [${l}]
+  i = 0
+  while i < len(lista) and lista[i] != ${k}:
+      i += 1
+  print(i < len(lista))
+
+### kimenet
+valtozatok:
+- l=2, 4, 6, 7, 8
+- l=2, 4, 6, 8
+- l=1, 2, 3
+- l=10, 12, 14, 16, 17
+kod: |
+  lista = [${l}]
+  i = 0
+  while i < len(lista) and lista[i] % 2 == 0:
+      i += 1
+  if i < len(lista):
+      print("van páratlan:", lista[i])
+  else:
+      print("minden páros")
+
+### nyomkovetes
+valtozatok:
+- l=3, 5, 8, 2, 9; k=7
+- l=1, 4, 6, 8, 3; k=6
+- l=1, 2, 6, 3; k=5
+- l=2, 2, 2, 2, 2, 2; k=3
+kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke minden alkalommal, amikor a program a(z) 4. sorhoz ér (a sor végrehajtása <b>előtt</b>). Az első sor példa.
+kod: |
+  lista = [${l}]
+  i = 0
+  while i < len(lista) and lista[i] < ${k}:
+      i += 1
+  print(i)
+sor: 3
+valtozok: i
+
+### kod
+valtozatok:
+- k=100
+- k=0
+- k=10
+kerdes: Olvass be egy egész számot (n), majd n darab egész számot, külön sorokba. Döntsd el, hogy van-e köztük <code>${k}</code>-nál nagyobb szám: írd ki, hogy <code>igen</code> vagy <code>nem</code>. A tárolt lista elemeit <code>while</code> ciklussal vizsgáld, és a ciklus álljon le, amint megvan a válasz.
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  lista = []
+  for i in range(n):
+      lista.append(int(input()))
+  i = 0
+  while i < n and lista[i] <= ${k}:
+      i += 1
+  if i < n:
+      print("igen")
+  else:
+      print("nem")
+tesztek:
+- 4\n1\n2\n300\n4
+- 3\n-5\n0\n5
+- 1\n101
+- 2\n10\n10
+
+### kod
+kerdes: Olvass be egy szót. Döntsd el, hogy van-e benne magánhangzó az <code>a, e, i, o, u</code> betűk közül (csak kisbetűket vizsgálj). Írd ki: <code>van</code> vagy <code>nincs</code>.
+kezdokod: |
+  szo = input()
+megoldas: |
+  szo = input()
+  i = 0
+  while i < len(szo) and szo[i] not in "aeiou":
+      i += 1
+  if i < len(szo):
+      print("van")
+  else:
+      print("nincs")
+tesztek:
+- python
+- brr
+- alma
+- krt

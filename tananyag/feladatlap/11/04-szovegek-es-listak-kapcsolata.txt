@@ -1,0 +1,83 @@
+# Szövegek és listák: szeletelés, split, join (feladatlap-bank)
+
+### kimenet
+valtozatok:
+- s=programozás
+- s=számítógép
+- s=algoritmus
+- s=billentyűzet
+- s=Python
+kod: |
+  szo = "${s}"
+  print(szo[:3])
+  print(szo[-3:])
+  print(szo[::-1])
+
+### kimenet
+valtozatok:
+- s=1,2,3; sep=,
+- s=x/y/z; sep=/
+- s=a-b-c-d; sep=-
+- s=10:20:30:40; sep=:
+kod: |
+  szavak = "${s}".split("${sep}")
+  print(len(szavak))
+  print(szavak[0])
+  print(szavak[-1])
+
+### kimenet
+valtozatok:
+- l=alma körte szilva
+- l=egy kettő három négy
+- l=piros kék zöld
+kod: |
+  szavak = "${l}".split()
+  szavak.reverse()
+  print(" ".join(szavak))
+  print("-".join(szavak))
+
+### kod
+kerdes: Olvass be egy mondatot (szavak szóközzel elválasztva). Írd ki, hány szóból áll, majd külön sorban a mondat szavait fordított sorrendben, szóközzel elválasztva.
+kezdokod: |
+  mondat = input()
+megoldas: |
+  mondat = input()
+  szavak = mondat.split()
+  print(len(szavak))
+  szavak.reverse()
+  print(" ".join(szavak))
+tesztek:
+- ez egy rövid mondat
+- alma
+- a b c d e f
+
+### kod
+kerdes: Olvass be egy egész számokat tartalmazó sort, a számok szóközzel vannak elválasztva (például <code>3 8 2 7</code>). Írd ki a számok összegét.
+kezdokod: |
+  sor = input()
+megoldas: |
+  sor = input()
+  osszeg = 0
+  for x in sor.split():
+      osszeg += int(x)
+  print(osszeg)
+tesztek:
+- 3 8 2 7
+- 10
+- -5 5 -10 10 100
+
+### kod
+kerdes: Olvass be egy szót. Írd ki, hogy fordítva is ugyanaz-e (palindrom-e): <code>igen</code> vagy <code>nem</code>.
+kezdokod: |
+  szo = input()
+megoldas: |
+  szo = input()
+  if szo == szo[::-1]:
+      print("igen")
+  else:
+      print("nem")
+tesztek:
+- level
+- alma
+- a
+- kajak

@@ -35,12 +35,14 @@ Az interaktív módban egy kifejezés értékét a Python <code>print</code> né
 
 ## Az első program
 A <code>print()</code> függvény kiír valamit a képernyőre. A szöveget idézőjel közé kell tenni, ez jelzi, hogy nem utasítás, hanem szöveg. Az idézőjel lehet szimpla vagy dupla, de a nyitó és a záró ugyanolyan legyen.
+@kulcs A program az utasításokat fentről lefelé, egymás után hajtja végre.
 ```python
 print('Helló, világ!')
 ```
 
 ## Szintaktika: a nyelv helyesírása
 A <b>szintaktika</b> azt mondja meg, hogyan kell leírni az utasításokat. Néhány alapszabály: a nagy és a kis betű számít, tehát a <code>Print</code> már hibás; a zárójelnek és az idézőjelnek mindig van párja; a sor elején ne legyen véletlenül szóköz, mert a Python a <b>behúzást</b> is jelentésként értelmezi. A gép nem találgat: ha valami eltér a szabálytól, hibaüzenetet ír. A hibaüzenetek olvasásáról a 9. évfolyam végén, a <i>Hibaüzenetek és hibakeresés</i> fejezetben tanulsz részletesen, addig minden fejezetben megmutatjuk az adott témához tartozó tipikus hibát.
+@hiba SyntaxError: '(' was never closed | Nyitottál egy zárójelet, de nem zártad le. | Írd ki a hiányzó <code>)</code> jelet a sor végére.
 ```python
 Print('Szia')   # hibás: nagy P
 print('Szia)    # hibás: hiányzik a záró idézőjel
@@ -48,6 +50,7 @@ print('Szia)    # hibás: hiányzik a záró idézőjel
 
 ## Behúzás
 A Python nem kapcsos zárójellel, hanem <b>behúzással</b> jelöli, hogy mely utasítások tartoznak össze egy blokkba. A behúzás a sor elején álló üres hely. Egy behúzási szint <b>4 szóköz</b> vagy <b>1 tabulátor</b> (a Tab billentyű). Egy programon belül mindig ugyanazt használd, mert a kettő keverése hibához vezet: szemre ugyanolyan a két behúzás, a Python mégis másnak látja. A mi szerkesztőnkben a Tab 4 szóközt ír be. Ahol nincs blokk, ott nem szabad behúzni: a sor elején véletlenül hagyott szóköz is hibát okoz.
+@hiba IndentationError: unexpected indent | Egy sort feleslegesen beljebb kezdtél. | Csak a kettősponttal záruló sor utáni blokkot húzd be, minden más sor kezdődjön a margón.
 ```python
 print("Ez a sor nincs behúzva")
 if 5 > 3:

@@ -2,6 +2,8 @@
 
 ## Az index
 A lista minden eleméhez tartozik egy sorszám, az <b>index</b>, amellyel az elemet közvetlenül elérheted. Az indexelés <b>0-tól indul</b>: az első elem indexe 0, a másodiké 1, és így tovább. Az elemet szögletes zárójellel kéred le: <code>lista[index]</code>.
+@kulcs A számozás 0-tól kezdődik: az első elem a <code>lista[0]</code>, az utolsó a <code>lista[-1]</code>.
+@hiba TypeError: list indices must be integers or slices, not str | A lista indexe szöveg, mert az <code>input()</code> értékét nem alakítottad számmá. | Használd az <code>int()</code>-et: <code>lista[int(input())]</code>.
 ```python
 nevek = ["Anna", "Bence", "Csilla", "Dani"]
 #          0        1         2        3
@@ -61,6 +63,7 @@ print(*nevek, sep=", ")   # Anna, Bence, Csilla
 
 ## A tipikus hiba: IndexError
 Ha olyan indexet adsz meg, amilyen elem nincs a listában, a Python <code>IndexError: list index out of range</code> hibát jelez. Ez azt jelenti, hogy az index kívül esik a lista határain. Leggyakoribb oka az, hogy a 0-tól indulást elfelejted, és az utolsó elem indexének a <code>len(lista)</code>-ot gondolod. Üres listának nincs egyetlen érvényes indexe sem.
+@hiba IndexError: list index out of range | Olyan indexet kértél, amilyen sorszámú elem nincs a listában. | Az érvényes indexek 0-tól <code>len(lista) - 1</code>-ig tartanak.
 ```python
 l = [1, 2, 3]
 print(l[3])    # IndexError: az utolsó index 2

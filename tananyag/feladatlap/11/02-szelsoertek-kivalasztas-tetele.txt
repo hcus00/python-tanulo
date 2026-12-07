@@ -1,0 +1,127 @@
+# Szélsőérték-kiválasztás tétele (feladatlap-bank)
+
+### kimenet
+valtozatok:
+- l=3, 8, 2, 7
+- l=10, 5, 12, 1
+- l=4, 4, 9, 9, 1
+- l=-3, -8, -1
+- l=7
+kod: |
+  lista = [${l}]
+  legnagyobb = lista[0]
+  for x in lista:
+      if x > legnagyobb:
+          legnagyobb = x
+  print(legnagyobb)
+
+### kimenet
+valtozatok:
+- l=3, 8, 2, 7
+- l=10, 5, 12, 1, 1
+- l=4, 4, 9, 9, 1
+- l=6, 2, 2, 8
+kod: |
+  lista = [${l}]
+  hely = 0
+  for i in range(len(lista)):
+      if lista[i] < lista[hely]:
+          hely = i
+  print(hely, lista[hely])
+
+### kimenet
+valtozatok:
+- l=3, 8, 2, 7, 8
+- l=1, 5, 5, 3
+- l=9, 2, 9, 4
+- l=2, 6, 4, 6, 6
+kod: |
+  lista = [${l}]
+  hely = 0
+  for i in range(len(lista)):
+      if lista[i] >= lista[hely]:
+          hely = i
+  print(hely)
+
+### nyomkovetes
+valtozatok:
+- l=4, 9, 2, 7, 5
+- l=8, 1, 6, 3, 10
+- l=3, 5, 7, 9, 2, 4
+- l=6, 6, 1, 8
+kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke minden alkalommal, amikor a program a(z) 4. sorhoz ér (a sor végrehajtása <b>előtt</b>). Az első sor példa.
+kod: |
+  szamok = [${l}]
+  maxi = szamok[0]
+  for x in szamok:
+      if x > maxi:
+          maxi = x
+  print(maxi)
+sor: 4
+valtozok: x, maxi
+
+### kod
+kerdes: Olvass be egy egész számot (n), majd n darab egész számot, külön sorokba (n legalább 1). Írd ki a legkisebb számot, majd külön sorban azt, hogy hányadik helyen áll először (0-tól számozva).
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  lista = []
+  for i in range(n):
+      lista.append(int(input()))
+  hely = 0
+  for i in range(n):
+      if lista[i] < lista[hely]:
+          hely = i
+  print(lista[hely])
+  print(hely)
+tesztek:
+- 5\n3\n12\n7\n2\n9
+- 1\n5
+- 4\n8\n8\n3\n3
+- 3\n-1\n-5\n-3
+
+### kod
+kerdes: Olvass be egy egész számot (n), majd n darab egész számot, külön sorokba (n legalább 1). Írd ki a legnagyobb és a legkisebb szám különbségét.
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  lista = []
+  for i in range(n):
+      lista.append(int(input()))
+  legnagyobb = lista[0]
+  legkisebb = lista[0]
+  for x in lista:
+      if x > legnagyobb:
+          legnagyobb = x
+      if x < legkisebb:
+          legkisebb = x
+  print(legnagyobb - legkisebb)
+tesztek:
+- 4\n3\n9\n1\n6
+- 1\n5
+- 3\n-4\n-9\n-1
+
+### kod
+valtozatok:
+- k=2
+- k=3
+- k=5
+kerdes: Olvass be egy egész számot (n), majd n darab egész számot, külön sorokba. Írd ki a(z) <code>${k}</code>-mal osztható számok közül a legnagyobbat. Biztosan van legalább egy ilyen szám.
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  lista = []
+  for i in range(n):
+      lista.append(int(input()))
+  legnagyobb = None
+  for x in lista:
+      if x % ${k} == 0 and (legnagyobb is None or x > legnagyobb):
+          legnagyobb = x
+  print(legnagyobb)
+tesztek:
+- 5\n10\n15\n20\n7\n9
+- 3\n30\n30\n30
+- 4\n6\n12\n9\n10

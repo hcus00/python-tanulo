@@ -1,0 +1,119 @@
+# Többágú (elif) és egymásba ágyazott elágazás (feladatlap-bank)
+
+### kimenet
+valtozatok:
+- p=95
+- p=80
+- p=76
+- p=50
+- p=49
+- p=90
+kod: |
+  p = ${p}
+  if p >= 90:
+      print("jeles")
+  elif p >= 75:
+      print("jó")
+  elif p >= 50:
+      print("elégséges")
+  else:
+      print("elégtelen")
+
+### kimenet
+valtozatok:
+- a=4
+- a=7
+- a=-2
+- a=0
+- a=10
+kod: |
+  a = ${a}
+  if a > 0:
+      if a % 2 == 0:
+          print("pozitív páros")
+      else:
+          print("pozitív páratlan")
+  else:
+      print("nem pozitív")
+
+### kimenet
+valtozatok:
+- x=3
+- x=12
+- x=20
+- x=15
+kod: |
+  x = ${x}
+  if x > 10:
+      print("nagy")
+  if x > 5:
+      print("közepes")
+  elif x > 2:
+      print("kicsi")
+  else:
+      print("pici")
+
+### kod
+valtozatok:
+- a=0; b=15
+- a=5; b=20
+- a=10; b=25
+- a=-5; b=10
+kerdes: Olvass be egy egész számot: a hőmérsékletet. Ha kisebb, mint <code>${a}</code>, írd ki: <code>hideg</code>; ha <code>${a}</code> és <code>${b}</code> között van (a határokat is beleértve): <code>kellemes</code>; egyébként: <code>meleg</code>.
+kezdokod: |
+  ho = int(input())
+megoldas: |
+  ho = int(input())
+  if ho < ${a}:
+      print("hideg")
+  elif ho <= ${b}:
+      print("kellemes")
+  else:
+      print("meleg")
+tesztek:
+- -10
+- ${a}
+- ${b}
+- 40
+
+### kod
+kerdes: Olvass be három egész számot (külön sorban), majd írd ki a legnagyobbat.
+kezdokod: |
+  a = int(input())
+  b = int(input())
+  c = int(input())
+megoldas: |
+  a = int(input())
+  b = int(input())
+  c = int(input())
+  if a >= b and a >= c:
+      print(a)
+  elif b >= c:
+      print(b)
+  else:
+      print(c)
+tesztek:
+- 1\n2\n3
+- 9\n4\n7
+- 5\n8\n2
+- 6\n6\n6
+
+### kod
+kerdes: Olvass be egy évszámot. Írd ki, hogy szökőév-e: <code>szökőév</code> vagy <code>nem szökőév</code>. (Szökőév az néggyel osztható év, kivéve a százzal oszthatókat, de szökőév a 400-zal osztható is.)
+kezdokod: |
+  ev = int(input())
+megoldas: |
+  ev = int(input())
+  if ev % 400 == 0:
+      print("szökőév")
+  elif ev % 100 == 0:
+      print("nem szökőév")
+  elif ev % 4 == 0:
+      print("szökőév")
+  else:
+      print("nem szökőév")
+tesztek:
+- 2024
+- 1900
+- 2000
+- 2023

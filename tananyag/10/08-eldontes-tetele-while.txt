@@ -5,6 +5,7 @@ Az <b>eldöntés</b> tétele azt kérdezi: <b>van-e</b> a sorozatban olyan elem,
 
 ## Miért while ciklussal?
 Ha már az első megfelelő elemet megtaláltuk, a válasz igen, és nem kell tovább vizsgálni a többi elemet. Ezért az eldöntést <code>while</code> ciklussal oldjuk meg: addig lépünk az elemeken, amíg a keresett elemet meg nem találjuk, vagy el nem fogy a lista. A bejárást <b>indexszel</b> végezzük, hiszen tudnunk kell, meddig jutottunk.
+@kulcs Az eldöntés megáll, amint választ talál: az első megfelelő elemnél már tudjuk, hogy van ilyen elem.
 
 ## Az algoritmus szavakkal
 Az eldöntés lépései:
@@ -40,6 +41,7 @@ Ha nem lenne 1-es jegy, az index eljutna 4-ig, és a feltétel a lista végén h
 
 ## A feltétel sorrendje számít
 A ciklusfeltételben az <code>index &lt; len(l)</code> vizsgálatnak <b>előbb</b> kell szerepelnie, mint az elem vizsgálatának. Az <code>and</code> ugyanis balról jobbra értékel, és ha az első rész hamis, a másodikat már meg sem vizsgálja. Fordított sorrendnél, amikor az index már a lista végén van, a <code>l[index]</code> IndexError-t okozna.
+@hiba IndexError: list index out of range | A határellenőrzést az elem vizsgálata után írtad, így az utolsó lépésben már nem létező elemre kérdez rá. | A feltételben előbb a határ álljon: <code>index &lt; len(lista) and lista[index] != x</code>.
 ```python
 while jegyek[index] != 1 and index < len(jegyek):   # hiba: IndexError
     index += 1

@@ -42,6 +42,7 @@ print("Az elem értéke:", szamok[index])    # 12
 
 ## Mikor veszélyes?
 Ha az előfeltétel mégsem teljesül, vagyis nincs megfelelő elem, az index túlfut a lista végén, és <code>IndexError</code> keletkezik. Ezért kiválasztást csak akkor használj, ha a feladat szövege garantálja, hogy van találat. Ha ebben nem vagy biztos, használd a keresést, mert az a „nincs ilyen” esetet is kezeli.
+@kulcs Kiválasztást csak akkor használj, ha a feladat garantálja, hogy van megfelelő elem, különben a ciklus kifut a listából.
 
 ## Összefoglalás
 A kiválasztás megadja az első megfelelő elem helyét, ha biztosan van ilyen. Az index 0-ról indul, és addig nő, amíg az elem nem megfelelő. A lista végét nem kell ellenőrizni, de ha mégsem volt találat, IndexError keletkezik. Az eredmény lehet index, sorszám vagy az elem értéke.

@@ -40,6 +40,7 @@ Minden feladatnál érdemes ugyanígy haladni:
 5. Ellenőrizd a határesetekkel (például N = 1, nincs találat).
 6. A végén vesd össze a kiírást a mintával: a szövegek és a sorrend legyen pontosan olyan, ahogy kérik.
 A lépések ismétlődnek minden részfeladatnál, ezt mutatja az ábra.
+@kulcs Érettségin is bevált sorrend: adatok beolvasása, feladatonként egy rész, és minden rész után ellenőrzés.
 @abra exam
 
 ## 1. típusfeladat: Szerencsekerék

@@ -1,0 +1,90 @@
+# Függvények és eljárások (feladatlap-bank)
+
+### kimenet
+valtozatok:
+- a=3; b=4
+- a=10; b=2
+- a=7; b=7
+- a=1; b=9
+kod: |
+  def nagyobb(x, y):
+      if x > y:
+          return x
+      return y
+
+  print(nagyobb(${a}, ${b}))
+  print(nagyobb(${b}, ${a}) * 2)
+
+### kimenet
+valtozatok:
+- n=4
+- n=5
+- n=6
+- n=3
+kod: |
+  def negyzet(x):
+      return x * x
+
+  def osszeg(n):
+      s = 0
+      for i in range(1, n + 1):
+          s += negyzet(i)
+      return s
+
+  print(osszeg(${n}))
+
+### kimenet
+valtozatok:
+- n=3
+- n=5
+- n=2
+- n=4
+kod: |
+  def kiir(db, jel):
+      for i in range(db):
+          print(jel, end="")
+      print()
+
+  for i in range(1, ${n} + 1):
+      kiir(i, "#")
+
+### kod
+valtozatok:
+- k=3
+- k=5
+- k=7
+kerdes: Írj <code>oszthato(a, b)</code> nevű függvényt, amely <code>True</code> értéket ad vissza, ha <code>a</code> osztható <code>b</code>-vel, különben <code>False</code> értéket. A főprogram olvasson be egy egész számot, és a függvény segítségével írja ki, hogy osztható-e a(z) <code>${k}</code> számmal (<code>igen</code> vagy <code>nem</code>).
+kezdokod: |
+  # Írd ide a programot
+megoldas: |
+  def oszthato(a, b):
+      return a % b == 0
+
+  n = int(input())
+  if oszthato(n, ${k}):
+      print("igen")
+  else:
+      print("nem")
+tesztek:
+- 21
+- 20
+- 0
+- 35
+
+### kod
+kerdes: Írj <code>atlag(lista)</code> nevű függvényt, amely visszaadja egy számokat tartalmazó lista átlagát. A főprogram olvasson be egy egész számot (n), majd n darab egész számot (külön sorokba), és írja ki az átlagukat egy tizedesjegyre kerekítve.
+kezdokod: |
+  # Írd ide a programot
+megoldas: |
+  def atlag(lista):
+      return sum(lista) / len(lista)
+
+  n = int(input())
+  szamok = []
+  for i in range(n):
+      szamok.append(int(input()))
+  print(round(atlag(szamok), 1))
+tesztek:
+- 3\n1\n2\n6
+- 2\n4\n3
+- 4\n10\n20\n30\n41

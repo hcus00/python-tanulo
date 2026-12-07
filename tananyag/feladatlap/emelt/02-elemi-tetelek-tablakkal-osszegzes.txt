@@ -1,0 +1,91 @@
+# Elemi tételek kétdimenziós listákkal (feladatlap-bank)
+
+### kimenet
+valtozatok:
+- a=1, 2, 3; b=4, 5, 6; k=3
+- a=7, 1, 4; b=2, 9, 5; k=4
+- a=3, 3, 3; b=4, 4, 4; k=3
+kod: |
+  t = [[${a}], [${b}]]
+  db = 0
+  osszeg = 0
+  for sor in t:
+      for x in sor:
+          osszeg += x
+          if x >= ${k}:
+              db += 1
+  print(osszeg, db)
+
+### kimenet
+valtozatok:
+- a=1, 2, 3; b=4, 5, 6; c=7, 8, 9
+- a=5, 1, 2; b=3, 9, 4; c=8, 6, 7
+- a=2, 2, 2; b=3, 1, 2; c=1, 1, 5
+kod: |
+  t = [[${a}], [${b}], [${c}]]
+  for sor in t:
+      print(sum(sor), max(sor))
+  oszlop = 0
+  for sor in t:
+      oszlop += sor[1]
+  print(oszlop)
+
+### nyomkovetes
+valtozatok:
+- a=1, 2; b=3, 4; c=5, 6
+- a=4, 1; b=2, 8; c=3, 3
+- a=7, 0; b=1, 1; c=9, 2
+kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke minden alkalommal, amikor a program a(z) 4. sorhoz ér (a sor végrehajtása <b>előtt</b>). Az első sor példa.
+kod: |
+  t = [[${a}], [${b}], [${c}]]
+  s = 0
+  for sor in t:
+      s += sor[0] * sor[1]
+  print(s)
+sor: 4
+valtozok: sor, s
+
+### kod
+valtozatok:
+- k=5
+- k=0
+- k=10
+kerdes: Olvass be két egész számot (sorok, oszlopok száma, külön sorban), majd a táblázat soraiba a számokat soronként, szóközzel elválasztva. Írd ki, hány elem nagyobb <code>${k}</code>-nál.
+kezdokod: |
+  n = int(input())
+  m = int(input())
+megoldas: |
+  n = int(input())
+  m = int(input())
+  db = 0
+  for i in range(n):
+      sor = input().split()
+      for x in sor:
+          if int(x) > ${k}:
+              db += 1
+  print(db)
+tesztek:
+- 2\n3\n1 6 3\n9 5 12
+- 1\n1\n7
+- 3\n2\n0 0\n-1 11\n4 4
+
+### kod
+kerdes: Olvass be két egész számot (sorok, oszlopok száma, külön sorban), majd a táblázat soraiba a számokat soronként, szóközzel elválasztva. Írd ki oszloponként az elemek összegét, egy sorban, szóközzel elválasztva.
+kezdokod: |
+  n = int(input())
+  m = int(input())
+megoldas: |
+  n = int(input())
+  m = int(input())
+  osszeg = [0] * m
+  for i in range(n):
+      sor = input().split()
+      for j in range(m):
+          osszeg[j] += int(sor[j])
+  for x in osszeg:
+      print(x, end=" ")
+  print()
+tesztek:
+- 2\n3\n1 6 3\n9 5 12
+- 1\n2\n4 5
+- 3\n2\n1 1\n2 2\n3 3

@@ -29,6 +29,7 @@ print("Hip")
 
 ## Így olvasd a hibaüzenetet
 A hibaüzenet több sorból áll. Nézzük meg az előbbi futásidejű hiba üzenetét:
+@kulcs A hibaüzenet utolsó sora a hiba fajtája és oka, az előtte lévő sorok pedig megmondják, melyik sorban történt.
 ```python
 Traceback (most recent call last):
   File "program.py", line 2, in <module>

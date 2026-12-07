@@ -25,6 +25,34 @@ Sikeres ellenőrzés után (és az érettségi beadás után) az oldal stílus- 
 - **ℹ️ Információ** (`js/info.js`): lapok az oldalról, a felépítésről, a szerkesztőről, a tippekről és az elemzésről, az adatokról. Az **Újdonságok** lap a `NEWS` tömbből jön: új bejegyzést a tömb **elejére** írj (`v`, `d`, `t`, `i`: lista HTML-es elemekkel). A legfelső elem `v` értéke kerül a visszajelzésbe, és amíg a diák nem nyitotta meg az Újdonságokat (`S.nv`), a témalistán az **Információ** gombon jelzés látszik, és az oldal az Újdonságok lapon nyílik.
 - A tesztkérdések válaszlehetőségeit az oldal megjelenítéskor összekeveri (`optOrder`); ha egy válasz a többire hivatkozik („mind”, „egyik sem”, „a fentiek”), az eredeti sorrend marad. A gombok `data-i` attribútuma az eredeti sorszám.
 
+## Egységes felület
+
+- **Oldalfej** (`js/app.js`: `pgBack`, `pgHead`): minden aloldal a `pgHead("🧩 Cím", "home()", "Összes téma")` függvénnyel kezdődik. Ez egy pirula alakú **Vissza** gombot (`.pback`) és a `h2.pgt` címet rajzolja ki. A beágyazott oldalak (például egy projekt) a szülő oldalukra mutatnak (`projects()`, `exams()`). A lecke telefonos nézetében a `pgBack(…, "jumpback")` adja a gombot (asztali gépen az oldalsó sáv „Összes téma” gombja van). Új aloldalnál ne készíts külön „Vissza a témákhoz” gombot.
+- **Méretek** (`css/style.css`, a fájl végén az „Egységes felület” blokk): `--h: 44px` a gombok, fülek és mezők magassága, `--hc: 38px` a fejléc elemeié, `--r: 12px` a sarokgörbület; a pirula forma (999px) a fejléc elemeié és a Vissza gombé. Gombsor: `.acts` (vagy `.rb`, `.trys`); ≤560 px-en két oszlopba rendeződik.
+- **Oldalszélesség**: a tartalmi aloldalak `setV(html, "nar")` hívással 980 px szélesek, a leckék és a generátor a teljes szélességet használják. A lábléc mindig az oldal alján van.
+- Az `egyseg` teszt (`node run.js --only=egyseg`) három szélességen ellenőrzi az oldalfejet, a Vissza gombok célját, a gombok és a fejléc méretét és a vízszintes túlcsordulást.
+
+## Segédletek, rajzolás, projektek, megosztás
+
+- **Menü** (`js/app.js`, `menu()`): a fejléc ☰ gombja nyitja (Eredmények, Szószedet és hibakártyák, Puska, Információ). Billentyűzettel is kezelhető (nyilak, Esc), kívülre kattintva bezáródik; az „új” jelzést az `infoNew()` adja (`menuDot()`).
+- **Szószedet, hibakártyák, puska** (`js/ref.js`): a `GLOS` (js/data/szotar.js) és a leckék `s[4]` doboztartalma alapján; a Puska a „Összefoglalás” (vagy „Ellenőrzőlista”) szakaszokat és a Kulcsgondolatokat gyűjti évfolyamonként, és nyomtatásra van felkészítve (`@media print`, `.noprint`).
+- **🔮 Előbb tippelek** (`js/runner.js`: `predOk`, `rnPredict`, `predGo`): csak olyan példára kínálja fel, amely nem olvas bemenetet, nem véletlen, és kiír valamit. A sor végi megjegyzéseket elrejti (`predCode`). A jó tipp példánként egyszer 3 XP (`S.pk`), a számlálók `S.pg` (tippek) és `S.pc` (találatok); jelvény: Jós (5), Látnok (25).
+- **Változódobozok** (`rnTr`): a nyomkövető a változókat dobozokban mutatja; a típust az érték szöveges alakjából a `vtype()` találja ki.
+- **Teknősgrafika** (`js/turtle.js`): a Pyodide nem tud tkintert, ezért a `turtle` modult egy saját Python-oldali változat adja (`PY_TURTLE`, a `sys.modules`-ba kerül), amely a műveleteket listába gyűjti (`_TUR`); a futás végén a `pyRun` a `_tur_dump()` eredményét `tur` néven adja vissza, a `rnRun` a `turDraw()` függvénnyel vászonra rajzolja (újrajátszás, PNG-mentés). Támogatott: mozgás, fordulás, toll, szín, vastagság, kitöltés, `circle`, `dot`, `write`, `bgcolor`; a `speed`, `tracer`, `done` stb. nem csinálnak semmit. Legfeljebb 40 000 rajzolási lépés. A lambda itt sem használható.
+- **Megosztás linkkel** (`rnShare`, `route`): a kód és a bemenet JSON-ként, UTF-8 + base64url kódolással a `#k=` után kerül a linkbe (legfeljebb kb. 7000 karakter). Megnyitáskor a `route()` a Kódszerkesztőt nyitja a programmal, és törli a hash-t.
+- **Mini-projektek** (`js/proj.js`, `PJ`): egy projekt `{id, ic, t, k, lv, d, code, sin, draw, steps, plus}`. Új projekt: add egy elemet a `PJ` tömbhöz (a kód legyen kettős idézőjeles és lambdamentes); a teszt (`tests/run.js`, `ujak`) mindegyiket lefuttatja, a rajzosakon vásznat és nem üres képet vár. A „Kibővítettem” gomb egyszer 30 XP-t ad (`S.pj`), jelvények: Alkotó, Műhelymester.
+- **Digitális feladatlap** (`js/lap.js`): a generátor „🔗 Digitális változat” gombja a beállításokat a `#lap=` után kódolja. A tanulói oldalon a `lapOpen()` a generátor `shBuild()` függvényével újra összeállítja a lapot (ugyanaz az azonosító, ugyanaz a lap), a feladatokat a virtuális `R["0-0"]` témában jeleníti meg a lecke-feladatok megjelenítőivel; a `rok()` és `bad()` ennél a témánál a `lapOk()`/`lapBad()` függvényekhez ágazik, így a haladás, az XP és a jelvények érintetlenek. Tippek nincsenek, pont az elsőre helyes megoldásokért jár. A tanuló a végén szöveges összesítést másolhat; szerver nincs, az eredményt az oldal nem gyűjti.
+
+## Feladatlap generátor (`js/sheet.js`)
+
+A témalista „📝 Feladatlap generátor” gombja nyitja. A beállítások (témák, típusonként darabszám és pont, csoportok, megoldókulcs, betűméret, érdemjegy-határok, azonosító) a böngésző helyi tárolójában (`pyt-lap`) maradnak meg. A lap **szerver nélkül**, a böngészőben áll össze, a PDF-et a böngésző nyomtatási ablaka készíti (`@media print`, A4, `@page`), így a szöveg kijelölhető és semmi nem hagyja el a gépet.
+
+- **Feladatok:** a `R[...].t` feladataiból és a `WB[...]` bankból (`js/data/lapbank.js`, a feladatlap generátor megnyitásakor tölti be; forrás: `tananyag/feladatlap/`). Papíron nem értelmezhető feladatok (képernyőhöz kötött szöveg, véletlenszámos teszt) kimaradnak (`shOk`). A típust a feladat mezőiből állapítja meg (`shKind`): teszt, rövid válasz, kódolvasás, nyomkövetés, sorbarendezés, hibakeresés, programírás.
+- **Kiválasztás:** a beállításokból és az azonosítóból (seed) determinisztikus véletlen (mulberry32), **típusonként külön sorsolva**, ezért egy típus darabszámának változtatása a többi típus feladatait nem keveri át. A témák között körbejár, hogy ne egy témából jöjjön minden. Az azonos sablonú (`sb`) feladatokból lapon egy szerepel.
+- **A és B csoport:** a B lap az A lap párja: sablonnál ugyanannak a sablonnak másik változata, egyébként azonos típusú és témájú másik feladat; ha nincs elég feladat, az oldal figyelmeztet. A két csoportban az i. feladat egymásnak felel meg.
+- **Megoldókulcs:** teszt jó betűje (a keverés után), elfogadott válaszok, kitöltött nyomkövetési táblázat, sorrend betűkkel, javított program, mintamegoldás és programozásnál pontozási javaslat (bemenet / feldolgozás / kiírás).
+- A lap mindig világos, fehér alapú, tehát sötét témában is helyesen nyomtat; „fekete-fehér kód” beállítással a színezés elmarad.
+
 ## Motiváció
 
 - **Napi sorozat** (🔥) a fejlécben, **Eredmények** oldal. A játékosítás a `js/game.js` fájlban van, az állapotot az `S` objektum tárolja (mezői a `js/app.js` elején vannak felsorolva).

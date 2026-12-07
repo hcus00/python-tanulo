@@ -7,6 +7,7 @@ A feladat szövegéből felismerhető a tétel. Néhány kulcsszó:
 - „van-e” → <b>eldöntés</b>
 - „hol”, „hányadik”, ha nem biztos, hogy van → <b>keresés</b>
 - „hol”, „hányadik”, ha biztosan van → <b>kiválasztás</b>
+@kulcs A feladat kérdőszava elárulja a tételt: mennyi → összegzés, hány → megszámlálás, van-e → eldöntés, hol → keresés.
 
 ## Több tétel egy bejárásban
 Ha ugyanazt a listát kell többféleképpen feldolgozni, sokszor egyetlen <code>for</code> ciklus is elég. A tételek kezdőértékei a ciklus előtt, a tételek lépései a törzsben állnak.

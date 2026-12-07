@@ -21,6 +21,7 @@ Az <code>elif</code> lánc olyan, mint egymás alá fűzött rombuszok. Ha egy k
 
 ## A sorrend számít
 Mivel az első igaz ág lefut, a feltételeket úgy kell sorba tenni, hogy ne fedjék el egymást. Ha a pont >= 60 vizsgálat az első lenne, a 95 pont is hármast kapna.
+@kulcs Az <code>elif</code>-láncban az első igaz feltételnél lefut az ág, a többit már meg sem vizsgálja, ezért a szűkebb feltételt tedd előre.
 ```python
 pont = 95
 if pont >= 60:
@@ -31,6 +32,7 @@ elif pont >= 90:
 
 ## Elágazások egymásba ágyazása
 Egy ág belsejében újabb elágazás is lehet. Ilyenkor a behúzás szintje mutatja meg, melyik <code>else</code> melyik <code>if</code>-hez tartozik.
+@hiba IndentationError: expected an indented block after 'if' statement on line 2 | Az <code>if</code> sor után nem követ behúzott utasítás. | Írd be az ág utasításait az <code>if</code> alá, 4 szóközzel beljebb.
 ```python
 szam = int(input("Szám: "))
 if szam > 0:
@@ -325,3 +327,101 @@ kod: |
           print("b")
   else:
       print("c")
+
+### kod
+kerdes: Olvass be egy pontszámot (0–100), és írd ki az érdemjegyet: 80-tól 5, 65-től 4, 50-től 3, 35-től 2, különben 1. Töltsd ki a hiányzó részeket (<code>___</code>).
+lepcso: 1/3
+kezdokod: |
+  pont = int(input())
+  if pont >= 80:
+      print(5)
+  elif pont >= ___:
+      print(4)
+  elif pont >= 50:
+      print(3)
+  elif pont >= 35:
+      print(2)
+  else:
+      print(___)
+
+
+megoldas: |
+  pont = int(input())
+  if pont >= 80:
+      print(5)
+  elif pont >= 65:
+      print(4)
+  elif pont >= 50:
+      print(3)
+  elif pont >= 35:
+      print(2)
+  else:
+      print(1)
+tesztek:
+- 90
+- 80
+- 70
+- 50
+- 40
+- 10
+
+### kod
+kerdes: Olvass be egy egész hőmérsékletet. Írd ki: <code>fagy</code> (0 vagy kevesebb), <code>hűvös</code> (1–15), <code>kellemes</code> (16–25), különben <code>meleg</code>. A szerkezet adott, a feltételeket (<code>___</code>) neked kell megírnod.
+lepcso: 2/3
+kezdokod: |
+  ho = int(input())
+  if ___:
+      print("fagy")
+  elif ___:
+      print("hűvös")
+  elif ___:
+      print("kellemes")
+  else:
+      print("meleg")
+
+
+megoldas: |
+  ho = int(input())
+  if ho <= 0:
+      print("fagy")
+  elif ho <= 15:
+      print("hűvös")
+  elif ho <= 25:
+      print("kellemes")
+  else:
+      print("meleg")
+tesztek:
+- -5
+- 0
+- 1
+- 15
+- 16
+- 25
+- 26
+- 33
+
+### kod
+kerdes: Egy mozi jegyára: 6 év alatt 0, 6–17 évesen 800, 18–64 évesen 1500, 65 évesen vagy idősebben 900 Ft. Olvass be egy életkort, és írd ki a jegy árát (csak a számot).
+lepcso: 3/3
+kezdokod: |
+  kor = int(input())
+
+
+megoldas: |
+  kor = int(input())
+  if kor < 6:
+      print(0)
+  elif kor < 18:
+      print(800)
+  elif kor < 65:
+      print(1500)
+  else:
+      print(900)
+tesztek:
+- 3
+- 6
+- 17
+- 18
+- 64
+- 65
+- 80

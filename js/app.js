@@ -95,6 +95,11 @@ function tgl() {
 }
 
 /* A tartalom kirakása: cls = "nar" (keskeny, egyoszlopos oldal) vagy üres (széles, oldalsávos elrendezés). */
+/* közös oldalfej: Vissza gomb (pirula) és cím; minden aloldal ezt használja */
+function pgBack(fn, label, cls) {
+  return '<div class="pgb noprint' + (cls ? " " + cls : "") + '"><button type="button" class="pback" onclick="' + fn + '"><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span><span class="bt">' + label + '</span></button></div>';
+}
+function pgHead(title, fn, label) { return pgBack(fn, label) + '<h2 class="pgt">' + title + "</h2>"; }
 function setV(html, cls) { var v = $("v"); v.className = cls || ""; v.innerHTML = html; document.body.classList.remove("typing"); }
 
 /* ---- napi sorozat ---- */
@@ -145,12 +150,23 @@ function nav(i) {
 var TRY = [];   /* az aktuális lecke kódpéldái a „Kipróbálom” gombokhoz */
 function code(c) {
   var d = dq(c), b = "<pre>" + hl(d) + "</pre>";
-  if (runnable(d)) { TRY.push(d); b += '<button class="btn gh try" onclick="rnTry(this,TRY[' + (TRY.length - 1) + '])">▶ Kipróbálom</button><div class="rnbox"></div>'; }
+  if (runnable(d)) {
+    TRY.push(d);
+    var n = TRY.length - 1;
+    b += '<div class="trys"><button class="btn gh try" onclick="rnTry(this,TRY[' + n + '])">▶ Kipróbálom</button>' +
+      (predOk(d) ? '<button class="btn gh try" onclick="rnPredict(this,TRY[' + n + '])">🔮 Előbb tippelek</button>' : "") + '</div><div class="rnbox"></div>';
+  }
   return b;
 }
 
+/* Kulcsgondolat és Gyakori hiba dobozok (a szakasz s[4] eleme: {k: [szöveg], h: [[hibaüzenet, emberi nyelven, javítás]]}) */
+function kbox(x) { return '<aside class="kb"><b>💡 Kulcsgondolat</b><p>' + dl(x) + "</p></aside>"; }
+function hbox(h) {
+  return '<aside class="hb"><b>⚠️ Gyakori hiba</b><code class="hbe">' + esc(dq(h[0])) + '</code><p><span>Emberi nyelven:</span> ' + dl(h[1]) + '</p><p><span>Javítás:</span> ' + dl(h[2]) + "</p></aside>";
+}
+function boxes(x) { return x ? x.k.map(kbox).join("") + x.h.map(hbox).join("") : ""; }
 function sec(s, k) {
-  var b = '<div class="tx">' + dl(s[1]) + "</div>" + (s[2] ? code(s[2]) : "") + (s[3] ? fig(s[3]) : "");
+  var b = '<div class="tx">' + dl(s[1]) + "</div>" + (s[2] ? code(s[2]) : "") + (s[3] ? fig(s[3]) : "") + boxes(s[4]);
   return /^Megoldás/.test(s[0])
     ? '<details id="sec-' + k + '"><summary>' + s[0] + " (kattints a megnyitáshoz)</summary>" + b + "</details>"
     : '<h3 id="sec-' + k + '">' + s[0] + "</h3>" + b;
@@ -204,7 +220,7 @@ function home() {
     '<div class="prog"><span>' + GL[Y] + "</span><span>" + n + "/" + L.length + " téma kész</span></div>" +
     '<div class="bar"><i style="width:' + n / L.length * 100 + '%"></i></div>' +
     (nx >= 0 ? '<button class="btn go" onclick="lesson(' + nx + ')">▶ ' + (n ? "Folytatás" : "Kezdés") + ": " + (nx + 1) + ". " + L[nx].n + "</button>" : "") +
-    '<div class="tools"><button class="btn gh" onclick="play()">⌨️ Kódszerkesztő</button><button class="btn gh" onclick="awards()">🏅 Eredmények</button><button class="btn gh" onclick="exams()">🎓 Érettségi mód</button><button class="btn gh' + (infoNew() ? " nw" : "") + '" id="infob" onclick="info()">ℹ️ Információ' + (infoNew() ? '<span class="sr"> (új tartalom)</span>' : "") + '</button>' + offBtn() +
+    '<div class="tools"><button class="btn gh" onclick="play()">⌨️ Kódszerkesztő</button><button class="btn gh" onclick="projects()">🧩 Mini-projektek</button><button class="btn gh" onclick="exams()">🎓 Érettségi mód</button><button class="btn gh" onclick="sheet()">📝 Feladatlap generátor</button>' +
     (mk ? '<button class="btn gh" onclick="review()">🔁 Ismétlő (' + mk + ")</button>" : "") + "</div></div></aside>" +
     '<div class="mn"><h2 class="mh">' + GL[Y] + "</h2>" + '<div id="sr"></div><div id="tl"><div class="tgrid col" style="--rows:' + Math.ceil(L.length / 2) + '">' +
     L.map(function (e, i) { var d = S.done[Y + "-" + i]; return '<button class="tp' + (d ? " d" : "") + '" onclick="lesson(' + i + ')"><b aria-hidden="true">' + (d ? "✓" : i + 1) + "</b>" + (d ? '<span class="sr">Kész: </span>' : "") + "<span>" + e.n + "</span></button>"; }).join("") + "</div></div></div></div>");
@@ -248,6 +264,7 @@ function hintBtn(q, k) {
   return '<button class="btn gh" onclick="hintNext(\'' + k + '\')">' + lab + " <small>(" + (n + 1) + "/" + T.length + (cost ? ", nincs „elsőre” bónusz" : "") + ")</small></button>";
 }
 function hintBox(q, p, j) {
+  if (p === "0-0") return "";
   var k = fid(p, j), T = hintTiers(q);
   if (!T.length) return "";
   return '<div class="tipp" id="tp_' + k + '"><div class="tpl" aria-live="polite">' + T.slice(0, HV[k] || 0).map(function (x) { return hintOne(q, x); }).join("") + "</div>" +
@@ -355,7 +372,7 @@ function taskHtml(q, p, j, n) {
     return '<button class="o' + (q.oc ? " oc" : "") + '" data-i="' + k + '" onclick="rans(\'' + p + "'," + j + "," + k + ',this)">' + (q.oc ? '<span class="pl">' + hl(dq(o)) + "</span>" : optHtml(o)) + "</button>";
   }).join("");
   else body = '<input id="in_' + fid(p, j) + '" class="o" placeholder="Írd be a választ"><button class="btn" onclick="rin(\'' + p + "'," + j + ')">Ellenőrzés</button>';
-  return '<div style="margin-bottom:20px"><div class="qh"><p><b>' + n + ". " + (q.bug ? "🐞 " : q.pz ? "🧩 " : q.tr ? "🔍 " : "") + q.q + "</b></p>" +
+  return '<div style="margin-bottom:20px"><div class="qh"><p><b>' + n + ". " + (q.lp ? '<span class="lpill" title="Lépcsős feladatsor: egyre kevesebb segítséggel">🪜 ' + q.lp + " lépcső</span>" : "") + (q.bug ? "🐞 " : q.pz ? "🧩 " : q.tr ? "🔍 " : "") + q.q + "</b></p>" +
     '<button class="fbi" aria-label="Visszajelzés erről a feladatról" title="Visszajelzés erről a feladatról" onclick="fbOpen(\'' + fid(p, j) + '\')">💬</button></div>' +
     (q.g ? '<div class="task-fig">' + fig(q.g) + "</div>" : "") +
     (q.c ? "<pre>" + hl(dq(q.c)) + "</pre>" : "") + (q.k ? "" : flHtml(q.fl)) + body +
@@ -406,7 +423,7 @@ function lesson(i, goto) {
     '<div class="tocl" tabindex="0" role="region" aria-label="Témák listája">' + topics(Y).map(function (t, k) {
       return '<button class="ti' + (k === i ? " on" : "") + (S.done[Y + "-" + k] ? " d" : "") + '"' + (k === i ? ' aria-current="page"' : "") + ' onclick="lesson(' + k + ')"><b aria-hidden="true">' + (S.done[Y + "-" + k] ? "✓" : k + 1) + "</b>" + (S.done[Y + "-" + k] ? '<span class="sr">Kész: </span>' : "") + "<span>" + t.n + "</span></button>" + (k === i ? '<div class="sub" role="group" aria-label="A lecke részei">' + jb("si") + "</div>" : "");
     }).join("") + "</div></nav>";
-  setV('<div class="layout' + (tocOff ? " tocoff" : "") + '">' + toc + '<div class="mn">' +
+  setV('<div class="layout' + (tocOff ? " tocoff" : "") + '">' + toc + '<div class="mn">' + pgBack("home()", "Összes téma", "jumpback") +
     '<details class="jump"><summary>☰ Ugrás a lecke részeihez</summary><div class="jl">' + jb("ji") + "</div></details>" +
     '<div class="card"><h2 style="margin-top:0">' + e.n + "</h2>" + e.s.map(sec).join("") + "</div>" +
     '<div class="card" id="gyak"><h3 style="margin-top:0">Gyakorló feladatok</h3>' + A + '<div id="fb" aria-live="polite"></div></div>' +
@@ -432,8 +449,8 @@ function review() {
   REV = true;
   scrollTo(0, 0);
   var K = mistakes().slice(0, 8);
-  var h = '<div class="card"><h2 style="margin-top:0">🔁 Ismétlő</h2><div class="tx"><p>Ezeket a feladatokat korábban elrontottad legalább egyszer. Ha most hibátlanul megoldod, kikerülnek a listából, és 5 XP-t kapsz.</p></div>';
-  if (!K.length) h += '<p>🎉 Nincs több ismételnivaló feladat!</p><button class="btn" onclick="home()">Vissza a témákhoz</button>';
+  var h = '<div class="card">' + pgHead("🔁 Ismétlő", "home()", "Összes téma") + '<div class="tx"><p>Ezeket a feladatokat korábban elrontottad legalább egyszer. Ha most hibátlanul megoldod, kikerülnek a listából, és 5 XP-t kapsz.</p></div>';
+  if (!K.length) h += '<p>🎉 Nincs több ismételnivaló feladat!</p>';
   else K.forEach(function (k, n) {
     var m = /^(\d+-\d+)-(\d+)$/.exec(k), e = R[m[1]];
     h += '<p class="mut"><small>' + esc(e.n) + "</small></p>" + taskHtml(e.t[m[2]], m[1], +m[2], n + 1);
@@ -456,7 +473,7 @@ function awards() {
     return '<div class="bg t' + b.t + (got ? " got" : "") + '"><i aria-hidden="true">' + b.i + "</i><b>" + b.n + "</b><span>" + b.d + (got ? " <em>(" + got + ")</em>" : "") + "</span>" +
       (!got && bm(b) > 1 ? '<div class="bp" role="img" aria-label="' + v + " a(z) " + bm(b) + '-ból"><i style="width:' + pc + '%"></i></div><small>' + v + " / " + bm(b) + "</small>" : "") + "</div>";
   };
-  setV('<div class="card"><h2 style="margin-top:0">🏅 Eredmények</h2>' +
+  setV('<div class="card">' + pgHead("🏅 Eredmények", "home()", "Összes téma") +
     '<div class="lvcard"><div class="lvn" aria-hidden="true">' + li.L + '</div><div class="lvt"><b>' + li.L + ". szint · " + esc(li.name) + '</b><div class="bar"><i style="width:' + li.pct + '%"></i></div>' +
     "<span>" + li.cur + " / " + li.need + " XP a(z) " + (li.L + 1) + ". szintig</span></div></div>" +
     '<div class="goal"><span><b>Napi cél:</b> ' + Math.min(d.n, g) + " / " + g + " feladat" + (d.got ? " ✓" : "") + '</span><span class="gchips" role="group" aria-label="Napi cél beállítása">' +
@@ -467,21 +484,43 @@ function awards() {
     '<div><b>' + (S.cbm || 0) + '</b><span>legjobb kombó</span></div><div><b>' + (S.gc || 0) + '</b><span>teljesített napi cél</span></div><div><b>' + Object.keys(S.pt || {}).length + '</b><span>hibátlan téma</span></div></div>' +
     (nxt.length ? '<h3>Ezek vannak legközelebb</h3><div class="bdg">' + nxt.map(badge).join("") + "</div>" : "") +
     '<h3>Jelvények (' + n + "/" + BADGES.length + ')</h3><div class="bdg">' + BADGES.map(badge).join("") +
-    '</div>' + exSummary() + '<button class="btn" onclick="home()">Vissza a témákhoz</button></div>', "nar");
+    '</div>' + exSummary() + '</div>', "nar");
 }
 
 /* ---- kódszerkesztő (szabad programozás) ---- */
-function play() {
+function play(code, sin, shared) {
   REV = false;
   scrollTo(0, 0);
   S.pl = 1; checkBadges(); save();
-  setV('<div class="card"><h2 style="margin-top:0">⌨️ Kódszerkesztő</h2><div class="tx"><p>Itt bármilyen Python-programot kipróbálhatsz. Ha az <code>input()</code> kér adatot, írd a <b>Bemenet</b> mezőbe, soronként egy értéket. A <b>🔍 Lépésenként</b> gombbal végigkövetheted, mit csinál a program. A saját gépen írt <code>.py</code> fájlt is betöltheted. <a href="#" onclick="info(\'sze\');return false">Részletek a szerkesztőről</a></p></div>' +
-    rnHtml('nev = input("Hogy hívnak? ")\nprint("Szia, " + nev + "!")', { file: true, sin: "Bence" }) + "</div>", "nar");
+  var dflt = code == null;
+  setV('<div class="card">' + pgHead("⌨️ Kódszerkesztő", "home()", "Összes téma") +
+    (shared ? '<p class="fb shr">🔗 Ezt a programot linken kaptad. Futtasd, nézd meg lépésenként, és próbálj módosítani rajta. A saját példányod, a küldőét nem írod át.</p>' : "") +
+    '<div class="tx"><p>Itt bármilyen Python-programot kipróbálhatsz. Ha az <code>input()</code> kér adatot, írd a <b>Bemenet</b> mezőbe, soronként egy értéket. A <b>🔍 Lépésenként</b> gombbal végigkövetheted, mit csinál a program. A saját gépen írt <code>.py</code> fájlt is betöltheted, a <b>🔗 Megosztás linkkel</b> gombbal pedig elküldheted valakinek a programodat. A <code>turtle</code> modullal rajzolhatsz is. <a href="#" onclick="info(\'sze\');return false">Részletek a szerkesztőről</a></p></div>' +
+    rnHtml(dflt ? 'nev = input("Hogy hívnak? ")\nprint("Szia, " + nev + "!")' : code, { file: true, share: true, sin: dflt ? "Bence" : (sin || ""), input: dflt ? true : (/input\(/.test(code) || !!sin) }) + "</div>", "nar");
   rnInit();
 }
 
+/* ---- útválasztás a link # utáni részéből: #k=… (megosztott program), #lap=… (digitális feladatlap) ---- */
+function route() {
+  var h = location.hash || "", m, r = routeGo(h);
+  if (r) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
+  return r;
+}
+function routeGo(h) {
+  var m;
+  if ((m = /^#k=([\w-]+)$/.exec(h))) {
+    try { var o = JSON.parse(b64d(m[1])); if (typeof o.c === "string") { play(o.c, o.i || "", true); return true; } } catch (e) {}
+    toast("A link sérült, ezt a programot nem sikerült megnyitni.");
+  } else if ((m = /^#lap=([\w-]+)$/.exec(h)) && window.lapOpen) {
+    return lapOpen(m[1]);
+  }
+  return false;
+}
+addEventListener("hashchange", function () { if (location.hash) route(); });
+
 /* ---- válaszok ---- */
 function bad(p, j) {
+  if (p === "0-0") return lapBad(j);
   var k = fid(p, j);
   S.w[k] = (S.w[k] || 0) + 1; S.cb = 0; save();
   var b = $("f_" + k);
@@ -490,6 +529,7 @@ function bad(p, j) {
 
 /* Helyes válasz: XP (elsőre-, kombó-, napi és téma-bónuszokkal), sorozat, jelvények, téma kész-e. */
 function rok(p, j) {
+  if (p === "0-0") return lapOk(j);
   var e = R[p], q = e.t[j], k = fid(p, j), m = "Helyes! 🎉", bonus = { xp: 0, t: [] }, base = 0;
   var box = $("f_" + k), host = box && box.parentNode, hour = new Date().getHours();
   if (!S.t[k]) {
@@ -568,6 +608,36 @@ function fixScroll() {
   addEventListener("resize", function () { clearTimeout(h); h = setTimeout(fixScroll, 150); });
 })();
 
+/* ---- fejléc-menü: Eredmények, Szószedet, Puska, Információ ---- */
+var MENU = [["🏅", "Eredmények", "awards()"], ["📖", "Szószedet és hibakártyák", "gloss()"], ["🧾", "Puska (nyomtatható)", "cheat()"], ["ℹ️", "Információ", "info()", "inf"]];
+function menuDot() {
+  var n = false; try { n = infoNew(); } catch (e) {}
+  var b = $("mnb"); if (b) b.classList.toggle("nw", n);
+  var i = document.querySelector("#mnl [data-i=inf]"); if (i) i.classList.toggle("nw", n);
+}
+function menu(open) {
+  var l = $("mnl"), b = $("mnb");
+  var show = open == null ? l.hidden : open;
+  if (show) {
+    l.innerHTML = MENU.map(function (m) {
+      return '<button type="button"' + (m[3] ? ' data-i="' + m[3] + '"' : "") + ' onclick="menu(false);' + m[2] + '"><span aria-hidden="true">' + m[0] + "</span> " + m[1] + "</button>";
+    }).join("");
+  }
+  l.hidden = !show;
+  b.setAttribute("aria-expanded", show);
+  if (show) { menuDot(); var f = l.querySelector("button"); if (f) f.focus(); }
+}
+addEventListener("click", function (e) { var l = $("mnl"); if (l && !l.hidden && !e.target.closest(".mw")) menu(false); });
+addEventListener("keydown", function (e) {
+  var l = $("mnl");
+  if (!l || l.hidden) return;
+  if (e.key === "Escape") { menu(false); $("mnb").focus(); }
+  else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    var L = [].slice.call(l.querySelectorAll("button")), k = L.indexOf(document.activeElement);
+    e.preventDefault(); L[(k + (e.key === "ArrowDown" ? 1 : L.length - 1)) % L.length].focus();
+  }
+});
+
 /* ---- offline használat (service worker + a Pyodide gyorsítótárazása) ---- */
 var CANSW = "serviceWorker" in navigator && /^https?:$/.test(location.protocol);
 function offBtn() {
@@ -602,4 +672,5 @@ if (CANSW) navigator.serviceWorker.register("sw.js").catch(function () {});
   fb();
 })();
 
-home();
+menuDot();
+if (!route()) home();

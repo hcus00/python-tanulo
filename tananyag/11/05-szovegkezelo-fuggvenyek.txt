@@ -2,6 +2,7 @@
 
 ## Szövegmetódusok
 A szövegeknek is vannak metódusai, ezeket is a szöveg neve után, ponttal hívjuk (<code>s.upper()</code>). Fontos szabály: a szöveg nem módosítható, ezért a metódusok <b>új szöveget adnak vissza</b>, az eredeti változatlan marad. Ha az eredményt meg akarod tartani, értékül kell adni egy változónak.
+@kulcs A szövegmetódusok nem módosítják az eredeti szöveget, hanem újat adnak vissza: <code>s = s.upper()</code>.
 ```python
 s = "Alma"
 s.upper()
@@ -75,6 +76,7 @@ else:
 
 ## Karakterkódok: ord és chr
 Minden karakternek van egy egész számú kódja. Az <code>ord(betu)</code> a karakter kódját adja, a <code>chr(kod)</code> a kódhoz tartozó karaktert. Az angol ábécé kisbetűi egymás után következő kódokat kapnak, ezért a betűkkel „számolni” is lehet. Ez az eltolásos (Caesar-féle) titkosítás alapja. Az ékezetes betűk az angol ábécén kívül esnek, ezért a titkosításnál ezekre külön figyelni kell.
+@hiba TypeError: ord() expected a character, but string of length 2 found | Az <code>ord()</code> egyetlen karaktert vár, te egy hosszabb szöveget adtál neki. | Járd be a szöveget karakterenként: <code>for betu in szoveg: ord(betu)</code>.
 ```python
 print(ord("a"))             # 97
 print(chr(98))              # b

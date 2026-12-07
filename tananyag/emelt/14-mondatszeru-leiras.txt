@@ -4,6 +4,7 @@
 Az algoritmust nemcsak programozási nyelven lehet leírni. A <b>mondatszerű leírás</b> (pszeudokód) az algoritmus lépéseit <b>magyar kulcsszavakkal, szabályos szerkezetben</b> adja meg, de nem kötődik egy programozási nyelvhez: ugyanazt a leírást Pythonban, Javában vagy C#-ban is megvalósíthatod. Az emelt szintű érettségin gyakran kapsz ilyen leírást, és értened kell, mit csinál: ki kell próbálnod egy példán, módosítanod kell, vagy le kell kódolnod. A folyamatábrát már ismered, a mondatszerű leírás ugyanezt szöveges formában mondja el.
 
 Nincs egyetlen kötelező jelölésrendszer. A fejezetben egy gyakori, könnyen olvasható jelölést használunk. A gyakorlati feladatokban mindig a feladat által adott jelölés számít, és a jelentése az, amit ott leírnak.
+@kulcs A mondatszerű leírás nyelvtől független, a Python kód ennek a lefordított változata.
 
 ## A jelölések
 Az alábbi minta minden fontos elemet tartalmaz. A program neve után kettőspont áll, a blokkokat behúzás és záró szó (<code>Ciklus vége</code>, <code>Elágazás vége</code>) mutatja.

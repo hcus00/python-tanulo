@@ -1,0 +1,58 @@
+# Elemek elérése indexszel (feladatlap-bank)
+
+### kimenet
+valtozatok:
+- l=10, 20, 30, 40, 50; i=1; j=3
+- l=5, 6, 7, 8; i=0; j=2
+- l=1, 4, 9, 16, 25; i=2; j=4
+- l=8, 7, 6, 5, 4; i=1; j=3
+kod: |
+  lista = [${l}]
+  print(lista[${i}] + lista[${j}])
+  print(lista[-1])
+  print(len(lista))
+
+### kimenet
+valtozatok:
+- l=1, 2, 3, 4, 5
+- l=4, 7, 1, 9
+- l=6, 6, 3, 3, 8
+kod: |
+  lista = [${l}]
+  lista[0] = lista[-1]
+  lista[1] += 10
+  print(lista)
+
+### kimenet
+valtozatok:
+- l=3, 8, 1, 6; a=0; b=2
+- l=5, 5, 9, 2; a=1; b=3
+- l=7, 2, 4, 1; a=0; b=3
+kod: |
+  lista = [${l}]
+  c = lista[${a}]
+  lista[${a}] = lista[${b}]
+  lista[${b}] = c
+  print(lista)
+
+### kod
+valtozatok:
+- k=2
+- k=3
+- k=4
+kerdes: Olvass be egy egész számot (n, legalább <code>${k}</code>), majd n darab egész számot, külön sorokba. Írd ki a lista utolsó <code>${k}</code> elemének összegét.
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  lista = []
+  for i in range(n):
+      lista.append(int(input()))
+  osszeg = 0
+  for i in range(n - ${k}, n):
+      osszeg += lista[i]
+  print(osszeg)
+tesztek:
+- 5\n1\n2\n3\n4\n5
+- 4\n10\n10\n10\n10
+- 6\n-1\n0\n7\n3\n2\n9
