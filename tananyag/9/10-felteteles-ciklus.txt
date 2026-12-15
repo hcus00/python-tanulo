@@ -50,6 +50,7 @@ Ha előre tudod, hányszor kell ismételni, a <code>for</code> a kényelmesebb. 
 A while addig ismétel, amíg a feltétel igaz. A feltételt a törzs előtt vizsgálja. Kell kezdőérték, feltétel és léptetés. Ha a feltétel sosem lesz hamis, végtelen ciklus keletkezik.
 
 ### teszt
+id: 1
 kerdes: Hányszor fut le a ciklus törzse?
 kod: |
   n = 3
@@ -63,6 +64,7 @@ jo: 0
 magyarazat: A feltétel már az elején hamis, ezért a törzs egyszer sem fut le.
 
 ### teszt
+id: 2
 kerdes: Mi a hiba ebben a programban?
 kod: |
   k = 0
@@ -76,6 +78,7 @@ jo: 0
 magyarazat: A k értéke sosem nő, a feltétel mindig igaz marad.
 
 ### beiros
+id: 3
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   n = 1
@@ -87,6 +90,7 @@ elfogad:
 segitseg: Az n értékei: 1, 3, 9, 27.
 
 ### beiros
+id: 4
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   n = 905
@@ -100,6 +104,7 @@ elfogad:
 segitseg: Az n értékei: 905, 90, 9, 0.
 
 ### beiros
+id: 5
 kerdes: Hányszor íródik ki a „Hibás adat!” szöveg az ábrán látható algoritmusban, ha a beírt számok sorban −3, 0, 5? (A számot írd be.)
 abra: while_hiba
 elfogad:
@@ -107,6 +112,7 @@ elfogad:
 segitseg: A −3 és a 0 sem pozitív, az 5 már igen.
 
 ### kod
+id: 6
 kerdes: Olvass be számokat (soronként egyet) addig, amíg 0-t nem kapsz. A 0 már nem számít bele. Írd ki a beolvasott számok összegét.
 kezdokod: |
   szam = int(input())
@@ -125,6 +131,7 @@ tesztek:
 segitseg: Az első számot a ciklus előtt olvasd be, a következőt a ciklus végén.
 
 ### kod
+id: 7
 kerdes: Olvass be egy pozitív egész számot, és írd ki, hány számjegyből áll. Használj while ciklust, és vágd le egyenként az utolsó számjegyet.
 kezdokod: |
   n = int(input())
@@ -143,6 +150,7 @@ tesztek:
 - 10
 
 ### kod
+id: 8
 kerdes: Kérj be egy számot 1 és 10 között. Ha nem jó, írd ki: <code>Hibás adat!</code>, és kérd be újra. Ha jó, írd ki: <code>Rendben: 7</code> (a szám behelyettesítésével).
 kezdokod: |
   szam = int(input())
@@ -160,6 +168,7 @@ tesztek:
 - -1\n-2\n1
 
 ### kod
+id: 9
 kerdes: Olvass be egy pozitív egész számot. Ha páros, felezd meg; ha páratlan, szorozd meg 3-mal és adj hozzá 1-et. Ismételd, amíg 1 nem lesz. Írd ki, hány lépés kellett. (Például 6 → 3 → 10 → 5 → 16 → 8 → 4 → 2 → 1: 8 lépés.)
 kezdokod: |
   n = int(input())
@@ -181,6 +190,7 @@ tesztek:
 - 7
 
 ### hiba
+id: 10
 kerdes: A program 1-től n-ig kiírja a számokat, de nem áll le. Keresd meg a hibát.
 kezdokod: |
   n = int(input())
@@ -200,6 +210,7 @@ tesztek:
 segitseg: Mitől lesz egyszer hamis a <code>while</code> feltétele? A 🔍 Lépésenként gomb segít.
 
 ### sorrend
+id: 11
 kerdes: Rendezd sorba a sorokat: a program számokat olvas be 0-ig, és kiírja az összegüket.
 sorok: |
   szam = int(input())
@@ -215,6 +226,7 @@ tesztek:
 segitseg: Az első beolvasás a ciklus előtt, a következő a ciklus végén van.
 
 ### nyomkovetes
+id: 12
 kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a ciklus <b>minden lefutása után</b>. Az első sor (a kezdőállapot) példa. Segít a 🔍 Lépésenként gomb a Játszótéren.
 kod: |
   n = 1
@@ -227,6 +239,7 @@ sor: 4
 valtozok: n, db
 
 ### nyomkovetes
+id: 13
 kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a ciklus <b>minden lefutása után</b>. Az első sor (a kezdőállapot) példa. Segít a 🔍 Lépésenként gomb a Játszótéren.
 kod: |
   n = 5
@@ -242,6 +255,7 @@ sor: 4
 valtozok: n, lepes
 
 ### abrakod
+id: 14
 kerdes: Melyik program felel meg a folyamatábrának?
 abra: while_hiba
 valaszok:
@@ -266,6 +280,7 @@ jo: 1
 magyarazat: A hibaüzenet után újra be kell kérni a számot (a nyíl visszavezet a bekérésre), a „Rendben!” pedig csak a ciklus után következik.
 
 ### mikiir
+id: 15
 kod: |
   n = 100
   k = 0
@@ -275,6 +290,7 @@ kod: |
   print(k)
 
 ### mikiir
+id: 16
 kod: |
   x = 1
   while x < 50:
@@ -282,6 +298,7 @@ kod: |
   print(x)
 
 ### kod
+id: 17
 kerdes: Számokat olvasol be soronként addig, amíg 0-t nem kapsz. Írd ki a beolvasott számok összegét (a 0-t már nem számoljuk). Töltsd ki a hiányzó részeket (<code>___</code>).
 lepcso: 1/3
 kezdokod: |
@@ -306,6 +323,7 @@ tesztek:
 - -2\n7\n10\n0
 
 ### kod
+id: 18
 kerdes: Számokat olvasol be soronként addig, amíg 0-t nem kapsz. Írd ki, hány pozitív szám volt köztük. A váz adott, a hiányzó részeket (<code>___</code>) neked kell megírnod.
 lepcso: 2/3
 kezdokod: |
@@ -333,6 +351,7 @@ tesztek:
 - 1\n2\n3\n0
 
 ### kod
+id: 19
 kerdes: Olvass be egy pozitív egész számot (n). Az 1-ről indulva duplázd a számot addig, amíg el nem éri vagy túl nem lépi n-et. Írd ki, hányszor kellett duplázni.
 lepcso: 3/3
 kezdokod: |

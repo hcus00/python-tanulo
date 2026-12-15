@@ -57,6 +57,7 @@ Melyik tételt mivel rövidíthetjük:
 A sum, count, in és index a tételek rövidítései adott értékre. Ha feltétel alapján dolgozunk, ciklust használunk. A listakezelő függvényeket (append, remove, sort stb.) és a szélsőérték tételét a 11. évfolyamon tanuljuk.
 
 ### teszt
+id: 1
 kerdes: Melyik rövidíti az összegzés tételét?
 valaszok:
 - sum(l)
@@ -66,12 +67,14 @@ jo: 0
 magyarazat: A sum a lista elemeit adja össze.
 
 ### beiros
+id: 2
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: print(sum([2, 5, 3]))
 elfogad:
 - 10
 
 ### beiros
+id: 3
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   l = [4, 7, 7, 2]
@@ -81,6 +84,7 @@ elfogad:
 segitseg: A 7 kétszer szerepel, az első előfordulás indexe 1.
 
 ### teszt
+id: 4
 kerdes: Mit ír ki a program?
 kod: |
   l = [4, 7, 9]
@@ -93,6 +97,7 @@ jo: 0
 magyarazat: A 9 szerepel a listában, az 5 nem.
 
 ### teszt
+id: 5
 kerdes: Melyik hibát okozza a [1, 2, 3].index(5)?
 valaszok:
 - IndexError
@@ -102,6 +107,7 @@ jo: 1
 magyarazat: Az 5 nincs a listában, ezért nem lehet megadni az indexét: ValueError.
 
 ### kod
+id: 6
 kerdes: Írd ki a lista elemeinek összegét és átlagát (egy tizedesre kerekítve) <code>sum</code> és <code>len</code> használatával, egy sorban, szóközzel elválasztva. <b>Az első sort ne módosítsd.</b>
 kezdokod: |
   lista = [4, 9, 2, 7]
@@ -118,6 +124,7 @@ tesztek:
      || pre: lista = [10]
 
 ### kod
+id: 7
 kerdes: Olvass be egy számot, és a <code>count</code> segítségével írd ki, hányszor szerepel a listában. <b>Az első sort ne módosítsd.</b>
 kezdokod: |
   lista = [3, 5, 3, 8, 3, 5]
@@ -133,6 +140,7 @@ tesztek:
 - 7
 
 ### kod
+id: 8
 kerdes: Olvass be egy számot. Az <code>in</code> segítségével írd ki: <code>van</code> vagy <code>nincs</code> ilyen elem a listában. <b>Az első sort ne módosítsd.</b>
 kezdokod: |
   lista = [3, 5, 3, 8]
@@ -150,6 +158,7 @@ tesztek:
 - 4
 
 ### kod
+id: 9
 kerdes: Olvass be egy számot. Ha szerepel a listában, írd ki az első előfordulásának indexét (<code>index</code>), különben írd ki: <code>nincs</code>. <b>Az első sort ne módosítsd.</b>
 kezdokod: |
   lista = [3, 5, 3, 8]
@@ -169,11 +178,13 @@ tesztek:
 segitseg: Az <code>index</code> hibát ad, ha nincs ilyen elem: előbb ellenőrizd az <code>in</code> operátorral!
 
 ### mikiir
+id: 10
 kod: |
   l = [4, 9, 2]
   print(sum(l), max(l), min(l))
 
 ### mikiir
+id: 11
 kod: |
   l = [1, 2, 2, 3, 2]
   print(l.count(2), 5 in l)

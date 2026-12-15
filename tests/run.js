@@ -82,21 +82,37 @@ const section = (s) => console.log('\n== ' + s);
       want: { done: ['9-2', '12-0', '12-17'], t: ['12-0-1', '12-14-2', '12-17-3', '12-17-0'], w: ['12-17-4', '12-6-1'], wc: ['12-17-4', 3] } },
     { nev: 'mv=3 mentés (kettébontott emelt fejezetek)', old: { xp: 90, mv: 3, done: { '12-0': 1, '12-7': 1, '12-10': 1 },
         t: { '12-0-1': 1, '12-7-0': 1, '12-7-9': 1, '12-2-5': 1, '12-9-4': 1, '12-12-3': 1, '12-10-1': 1 }, w: { '12-9-4': 2, '12-12-4': 1 } },
-      want: { done: ['12-0', '12-8', '12-9', '12-13'], t: ['12-0-1', '12-8-0', '12-9-0', '12-3-0', '12-12-0', '12-16-0', '12-13-1'], w: ['12-12-0', '12-15-3'], wc: ['12-12-0', 2] } }
+      want: { done: ['12-0', '12-8', '12-9', '12-13'], t: ['12-0-1', '12-8-0', '12-9-0', '12-3-0', '12-12-0', '12-16-0', '12-13-1'], w: ['12-12-0', '12-15-3'], wc: ['12-12-0', 2] } },
+    { nev: 'mv=4 mentés (sorszámos kulcsok -> stabil kulcsok)', old: { xp: 70, mv: 4, done: { '9-2': 1, '12-17': 1 }, t: { '9-2-0': 1, '9-2-9': 1, '12-17-3': 1, '10-6-2': 1 },
+        w: { '10-6-2': 4 }, ft: { '9-2-0': 1 }, pt: { '9-2': 1 }, hu: { '12-17-3': 1 } },
+      want: { done: ['9-2', '12-17'], t: ['9-2-0', '9-2-9', '12-17-3', '10-6-2'], w: ['10-6-2'], wc: ['10-6-2', 4], ft: ['9-2-0'], pt: ['9-2'], hu: ['12-17-3'] } }
   ];
+  /* a várt kulcsok sorszámosan (a tananyag 5. átírás előtti elrendezésében) vannak megadva; az oldal a SNAP5 szerint stabil kulcsot ad belőlük */
+  const toStable = (w) => {
+    const tk = k => { const m = /^(\d+)-(\d+)$/.exec(k); return m[1] + '/' + SNAP5[k][0]; };
+    const qk = k => { const m = /^(\d+-\d+)-(\d+)$/.exec(k); return tk(m[1]) + '/' + (+m[2] + 1); };
+    const o = { wc: [qk(w.wc[0]), w.wc[1]] };
+    for (const f of ['done', 'pt']) if (w[f]) o[f] = w[f].map(tk);
+    for (const f of ['t', 'w', 'ft', 'hu']) if (w[f]) o[f] = w[f].map(qk);
+    return o;
+  };
   for (const c of cases) {
     const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' });
     await mctx.addInitScript((o) => { window.PY_BASE = '/__pyodide/'; try { if (!localStorage.getItem('pyt')) localStorage.setItem('pyt', JSON.stringify(o)); } catch (e) {} }, c.old);
     const mp = await mctx.newPage();
     await mp.goto(base);
     const ms = await mp.evaluate(() => JSON.parse(JSON.stringify(S)));
-    const want2 = c.want;
-    for (const k of ['done', 't', 'w']) {
-      const got = Object.keys(ms[k]).sort().join(','), exp = want2[k].slice().sort().join(',');
+    const want2 = await mp.evaluate('(' + toStable.toString() + ')(' + JSON.stringify(c.want) + ')');
+    for (const k of ['done', 't', 'w', 'ft', 'pt', 'hu']) {
+      if (!want2[k]) continue;
+      const got = Object.keys(ms[k] || {}).sort().join(','), exp = want2[k].slice().sort().join(',');
       if (got !== exp) bad('haladás-átírás (' + c.nev + '): S.' + k + ' = [' + got + '], várt: [' + exp + ']');
     }
     if (ms.w[want2.wc[0]] !== want2.wc[1]) bad('haladás-átírás (' + c.nev + '): a hibaszámláló nem maradt meg');
-    if (ms.mv !== 4) bad('haladás-átírás (' + c.nev + '): S.mv nem 4');
+    if (ms.mv !== 5) bad('haladás-átírás (' + c.nev + '): S.mv nem 5');
+    /* a stabil kulcsok a mostani tananyagban is létező feladatokra mutatnak */
+    const lost = await mp.evaluate(() => Object.keys(S.t).filter(k => !qpos(k)).concat(Object.keys(S.done).filter(k => !tpos(k))));
+    if (lost.length) bad('haladás-átírás (' + c.nev + '): ismeretlen kulcsok az átírás után:', lost.join(', '));
     await mp.reload();
     const ms2 = await mp.evaluate(() => JSON.stringify(S.t) + JSON.stringify(S.done));
     if (ms2 !== JSON.stringify(ms.t) + JSON.stringify(ms.done)) bad('haladás-átírás (' + c.nev + '): újratöltés után másodszor is átírta');
@@ -118,7 +134,7 @@ const section = (s) => console.log('\n== ' + s);
       for (let j = 0; j < tasks.length; j++) {
         const t = tasks[j], key = y + '-' + i;
         const r = await page.evaluate(async ([key, j, t]) => {
-          const id = key + '-' + j, box = document.getElementById('f_' + id);
+          const id = key + '-' + j, sid = qkey(key, j), box = document.getElementById('f_' + id);
           if (!box) return 'nincs feladatdoboz';
           const q = R[key].t[j], wrap = box.parentNode;
           /* a szerző által írt HTML (<code>, &lt;) sehol se jelenhet meg szövegként: sem a feladatban, sem a rossz válaszra adott súgóban */
@@ -137,18 +153,18 @@ const section = (s) => console.log('\n== ' + s);
             const ol = wrap.querySelector('ol.pz'), lis = [...ol.children], used = new Set();
             q.pz.map(s => { const l = lis.find(l => !used.has(l) && l.querySelector('.pl').textContent === s); used.add(l); return l; }).forEach(l => ol.appendChild(l));
             wrap.querySelector('button.btn').click();
-            for (let k = 0; k < 100; k++) { await new Promise(r => setTimeout(r, 100)); if (S.t[id]) break; }
-            return S.t[id] ? 'ok' : 'sorbarendezés: ' + box.textContent;
+            for (let k = 0; k < 100; k++) { await new Promise(r => setTimeout(r, 100)); if (S.t[sid]) break; }
+            return S.t[sid] ? 'ok' : 'sorbarendezés: ' + box.textContent;
           }
-          if (t.tr) { wrap.querySelectorAll('input.tc').forEach(inp => { inp.value = q.tr.rows[+inp.dataset.r][+inp.dataset.c]; }); wrap.querySelector('button.btn').click(); return S.t[id] ? 'ok' : 'táblázat: ' + box.textContent; }
-          if (t.o) { wrap.querySelector('button.o[data-i="' + q.a + '"]').click(); return S.t[id] ? 'ok' : 'teszt: ' + box.textContent; }
+          if (t.tr) { wrap.querySelectorAll('input.tc').forEach(inp => { inp.value = q.tr.rows[+inp.dataset.r][+inp.dataset.c]; }); wrap.querySelector('button.btn').click(); return S.t[sid] ? 'ok' : 'táblázat: ' + box.textContent; }
+          if (t.o) { wrap.querySelector('button.o[data-i="' + q.a + '"]').click(); return S.t[sid] ? 'ok' : 'teszt: ' + box.textContent; }
           document.getElementById('in_' + id).value = q.i[0]; wrap.querySelector('button.btn').click();
-          return S.t[id] ? 'ok' : 'beírós: ' + box.textContent;
+          return S.t[sid] ? 'ok' : 'beírós: ' + box.textContent;
         }, [key, j, t]);
         const kind = t.k ? (t.bug ? 'hibakereső' : 'kódolós') : t.pz ? 'sorbarendezős' : t.tr ? 'nyomkövetés' : t.oc ? 'ábra–kód' : t.o ? 'teszt' : 'beírós';
         if (r === 'ok') cnt[kind] = (cnt[kind] || 0) + 1; else bad(key + ' ' + (j + 1) + '. feladat (' + kind + '):', r);
       }
-      if (!(await page.evaluate(k => !!S.done[k], y + '-' + i))) bad(y + '-' + i, 'a téma nem teljesíthető');
+      if (!(await page.evaluate(k => isDone(k), y + '-' + i))) bad(y + '-' + i, 'a téma nem teljesíthető');
     }
   }
   console.log('  megoldva:', JSON.stringify(cnt));
@@ -411,18 +427,18 @@ const section = (s) => console.log('\n== ' + s);
       const run = async ([key, j]) => {
         const [y, i] = key.split('-').map(Number);
         Y = y; lesson(i);
-        const id = key + '-' + j, q = R[key].t[j], titles = [];
-        S.cb = 3; delete S.hu; delete S.w[id]; delete S.t[id]; delete S.ft[id];
+        const id = key + '-' + j, sid = qkey(key, j), q = R[key].t[j], titles = [];
+        S.cb = 3; delete S.hu; delete S.w[sid]; delete S.t[sid]; delete S.ft[sid];
         for (let n = 0; n < 12; n++) {
           const b = document.querySelector('#tp_' + id + ' .tpb button');
           if (!b) break;
           b.click();
           titles.push(document.querySelector('#tp_' + id + ' .tpl .tpi:last-child b').textContent);
-          if (n === 0 && S.hu && S.hu[id]) return { err: 'az első (ingyenes) tipp is elvette a bónuszt' };
+          if (n === 0 && S.hu && S.hu[sid]) return { err: 'az első (ingyenes) tipp is elvette a bónuszt' };
         }
         const sol = document.querySelector('#tp_' + id + ' .tpl .tpi:last-child pre');
         rok(key, j);
-        return { titles, last: sol && sol.textContent.trim() === q.m.replace(/'/g, '"').trim(), hu: !!(S.hu && S.hu[id]), cb: S.cb, ft: !!S.ft[id], btn: !!document.querySelector('#tp_' + id + ' .tpb button') };
+        return { titles, last: sol && sol.textContent.trim() === q.m.replace(/'/g, '"').trim(), hu: !!(S.hu && S.hu[sid]), cb: S.cb, ft: !!S.ft[sid], btn: !!document.querySelector('#tp_' + id + ' .tpb button') };
       };
       out.bug = hb && await run(hb); out.kod = kd && await run(kd);
       return out;
@@ -1107,7 +1123,7 @@ const section = (s) => console.log('\n== ' + s);
   const xp0 = await page.evaluate(() => S.xp);
   const xp1 = await sol(js[0]);
   if (xp1 - xp0 !== 15) bad('játék: az elsőre helyes feladat XP-je ' + (xp1 - xp0) + ', várt 15');
-  if (!(await page.evaluate(() => S.ft['9-2-' + 0] || Object.keys(S.ft).length === 1))) bad('játék: nem jegyezte fel az elsőre megoldást');
+  if (!(await page.evaluate(() => S.ft[qkey('9-2', 0)] || Object.keys(S.ft).length === 1))) bad('játék: nem jegyezte fel az elsőre megoldást');
   await page.evaluate((j) => { const q = R['9-2'].t[j], bs = document.getElementById('f_9-2-' + j).parentNode.querySelectorAll('.o'); [...bs].find(x => +x.dataset.i !== q.a).click(); }, js[1]);
   if ((await page.evaluate(() => S.cb)) !== 0) bad('játék: a hibás válasz nem szakította meg a kombót');
   const xp2 = await sol(js[1]);

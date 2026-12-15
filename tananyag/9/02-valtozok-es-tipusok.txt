@@ -46,6 +46,7 @@ print(pontt)   # elírtuk a nevet: NameError
 A változó névvel ellátott tárolóhely. Az = értékadás: jobbról balra olvasd. A típusok: int, float, str, bool. A változónév betűvel vagy aláhúzással kezdődik.
 
 ### teszt
+id: 1
 kerdes: Mi lesz az x értéke a végén?
 kod: |
   x = 4
@@ -58,6 +59,7 @@ jo: 1
 magyarazat: A jobb oldalt számoljuk ki: 4 + 3 = 7, ez kerül az x-be.
 
 ### teszt
+id: 2
 kerdes: Melyik NEM lehet változónév?
 valaszok:
 - pont_szam
@@ -67,6 +69,7 @@ jo: 1
 magyarazat: A változónév nem kezdődhet számjeggyel.
 
 ### teszt
+id: 3
 kerdes: Milyen típusú az x változó?
 kod: x = '7'
 valaszok:
@@ -77,6 +80,7 @@ jo: 2
 magyarazat: Az idézőjel miatt szöveg, nem szám.
 
 ### mikiir
+id: 4
 kod: |
   a = 10
   b = a
@@ -85,6 +89,7 @@ kod: |
 segitseg: A b a másoláskor kapta az értékét, a későbbi változás már nem érinti.
 
 ### kod
+id: 5
 kerdes: Az <code>a</code> és <code>b</code> változó értékét cseréld meg úgy, hogy a végén a <code>print</code> a cserélt értékeket írja ki. (Segítség: kell hozzá egy harmadik változó.)
 kezdokod: |
   a = 3
@@ -104,6 +109,7 @@ tesztek:
 segitseg: Ha először <code>a = b</code>-t írsz, elveszted az <code>a</code> régi értékét. Előbb tedd el egy új változóba!
 
 ### kod
+id: 6
 kerdes: Az <code>x</code> változó értéke 10. Növeld meg 5-tel úgy, hogy az eredményt visszaírod az <code>x</code> változóba, majd írd ki az <code>x</code> értékét.
 kezdokod: |
   x = 10
@@ -117,6 +123,7 @@ tesztek:
 -
 
 ### teszt
+id: 7
 kerdes: Az ábra szerint melyik változó típusa <code>str</code>?
 abra: valtozo
 valaszok:
@@ -128,6 +135,7 @@ jo: 1
 magyarazat: A <code>nev</code> értéke idézőjelek közötti szöveg, ezért <code>str</code>.
 
 ### beiros
+id: 8
 kerdes: Az ábrán látható x = 10 után lefut az <code>x = x + 5</code>, majd az <code>x = x - 3</code>. Mennyi lesz az x? (A számot írd be.)
 abra: ertekadas
 elfogad:
@@ -135,6 +143,7 @@ elfogad:
 segitseg: Előbb 15 lesz, aztán abból vonsz le 3-at.
 
 ### mikiir
+id: 9
 kod: |
   a = 4
   b = a
@@ -142,6 +151,7 @@ kod: |
   print(a, b)
 
 ### mikiir
+id: 10
 kod: |
   x = 3
   x = x + x

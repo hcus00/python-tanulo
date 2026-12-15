@@ -46,6 +46,7 @@ Az algoritmust mindig próbáld ki néhány példán, „papíron futtatva”. G
 Feladatnál először azonosítsd a bemenetet, a kimenetet és a feldolgozást. Az algoritmus véges, egyértelmű és általános. A folyamatábrán a rombusz jelöli az elágazást, a paralelogramma az adatbeolvasást és a kiírást.
 
 ### teszt
+id: 1
 kerdes: Egy téglalap területét szeretnénk kiszámolni. Mi a feladat bemenete?
 valaszok:
 - a két oldal hossza
@@ -55,6 +56,7 @@ jo: 0
 magyarazat: A bemenet az, amiből kiindulunk. A terület a kimenet, a szorzás a feldolgozás.
 
 ### teszt
+id: 2
 kerdes: Melyik NEM tulajdonsága az algoritmusnak?
 valaszok:
 - véges
@@ -64,6 +66,7 @@ jo: 2
 magyarazat: Az algoritmusnak végesnek kell lennie, vagyis egyszer be kell fejeződnie.
 
 ### teszt
+id: 3
 kerdes: Melyik alakzat jelöli a folyamatábrán az adat beolvasását?
 valaszok:
 - paralelogramma
@@ -72,6 +75,7 @@ valaszok:
 jo: 0
 
 ### beiros
+id: 4
 kerdes: Mit ír ki az ábrán látható algoritmus, ha a = 4 és b = 9? (A kimenetet írd be.)
 abra: nagyobb
 elfogad:
@@ -79,6 +83,7 @@ elfogad:
 segitseg: Igaz-e, hogy 4 > 9? Melyik ágon haladsz tovább?
 
 ### teszt
+id: 5
 kerdes: Mi történik a teafőzés folyamatábráján, ha a víz még nem forr?
 abra: tea
 valaszok:

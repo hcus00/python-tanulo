@@ -66,6 +66,7 @@ print(l)        # [1, 2, 3], a lista nem változott
 A for elem in lista a lista minden elemét sorban egyszer adja. Bejárás közben kiírhatunk, válogathatunk és gyűjthetünk értéket egy külön változóba. A ciklusváltozó módosítása nem változtatja a listát.
 
 ### teszt
+id: 1
 kerdes: Hányszor fut le a ciklus törzse?
 kod: |
   for x in [5, 6, 7, 8]:
@@ -78,6 +79,7 @@ jo: 1
 magyarazat: A lista négy elemű.
 
 ### teszt
+id: 2
 kerdes: Mit ír ki a program?
 kod: |
   for x in [3, 8, 1]:
@@ -91,6 +93,7 @@ jo: 0
 magyarazat: Csak a 2-nél nagyobb elemek íródnak ki.
 
 ### beiros
+id: 3
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   for b in "alma":
@@ -100,6 +103,7 @@ elfogad:
 segitseg: Minden betű után kiírja a kötőjelet is, az utolsó után is.
 
 ### beiros
+id: 4
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   l = [2, 4, 6]
@@ -111,6 +115,7 @@ elfogad:
 - 12
 
 ### beiros
+id: 5
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   l = [1, 2, 3]
@@ -122,6 +127,7 @@ elfogad:
 segitseg: A ciklusváltozó módosítása nem változtatja a listát.
 
 ### kod
+id: 6
 kerdes: A lista elemeit írd ki külön sorban, a kétszeresükre növelve. <b>Az első sort ne módosítsd</b>, a tesztek más listákkal is kipróbálják.
 kezdokod: |
   lista = [4, 9, 2, 7]
@@ -139,6 +145,7 @@ tesztek:
      || pre: lista = [10]
 
 ### kod
+id: 7
 kerdes: Írd ki a lista páros elemeit külön sorban. <b>Az első sort ne módosítsd.</b>
 kezdokod: |
   lista = [5, 8, 3, 6, 10]
@@ -157,6 +164,7 @@ tesztek:
      || pre: lista = [2, 4]
 
 ### kod
+id: 8
 kerdes: Olvass be egy szót, és írd ki a betűit külön sorban.
 kezdokod: |
   szo = input()
@@ -171,6 +179,7 @@ tesztek:
 - Python
 
 ### kod
+id: 9
 kerdes: Olvass be egy szót, és számold meg, hányszor szerepel benne az <code>a</code> betű. Csak a kisbetűs <code>a</code>-t számold.
 kezdokod: |
   szo = input()
@@ -189,6 +198,7 @@ tesztek:
 - Aaa
 
 ### hiba
+id: 10
 kerdes: A program a lista páros elemeit írná ki külön sorban, de a páratlanokat írja ki. Javítsd ki. <b>Az első sort ne módosítsd.</b>
 kezdokod: |
   lista = [5, 8, 3, 6, 10]
@@ -209,6 +219,7 @@ tesztek:
      || pre: lista = [2, 4]
 
 ### nyomkovetes
+id: 11
 kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a ciklus <b>minden lefutása után</b>. Az első sor (a kezdőállapot) példa. Segít a 🔍 Lépésenként gomb a Játszótéren.
 kod: |
   lista = [4, 9, 2, 7]
@@ -221,12 +232,14 @@ sor: 4
 valtozok: x, db
 
 ### beiros
+id: 12
 kerdes: Mi az <code>x</code> értéke a 3. körben? (A számot írd be.)
 abra: bejaras
 elfogad:
 - 2
 
 ### mikiir
+id: 13
 kod: |
   s = 0
   for x in [1, 2, 3, 4]:
@@ -235,6 +248,7 @@ kod: |
   print(s)
 
 ### mikiir
+id: 14
 kod: |
   db = 0
   for c in "banán":

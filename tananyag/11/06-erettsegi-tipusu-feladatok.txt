@@ -239,6 +239,7 @@ Néhány gyakorlati tanács:
 A digitális kultúra érettségi programozási feladata sorszámozott részfeladatokból áll, pontosan megadott kimenettel. A megoldás menete: értsd meg a feladatot, válaszd ki a tételeket, haladj részfeladatonként, teszteld, és vesd össze a kimenetet a mintával.
 
 ### teszt
+id: 1
 kerdes: A szerencsekeréknél a bukó mezőn a játékos pontjainak fele (lefelé kerekítve) elvész. Melyik utasítás adja meg a megmaradó pontszámot?
 valaszok:
 - <code>pont = pont // 2</code>
@@ -248,6 +249,7 @@ jo: 0
 magyarazat: A <code>//</code> egész osztás lefelé kerekít, és egész számot ad. A <code>/</code> törtet adna (például 27.5), a <code>%</code> pedig a maradékot.
 
 ### teszt
+id: 2
 kerdes: A szerencsekeréknél a játék akkor ér véget, ha elfogytak a pörgetések, vagy megvan a nagydíj. Melyik ciklus illik ide a legjobban?
 valaszok:
 - <code>for</code> ciklus, mert előre tudjuk, hogy N-szer pörgetünk
@@ -257,6 +259,7 @@ jo: 1
 magyarazat: A <code>while</code> ciklusban több leállási feltételt is megadhatsz, ezért itt ez a természetes választás.
 
 ### beiros
+id: 3
 kerdes: Mit ír ki? (A számot írd be.)
 kod: |
   ido = "7:05"
@@ -267,6 +270,7 @@ elfogad:
 segitseg: 7 óra = 420 perc, ehhez jön az 5 perc.
 
 ### beiros
+id: 4
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   szo = "tűzfal"
@@ -284,6 +288,7 @@ elfogad:
 segitseg: Csak a <code>ű</code> szerepel az ékezetes betűk között, annak párja az <code>u</code>.
 
 ### beiros
+id: 5
 kerdes: Mit ír ki? (A számot írd be.)
 kod: |
   indulasok = [425, 455, 490, 540]
@@ -298,6 +303,7 @@ elfogad:
 segitseg: A különbségek: 30, 35, 50. A legnagyobb az 50.
 
 ### teszt
+id: 6
 kerdes: A huszonegy-feladatban a bank addig húz, amíg az összege el nem éri a 17-et. Melyik ciklusfeltétel fejezi ezt ki?
 valaszok:
 - <code>while bank &lt; 17:</code>
@@ -307,6 +313,7 @@ jo: 0
 magyarazat: A ciklus addig fut, amíg a bank összege még kisebb, mint 17. Amint eléri vagy túllépi, leáll.
 
 ### teszt
+id: 7
 kerdes: Mit érdemes tenni, ha az egyik részfeladat nem sikerül?
 valaszok:
 - továbblépni a többire, és később visszatérni hozzá
@@ -316,6 +323,7 @@ jo: 0
 magyarazat: A részfeladatok többnyire egymástól függetlenül megoldhatók, ezért a többit érdemes megoldani.
 
 ### teszt
+id: 8
 kerdes: Az ábra szerint mi következik, ha a kipróbált program kimenete nem jó?
 abra: exam
 valaszok:
@@ -326,6 +334,7 @@ jo: 0
 magyarazat: A javítás után újra kipróbáljuk, és csak jó kimenet esetén lépünk tovább.
 
 ### kod
+id: 9
 kerdes: <b>Szerencsekerék.</b> A kerék mezői: <code>0, 5, 10, 20, 50</code>. Kérd be a pörgetések legnagyobb számát (N, felirat nélkül). Minden pörgetésnél sorsolj egy mezőt (mind az öt egyforma eséllyel, pörgetésenként pontosan egy sorsolással), a 0 mezőn a pontszám fele elvész (lefelé kerekítve), a többi mezőn a pontok hozzáadódnak. Minden pörgetés után írd ki: <code>1. pörgetés: 5 pont, állás: 5</code>. Ha az állás eléri a 100-at, írd ki: <code>Nagydíj a 10. pörgetésnél!</code> és állj meg. Ha N pörgetés után sincs nagydíj: <code>Vége a játéknak, végső állás: ...</code>. A tesztek rögzített véletlen sorozattal futnak, ezért számít, hányszor és milyen sorrendben sorsolsz.
 kezdokod: |
   import random
@@ -360,6 +369,7 @@ tesztek:
 segitseg: Két leállási feltétel van, ezért <code>while</code> ciklus kell, egy logikai jelzővel a nagydíjnak.
 
 ### kod
+id: 10
 kerdes: <b>E-mail cím.</b> Kérd be a diák teljes nevét (felirat nélkül, legalább két szó, például <code>Őri Ödön</code>). Írd ki a monogramot: <code>Monogram: Ő. Ö.</code> (a szavak kezdőbetűi ponttal, szóközzel elválasztva). Majd írd ki az e-mail címet: <code>E-mail cím: ori.odon@suli.hu</code>: az első szó, pont és a második szó kisbetűvel és ékezetek nélkül (<code>áéíóöőúüű</code> helyett <code>aeiooouuu</code>), utána <code>@suli.hu</code>.
 kezdokod: |
   nev = input()
@@ -390,6 +400,7 @@ tesztek:
 segitseg: A kisbetűsítést (<code>lower()</code>) az ékezetek cseréje előtt végezd el, így az ékezetes nagybetűkkel (<code>Á</code>, <code>Ő</code>) sem lesz gond.
 
 ### kod
+id: 11
 kerdes: <b>Buszmenetrend.</b> Az indulások ideje <code>ó:p</code> alakú szövegként adott, időrendben. Kérd be az aktuális időt ugyanilyen alakban (felirat nélkül). Írd ki a következő busz idejét és hogy hány perc múlva indul: <code>Következő busz: 6:48 (18 perc múlva)</code>. Ha pont most indul, 0 perc a várakozás, ha nincs több busz: <code>Ma már nincs több busz.</code> Ezután írd ki a leghosszabb szünetet két egymást követő busz között (az első ilyen): <code>Leghosszabb szünet: 50 perc (8:10 és 9:00 között)</code>. <b>Az első sort ne módosítsd.</b>
 kezdokod: |
   indulasok = ["5:50", "6:20", "6:48", "7:05", "7:35", "8:10", "9:00"]
@@ -425,6 +436,7 @@ tesztek:
 segitseg: Először alakítsd percekké az időpontokat (<code>óra * 60 + perc</code>), és ezekkel számolj. A kiíráshoz használd az eredeti szöveges időpontokat.
 
 ### kod
+id: 12
 kerdes: <b>Huszonegy.</b> Kérd be a saját összegedet (felirat nélkül). A bank addig húz, amíg az összege el nem éri a 17-et; minden lap értékét sorsold ki az 1 és 10 közötti egész számok közül, húzásonként pontosan egy sorsolással. Minden húzás után írd ki: <code>Húzott lap: 4, összeg: 4</code>. A végén: ha a bank összege 21 fölött van, <code>A bank bukott, te nyertél!</code>, különben a nagyobb összeg nyer (<code>A bank nyert.</code> vagy <code>Te nyertél!</code>), egyenlőség esetén <code>Döntetlen.</code> A tesztek rögzített véletlen sorozattal futnak, ezért számít, hányszor és milyen sorrendben sorsolsz.
 kezdokod: |
   import random

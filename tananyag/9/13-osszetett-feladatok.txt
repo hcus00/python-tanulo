@@ -62,6 +62,7 @@ else:
 Összetett feladatnál előbb értsd meg és bontsd részekre a problémát, utána kódolj és tesztelj. A tanult elemeket (változók, input, elágazás, for, while) együtt használhatod.
 
 ### teszt
+id: 1
 kerdes: Mi az első lépés egy összetett feladat megoldásánál?
 valaszok:
 - megérteni: mi a bemenet, mi a kimenet, és kipróbálni példán
@@ -71,12 +72,14 @@ jo: 0
 magyarazat: A jó terv sokat spórol a hibakereséssel.
 
 ### beiros
+id: 2
 kerdes: Hány osztója van a 12-nek? Ennyit ír ki az osztós program, ha n = 12. (A számot írd be.)
 elfogad:
 - 6
 segitseg: Az osztók: 1, 2, 3, 4, 6, 12.
 
 ### teszt
+id: 3
 kerdes: Miért van az átlagos programban az if db > 0 vizsgálat?
 valaszok:
 - hogy ne osszunk nullával, ha nem volt adat
@@ -86,12 +89,14 @@ jo: 0
 magyarazat: Ha db értéke 0, az osszeg / db ZeroDivisionError-t okozna.
 
 ### beiros
+id: 4
 kerdes: Mit ír ki az átlagos program, ha a bevitt számok sorban 4, 6, 0? (A teljes kiírt sort írd be.)
 elfogad:
 - átlag: 5.0
 segitseg: Az osztás eredménye float.
 
 ### kod
+id: 5
 kerdes: Olvass be egy pozitív egész számot. Írd ki: <code>prím</code>, ha pontosan két osztója van (1 és önmaga), különben <code>nem prím</code>. (Az 1 nem prím.)
 kezdokod: |
   n = int(input())
@@ -115,6 +120,7 @@ tesztek:
 - 91
 
 ### kod
+id: 6
 kerdes: Olvass be számokat addig, amíg 0-t nem kapsz. Írd ki, hány pozitív szám volt közöttük.
 kezdokod: |
   szam = int(input())
@@ -134,6 +140,7 @@ tesztek:
 - 1\n2\n3\n4\n0
 
 ### kod
+id: 7
 kerdes: Olvass be egy pozitív egész számot, és írd ki a számjegyeinek összegét. Például <code>123</code> → <code>6</code>.
 kezdokod: |
   n = int(input())
@@ -152,6 +159,7 @@ tesztek:
 - 100
 
 ### kod
+id: 8
 kerdes: Olvass be két pozitív egész számot (külön sorban), és írd ki a legnagyobb közös osztójukat. (Próbáld végig az osztókat 1-től a kisebbik számig.)
 kezdokod: |
   a = int(input())

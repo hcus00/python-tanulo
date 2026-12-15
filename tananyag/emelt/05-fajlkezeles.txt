@@ -94,6 +94,7 @@ Ha a fájl nem létezik (vagy rosszul adtad meg a nevét), <code>FileNotFoundErr
 A fájlt az <code>open</code> nyitja meg a <code>with</code> szerkezettel, így biztosan lezáródik. A módok: <code>"r"</code> olvasás, <code>"w"</code> írás (töröl), <code>"a"</code> hozzáfűzés. A sorok sorvége jelet is tartalmaznak, ezt a <code>strip()</code> távolítja el. A számokat át kell alakítani, a mezőket a <code>split</code> bontja szét, a fejlécsort külön kell olvasni. Fájlba a <code>write</code> vagy a <code>print(..., file=f)</code> ír.
 
 ### teszt
+id: 1
 kerdes: Mi történik, ha egy meglévő fájlt <code>"w"</code> móddal nyitsz meg?
 valaszok:
 - a program a fájl végére ír
@@ -103,6 +104,7 @@ jo: 1
 magyarazat: A "w" mód a fájlt üresre állítja, mielőtt írni kezd. Ha a végére akarsz írni, használd az "a" módot.
 
 ### teszt
+id: 2
 kerdes: Miért írjuk a fájlból beolvasott sorokra a <code>strip()</code> metódust?
 valaszok:
 - mert a sorok végén sortörés jel van, amit el akarunk távolítani
@@ -112,6 +114,7 @@ jo: 0
 magyarazat: A fájlból olvasott sor a sorvége jelet is tartalmazza. A strip() az ilyen láthatatlan karaktereket is eltávolítja a szöveg két végéről.
 
 ### mikiir
+id: 3
 kod: |
   with open("t.txt", "w", encoding="utf-8") as f:
       f.write("a\nb\nc\n")
@@ -120,6 +123,7 @@ kod: |
 segitseg: A readlines a fájl sorait adja listában. Hány sort írtunk a fájlba?
 
 ### mikiir
+id: 4
 kod: |
   with open("t.txt", "w", encoding="utf-8") as f:
       f.write("12\n30\n")
@@ -131,6 +135,7 @@ kod: |
 segitseg: Az int a sorvége jellel együtt is átalakítja a sort számmá.
 
 ### teszt
+id: 5
 kerdes: A fájl első sora fejléc: <code>nev;pont</code>. Mi a gond, ha a program minden sorra elvégzi az <code>int(mezok[1])</code> átalakítást?
 valaszok:
 - semmi, a pont szöveg is számmá alakítható
@@ -140,6 +145,7 @@ jo: 1
 magyarazat: A fejlécben a második mező a pont szöveg, amit nem lehet egész számmá alakítani. A fejlécet ezért külön be kell olvasni.
 
 ### teszt
+id: 6
 kerdes: Melyik mód alkalmas arra, hogy egy fájl végére új sort írj anélkül, hogy a régi tartalmat elveszítenéd?
 valaszok:
 - "r"
@@ -149,6 +155,7 @@ jo: 2
 magyarazat: Az "a" (append) mód hozzáfűz a fájlhoz, a "w" törli a tartalmát, az "r" csak olvasásra való.
 
 ### sorrend
+id: 7
 kerdes: Állítsd sorba a programot, amely megszámolja a fájl sorait, és kiírja a darabszámot.
 fajlok:
 - szamok.txt || 4\n8\n15\n16\n23
@@ -164,6 +171,7 @@ tesztek:
 segitseg: A számláló kezdőértékét a fájl megnyitása előtt kell megadni, a kiírás a with blokk után jön.
 
 ### kod
+id: 8
 kerdes: A <code>szamok.txt</code> fájl soronként egy egész számot tartalmaz. Olvasd be, és írd ki a számok összegét.
 fajlok:
 - szamok.txt || 4\n8\n15\n16\n23\n42
@@ -182,6 +190,7 @@ tesztek:
 segitseg: Nyisd meg a fájlt olvasásra, járd be a sorait, és az összegző változóhoz add hozzá a számmá alakított sort.
 
 ### kod
+id: 9
 kerdes: A <code>nevek.txt</code> fájl soronként egy nevet tartalmaz. Írd ki a nevek számát, majd a leghosszabb nevet. Döntetlennél a fájlban előbb szereplő név legyen az eredmény.
 fajlok:
 - nevek.txt || Anna\nBence\nCili\nDávid\nEszter
@@ -205,6 +214,7 @@ tesztek:
 segitseg: Használj számlálót és egy változót a leghosszabb névnek. A névről előbb távolítsd el a sorvége jelet.
 
 ### kod
+id: 10
 kerdes: A <code>pontok.csv</code> fájl első sora a fejléc, a többi sorban <code>név;pont</code> áll. Írd ki a legtöbb pontot elért versenyző nevét és pontját <code>név pont</code> alakban. Döntetlennél az előbb szereplő a jó.
 fajlok:
 - pontok.csv || nev;pont\nAnna;12\nBence;19\nCili;15\nDávid;19
@@ -228,6 +238,7 @@ tesztek:
 segitseg: Olvasd be külön a fejlécsort, utána a sorokat split(";") bontsa mezőkre. A pontot alakítsd egésszé, mielőtt összehasonlítod.
 
 ### kod
+id: 11
 kerdes: Az <code>uzenet.txt</code> fájl több sornyi szöveget tartalmaz, a szavakat szóköz választja el. Írd ki, hány szó van összesen a fájlban.
 fajlok:
 - uzenet.txt || Ez egy rövid\nüzenet a fájlban\nlátod
@@ -246,6 +257,7 @@ tesztek:
 segitseg: A split() paraméter nélkül a szóközök mentén darabol, és az üres sorra üres listát ad.
 
 ### kod
+id: 12
 kerdes: Olvass be egy <code>n</code> számot. Írd az <code>1</code>-től <code>n</code>-ig terjedő számok négyzetét a <code>negyzetek.txt</code> fájlba, soronként egyet. Utána olvasd vissza a fájlt, és írd ki a beolvasott számok összegét.
 kezdokod: |
   n = int(input())
@@ -266,6 +278,7 @@ tesztek:
 segitseg: Írásnál a számot át kell alakítani szöveggé (str), és sortörést kell tenni mögé. Olvasáskor fordítva: int.
 
 ### hiba
+id: 13
 kerdes: A <code>szamok.txt</code> fájl soronként egy számot tartalmaz. A program az összegüket szeretné kiírni, de TypeError hibával leáll. Javítsd ki!
 fajlok:
 - szamok.txt || 4\n8\n15\n16
@@ -287,6 +300,7 @@ tesztek:
 segitseg: A fájlból minden sor szövegként érkezik. Mit kell tenni, mielőtt hozzáadod az összeghez?
 
 ### hiba
+id: 14
 kerdes: A <code>pontok.csv</code> első sora fejléc. A program az összes pontot összeadná, de ValueError hibával leáll. Javítsd ki!
 fajlok:
 - pontok.csv || nev;pont\nAnna;12\nBence;9\nCili;15
@@ -311,6 +325,7 @@ tesztek:
 segitseg: A fejléc második mezője a pont szó, ezt nem lehet számmá alakítani. Olvasd el előbb külön az első sort.
 
 ### hiba
+id: 15
 kerdes: A program a <code>nevek.txt</code> fájl első nevét szeretné kiírni, de hibaüzenetet kapsz. Javítsd ki!
 fajlok:
 - nevek.txt || Anna\nBence\nCili

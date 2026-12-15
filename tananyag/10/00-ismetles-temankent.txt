@@ -56,6 +56,7 @@ Mielőtt továbblépsz, gondold át, hogy ezeket felismered-e:
 - végtelen while: nincs léptetés
 
 ### teszt
+id: 1
 kerdes: Mit ír ki a program?
 kod: print(17 // 5, 17 % 5)
 valaszok:
@@ -66,6 +67,7 @@ jo: 0
 magyarazat: 17 = 3 · 5 + 2.
 
 ### teszt
+id: 2
 kerdes: Hányszor fut le a ciklus törzse?
 kod: |
   for i in range(2, 9):
@@ -78,6 +80,7 @@ jo: 1
 magyarazat: Az értékek: 2, 3, 4, 5, 6, 7, 8.
 
 ### beiros
+id: 3
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   n = 5
@@ -89,6 +92,7 @@ elfogad:
 segitseg: Az n értékei: 5, 3, 1, -1.
 
 ### beiros
+id: 4
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   x = 10
@@ -100,6 +104,7 @@ elfogad:
 segitseg: Az egész osztás után x = 3.
 
 ### kod
+id: 5
 kerdes: Olvass be három számot (külön sorban), és írd ki az átlagukat 2 tizedesre kerekítve (<code>round</code>). Például 1, 2, 4 → <code>2.33</code>.
 kezdokod: |
   a = int(input())
@@ -117,6 +122,7 @@ tesztek:
 - 0\n0\n1
 
 ### kod
+id: 6
 kerdes: Olvass be egy pozitív egész számot (n), és írd ki az n-ig terjedő páratlan számok összegét.
 kezdokod: |
   n = int(input())

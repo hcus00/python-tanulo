@@ -83,6 +83,7 @@ print(10 / nevezo)   # ZeroDivisionError
 A / mindig float-ot ad, a // egész hányadost, a % maradékot. A ** hatvány. A műveleti sorrend a matematikai. Az összevont operátorok (+=, -=, *=, …) a változó régi értékét módosítják. A négyzetgyökhöz a math.sqrt (import math) vagy a ** 0.5 kell. A round() a pontosan .5-re végződő számot a páros szám felé kerekíti, és a tizedestörtek kicsit pontatlanok lehetnek.
 
 ### teszt
+id: 1
 kerdes: Mit ír ki a program?
 kod: print(17 % 5)
 valaszok:
@@ -93,6 +94,7 @@ jo: 1
 magyarazat: 17 = 3 · 5 + 2, a maradék 2.
 
 ### teszt
+id: 2
 kerdes: Mit ír ki a program?
 kod: print(8 / 4)
 valaszok:
@@ -103,6 +105,7 @@ jo: 1
 magyarazat: Az osztás eredménye mindig float.
 
 ### beiros
+id: 3
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   x = 6
@@ -114,6 +117,7 @@ elfogad:
 segitseg: Lépésenként: 6, majd 12, majd 7.
 
 ### beiros
+id: 4
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: print(2 + 3 * 2 ** 2)
 elfogad:
@@ -121,6 +125,7 @@ elfogad:
 segitseg: Előbb a hatvány, utána a szorzás, végül az összeadás.
 
 ### beiros
+id: 5
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: print(4827 // 100)
 elfogad:
@@ -128,6 +133,7 @@ elfogad:
 segitseg: Az egész osztás a maradékot eldobja.
 
 ### kod
+id: 6
 kerdes: Olvass be egy kétjegyű pozitív egész számot. Írd ki külön sorban az utolsó számjegyét, majd azt a számot, amit az utolsó számjegy elhagyása után kapsz. Például <code>47</code> → <code>7</code> és <code>4</code>.
 kezdokod: |
   n = int(input())
@@ -143,6 +149,7 @@ tesztek:
 - 99
 
 ### kod
+id: 7
 kerdes: Olvass be két egész számot (külön sorban). Írd ki egy sorba, szóközzel elválasztva az egész osztás hányadosát és a maradékot. Például <code>17</code> és <code>5</code> → <code>3 2</code>.
 kezdokod: |
   a = int(input())
@@ -158,6 +165,7 @@ tesztek:
 - 3\n8
 
 ### kod
+id: 8
 kerdes: Olvass be egy egész számot: ennyi másodperc telt el. Írd ki percben és másodpercben, így: <code>2 perc 15 mp</code> (a 135 másodperc eredménye).
 kezdokod: |
   mp = int(input())
@@ -172,6 +180,7 @@ tesztek:
 - 3600
 
 ### hiba
+id: 9
 kerdes: A program két szám átlagát akarja kiírni, de rossz az eredmény. Javítsd ki.
 kezdokod: |
   a = int(input())
@@ -188,6 +197,7 @@ tesztek:
 segitseg: Gondold végig a műveleti sorrendet: melyik művelet kerül előre zárójel nélkül?
 
 ### beiros
+id: 10
 kerdes: Mennyi a <code>23 % 5</code>? (A számot írd be.)
 abra: maradek
 elfogad:
@@ -195,9 +205,11 @@ elfogad:
 segitseg: Hány teljes ötös fér a 23-ba, és mennyi marad?
 
 ### mikiir
+id: 11
 kod: print(23 // 4, 23 % 4)
 
 ### mikiir
+id: 12
 kod: |
   x = 10
   x += 5
@@ -205,9 +217,11 @@ kod: |
   print(x)
 
 ### mikiir
+id: 13
 kod: print(2 + 3 * 4 ** 2)
 
 ### teszt
+id: 14
 kerdes: Mit ír ki a program?
 kod: print(round(2.5))
 valaszok:
@@ -218,11 +232,13 @@ jo: 1
 magyarazat: A round() a pontosan .5-re végződő számot a páros szomszéd felé kerekíti, ezért 2 lesz.
 
 ### mikiir
+id: 15
 kod: |
   import math
   print(math.sqrt(144))
 
 ### beiros
+id: 16
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: print(0.1 + 0.2 == 0.3)
 elfogad:

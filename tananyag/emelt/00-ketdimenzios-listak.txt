@@ -118,6 +118,7 @@ print(tabla)
 A kétdimenziós lista olyan lista, amelynek elemei sorok, vagyis listák. Az elemet <code>tabla[sor][oszlop]</code> adja meg, a sorok száma <code>len(tabla)</code>, az oszlopoké <code>len(tabla[0])</code>. A bejáráshoz két egymásba ágyazott ciklus kell. Új táblát soronként építs, a <code>[[0] * 3] * 3</code> forma hibás, mert a sorok megegyeznek.
 
 ### teszt
+id: 1
 kerdes: Mit ad a <code>tabla[1][2]</code> az alábbi táblán?
 kod: |
   tabla = [[1, 2, 3],
@@ -131,6 +132,7 @@ jo: 1
 magyarazat: Az első index a sor (1 = második sor: 4, 5, 6), a második az oszlop (2 = harmadik elem), tehát 6.
 
 ### teszt
+id: 2
 kerdes: Hány oszlopa van a <code>tabla</code> változónak? Melyik kifejezés adja meg?
 kod: |
   tabla = [[1, 2, 3, 4], [5, 6, 7, 8]]
@@ -142,24 +144,28 @@ jo: 1
 magyarazat: A len(tabla) a sorok számát adja (2). Az oszlopok száma egy sor hossza: len(tabla[0]) = 4.
 
 ### mikiir
+id: 3
 kod: |
   t = [[4, 8], [15, 16], [23, 42]]
   print(t[2][1])
 segitseg: A harmadik sor (index: 2) második eleme (index: 1).
 
 ### beiros
+id: 4
 kerdes: Egy tábla 5 sorból és 6 oszlopból áll. Hány elemet tartalmaz összesen? (A számot írd be.)
 elfogad:
 - 30
 segitseg: Az elemek száma a sorok és az oszlopok számának szorzata.
 
 ### mikiir
+id: 5
 kod: |
   t = [[1, 2, 3], [4, 5, 6]]
   print(t[-1][-1])
 segitseg: A -1 index az utolsó elemet jelenti, a külső és a belső listában is.
 
 ### teszt
+id: 6
 kerdes: Mit csinál ez a program?
 kod: |
   t = [[1, 2], [3, 4]]
@@ -174,6 +180,7 @@ jo: 0
 magyarazat: A külső ciklus a sorokon halad, a belső az adott sor elemein. A bejárás soronként, balról jobbra történik.
 
 ### teszt
+id: 7
 kerdes: Mi történik a <code>rossz = [[0] * 3] * 3</code> után a <code>rossz[0][0] = 9</code> utasítással?
 valaszok:
 - csak az első sor első eleme lesz 9, a többi sor nem változik
@@ -183,6 +190,7 @@ jo: 1
 magyarazat: A szorzás nem másolja a belső listát, csak háromszor hivatkozza ugyanazt. Egyetlen sort módosítasz, de az mindhárom helyen látszik.
 
 ### nyomkovetes
+id: 8
 kerdes: Töltsd ki a táblázatot: mi a <code>sor</code>, az <code>oszlop</code> és az <code>s</code> értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a <b>külső</b> ciklus <b>minden lefutása után</b>? Az első sor (a kezdőállapot) példa. (A belső ciklus ilyenkor végigfutott.)
 kod: |
   tabla = [[1, 2], [3, 4], [5, 6]]
@@ -195,6 +203,7 @@ valtozok: sor, oszlop, s
 segitseg: A külső ciklus a sort, a belső az oszlopot változtatja. Az s a már hozzáadott elemek összege.
 
 ### sorrend
+id: 9
 kerdes: Állítsd sorba a programot, amely egy n × n-es egységmátrixot ír ki (az átlóban 1, máshol 0), a mátrix méretét a bemenetről olvassa.
 sorok: |
   n = int(input())
@@ -212,6 +221,7 @@ tesztek:
 segitseg: Előbb a méretet kell beolvasni, aztán jön a sorok ciklusa. Minden sor végén kiírjuk a megépített sort.
 
 ### kod
+id: 10
 kerdes: Írj programot, amely beolvas egy <code>n</code> számot, és kiírja az <code>n × n</code>-es szorzótáblát: az <code>i</code>. sor <code>j</code>. eleme <code>i * j</code>, a számokkal 1-től kezdve. Egy sorba az elemek szóközzel elválasztva kerüljenek.
 kezdokod: |
   n = int(input())
@@ -232,6 +242,7 @@ tesztek:
 segitseg: Építsd fel a táblát soronként, utána járd be, és írd ki a sorokat a print(*sor) használatával.
 
 ### kod
+id: 11
 kerdes: Egy 3 × 3-as játéktábla minden mezője <code>.</code>. Hozd létre a táblát, tedd a középső mezőre az <code>X</code> jelet, majd írd ki a táblát soronként, a jeleket szóköz nélkül egymás mellé.
 kezdokod: |
   # Írd ide a programot
@@ -245,6 +256,7 @@ tesztek:
 segitseg: A középső mező indexei 1 és 1. A join a szöveges elemeket fűzi össze, itt az elválasztó üres szöveg.
 
 ### hiba
+id: 12
 kerdes: A program egy 3 × 3-as nullákból álló tábla középső elemét szeretné 1-re állítani, de egy másik elem is megváltozik. Javítsd ki!
 kezdokod: |
   tabla = [[0] * 3] * 3
@@ -261,6 +273,7 @@ tesztek:
 segitseg: A sorok ugyanazt a listát jelentik. Külön listát kell készítened minden sorhoz.
 
 ### hiba
+id: 13
 kerdes: A program egy 2 × 3-as tábla minden elemét ki szeretné írni, de nem mindet írja ki. Javítsd ki!
 kezdokod: |
   tabla = [[1, 2, 3], [4, 5, 6]]
@@ -279,6 +292,7 @@ tesztek:
 segitseg: A belső ciklus az oszlopokon megy végig. Hány oszlop van, és melyik kifejezés adja meg?
 
 ### kod
+id: 14
 kerdes: Olvass be két számot: a sorok számát (<code>n</code>) és az oszlopok számát (<code>m</code>), külön sorban. Készíts egy <code>n × m</code>-es táblát, amelynek az <code>i</code>. sor <code>j</code>. eleme <code>i + j</code> (a sorok és oszlopok számozása 0-tól indul), és írd ki soronként.
 kezdokod: |
   n = int(input())
@@ -301,6 +315,7 @@ tesztek:
 segitseg: A belső ciklus az oszlopokon (m), a külső a sorokon (n) fut. Az elem értéke a két index összege.
 
 ### teszt
+id: 15
 kerdes: Mit ad az <code>enumerate</code>, ha így járod be: <code>for i, x in enumerate(["a", "b"]):</code>?
 valaszok:
 - előbb i = 0, x = "a", majd i = 1, x = "b"
@@ -310,11 +325,13 @@ jo: 0
 magyarazat: Az enumerate (index, elem) párokat ad, az index alapértelmezetten 0-tól indul.
 
 ### mikiir
+id: 16
 kod: |
   print(list(enumerate([10, 20, 30]))[2])
 segitseg: Az enumerate az indexet és az elemet párban adja. A lista harmadik eleme a (2, 30) pár.
 
 ### mikiir
+id: 17
 kod: |
   szavak = ["alma", "fa", "körte"]
   for i, szo in enumerate(szavak, 1):
@@ -323,6 +340,7 @@ kod: |
 segitseg: A számozás itt 1-től indul, és csak egy szó kétbetűs.
 
 ### kod
+id: 18
 kerdes: Az első sorban <code>n</code> áll, utána <code>n</code> sorban egy-egy név. Írd ki a neveket számozva, <code>1. Anna</code> alakban (a számozás 1-től indul).
 kezdokod: |
   n = int(input())
@@ -343,6 +361,7 @@ tesztek:
 segitseg: Az enumerate második argumentuma a kezdő sorszám. A sorszámot szöveggé kell alakítani az összefűzéshez.
 
 ### kod
+id: 19
 kerdes: Az első sorban a sorok száma (<code>n</code>) áll, utána <code>n</code> sorban szóközzel elválasztott egész számok (egyforma hosszú sorok). Írd ki egy sorba a legnagyobb elem sorának és oszlopának indexét (0-tól), majd az értékét. Több legnagyobbnál az első számít.
 kezdokod: |
   n = int(input())
@@ -371,6 +390,7 @@ tesztek:
 segitseg: A külső ciklus (i, sor), a belső (j, elem) párokat ad. Csak szigorúan nagyobb elemnél frissíts.
 
 ### hiba
+id: 20
 kerdes: A program a szavakat az indexükkel együtt írná ki (<code>0 alma</code> alakban), de a sorrend fordított. Javítsd ki!
 kezdokod: |
   szavak = input().split()

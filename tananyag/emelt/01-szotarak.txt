@@ -100,6 +100,7 @@ print(len(diak["jegyek"]))
 A szótár kulcs–érték párokat tárol: <code>szotar[kulcs]</code> az értéket adja, értékadással új párt veszel fel vagy módosítasz. A hiányzó kulcs <code>KeyError</code>-t okoz, ezt az <code>in</code> vagy a <code>get</code> előzi meg. A <code>for</code> a kulcsokon halad, az <code>items()</code> a párokat adja. Kulcs csak nem módosítható érték lehet (szám, szöveg, n-es).
 
 ### teszt
+id: 1
 kerdes: Mit ír ki a program?
 kod: |
   pont = {"Anna": 12, "Bence": 9}
@@ -112,6 +113,7 @@ jo: 0
 magyarazat: A szótárban a kulcsot keressük (Bence), és az értékét kapjuk vissza, ez a 9.
 
 ### teszt
+id: 2
 kerdes: Mi történik, ha a szótárban nem létező kulcsot kérdezel le szögletes zárójellel?
 valaszok:
 - <code>None</code> értéket kapsz
@@ -121,6 +123,7 @@ jo: 1
 magyarazat: A hiányzó kulcs KeyError hibát okoz. Ha ezt el akarod kerülni, használd az in műveletet vagy a get metódust.
 
 ### mikiir
+id: 3
 kod: |
   d = {"a": 1, "b": 2}
   d["c"] = d["a"] + d["b"]
@@ -128,12 +131,14 @@ kod: |
 segitseg: A c új kulcs, az értéke az a és a b értékének összege.
 
 ### mikiir
+id: 4
 kod: |
   d = {"alma": 5, "körte": 3}
   print(d.get("szilva", 10))
 segitseg: A get a második paramétert adja vissza, ha nincs ilyen kulcs.
 
 ### teszt
+id: 5
 kerdes: Melyik NEM lehet szótár kulcsa?
 valaszok:
 - (3, 4)
@@ -143,6 +148,7 @@ jo: 2
 magyarazat: A lista módosítható, ezért nem lehet kulcs. A szöveg és az n-es (tuple) nem módosítható, tehát megfelel.
 
 ### teszt
+id: 6
 kerdes: Mit tartalmaz a szótár a program végén?
 kod: |
   d = {"x": 1, "y": 2}
@@ -157,12 +163,14 @@ jo: 0
 magyarazat: Az x értéke módosult, a z új pár, az y-t töröltük.
 
 ### beiros
+id: 7
 kerdes: Hány párt tartalmaz a <code>{"a": 1, "b": 2, "c": 3, "a": 4}</code> szótár? (Egy kulcs csak egyszer szerepelhet.)
 elfogad:
 - 3
 segitseg: Az utolsó a kulcs felülírja az elsőt, így kevesebb pár marad.
 
 ### sorrend
+id: 8
 kerdes: Állítsd sorba a programot, amely összeadja a termékek árát a szótárból, és kiírja az összeget.
 sorok: |
   ar = {"kenyér": 450, "tej": 320, "vaj": 780}
@@ -173,6 +181,7 @@ sorok: |
 segitseg: Az összegző változó kezdőértékét a ciklus előtt kell beállítani, a kiírás a ciklus után jön.
 
 ### nyomkovetes
+id: 9
 kerdes: Töltsd ki a táblázatot: mi a <code>szo</code> és a <code>d</code> értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a ciklus <b>minden lefutása után</b>? Az első sor (a kezdőállapot) példa.
 kod: |
   d = {}
@@ -183,6 +192,7 @@ valtozok: szo, d
 segitseg: A szótár a kulcsokat és az értékeket kapcsos zárójelben mutatja, például {"a": 1}. A get a hiányzó kulcshoz 0-t ad.
 
 ### kod
+id: 10
 kerdes: Írj programot, amely egy angol–magyar mini szótárból lefordítja a bekért angol szót. A szótár: <code>cat</code> = <code>macska</code>, <code>dog</code> = <code>kutya</code>, <code>bird</code> = <code>madár</code>. Ha a szó nincs a szótárban, a program írja ki: <code>ismeretlen</code>.
 kezdokod: |
   szotar = {"cat": "macska", "dog": "kutya", "bird": "madár"}
@@ -198,6 +208,7 @@ tesztek:
 segitseg: A get második paramétere az alapérték, amelyet akkor kapsz, ha nincs ilyen kulcs.
 
 ### kod
+id: 11
 kerdes: Egy versenyen a pontszámok: <code>Anna</code> 12, <code>Bence</code> 9, <code>Cili</code> 15, <code>Dani</code> 7. Írd ki azoknak a nevét és pontját, akiknek legalább 10 pontjuk van, a szótár sorrendjében, soronként <code>név pont</code> alakban.
 kezdokod: |
   pont = {"Anna": 12, "Bence": 9, "Cili": 15, "Dani": 7}
@@ -211,6 +222,7 @@ tesztek:
 segitseg: Az items() a név–pont párokat adja, a ciklusfejben két változóba bonthatod őket.
 
 ### kod
+id: 12
 kerdes: Az első sorban szóközzel elválasztva neveket kapsz, a másodikban ugyanennyi jegyet, a harmadikban egy nevet. Állíts össze szótárat (név → jegy), és írd ki a megadott nevű tanuló jegyét.
 kezdokod: |
   nevek = input().split()
@@ -230,6 +242,7 @@ tesztek:
 segitseg: Építs szótárat ciklussal: az i. név legyen a kulcs, az i. jegy az érték.
 
 ### hiba
+id: 13
 kerdes: A program a megadott versenyző pontját írja ki, de ismeretlen névnél hibaüzenettel áll le. Ismeretlen névnél a program írjon ki 0-t. Javítsd ki!
 kezdokod: |
   pont = {"Anna": 12, "Bence": 9, "Cili": 15}
@@ -245,6 +258,7 @@ tesztek:
 segitseg: KeyError jön, ha a kulcs nincs a szótárban. A get metódus alapértéket tud adni.
 
 ### hiba
+id: 14
 kerdes: A program TypeError hibával áll le. A szótár kulcsa egy mező sor- és oszlopszáma legyen. Javítsd ki!
 kezdokod: |
   terkep = {[1, 2]: "kincs"}
@@ -257,6 +271,7 @@ tesztek:
 segitseg: A lista módosítható, ezért nem lehet kulcs. Melyik típus fér meg ugyanilyen formában, de nem módosítható?
 
 ### teszt
+id: 15
 kerdes: Melyik állítás igaz az n-esre (tuple)?
 valaszok:
 - nem módosítható, de lehet szótár kulcsa
@@ -266,12 +281,14 @@ jo: 0
 magyarazat: Az n-es az elemei felülírását nem engedi, ezért szótárkulcsként használható. A lista módosítható, ezért kulcsnak nem jó.
 
 ### mikiir
+id: 16
 kod: |
   a, b = (3, 4)
   print(a * b)
 segitseg: A kicsomagolás az n-es elemeit sorban a két változóba teszi.
 
 ### kod
+id: 17
 kerdes: Az első sorban <code>n</code> áll, utána <code>n</code> sorban egy-egy pont <code>x y</code> alakban (egész számok). Írd ki annak a pontnak a koordinátáit <code>x y</code> alakban, amelyik az origótól a legmesszebb van (a távolság négyzete <code>x*x + y*y</code>). Döntetlennél az előbb megadott pont számít.
 kezdokod: |
   n = int(input())
@@ -294,6 +311,7 @@ tesztek:
 segitseg: Tárold a pontokat n-esként. A maximumkiválasztásnál a kezdő legnagyobb érték legyen kisebb bármely távolságnégyzetnél.
 
 ### kod
+id: 18
 kerdes: Az első sorban <code>n</code> áll, utána <code>n</code> sorban egy-egy kincs helye <code>sor oszlop</code> alakban. Az utolsó sorban egy mező koordinátái szerepelnek. Írd ki, hogy <code>van</code> vagy <code>nincs</code> ott kincs.
 kezdokod: |
   n = int(input())
@@ -315,6 +333,7 @@ tesztek:
 segitseg: A szótár kulcsa lehet a (sor, oszlop) n-es. A számokat előbb alakítsd egésszé, különben a "1" és az 1 különböző kulcs.
 
 ### hiba
+id: 19
 kerdes: A program az (x, y) pontot egy egységgel jobbra szeretné mozgatni, de hibaüzenetet ad. Javítsd ki!
 kezdokod: |
   x, y = input().split()

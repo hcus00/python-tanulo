@@ -48,6 +48,7 @@ print("Az összegük:", a + b)
 A print többféleképp kiír (sep, end, f-string). Az input() mindig szöveget ad vissza, számhoz int() vagy float() kell.
 
 ### teszt
+id: 1
 kerdes: Milyen típusú értéket ad vissza az input()?
 valaszok:
 - mindig szöveget (str)
@@ -57,6 +58,7 @@ jo: 0
 magyarazat: Akkor is szöveg, ha számjegyeket írtak be, ezért kell az int() vagy a float().
 
 ### teszt
+id: 2
 kerdes: Mit ír ki a program?
 kod: print("a", "b", sep="")
 valaszok:
@@ -67,6 +69,7 @@ jo: 1
 magyarazat: A sep="" üres elválasztót jelent, ezért nincs szóköz.
 
 ### beiros
+id: 3
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   print("x", end="-")
@@ -76,6 +79,7 @@ elfogad:
 segitseg: Az end az első sor végére kerül a sortörés helyett.
 
 ### beiros
+id: 4
 kerdes: A felhasználó 12-t ír be. Mit ír ki? (A kimenetet írd be.)
 kod: |
   n = int(input())
@@ -84,6 +88,7 @@ elfogad:
 - 24
 
 ### kod
+id: 5
 kerdes: Olvass be két egész számot (külön sorban), és írd ki ebben a formában: <code>Az összegük: 7</code>.
 kezdokod: |
   a = int(input())
@@ -99,6 +104,7 @@ tesztek:
 - 0\n0
 
 ### kod
+id: 6
 kerdes: Olvass be egy nevet, majd egy életkort. Írd ki két sorban: <code>Szia, Anna!</code> és <code>Jövőre 17 éves leszel.</code> (a név és a kor a bemenetből jön).
 kezdokod: |
   nev = input()
@@ -115,6 +121,7 @@ tesztek:
 - Zsófi\n17
 
 ### kod
+id: 7
 kerdes: Írd ki az 1, 2, 3 számokat egy sorban, kötőjellel elválasztva: <code>1-2-3</code>. Használd a <code>sep</code> paramétert.
 kezdokod: |
   # Írd ide a programot
@@ -124,6 +131,7 @@ tesztek:
 -
 
 ### hiba
+id: 8
 kerdes: Olvass be két egész számot (külön sorban), és írd ki: <code>Az összegük: 7</code>. A program nem a várt eredményt adja: javítsd ki.
 kezdokod: |
   a = input()
@@ -139,6 +147,7 @@ tesztek:
 - 0\n0
 
 ### sorrend
+id: 9
 kerdes: Rendezd sorba a sorokat úgy, hogy a program beolvasson két számot, és kiírja az összegüket: <code>Az összegük: 7</code>.
 sorok: |
   a = int(input())
@@ -150,6 +159,7 @@ tesztek:
 - 10\n-2
 
 ### mikiir
+id: 10
 kod: |
   print("x", end="-")
   print("y")

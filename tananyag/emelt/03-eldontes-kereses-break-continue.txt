@@ -119,6 +119,7 @@ print(osszeg)
 Eldöntésnél és keresésnél a <code>while</code> ciklusok feltételében a <code>van</code> változó is szerepel, a maximum kezdőértéke az első elem, szomszédoknál a határokat ellenőrizni kell. A <code>break</code> azonnal kilép a ciklusból, a <code>continue</code> a következő elemre ugrik, a <code>for</code> ciklus <code>else</code> ága pedig csak akkor fut le, ha a ciklus nem <code>break</code> miatt ért véget.
 
 ### teszt
+id: 1
 kerdes: Miért nem jó a maximumkiválasztásnál a <code>legnagyobb = 0</code> kezdőérték?
 valaszok:
 - mert a 0 nem szám, ezért a Python nem fogadja el kezdőértéknek
@@ -128,6 +129,7 @@ jo: 1
 magyarazat: A kezdőérték legyen a tábla első eleme. Csupa negatív táblán a 0 nagyobb minden elemnél, így a program soha nem cserélne.
 
 ### kod
+id: 2
 kerdes: A bemenet formátuma: első sor <code>n m</code>, majd a tábla. Írd ki a legnagyobb elemet, majd egy sorban az <b>első</b> előfordulásának sorát és oszlopát (1-től számozva), szóközzel elválasztva.
 kezdokod: |
   adat = input().split()
@@ -161,6 +163,7 @@ tesztek:
 segitseg: A kezdőérték a tabla[0][0]. Szigorúan nagyobb elemnél cserélj, így az első előfordulás marad meg. A kiíráshoz adj 1-et az indexekhez.
 
 ### kod
+id: 3
 kerdes: A bemenet formátuma: első sor <code>n m</code>, majd a tábla. Írd ki, hogy van-e a táblában negatív szám: <code>van</code> vagy <code>nincs</code>. Ha megtalálod az első negatívat, ne vizsgálj további elemeket.
 kezdokod: |
   adat = input().split()
@@ -196,6 +199,7 @@ tesztek:
 segitseg: Mindkét while feltételébe írd bele a not van részt, hogy a megtalálás után mindkét ciklus leálljon.
 
 ### kod
+id: 4
 kerdes: Az első sor <code>n m</code>, majd a tábla, végül egy sorban egy mező sor- és oszlopindexe (0-tól számozva). Írd ki a mező szomszédainak összegét (fent, lent, balra, jobbra), a táblán kívüli szomszédokat nem számítva.
 kezdokod: |
   adat = input().split()
@@ -231,6 +235,7 @@ tesztek:
 segitseg: Minden szomszédnál ellenőrizd, hogy a sor- és oszlopindex a táblán belül van-e (0 <= ni < n).
 
 ### hiba
+id: 5
 kerdes: A program a tábla legnagyobb elemét keresi, de csupa negatív számot tartalmazó táblán rossz értéket ír ki. Javítsd ki!
 kezdokod: |
   adat = input().split()
@@ -264,6 +269,7 @@ tesztek:
 segitseg: Mi történik, ha minden elem 0-nál kisebb? Honnan érdemes indítani a maximumot?
 
 ### teszt
+id: 6
 kerdes: Mikor fut le egy <code>for</code> ciklus <code>else</code> ága?
 valaszok:
 - ha a ciklus végigment az elemeken, és nem volt break
@@ -273,6 +279,7 @@ jo: 0
 magyarazat: Az else ág azt jelenti: a ciklus break nélkül ért véget. Keresésnél ez azt jelzi, hogy nem találtuk meg az elemet.
 
 ### teszt
+id: 7
 kerdes: Mit csinál a <code>continue</code> egy ciklusban?
 valaszok:
 - a ciklustörzs hátralévő részét kihagyja, és a következő elemmel folytatja
@@ -282,6 +289,7 @@ jo: 0
 magyarazat: A continue csak az aktuális kört szakítja meg, a break viszont az egész ciklust.
 
 ### mikiir
+id: 8
 kod: |
   osszeg = 0
   for x in [5, -2, 3, -1, 4]:
@@ -292,6 +300,7 @@ kod: |
 segitseg: A negatív elemeket a continue kihagyja, a többit összeadjuk.
 
 ### mikiir
+id: 9
 kod: |
   for x in [3, 8, 5, 12]:
       if x > 6:
@@ -300,6 +309,7 @@ kod: |
 segitseg: A break az első találatnál leállítja a ciklust.
 
 ### mikiir
+id: 10
 kod: |
   for x in [2, 4, 6]:
       if x % 2 == 1:
@@ -310,6 +320,7 @@ kod: |
 segitseg: Nincs páratlan elem, ezért a ciklus break nélkül ér véget.
 
 ### kod
+id: 11
 kerdes: Egy sorban szóközzel elválasztva egész számokat kapsz. Írd ki az <b>első negatív szám helyét</b> (0-tól számolva), vagy <code>-1</code>-et, ha nincs negatív szám. Használj <code>break</code>-et!
 kezdokod: |
   a = [int(x) for x in input().split()]
@@ -328,6 +339,7 @@ tesztek:
 segitseg: Kezdetben a hely -1. Az első negatív elemnél jegyezd meg az indexet, és lépj ki a ciklusból.
 
 ### kod
+id: 12
 kerdes: Egy sorban szóközzel elválasztva egész számokat kapsz. Add össze a számokat úgy, hogy a negatívakat kihagyod (<code>continue</code>), és ha <b>0</b>-t találsz, az összegzés ott véget ér (<code>break</code>). Írd ki az összeget.
 kezdokod: |
   a = [int(x) for x in input().split()]
@@ -349,6 +361,7 @@ tesztek:
 segitseg: A 0 vizsgálata és a negatív szám kihagyása két külön feltétel. A break a ciklust, a continue csak az adott kört érinti.
 
 ### kod
+id: 13
 kerdes: Olvass be egy egész számot, és írd ki, hogy <code>prím</code> vagy <code>nem prím</code>. A prímszám 1-nél nagyobb, és csak önmagával és 1-gyel osztható. Oldd meg for-else szerkezettel!
 kezdokod: |
   n = int(input())
@@ -372,6 +385,7 @@ tesztek:
 segitseg: Ha találsz osztót 2 és n-1 között, a szám nem prím, és a break kiléphet. Az else ág akkor fut le, ha nem volt osztó.
 
 ### kod
+id: 14
 kerdes: Az első sorban a sorok száma (<code>n</code>) áll, utána <code>n</code> sorban szóközzel elválasztott egész számok. Keresd meg az <b>első negatív</b> számot sorfolytonos bejárással, és írd ki a sorának és oszlopának indexét (0-tól) egy sorba. Ha nincs negatív szám, írd ki: <code>nincs</code>.
 kezdokod: |
   n = int(input())
@@ -401,6 +415,7 @@ tesztek:
 segitseg: A belső break csak a belső ciklust állítja meg, ezért a külső ciklusban is ellenőrizd a talalt jelzőt.
 
 ### hiba
+id: 15
 kerdes: A program azt szeretné kiírni, hogy van-e negatív szám a listában, de a <code>nincs negatív szám</code> felirat többször is megjelenik. Javítsd ki!
 kezdokod: |
   a = [int(x) for x in input().split()]

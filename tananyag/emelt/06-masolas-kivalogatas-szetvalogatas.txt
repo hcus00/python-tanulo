@@ -109,6 +109,7 @@ print(nagy_sorok)
 Az összetett tételek eredménye lista. A másolás minden elemből készít egy újat, a kiválogatás a feltételnek megfelelőeket gyűjti, a szétválogatás minden elemet pontosan egy listába tesz (<code>if–else</code>). A váz: üres lista, bejárás, <code>append</code>. A listaértelmezés (<code>[x for x in lista if feltétel]</code>) ugyanezt rövidebben írja. Ha a sorszám kell, indexekkel járj be.
 
 ### teszt
+id: 1
 kerdes: Egy 10 elemű listából kiválogatjuk a páros számokat. Legfeljebb hány elemű lehet az új lista?
 valaszok:
 - 5
@@ -118,6 +119,7 @@ jo: 1
 magyarazat: A kiválogatás az elemek egy részét (legfeljebb az összeset) választja ki. Ha minden szám páros, mind a 10 bekerül.
 
 ### teszt
+id: 2
 kerdes: Mi a különbség a másolás és a kiválogatás között?
 valaszok:
 - a másolás minden elemből új elemet készít, a kiválogatás csak a feltételnek megfelelőeket gyűjti
@@ -127,6 +129,7 @@ jo: 0
 magyarazat: A másolás eredménye ugyanolyan hosszú, mint a bemenet, a kiválogatás eredménye rövidebb lehet.
 
 ### mikiir
+id: 3
 kod: |
   szamok = [3, 8, 5, 12, 6]
   paros = [x for x in szamok if x % 2 == 0]
@@ -134,18 +137,21 @@ kod: |
 segitseg: Számold meg, hány páros szám van a listában.
 
 ### mikiir
+id: 4
 kod: |
   szamok = [3, 8, 5, 12, 6]
   print(sum([x * 2 for x in szamok]))
 segitseg: Előbb minden elem megduplázódik, utána az új lista elemeit adjuk össze.
 
 ### beiros
+id: 5
 kerdes: Egy 10 elemű listát szétválogatunk. Az első új lista 4 elemű. Hány elemű a második? (A számot írd be.)
 elfogad:
 - 6
 segitseg: A szétválogatásnál minden elem pontosan az egyik listába kerül.
 
 ### nyomkovetes
+id: 6
 kerdes: Töltsd ki a táblázatot: mi az <code>x</code> és a <code>nagyok</code> értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a ciklus <b>minden lefutása után</b>? Az első sor (a kezdőállapot) példa.
 kod: |
   adat = [5, 12, 7, 20, 3]
@@ -158,6 +164,7 @@ valtozok: x, nagyok
 segitseg: A lista tartalma szögletes zárójelben látszik. A nagyok az eddig kiválogatott elemeket tartalmazza.
 
 ### sorrend
+id: 7
 kerdes: Állítsd sorba a programot, amely szétválogatja a számokat párosakra és páratlanokra, és kiírja a két lista hosszát.
 sorok: |
   szamok = [4, 9, 2, 7, 6]
@@ -174,6 +181,7 @@ tesztek:
 segitseg: A két üres listát a ciklus előtt kell létrehozni, a kiírás pedig a ciklus után jön.
 
 ### kod
+id: 8
 kerdes: Egy sorban szóközzel elválasztva szavakat kapsz. Írd ki a szavak hosszát egy sorba, szóközzel elválasztva (másolás).
 kezdokod: |
   szavak = input().split()
@@ -188,6 +196,7 @@ tesztek:
 segitseg: Minden szóból a hosszát készítsd el, az eredményt a print(*lista) írja ki.
 
 ### kod
+id: 9
 kerdes: Egy sorban szóközzel elválasztva egész számokat kapsz. Válogasd ki a 3-mal osztható számokat, és írd ki őket egy sorba, szóközzel elválasztva. Ha nincs ilyen szám, a program a <code>nincs</code> szót írja ki.
 kezdokod: |
   szamok = [int(x) for x in input().split()]
@@ -208,6 +217,7 @@ tesztek:
 segitseg: Az új lista üres is maradhat, ezt a ciklus után ellenőrizd.
 
 ### kod
+id: 10
 kerdes: Egy sorban szóközzel elválasztva egész számokat kapsz. Válogasd szét őket: az első sorba kerüljenek a negatív számok, a másodikba a nem negatívak (a nulla is), mindkét sorban az eredeti sorrendben, szóközzel elválasztva.
 kezdokod: |
   szamok = [int(x) for x in input().split()]
@@ -229,6 +239,7 @@ tesztek:
 segitseg: Egy if–else minden elemet az egyik listába tesz. A nullának a nem negatívak között a helye.
 
 ### kod
+id: 11
 kerdes: Egy sorban szóközzel elválasztva egész számokat kapsz. Írd ki egy sorba az 5-nél nagyobb elemek <b>sorszámát</b> (1-től számozva), szóközzel elválasztva. Ha nincs ilyen elem, írd ki: <code>nincs</code>.
 kezdokod: |
   szamok = [int(x) for x in input().split()]
@@ -249,6 +260,7 @@ tesztek:
 segitseg: Indexekkel járd be a listát, és az indexhez adj 1-et, mielőtt az új listába teszed.
 
 ### kod
+id: 12
 kerdes: Egy sorban szóközzel elválasztva szavakat kapsz. Válogasd szét őket: az első sorba kerüljenek a legfeljebb 4 betűs szavak, a másodikba a hosszabbak, az eredeti sorrendben, szóközzel elválasztva.
 kezdokod: |
   szavak = input().split()
@@ -270,6 +282,7 @@ tesztek:
 segitseg: A feltétel a szó hossza: len(szo) <= 4.
 
 ### kod
+id: 13
 kerdes: Egy sorban szóközzel elválasztva nemnegatív egész számokat kapsz. Válogasd három csoportba őket aszerint, hogy a 3-mal osztva mennyi a maradékuk. Írj három sort: az első a 0, a második az 1, a harmadik a 2 maradékú számokat tartalmazza, az eredeti sorrendben, szóközzel elválasztva.
 kezdokod: |
   szamok = [int(x) for x in input().split()]
@@ -287,6 +300,7 @@ tesztek:
 segitseg: A maradék 0, 1 vagy 2 lehet, ez egyben a csoport indexe is.
 
 ### kod
+id: 14
 kerdes: Az első sor <code>n m</code>, utána <code>n</code> sorban <code>m</code> szám áll. Írd ki egy sorba azoknak a soroknak a sorszámát (1-től), amelyekben az elemek összege nagyobb 20-nál. Ha nincs ilyen sor, írd ki: <code>nincs</code>.
 kezdokod: |
   adat = input().split()
@@ -317,6 +331,7 @@ tesztek:
 segitseg: Számold ki minden sor összegét, és ha nagyobb 20-nál, gyűjtsd ki a sor sorszámát.
 
 ### hiba
+id: 15
 kerdes: A program a 10-nél nagyobb számokat szeretné kiválogatni és kiírni, de csak az utolsót írja ki. Javítsd ki!
 kezdokod: |
   szamok = [int(x) for x in input().split()]
@@ -338,6 +353,7 @@ tesztek:
 segitseg: Mikor jön létre az üres lista? Hányszor fut le ez az utasítás?
 
 ### hiba
+id: 16
 kerdes: A program a számokat negatívakra és pozitívakra válogatja szét. A nulla elvész, pedig a nem negatívak közé kellene kerülnie. Javítsd ki!
 kezdokod: |
   szamok = [int(x) for x in input().split()]

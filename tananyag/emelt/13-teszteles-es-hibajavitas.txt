@@ -101,6 +101,7 @@ Futtasd, és javítsd ki a feltételt! A megoldás után a hibakereső kiírást
 A tesztelés a hibák keresése előre kiszámolt várt eredményekkel: tipikus, határ- és különleges esetekkel. Az <code>assert</code> és a tesztek listája automatikussá teszi az ellenőrzést. A gyakori hibaforrások az üres lista, az egyel mellé számolás és a lista módosítása bejárás közben. A <code>try/except</code> az előre látható futásidejű hibát kezeli. A hibakeresés lépései: reprodukálás, lokalizálás, hipotézis, javítás, újrateszt.
 
 ### teszt
+id: 1
 kerdes: Egy program a lista legnagyobb elemét keresi. Melyik teszteset a <b>határeset</b>?
 valaszok:
 - [3, 8, 5]
@@ -110,6 +111,7 @@ jo: 1
 magyarazat: Az üres lista tipikus határeset: sok algoritmus a lista első elemével kezd, ami itt nem létezik.
 
 ### teszt
+id: 2
 kerdes: Mit csinál az <code>assert 2 + 2 == 5</code> utasítás?
 valaszok:
 - semmit sem csinál, csak megjegyzésként szolgál
@@ -119,6 +121,7 @@ jo: 1
 magyarazat: Az assert igaz feltételnél nem csinál semmit, hamis feltételnél AssertionError kivételt vált ki.
 
 ### teszt
+id: 3
 kerdes: Mikor érdemes <code>try/except</code> szerkezetet használni?
 valaszok:
 - ha egy előre nehezen megjósolható hibát (például hibás felhasználói bemenetet) szeretnénk kezelni
@@ -128,6 +131,7 @@ jo: 0
 magyarazat: A kivételkezelés az előre látható, de nem elkerülhető hibákra való. A programozási hibákat nem elrejteni, hanem kijavítani kell.
 
 ### mikiir
+id: 4
 kod: |
   try:
       print(int("x"))
@@ -136,6 +140,7 @@ kod: |
 segitseg: Az int("x") ValueError kivételt vált ki. Melyik blokk fut le ekkor?
 
 ### mikiir
+id: 5
 kod: |
   l = [1, 2, 3, 4]
   for x in l:
@@ -145,6 +150,7 @@ kod: |
 segitseg: A törlés miatt a ciklus átugrik elemeket. Lépésenként is megnézheted.
 
 ### nyomkovetes
+id: 6
 kerdes: Töltsd ki a táblázatot: mi az <code>i</code> és az <code>s</code> értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a ciklus <b>minden lefutása után</b>? Az első sor (a kezdőállapot) példa.
 kod: |
   t = [3, 5, 8, -1, 4]
@@ -158,6 +164,7 @@ valtozok: i, s
 segitseg: Az s a ciklus eddigi elemeinek összege, az i az éppen feldolgozott elem indexe. A ciklus a negatív elemnél leáll.
 
 ### sorrend
+id: 7
 kerdes: Állítsd sorba a programot, amely a <code>duplaz</code> függvényt teszteli egy tesztlistával, és kiírja, hány teszt hibázott.
 sorok: |
   def duplaz(x):
@@ -172,6 +179,7 @@ tesztek:
 segitseg: A függvényt előbb kell megadni, mint használni. A hibaszámláló nullázása a ciklus előtt van.
 
 ### kod
+id: 8
 kerdes: Az első sorban <code>a</code>, a második sorban <code>b</code> egész szám áll. Írd ki az <code>a / b</code> hányadost két tizedesre kerekítve a <code>round(…, 2)</code> segítségével. Ha <code>b</code> nulla, a program ne álljon le, hanem írja ki: <code>nem osztható</code>.
 kezdokod: |
   a = int(input())
@@ -191,6 +199,7 @@ tesztek:
 segitseg: Vizsgáld meg az osztót az osztás előtt.
 
 ### kod
+id: 9
 kerdes: Az első sorban az <code>n</code> szám áll (hány szám következik), a másodikban az <code>n</code> darab egész szám, szóközzel elválasztva. Ha <code>n</code> nulla, a második sor üres. Írd ki a számok átlagát két tizedesre kerekítve a <code>round(…, 2)</code> segítségével, vagy a <code>nincs adat</code> szöveget, ha nincs szám.
 kezdokod: |
   n = int(input())
@@ -212,6 +221,7 @@ tesztek:
 segitseg: Üres listánál az átlag nincs értelmezve (nullával osztanál). Ezt a határesetet külön kezeld.
 
 ### kod
+id: 10
 kerdes: Egy sorban egy szöveget kapsz. Ha egész számként értelmezhető, írd ki a szám kétszeresét, különben írd ki: <code>nem szám</code>. Használj <code>try/except</code> szerkezetet.
 kezdokod: |
   szoveg = input()
@@ -230,6 +240,7 @@ tesztek:
 segitseg: Az int("alma") és az int("3.5") is ValueError hibát ad.
 
 ### kod
+id: 11
 kerdes: A <code>meresek.txt</code> fájl soronként egy mérési eredményt tartalmaz, de a hibás mérések helyén szöveg (például <code>hiba</code>) áll. Írd ki két sorban: a számként olvasható értékek összegét, majd a hibás sorok számát.
 fajlok:
 - meresek.txt || 12\n15\nhiba\n9\n?\n20
@@ -253,6 +264,7 @@ tesztek:
 segitseg: Az int(sor) hibát ad a nem szám sorokra. Az except blokkban számold a hibás sorokat.
 
 ### hiba
+id: 12
 kerdes: A program a bekért <code>n</code> szám összegét számolja ki 1-től <code>n</code>-ig, de rossz eredményt ad (egyel mellé hiba). Javítsd ki!
 kezdokod: |
   n = int(input())
@@ -273,6 +285,7 @@ tesztek:
 segitseg: A range felső határa nem tartozik bele a számsorba.
 
 ### hiba
+id: 13
 kerdes: A program a lista legnagyobb elemét keresi, de üres lista esetén hibaüzenettel áll le. Az első sorban az <code>n</code>, a másodikban a számok vannak. Üres listánál írjon ki <code>üres</code> szót. Javítsd ki!
 kezdokod: |
   n = int(input())
@@ -300,6 +313,7 @@ tesztek:
 segitseg: A szamok[0] üres listán IndexError-t okoz. Vizsgáld meg előbb, hogy van-e elem.
 
 ### hiba
+id: 14
 kerdes: A program törölni szeretné a páros számokat a listából, de néhány páros szám bent marad. Javítsd ki úgy, hogy új listát építsz a megtartott (páratlan) elemekből!
 kezdokod: |
   szamok = [int(x) for x in input().split()]
@@ -321,6 +335,7 @@ tesztek:
 segitseg: Bejárás közben ne töröld az elemeket a listából. Válogasd ki a megtartandókat egy új listába.
 
 ### hiba
+id: 15
 kerdes: A program egy évszámról eldönti, hogy szökőév-e, de bizonyos éveknél téved. A szabály: osztható 4-gyel, kivéve ha osztható 100-zal, de ha 400-zal is osztható, akkor mégis szökőév. Javítsd ki! A program <code>szökőév</code> vagy <code>nem szökőév</code> szót írjon.
 kezdokod: |
   ev = int(input())

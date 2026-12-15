@@ -133,6 +133,7 @@ else:
 A maximum kiválasztásánál a kezdőérték a lista egy eleme, a ciklus pedig minden elemet megvizsgál. A minimumnál az összehasonlítás iránya fordított. A hely megjegyzéséhez index szerint járjuk be a listát, a &gt; az első, a &gt;= az utolsó előfordulást adja. Feltételes szélsőértéknél jelzővel követjük, találtunk-e már megfelelő elemet. A max, min, index és count rövidítések egyszerű esetben elegendők.
 
 ### teszt
+id: 1
 kerdes: Miért hibás kezdőérték a 0 a maximum kiválasztásánál?
 valaszok:
 - mert ha minden szám negatív, a 0 maradna az eredmény
@@ -142,6 +143,7 @@ jo: 0
 magyarazat: A kezdőértéknek a lista egy eleme kell legyen.
 
 ### beiros
+id: 2
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   l = [4, 11, 7, 11]
@@ -154,6 +156,7 @@ elfogad:
 - 11
 
 ### beiros
+id: 3
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   l = [8, -3, 5]
@@ -166,6 +169,7 @@ elfogad:
 - -3
 
 ### beiros
+id: 4
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   l = [5, 9, 2, 9]
@@ -179,6 +183,7 @@ elfogad:
 segitseg: A >= egyenlőnél is cserél, ezért az utolsó 9 helye marad.
 
 ### beiros
+id: 5
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   l = [5, 9, 2, 9]
@@ -188,6 +193,7 @@ elfogad:
 segitseg: Az index az első előfordulás helyét adja, a count a darabszámot.
 
 ### teszt
+id: 6
 kerdes: Melyik hibát okozza a max([])?
 valaszok:
 - IndexError
@@ -197,6 +203,7 @@ jo: 1
 magyarazat: Üres sorozatnak nincs legnagyobb eleme, ezért ValueError keletkezik.
 
 ### teszt
+id: 7
 kerdes: Az ábra szerint mi a legnagyobb változó kezdőértéke?
 abra: maximum
 valaszok:
@@ -207,6 +214,7 @@ jo: 0
 magyarazat: A lista egy tényleges elemével indulunk, így negatív számoknál sem lesz hiba.
 
 ### kod
+id: 8
 kerdes: Keresd meg a lista legnagyobb elemét a <b>max függvény nélkül</b> (szélsőérték-kiválasztás). <b>Az első sort ne módosítsd.</b>
 kezdokod: |
   lista = [4, 9, 2, 7]
@@ -228,6 +236,7 @@ tesztek:
 segitseg: Miért a lista első elemével indulunk, és nem 0-val? Gondolj a csupa negatív listára.
 
 ### kod
+id: 9
 kerdes: Add meg a lista legkisebb elemének <b>indexét</b>. Ha több ilyen van, az elsőét. <b>Az első sort ne módosítsd.</b>
 kezdokod: |
   lista = [4, 2, 7, 2]
@@ -250,6 +259,7 @@ tesztek:
      || pre: lista = [3]
 
 ### kod
+id: 10
 kerdes: Add meg a lista legnagyobb <b>páros</b> elemét. A listában biztosan van páros szám. <b>Az első sort ne módosítsd.</b>
 kezdokod: |
   lista = [5, 8, 3, 6]
@@ -274,6 +284,7 @@ tesztek:
 segitseg: A legnagyobb kezdőértéke nem lehet egy tetszőleges szám, hiszen lehet, hogy a páros elemek mind negatívak. Mit tehetsz?
 
 ### kod
+id: 11
 kerdes: Írd ki a lista legnagyobb és legkisebb elemének különbségét. <b>Az első sort ne módosítsd.</b>
 kezdokod: |
   lista = [4, 9, 2, 7]
@@ -290,6 +301,7 @@ tesztek:
      || pre: lista = [-3, 3]
 
 ### hiba
+id: 12
 kerdes: A program a lista legnagyobb elemét keresi, de csupa negatív számnál rossz eredményt ad. Javítsd ki. <b>Az első sort ne módosítsd.</b>
 kezdokod: |
   lista = [-5, -2, -9]
@@ -315,6 +327,7 @@ tesztek:
 segitseg: Mi legyen a legnagyobb kezdőértéke, hogy minden listánál működjön?
 
 ### sorrend
+id: 13
 kerdes: Rendezd sorba a sorokat: a program keresse meg a lista legnagyobb elemét.
 sorok: |
   lista = [4, 9, 2, 7]
@@ -327,6 +340,7 @@ tesztek:
 -
 
 ### nyomkovetes
+id: 14
 kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a ciklus <b>minden lefutása után</b>. Az első sor (a kezdőállapot) példa. Segít a 🔍 Lépésenként gomb a Játszótéren.
 kod: |
   lista = [3, 5, 4, 8, 6, 11]
@@ -339,6 +353,7 @@ sor: 5
 valtozok: x, legnagyobb
 
 ### abrakod
+id: 15
 kerdes: Melyik program felel meg a folyamatábrának?
 abra: maximum
 valaszok:
@@ -364,12 +379,14 @@ jo: 2
 magyarazat: A kezdőérték a lista első eleme, a csere pedig akkor történik, ha az elem <b>nagyobb</b> az eddigi legnagyobbnál.
 
 ### beiros
+id: 16
 kerdes: Az ábra szerint mennyi a <code>legnagyobb</code> értéke a 4. elem (7) vizsgálata után? (A számot írd be.)
 abra: maximum_nyom
 elfogad:
 - 9
 
 ### mikiir
+id: 17
 kod: |
   l = [4, 9, 9, 2]
   h = 0

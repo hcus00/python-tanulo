@@ -120,6 +120,7 @@ Logikai hibánál nincs üzenet, ezért más módszerek kellenek:
 Három hibatípus van: szintaktikai (a program el sem indul), futásidejű (menet közben megáll) és logikai (nincs üzenet, de rossz az eredmény). A hibaüzenetet az utolsó sorától olvasd, mert az megmondja a hiba típusát, a fölötte lévő rész pedig a sort. A NameError gyakran elírás, kis- és nagybetű vagy kimaradt idézőjel miatt jön. Logikai hibánál kis példán való kipróbálás, kiírás és lépésenkénti követés segít.
 
 ### teszt
+id: 1
 kerdes: Mi a legfontosabb része a hibaüzenetnek, és hol találod?
 valaszok:
 - az utolsó sor, mert ott áll a hiba típusa és leírása
@@ -129,6 +130,7 @@ jo: 0
 magyarazat: Az üzenet utolsó sora adja a hiba típusát és rövid leírását. A fölötte lévő részből megtudod, hányadik sorban történt.
 
 ### teszt
+id: 2
 kerdes: Melyik hibatípusnál nem kapsz hibaüzenetet, mégis rossz az eredmény?
 valaszok:
 - szintaktikai hiba
@@ -138,6 +140,7 @@ jo: 2
 magyarazat: A logikai hibánál a program hiba nélkül lefut, de nem azt csinálja, amit kellene. Ezt csak tesztelés közben veheted észre.
 
 ### teszt
+id: 3
 kerdes: A program három sorból áll, a második sorban futásidejű hiba van. Mi történik?
 valaszok:
 - az első sor lefut, a második hibaüzenetet ad, a harmadik már nem fut le
@@ -147,6 +150,7 @@ jo: 0
 magyarazat: A futásidejű hiba menet közben állítja meg a programot. A hiba előtti sorok még lefutottak, a hiba utáni sorok már nem.
 
 ### teszt
+id: 4
 kerdes: A program első sorában szintaktikai hiba van (hiányzik egy idézőjel), a második sor hibátlan. Mit ír ki a program?
 valaszok:
 - csak a második sor kimenetét
@@ -156,6 +160,7 @@ jo: 1
 magyarazat: A Python futtatás előtt végigolvassa a programot. Szintaktikai hibánál a program el sem indul, tehát egyetlen sor sem fut le.
 
 ### teszt
+id: 5
 kerdes: Mi a hiba oka, ha a Python ezt írja: NameError: name "atlag" is not defined?
 valaszok:
 - Az atlag nevet használtuk, de még nem kapott értéket
@@ -165,6 +170,7 @@ jo: 0
 magyarazat: A NameError azt jelenti, hogy a név nem létezik: elírtuk, vagy hiányzik az értékadás.
 
 ### teszt
+id: 6
 kerdes: Milyen hibát kapsz, ha <code>Print("Szia")</code> sort írsz (nagy P betűvel)?
 valaszok:
 - NameError, mert a Python a <code>Print</code> szót nem ismeri
@@ -174,6 +180,7 @@ jo: 0
 magyarazat: A Pythonban a kis- és a nagybetű különbözik. A <code>Print</code> egy ismeretlen név, ezért NameError a hibaüzenet.
 
 ### teszt
+id: 7
 kerdes: Melyik hibát okozza az int("szia")?
 valaszok:
 - SyntaxError
@@ -183,6 +190,7 @@ jo: 1
 magyarazat: A típus (szöveg) megfelelő, de az érték nem alakítható számmá, ez ValueError.
 
 ### teszt
+id: 8
 kerdes: Mi történik, ha egy sor elejére véletlenül egy szóközt írsz, ott, ahol nem kellene behúzni?
 valaszok:
 - semmi, a szóköz nem számít
@@ -192,6 +200,7 @@ jo: 1
 magyarazat: A Python a behúzást jelentésként értelmezi, ezért a váratlan behúzás IndentationError.
 
 ### teszt
+id: 9
 kerdes: Miért hasznos a hibaüzenet?
 valaszok:
 - megmutatja, hol és milyen hiba van
@@ -201,6 +210,7 @@ jo: 0
 magyarazat: A hibaüzenet megmondja, melyik sorban és milyen típusú a hiba, így gyorsan megtalálhatod a javítandó részt.
 
 ### hiba
+id: 10
 kerdes: Ez a program nem fut le, mert hiányzik egy idézőjel. Javítsd ki úgy, hogy kiírja: <code>Jó reggelt!</code>
 kezdokod: |
   print("Jó reggelt!)
@@ -211,6 +221,7 @@ tesztek:
 segitseg: Nézd meg a hibaüzenetet: melyik sorra mutat? Mindkét oldalon ott van az idézőjel?
 
 ### hiba
+id: 11
 kerdes: Ez a program NameError hibaüzenetet ad. Javítsd ki úgy, hogy kiírja: <code>Szia, világ!</code>
 kezdokod: |
   print(Szia, világ!)
@@ -221,6 +232,7 @@ tesztek:
 segitseg: A szöveget idézőjelek közé kell tenni, különben a Python nevekként próbálja értelmezni a szavakat.
 
 ### kod
+id: 12
 kerdes: A program hibás. Javítsd ki úgy, hogy az első sorba <code>Jó reggelt!</code>, a másodikba <code>Mai nap: hétfő</code> kerüljön. Két hiba van benne.
 kezdokod: |
   print("Jó reggelt!)
@@ -233,6 +245,7 @@ tesztek:
 segitseg: Nézd meg a hibaüzenetet: melyik sorra mutat? Az idézőjelek párban vannak? A <code>print</code> csupa kisbetű?
 
 ### hiba
+id: 13
 kerdes: Ez a program nem ad hibaüzenetet, mégis rossz: fordított sorrendben írja ki a szavakat (logikai hiba). Javítsd ki úgy, hogy előbb a <code>Kezdés</code>, aztán a <code>Vége</code> szó jelenjen meg.
 kezdokod: |
   print("Vége")
@@ -245,6 +258,7 @@ tesztek:
 segitseg: A Python a programot fentről lefelé hajtja végre, abban a sorrendben, ahogy leírtad.
 
 ### teszt
+id: 14
 kerdes: Milyen hibaüzenetet kapsz a <code>print(10 / 0)</code> utasításra?
 valaszok:
 - ValueError
@@ -254,6 +268,7 @@ jo: 1
 magyarazat: Nullával osztani nem lehet, ezt a ZeroDivisionError jelzi.
 
 ### teszt
+id: 15
 kerdes: Mit kapsz a következő programra?
 kod: |
   x = 5
@@ -267,12 +282,14 @@ jo: 0
 magyarazat: Az = értékadás, az összehasonlítás jele a ==. Az if feltételébe értékadás nem kerülhet, ezért a Python már indulás előtt szintaktikai hibát jelez.
 
 ### beiros
+id: 16
 kerdes: Milyen típusú hibát ad az <code>int("12a")</code>? (Írd be a hiba nevét.)
 elfogad:
 - ValueError
 segitseg: A típus (szöveg) jó, de az érték nem alakítható számmá.
 
 ### teszt
+id: 17
 kerdes: Egy program nem jelez hibát, mégis rossz eredményt ad. Melyik módszer segít a hiba megtalálásában?
 valaszok:
 - közbülső értékek kiíratása és kipróbálás kis példán
@@ -282,6 +299,7 @@ jo: 0
 magyarazat: Hibaüzenet nincs, ezért a közbülső értékek kiírása és a kis példán való kipróbálás segít. A hibaüzenet olvasása futásidejű és szintaktikai hibánál hasznos.
 
 ### hiba
+id: 18
 kerdes: A program az 1, 2, 3, 4, 5 számokat szeretné kiírni külön sorokba, de az 5 hiányzik (logikai hiba). Javítsd ki!
 kezdokod: |
   for i in range(1, 5):
@@ -294,6 +312,7 @@ tesztek:
 segitseg: A range felső határa már nem tartozik bele a számsorba.
 
 ### hiba
+id: 19
 kerdes: A program két számot kér be, és az átlagukat írná ki, de rossz eredményt ad (logikai hiba). Javítsd ki!
 kezdokod: |
   a = int(input())
@@ -309,6 +328,7 @@ tesztek:
 segitseg: A műveleti sorrend miatt csak a b-t osztja kettővel. Mit kellene összeadni előbb?
 
 ### hiba
+id: 20
 kerdes: A program a bekért életkort eggyel növelve szeretné kiírni, de TypeError-t kapsz. Javítsd ki!
 kezdokod: |
   kor = input()
@@ -322,6 +342,7 @@ tesztek:
 segitseg: Az input() eredménye mindig szöveg. Szöveghez számot nem lehet hozzáadni, előbb alakítsd át.
 
 ### hiba
+id: 21
 kerdes: A program az 1, 2, 3, 4, 5 számokat szeretné kiírni, de sosem áll le (végtelen ciklus). Javítsd ki!
 kezdokod: |
   i = 1

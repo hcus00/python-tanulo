@@ -1,13 +1,26 @@
 # A tananyag szerkesztése
 
-A tananyag a `tananyag/` mappában van, évfolyamonként egy mappa (`9`, `10`, `11`), témánként egy szöveges fájl. Az **emelt szintű fakultáció** a `tananyag/emelt/` mappában van: nem külön évfolyam, hanem a 11. évfolyamra épülő plusz anyag (18 fejezet). Belül a 12-es azonosítót kapja (`12-3` a fejezet, `12-3-2` a feladat azonosítója, a generált fájl a `js/data/grade12.js`). A `js/app.js` elején a `GR` (évfolyamok listája), a `GN` (rövid név a fülön) és a `GL` (hosszú név a fejlécben) határozza meg a megjelenítést. A fájlnév sorszámmal (`00-`, `01-`, …) kezdődik, ez adja a témák sorrendjét. Szerkesztés után a projekt gyökeréből:
+A tananyag a `tananyag/` mappában van, évfolyamonként egy mappa (`9`, `10`, `11`), témánként egy szöveges fájl. Az **emelt szintű fakultáció** a `tananyag/emelt/` mappában van: nem külön évfolyam, hanem a 11. évfolyamra épülő plusz anyag (18 fejezet). Belül a 12-es azonosítót kapja (a felületen `12-3` a fejezet helye, a generált fájl a `js/data/grade12.js`). A `js/app.js` elején a `GR` (évfolyamok listája), a `GN` (rövid név a fülön) és a `GL` (hosszú név a fejlécben) határozza meg a megjelenítést. A fájlnév sorszámmal (`00-`, `01-`, …) kezdődik, ez adja a témák sorrendjét. Szerkesztés után a projekt gyökeréből:
 
 ```
 python3 tools/build.py            # legenerálja a js/data/*.js fájlokat (és ellenőrzi a feladatokat)
 python3 tools/build.py --check    # csak azt ellenőrzi, hogy a js/data/ egyezik-e a forrásfájlokkal
+python3 tools/build.py --no-cache # gyorsítótár nélkül, minden mintamegoldást újra lefuttat
 ```
 
-**Fejezet beszúrása vagy átrendezése.** A fájlnevek sorszámai nem lehetnek hézagosak (`00-`, `01-`, …). A mentett haladás a fejezet sorszámára (`9-3`) és a feladat sorszámára (`9-3-2`) épül, ezért ha egy meglévő fejezet elé új kerül, vagy feladatok vándorolnak, a böngészőben mentett adatot át kell írni. Erre való a `js/app.js` elején a `migrate()` függvény (a `pyt` kulcs `mv` mezője a migrációs verzió, jelenleg 4). Átrendezésnél növeld a verziót, és adj hozzá egy új leképezést (a régi feladatazonosítókból az újakra, mint a `MAP4` táblázat); a kész fejezeteket a `migrate()` újraszámolja. Ha csak a fejezetek végére fűzöl újat, vagy egy fejezet végére új feladatot, migráció nem kell.
+A build a mintamegoldások futtatásának eredményét a `tools/.build-cache.json` fájlban tárolja (nincs a repóban), és párhuzamosan dolgozik, így egy szövegjavítás után néhány másodperc alatt lefut. A `--check` azt is ellenőrzi, hogy a `sw.js` offline listája (`SHELL`) tartalmazza-e az oldal minden saját fájlját, és hogy a Pyodide verziója a `js/runner.js`-ben és a `tests/package.json`-ban azonos-e.
+
+**Stabil azonosítók: fejezet beszúrása vagy átrendezése.** A mentett haladás nem a sorszámokhoz, hanem stabil azonosítókhoz kötődik:
+
+- a **téma azonosítója** a fájlnév a sorszám nélkül, az évfolyammal: `tananyag/9/09-szamlalos-ciklus.txt` → `9/szamlalos-ciklus` (emeltnél `12/…`);
+- a **feladat azonosítója** az `id: N` mező (a témán belül egyedi pozitív egész): `9/szamlalos-ciklus/6`.
+
+Ezért a fájlok **szabadon átszámozhatók** (új fejezet beszúrása, sorrendcsere), és a feladatok egy fájlon belül **szabadon átrendezhetők**: a diákok haladása megmarad, migráció nem kell. Új feladatnál az `id` mezőt nem kell kézzel beírni: a `python3 tools/build.py` a hiányzókat pótolja (a fájl legnagyobb azonosítója + 1) és visszaírja a forrásfájlba; a `--check` (és a GitHub Actions) hibát jelez, ha valamelyik feladatnak nincs azonosítója. Amit **ne** csinálj:
+
+- ne nevezd át a fájlt a sorszám utáni részében (a sorszám átírása rendben van), és ne írd át egy meglévő feladat `id`-jét: ilyenkor a hozzá tartozó haladás elvész;
+- egy törölt feladat azonosítóját ne add oda új feladatnak (különben a régi feladat „megoldva” jelzését örökli).
+
+Ha mégis át kell nevezni egy témát vagy azonosítót, a `js/migrate.js` `migrate()` függvényébe kell új lépés (a `pyt` kulcs `mv` mezője a migrációs verzió, jelenleg 5). Az 5. lépés írta át a régi, sorszámos kulcsokat (`9-3`, `9-3-2`) a stabilakra; ehhez a `SNAP5` pillanatkép tárolja a tananyag akkori elrendezését, ezt ne módosítsd.
 
 A generált `js/data/*.js` fájlokat is fel kell tölteni a repóba (a GitHub Pages nem futtat buildet). Ha elfelejted újragenerálni, a GitHub Actions ellenőrzése hibát jelez.
 
@@ -29,6 +42,7 @@ for i in range(5):
 A „Megoldás” szóval kezdődő szakasz lenyitható blokk lesz.
 
 ### teszt
+id: 1
 kerdes: Hányszor ír ki valamit a program?
 kod: |
   for i in range(4):
@@ -44,6 +58,7 @@ magyarazat: A range(4) négy értéket ad.
 - A fájl első sora `# A téma címe`. Utána `## Szakasz címe` sorok következnek: szöveg, opcionálisan egy kódblokk (három visszafelé aposztróf közé, a kódban kettős idézőjelet használj) és egy `@abra kulcs` sor (az ábra kulcsa a `js/flowchart.js` `FCD` objektumából).
 - Az első `### típus` sortól kezdve már feladatok vannak. Egy feladat `mező: érték` sorokból áll. Többsoros érték: `mező: |` és alatta két szóközzel beljebb húzott sorok. Lista: `mező:` és alatta `- elem` sorok (többsoros elem: `- |` és négy szóközzel beljebb húzott sorok).
 - A mezők nevei ékezet nélküliek. Az elhagyható mezőket nem kell kitölteni.
+- Minden leckefeladat első mezője az `id: N` (a stabil azonosító, lásd fent); új feladatnál elhagyhatod, a build pótolja. A feladatlap-bank (`tananyag/feladatlap/`) és az érettségi feladatsorok feladatainak nem kell `id`.
 
 ### Magyarázó dobozok egy szakaszban: `@kulcs` és `@hiba`
 
@@ -65,7 +80,7 @@ Egy `kod` vagy `hiba` feladat kaphat `lepcso: 1/3` mezőt (az alak: `sorszám/da
 
 ### A szószedet: `tananyag/szotar.txt`
 
-Soronként egy bejegyzés: `kifejezés | meghatározás | téma`, ahol a téma azonosítója `évfolyam-sorszám` (`9-2`; az emelt fakultáció `12-N`). A `#` kezdetű sorok megjegyzések. A build ellenőrzi, hogy a téma létezik, és hogy a kifejezések egyediek; a kimenet a `js/data/szotar.js` (`GLOS`).
+Soronként egy bejegyzés: `kifejezés | meghatározás | téma`, ahol a téma a stabil azonosítója: `évfolyam/fájlnév a sorszám nélkül` (`9/valtozok-es-tipusok`, emeltnél `12/szotarak`), így a fejezetek átszámozása után sem kell hozzányúlni. A `#` kezdetű sorok megjegyzések. A build ellenőrzi, hogy a téma létezik, és hogy a kifejezések egyediek; a kimenet a `js/data/szotar.js` (`GLOS`).
 
 ### Feladattípusok
 

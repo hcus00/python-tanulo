@@ -93,6 +93,7 @@ print(len(tabla), len(tabla[0]))
 Rövid kifejezések: <code>+=</code>, láncolt összehasonlítás, feltételes kifejezés, <code>divmod</code>, értékcsere. Listák: listaértelmezés a másoláshoz és kiválogatáshoz, <code>sum</code>, <code>max</code>, <code>min</code>, <code>in</code>, <code>index</code>, <code>count</code>, <code>any</code>, <code>all</code> a tételekhez. Táblák: <code>sum(sor)</code>, oszlop listaértelmezéssel, <code>sor[:]</code> a másoláshoz.
 
 ### teszt
+id: 1
 kerdes: Melyik kifejezés adja meg, hány pozitív elem van az <code>l</code> listában?
 valaszok:
 - sum(1 for x in l if x > 0)
@@ -102,6 +103,7 @@ jo: 0
 magyarazat: Minden pozitív elem 1-et ad az összeghez, így az összeg a pozitív elemek száma. A második kifejezés a pozitív elemek összegét adja.
 
 ### teszt
+id: 2
 kerdes: Mit ad az <code>any(x < 0 for x in l)</code>?
 valaszok:
 - igaz, ha van negatív elem a listában
@@ -111,6 +113,7 @@ jo: 0
 magyarazat: Az any az eldöntés tétele: igaz, ha legalább egy elemre teljesül a feltétel. Az all lenne igaz, ha mindegyikre.
 
 ### teszt
+id: 3
 kerdes: Melyik összetett tételnek felel meg a <code>[x for x in l if x % 2 == 0]</code>?
 valaszok:
 - kiválogatás
@@ -120,12 +123,14 @@ jo: 0
 magyarazat: A szűrő (if) miatt csak a feltételnek megfelelő elemek kerülnek az új listába: ez a kiválogatás.
 
 ### mikiir
+id: 4
 kod: |
   l = [3, -1, 4, -5, 2]
   print(sum(x for x in l if x > 0))
 segitseg: Csak a pozitív elemeket kell összeadni: 3, 4 és 2.
 
 ### mikiir
+id: 5
 kod: |
   a, b = 3, 8
   a, b = b, a
@@ -133,6 +138,7 @@ kod: |
 segitseg: Csere után az a értéke 8, a b értéke 3.
 
 ### beiros
+id: 6
 kerdes: Mennyi lesz a <code>db</code> értéke a végén? (A számot írd be.)
 kod: |
   db = 4
@@ -143,6 +149,7 @@ elfogad:
 segitseg: Előbb 7 lesz, aztán azt megszorozzuk 2-vel.
 
 ### kod
+id: 7
 kerdes: Egy sorban szóközzel elválasztva egész számokat kapsz. Írd ki egymás alá a <b>pozitív</b> számok összegét és a pozitív számok darabszámát. Próbáld meg rövid kifejezésekkel!
 kezdokod: |
   a = [int(x) for x in input().split()]
@@ -157,6 +164,7 @@ tesztek:
 segitseg: Mindkettő összegzés a pozitív elemeken. A darabszámnál minden elem 1-et ér.
 
 ### kod
+id: 8
 kerdes: Az első sorban <code>n</code> áll, utána <code>n</code> sorban egy-egy szóközzel elválasztott számsor (a sorok egyforma hosszúak). Írd ki az első sorba az összes szám összegét, a másodikba soronként az összegeket szóközzel elválasztva.
 kezdokod: |
   n = int(input())
@@ -177,6 +185,7 @@ tesztek:
 segitseg: Egy sor összege sum(sor). Az összes szám összege a soronkénti összegek összege.
 
 ### kod
+id: 9
 kerdes: Két külön sorban két pozitív egész számot kapsz. Osszd el a nagyobbat a kisebbel, és írd ki egy sorban az egész hányadost és a maradékot, szóközzel elválasztva. Használj feltételes kifejezést és <code>divmod</code>-ot!
 kezdokod: |
   a = int(input())
@@ -195,6 +204,7 @@ tesztek:
 segitseg: Előbb válaszd ki a nagyobbat és a kisebbet egy-egy feltételes kifejezéssel, utána egyetlen divmod hívás elég.
 
 ### hiba
+id: 10
 kerdes: A program a bemeneti számok közül a páros számok <b>darabszámát</b> szeretné kiírni, de az eredmény rossz. Javítsd ki!
 kezdokod: |
   a = [int(x) for x in input().split()]
@@ -209,12 +219,14 @@ tesztek:
 segitseg: A megszámlálásnál minden megfelelő elem 1-et ad az összeghez, nem a saját értékét.
 
 ### mikiir
+id: 11
 kod: |
   x = 7
   print("páros" if x % 2 == 0 else "páratlan")
 segitseg: A 7 páratlan, ezért a feltételes kifejezés az else utáni értéket adja.
 
 ### kod
+id: 12
 kerdes: Olvass be egy egész számot, és írd ki, hogy <code>negatív</code>, <code>nulla</code> vagy <code>pozitív</code>. Egyetlen <code>print</code>-ben, feltételes kifejezésekkel oldd meg!
 kezdokod: |
   n = int(input())

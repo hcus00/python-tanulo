@@ -76,6 +76,7 @@ print(ures[0]) # IndexError: nincs elem
 Az index 0-tól indul, a negatív index hátulról számol. Az érvényes indexek 0-tól len(lista) - 1-ig tartanak. Az elem a lista[index] alakkal kérhető le és írható át. A lista elemeit a <code>a, b = lista</code> alakkal külön változókba csomagolhatod ki, a <code>print(*lista)</code> pedig az elemeket szögletes zárójel nélkül írja ki. Érvénytelen indexnél IndexError keletkezik.
 
 ### teszt
+id: 1
 kerdes: Mit ír ki a program?
 kod: |
   l = [10, 20, 30, 40]
@@ -88,6 +89,7 @@ jo: 1
 magyarazat: Az 1-es index a második elem.
 
 ### teszt
+id: 2
 kerdes: Mit ír ki a program?
 kod: |
   l = [5, 6, 7, 8]
@@ -100,6 +102,7 @@ jo: 1
 magyarazat: A -1 a 8, a -2 a 7.
 
 ### beiros
+id: 3
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   l = [4, 9, 2]
@@ -110,6 +113,7 @@ elfogad:
 segitseg: Először a jobb oldalt számoljuk ki: 9 + 1.
 
 ### teszt
+id: 4
 kerdes: Melyik hibát okozza ez a kód?
 kod: |
   l = [1, 2, 3]
@@ -122,6 +126,7 @@ jo: 0
 magyarazat: A lista indexei 0, 1, 2. A 3-as index nem létezik.
 
 ### kod
+id: 5
 kerdes: Írd ki a lista első, utolsó és harmadik (index: 2) elemét külön sorban. <b>Az első sort ne módosítsd</b>; a lista mindig legalább 3 elemű.
 kezdokod: |
   lista = [4, 8, 15, 16, 23]
@@ -140,6 +145,7 @@ tesztek:
      || pre: lista = [9, 8, 7, 6]
 
 ### kod
+id: 6
 kerdes: Cseréld meg a lista első és utolsó elemét, majd írd ki a listát (<code>print(lista)</code>). A lista legalább 2 elemű.
 kezdokod: |
   lista = [1, 2, 3, 4]
@@ -160,6 +166,7 @@ tesztek:
 segitseg: Két változó cseréjéhez egy harmadik is kell. Listaelemeknél is ugyanez a gondolat.
 
 ### kod
+id: 7
 kerdes: Olvass be egy indexet (0 és 4 között), és írd ki a lista ennyiedik indexű elemét.
 kezdokod: |
   lista = [10, 20, 30, 40, 50]
@@ -175,6 +182,7 @@ tesztek:
 - 3
 
 ### beiros
+id: 8
 kerdes: Mi a <code>lista[-3]</code> értéke az ábrán látható listában? (A számot írd be.)
 abra: lista_index
 elfogad:
@@ -182,12 +190,14 @@ elfogad:
 segitseg: Olvasd le a negatív indexek sorából.
 
 ### mikiir
+id: 9
 kod: |
   l = [10, 20, 30, 40]
   l[1] = l[-1]
   print(l)
 
 ### teszt
+id: 10
 kerdes: Mit ír ki a program?
 kod: |
   l = [5, 6, 7]
@@ -201,12 +211,14 @@ jo: 1
 magyarazat: A kicsomagolás sorban osztja ki az elemeket: a = 5, b = 6, c = 7.
 
 ### mikiir
+id: 11
 kod: |
   l = [2, 4, 6]
   print(*l)
 segitseg: A csillag miatt az elemek kerülnek kiírásra, szóközzel elválasztva, szögletes zárójel nélkül.
 
 ### beiros
+id: 12
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   nevek = ["Anna", "Bence", "Csilla"]
@@ -216,6 +228,7 @@ elfogad:
 segitseg: A sep adja meg, mi kerüljön az elemek közé.
 
 ### teszt
+id: 13
 kerdes: Melyik hibát okozza ez a kód?
 kod: |
   l = [1, 2, 3]
@@ -228,6 +241,7 @@ jo: 0
 magyarazat: Három elemet nem lehet két változóba kicsomagolni, ezért ValueError keletkezik (túl sok érték a kicsomagoláshoz).
 
 ### kod
+id: 14
 kerdes: Három egész számot kapsz, három külön sorban. A program már beolvassa őket az <code>l</code> listába. Csomagold ki a listát három változóba (<code>a</code>, <code>b</code>, <code>c</code>), majd írd ki őket fordított sorrendben (<code>c b a</code>), szóközzel elválasztva.
 kezdokod: |
   l = [int(input()), int(input()), int(input())]
@@ -242,6 +256,7 @@ tesztek:
 segitseg: Az <code>a, b, c = l</code> sorban osztja szét az elemeket. A kiíratásnál a változók sorrendjét cseréld meg.
 
 ### kod
+id: 15
 kerdes: Olvass be egy listát: az első sorban az elemek száma (<code>n</code>), utána soronként egy egész szám. Írd ki a számokat egy sorban, vesszővel és szóközzel elválasztva (például <code>4, 9, 2</code>), a lista kiírása (szögletes zárójelek) nélkül.
 kezdokod: |
   n = int(input())

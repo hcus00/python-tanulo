@@ -76,6 +76,7 @@ Mielőtt továbblépsz, nézd át, hogy felismered-e ezeket:
 Ha ezek a blokkok mennek, bátran léphetsz tovább. A következő témában a programozási tételeket ismételjük át, ezek az érettségi feladatok gerincét adják.
 
 ### teszt
+id: 1
 kerdes: Mit ír ki a program?
 kod: print(17 // 5, 17 % 5, 17 / 5)
 valaszok:
@@ -86,6 +87,7 @@ jo: 0
 magyarazat: 17 = 3 · 5 + 2, az osztás eredménye pedig 3.4.
 
 ### teszt
+id: 2
 kerdes: Hányszor fut le a ciklus törzse?
 kod: |
   for i in range(2, 6):
@@ -98,6 +100,7 @@ jo: 1
 magyarazat: Az értékek: 2, 3, 4, 5. A felső határ nincs benne.
 
 ### beiros
+id: 3
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   x = "7"
@@ -107,6 +110,7 @@ elfogad:
 - 10
 
 ### beiros
+id: 4
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   l = [5, 6, 7, 8]
@@ -117,6 +121,7 @@ elfogad:
 segitseg: Az l[-1] a 8, ehhez 1-et adunk, és az 1-es indexű helyre írjuk.
 
 ### teszt
+id: 5
 kerdes: Melyik hibát okozza ez a kód?
 kod: |
   l = [1, 2, 3]
@@ -129,6 +134,7 @@ jo: 0
 magyarazat: A lista indexei 0, 1, 2, a 3-as index nem létezik.
 
 ### kod
+id: 6
 kerdes: Olvass be egy pozitív egész számot (n), majd n egész számot (soronként egyet). Írd ki, hány páros szám volt közöttük, és mennyi volt a pozitívak összege, egy sorban szóközzel elválasztva.
 kezdokod: |
   n = int(input())

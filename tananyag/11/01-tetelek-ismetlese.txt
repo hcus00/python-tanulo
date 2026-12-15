@@ -90,6 +90,7 @@ Ezekre figyelj:
 Minden tételnél három dolgot döntsd el: melyik tétel illik a feladatra, for vagy while kell, és mit kér a feladat eredményül (érték, darabszám, igen/nem, index, sorszám vagy elem).
 
 ### teszt
+id: 1
 kerdes: Melyik tétel kell ehhez: „Hányadik az első 100-nál nagyobb szám a listában?” (Nem biztos, hogy van ilyen.)
 valaszok:
 - összegzés
@@ -99,6 +100,7 @@ jo: 1
 magyarazat: Hely kell, és nem biztos, hogy van találat, ez a keresés.
 
 ### beiros
+id: 2
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   l = [4, 9, 2, 9]
@@ -111,6 +113,7 @@ elfogad:
 - 2
 
 ### beiros
+id: 3
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   l = [3, 6, 9, 12]
@@ -123,6 +126,7 @@ elfogad:
 segitseg: A 3 páratlan, a 6 már páros, itt áll meg a ciklus.
 
 ### teszt
+id: 4
 kerdes: Mi a hiba ebben a ciklusfeltételben?
 kod: while l[index] != 5 and index < len(l):
 valaszok:
@@ -133,6 +137,7 @@ jo: 0
 magyarazat: Az index &lt; len(l) vizsgálatnak előrébb kell állnia.
 
 ### beiros
+id: 5
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   l = [2, 5, 8]
@@ -142,6 +147,7 @@ elfogad:
 segitseg: Az összeg 15, osztva 3-mal, az osztás eredménye float.
 
 ### teszt
+id: 6
 kerdes: A feladat: „Hány páros szám van a listában?” A döntési ábra szerint melyik tételt kell használni?
 abra: valaszto
 valaszok:
@@ -152,6 +158,7 @@ jo: 1
 magyarazat: „Hány darab felel meg egy feltételnek?” – megszámlálás.
 
 ### kod
+id: 7
 kerdes: Írd ki, hány olyan elem van a listában, amely nagyobb az elemek átlagánál. <b>Az első sort ne módosítsd.</b>
 kezdokod: |
   lista = [4, 9, 2, 7, 10]
@@ -173,6 +180,7 @@ tesztek:
      || pre: lista = [1, 2]
 
 ### kod
+id: 8
 kerdes: Döntsd el, van-e a listában két <b>egymás melletti</b> egyenlő elem. Írd ki: <code>igen</code> vagy <code>nem</code>. <b>Az első sort ne módosítsd.</b>
 kezdokod: |
   lista = [3, 5, 5, 8]
@@ -197,6 +205,7 @@ tesztek:
      || pre: lista = [4, 4]
 
 ### kod
+id: 9
 kerdes: Add meg az első 3-mal osztható elem <b>sorszámát</b> (az első elem sorszáma 1). Ha nincs ilyen, írd ki: <code>nincs</code>. <b>Az első sort ne módosítsd.</b>
 kezdokod: |
   lista = [4, 7, 9, 12]

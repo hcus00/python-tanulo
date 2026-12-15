@@ -91,6 +91,7 @@ print(csoport)
 A szótár a csoportonkénti feldolgozás eszköze. A gyakoriság váza: <code>gyak[k] = gyak.get(k, 0) + 1</code>. Csoportonkénti összegnél 1 helyett az értéket adod hozzá. A maximum kiválasztásánál a kezdőérték <code>None</code>. Kulcs meglétét az <code>in</code>, érték szerinti keresést bejárás dönti el. Ha a szótár érték lista, új kulcsnál először üres listát kell létrehozni.
 
 ### teszt
+id: 1
 kerdes: Mi a <code>gyak["a"]</code> értéke a ciklus után?
 kod: |
   gyak = {}
@@ -104,6 +105,7 @@ jo: 2
 magyarazat: A banana szóban három a betű van, ezért a ciklus háromszor növeli a számlálót.
 
 ### mikiir
+id: 2
 kod: |
   gyak = {}
   for betu in "mississippi":
@@ -112,6 +114,7 @@ kod: |
 segitseg: Számold meg, hányszor szerepel az s betű a mississippi szóban.
 
 ### teszt
+id: 3
 kerdes: Mit csinál a <code>gyak[k] = gyak.get(k, 0) + 1</code> sor, ha a <code>k</code> kulcs még nem szerepel a szótárban?
 valaszok:
 - KeyError hibát okoz
@@ -121,12 +124,14 @@ jo: 1
 magyarazat: A get hiányzó kulcsra 0-t ad, ehhez hozzáad 1-et, és az értékadás létrehozza a kulcsot az 1 értékkel.
 
 ### beiros
+id: 4
 kerdes: Hány különböző betű szerepel az <code>alma</code> szóban? (A számot írd be.)
 elfogad:
 - 3
 segitseg: A szótár kulcsainak számát keressük, minden betű csak egyszer számít.
 
 ### nyomkovetes
+id: 5
 kerdes: Töltsd ki a táblázatot: mi a <code>nev</code>, a <code>db</code> és az <code>ossz</code> értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a ciklus <b>minden lefutása után</b>? Az első sor (a kezdőállapot) példa.
 kod: |
   arak = [("alma", 3), ("körte", 5), ("alma", 4)]
@@ -138,6 +143,7 @@ valtozok: nev, db, ossz
 segitseg: Az ossz szótár a már feldolgozott tételek csoportonkénti összegét tartalmazza.
 
 ### sorrend
+id: 6
 kerdes: Állítsd sorba a programot, amely beolvas egy szót, és kiírja minden betűjét az előfordulások számával.
 sorok: |
   szo = input()
@@ -152,6 +158,7 @@ tesztek:
 segitseg: Előbb a számlálást kell elvégezni (egy ciklussal), csak utána jöhet a kiírás.
 
 ### kod
+id: 7
 kerdes: Olvass be egy szót, és írd ki az összes különböző betűjét az előfordulások számával, soronként <code>betű darab</code> alakban, abban a sorrendben, ahogyan a betűk először megjelennek.
 kezdokod: |
   szo = input()
@@ -169,6 +176,7 @@ tesztek:
 segitseg: A szótár megőrzi a kulcsok beillesztési sorrendjét, a kiíráshoz elég bejárni.
 
 ### kod
+id: 8
 kerdes: Egy sorban szóközzel elválasztva szavakat kapsz. Írd ki a leggyakoribb szót és az előfordulásainak számát <code>szó darab</code> alakban. Döntetlen esetén az a szó legyen az eredmény, amelyik előbb szerepel a bemenetben.
 kezdokod: |
   szavak = input().split()
@@ -189,6 +197,7 @@ tesztek:
 segitseg: Két lépés: előbb gyakoriságot számolj szótárban, utána válaszd ki a legnagyobb értékű kulcsot (szigorúan nagyobb esetén cserélj).
 
 ### kod
+id: 9
 kerdes: Az első sor az adatok száma (<code>n</code>), utána <code>n</code> sorban <code>város összeg</code> pár áll (az összeg egész szám). Írd ki városonként az összegek összegét, <code>város összeg</code> alakban, a városok első megjelenésének sorrendjében.
 kezdokod: |
   n = int(input())
@@ -207,6 +216,7 @@ tesztek:
 segitseg: A kulcs a város, a hozzáadandó érték a sor második szava (előbb alakítsd egésszé).
 
 ### kod
+id: 10
 kerdes: Egy sorban szóközzel elválasztva szavakat kapsz. Csoportosítsd a szavakat hosszuk szerint, és írd ki soronként a hosszt, majd a szavakat (a bemenet sorrendjében), szóközzel elválasztva. A hosszak az első megjelenésük sorrendjében következnek.
 kezdokod: |
   szavak = input().split()
@@ -226,6 +236,7 @@ tesztek:
 segitseg: A szótár értéke lista. Új kulcsnál először üres listát hozz létre, aztán fűzd hozzá a szót. A print(h, *lista) egy sorba írja a hosszt és a szavakat.
 
 ### kod
+id: 11
 kerdes: Egy sorban szóközzel elválasztva szavakat kapsz. Írd ki <code>van</code>, ha van két egyforma szó, különben <code>nincs</code>. Ha találtál ismétlődést, a további szavakat már nem kell vizsgálni.
 kezdokod: |
   szavak = input().split()
@@ -250,6 +261,7 @@ tesztek:
 segitseg: Egy szótárban jegyezd fel az eddig látott szavakat. A while feltételében a van változó is szerepeljen.
 
 ### hiba
+id: 12
 kerdes: A program összeszámolja egy szó betűit, de KeyError hibaüzenettel leáll. Javítsd ki!
 kezdokod: |
   szo = input()
@@ -271,6 +283,7 @@ tesztek:
 segitseg: A += egy már létező kulcsot feltételez. Mi történik az első betűnél?
 
 ### hiba
+id: 13
 kerdes: A program városonként összegezné az adatokat, de a kiírt összegek rosszak. Javítsd ki!
 kezdokod: |
   n = int(input())
