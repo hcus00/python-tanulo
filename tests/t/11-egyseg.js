@@ -35,7 +35,7 @@ module.exports = async function (T) {
       project('kocka'); document.querySelector('.pback').click(); o.p = !!document.querySelector('.pjg');
       document.querySelector('.pback').click(); o.h = !!document.querySelector('.tgrid');
       exSetup(0); document.querySelector('.pback').click(); o.e = /Érettségi mód/.test(document.querySelector('h2.pgt').textContent);
-      curGrade = 9; lesson(1); o.l = !!document.querySelector('.jumpback .pback');
+      curGrade = 9; lesson(1); o.l = !!document.querySelector('.fnav .fnb.hm[onclick="home()"]') && !document.querySelector('.mn .pback');
       return o;
     });
     if (!nav.p || !nav.h || !nav.e || !nav.l) bad('egységes felület: a Vissza gombok nem a várt oldalra visznek', JSON.stringify(nav));

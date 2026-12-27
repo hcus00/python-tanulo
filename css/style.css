@@ -636,15 +636,22 @@ header{display:flex;justify-content:space-between;align-items:center;flex-wrap:w
 .shui .shact{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;align-items:stretch}
 
 /* oldalfej: Vissza gomb + cím, minden aloldalon ugyanott. Keskeny képernyőn a gomb a tartalom fölött van (a fejléctől
-   jól elválasztva), asztali gépen a tartalom mellett, balra, és görgetéskor is látszik, mint a leckék oldalsávja. */
+   jól elválasztva). Asztali gépen a tartalom középen marad, a gomb a bal oldali margóba, a kártya tetejével egy vonalba kerül,
+   és görgetéskor is látszik; ha a margó keskeny, csak a kerek nyíl látszik (a felirat a title / aria-label). */
 .pgb{margin:16px 0 12px}
 @media screen and (min-width:960px){
-  #v.sub{display:grid;grid-template-columns:190px minmax(0,1fr);gap:0 24px;align-items:start;margin-top:16px}
-  #v.sub.nar{max-width:1194px}
+  #v.sub{display:grid;grid-template-columns:minmax(44px,1fr) minmax(0,980px) minmax(44px,1fr);gap:0 16px;align-items:start;margin-top:16px}
+  #v.sub.nar{max-width:none}
+  #v.sub:not(.nar){grid-template-columns:44px minmax(0,1fr)}
   #v.sub>*{grid-column:2}
-  #v.sub>.pgb{grid-column:1;grid-row:1/span 9;position:sticky;top:16px;margin:0}
-  #v.sub>.pgb .pback{width:100%}
+  #v.sub>.pgb{grid-column:1;grid-row:1/span 9;justify-self:end;position:sticky;top:16px;margin:0}
   #v.sub>.pgb+.card{margin-top:0}
+  #v.sub>.pgb .pback{width:44px;padding:0;justify-content:center}
+  #v.sub>.pgb .pback .bt{display:none}
+}
+@media screen and (min-width:1440px){
+  #v.sub>.pgb .pback{width:auto;padding:0 16px 0 10px}
+  #v.sub>.pgb .pback .bt{display:inline}
 }
 .pback{display:inline-flex;align-items:center;gap:6px;min-height:var(--h);margin:0;padding:0 16px 0 10px;border:1px solid var(--bd);border-radius:999px;background:transparent;color:var(--tx);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
 .pback .arw{display:grid;place-items:center;flex:none;width:24px;height:24px;color:var(--ac);transition:transform .15s}
@@ -684,8 +691,13 @@ select.o,input.o{min-height:var(--h)}
   .rb .btn,.trys .btn,.acts .btn,.shui .shact .btn{flex:1 1 calc(50% - 4px);padding:0 10px;font-size:14px}
   .pgt{font-size:22px}
 }
-@media(min-width:960px){.jumpback{display:none}}
-@media(max-width:959px){.jumpback{margin:16px 0 0}.jumpback+.jump{margin-top:10px}}
+/* a lebegő lapozó „Összes téma” gombja: csak keskeny képernyőn (asztali gépen az oldalsávban van), a lapozótól elválasztva */
+.fnb.hm{padding:0;width:44px;justify-content:center;color:var(--ac);margin-right:4px;position:relative}
+.fnb.hm::after{content:"";position:absolute;right:-6px;top:10px;bottom:10px;border-right:1px solid var(--bd)}
+.fnb.hm .ic{width:20px;height:20px;stroke-width:2.4}
+.fnb.hm:hover{background:var(--bd)}
+@media(min-width:960px){.fnb.hm{display:none}}
+@media(max-width:959px){.layout>.mn>.jump:first-child{margin-top:16px}}
 @media(max-width:560px){.itabs{display:grid;grid-template-columns:1fr 1fr}.itabs button:last-child:nth-child(odd){grid-column:1/-1}}
 @media(min-width:960px){.side .tools{margin:14px 0 0;grid-template-columns:1fr}.side .tools .btn{justify-content:flex-start;padding:0 14px;font-size:15px;text-align:left}}
 @media print{.pgb{display:none!important}}

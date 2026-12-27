@@ -101,6 +101,14 @@ function fbFallback(t, done) {
   ta.remove(); done(ok);
 }
 /* GitHub-hibajegy vagy e-mail: az URL hossza korlátos, ezért a hosszú kódot kihagyjuk, a teljes szöveg viszont a vágólapra is kerül. */
+/* A js/config.js-ben a cím kódolva áll ("x:…", a tools/mail_enc.py készíti), hogy a forrásban ne legyen „@”-os szöveg, amit
+   a robotok begyűjthetnek. Csak kattintáskor fejtjük vissza (megfordítás, XOR 7, base64); a sima cím is működik. */
+function fbMail() {
+  var m = CFG.mail || "";
+  if (!/^x:/.test(m)) return m;
+  try { return atob(m.slice(2)).split("").map(function (c) { return String.fromCharCode(c.charCodeAt(0) ^ 7); }).reverse().join(""); }
+  catch (e) { return ""; }
+}
 function fbGo(how) {
   if (!fbOk()) return;
   var limit = how === "gh" ? 6000 : 1800, full = fbText(fbWith()), t = full, cut = false;
@@ -109,7 +117,7 @@ function fbGo(how) {
   var title = "[" + (FB_CAT[+$("fbk").value] || "").split(" (")[0] + "] " + fbState.w.t.slice(0, 80);
   var url = how === "gh"
     ? "https://github.com/" + CFG.repo + "/issues/new?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(t)
-    : "mailto:" + CFG.mail + "?subject=" + encodeURIComponent("PyTanuló visszajelzés: " + title) + "&body=" + encodeURIComponent(t);
+    : "mailto:" + fbMail() + "?subject=" + encodeURIComponent("PyTanuló visszajelzés: " + title) + "&body=" + encodeURIComponent(t);
   if (cut) fbFallback(full, function () {});
   $("fbs").textContent = cut ? "A kód túl hosszú ahhoz, hogy a hivatkozásba férjen: a teljes szöveget a vágólapra is másoltam, " +
       "illeszd be az üzenet végére." : "Megnyitottam az előre kitöltött üzenetet.";

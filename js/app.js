@@ -57,7 +57,7 @@ function toggleTheme() {
 /* közös oldalfej: Vissza gomb (pirula) és cím; minden aloldal ezt használja */
 function pgBack(fn, label, cls) {
   return '<div class="pgb noprint' + (cls ? " " + cls : "") + '"><button type="button" class="pback" onclick="' + fn +
-      '"><span class="arw" aria-hidden="true">' + ico("chevron-left") + '</span><span class="bt">' + label + '</span></button></div>';
+      '" title="' + label + '"><span class="arw" aria-hidden="true">' + ico("chevron-left") + '</span><span class="bt">' + label + '</span></button></div>';
 }
 /* aloldal: a Vissza gomb a tartalom (kártya) mellett (asztali gépen balra, keskeny képernyőn fölötte), azon kívül; a cím a kártya
    első sora, mellette az opcionális act gomb (lásd hdBtn). A kártyát a hívó zárja le. */
@@ -116,7 +116,9 @@ function nav(i) {
     return '<button class="fnb ' + cls + '" onclick="lesson(' + j + ')" aria-label="' + lab + ': ' + esc(L[j].n) + '" title="' +
         esc(L[j].n) + '"><span class="ar" aria-hidden="true">' + ar + '</span><span class="fl">' + txt + "</span></button>";
   };
+  /* telefonon és tableten itt van az „Összes téma” gomb is (asztali gépen az oldalsáv tetején) */
   return '<div class="fnav" role="navigation" aria-label="Lépés a leckék között">' +
+    '<button class="fnb hm" onclick="home()" aria-label="Összes téma" title="Összes téma">' + ico("chevrons-left") + "</button>" +
     (i > 0 ? btn("pv", i - 1, "←", "Előző", "Előző lecke") : '<span class="fnb sp"></span>') +
     '<span class="fnp" aria-label="' + (i + 1) + ". lecke, összesen " + n + '">' + (i + 1) + " / " + n + "</span>" +
     (i < n - 1 ? btn("nx", i + 1, "→", "Következő", "Következő lecke") : '<span class="fnb sp"></span>') + "</div>";
@@ -449,7 +451,7 @@ function lesson(i, goto) {
           k) ? "✓" : k + 1) + "</b>" + (isDone(curGrade + "-" + k) ? '<span class="sr">Kész: </span>' : "") + "<span>" + t.n +
           "</span></button>" + (k === i ? '<div class="sub" role="group" aria-label="A lecke részei">' + jb("si") + "</div>" : "");
     }).join("") + "</div></nav>";
-  setV('<div class="layout' + (tocOff ? " tocoff" : "") + '">' + toc + '<div class="mn">' + pgBack("home()", "Összes téma", "jumpback") +
+  setV('<div class="layout' + (tocOff ? " tocoff" : "") + '">' + toc + '<div class="mn">' +
     '<details class="jump"><summary>☰ Ugrás a lecke részeihez</summary><div class="jl">' + jb("ji") + "</div></details>" +
     '<div class="card">' + pgTitle("h2", "lt", e.n, hdBtn("💬", "Visszajelzés", "fbOpen(\'" + p + "\')", "Visszajelzés ehhez a leckéhez")) +
       e.s.map(sectionHtml).join("") + "</div>" +
