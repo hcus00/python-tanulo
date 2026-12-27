@@ -4,6 +4,12 @@
  * és ettől látják a diákok a „új” jelzést az Információ gombon, amíg meg nem nyitják az Újdonságok lapot).
  */
 var NEWS = [
+  { v: "2026.12.27", d: "2026. december 27.", t: "Egyszer beadható feladatok, egységes ikonok", i: [
+    "✅ Egy feladatot <b>csak egyszer lehet sikeresen beadni</b>: a megoldott feladat lezárul, és a helyes válasz látszik rajta. Az <b>🔁 Ismétlőben</b> a korábban elrontott feladat egyszer még megoldható (+5 XP), utána ott is lezárul.",
+    "🖼️ Az emojik helyett <b>egységes ikonok</b> jelennek meg, így az oldal minden telefonon és gépen ugyanúgy néz ki.",
+    "↩️ Az aloldalakon a <b>Vissza</b> gomb a tartalom fölé, a kártyán kívülre került.",
+    "🛠 A háttérben: a haladásod a tananyag átrendezése után is megmarad, a fejezetek sorrendje szabadon változhat."
+  ] },
   { v: "2026.12.07e", d: "2026. december 7.", t: "Következetesebb nyomkövetés, Puska a kezdőlapon", i: [
     "🔍 <b>Nyomkövetési táblázat:</b> az első sor a <b>kezdőállapot</b> (a ciklus előtt, ez a minta), a többi a ciklus <b>1., 2., … lefutása utáni</b> állapot. A kód sorszámozva látszik, a figyelt ciklus ki van emelve. Ha a változó még nem létezik (például a for ciklus változója), a minta sorban „–” áll.",
     "🧾 A <b>Puska</b> a kezdőlap gombjai közé került, a <b>📝 Feladatlap generátor</b> pedig a ☰ Menübe.",
