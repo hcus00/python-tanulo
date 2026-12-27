@@ -31,6 +31,7 @@ Ha elfelejted az importot, <code>NameError: name "random" is not defined</code> 
 A random modult importálni kell. A randint(a, b) a-tól b-ig ad egész számot, mindkét határt beleértve. A kisebb szám áll elöl. Minden hívás új értéket ad, ezért az eredményt érdemes változóban tárolni.
 
 ### teszt
+id: 1
 kerdes: Mely értékeket adhatja a random.randint(1, 6)?
 valaszok:
 - 1-től 5-ig
@@ -40,6 +41,7 @@ jo: 1
 magyarazat: A randint mindkét határt beleérti, ahogy egy dobókocka.
 
 ### teszt
+id: 2
 kerdes: Mi a hiba oka, ha a Python ezt írja: NameError: name "random" is not defined?
 valaszok:
 - Nem importáltuk a random modult
@@ -49,6 +51,7 @@ jo: 0
 magyarazat: A random név csak az import random sor után létezik.
 
 ### teszt
+id: 3
 kerdes: Melyik adja a 10, 20, 30, ..., 100 számok valamelyikét?
 valaszok:
 - random.randint(1, 10) * 10
@@ -58,6 +61,7 @@ jo: 0
 magyarazat: Az 1 és 10 közötti szám tízszerese mindig a 10, 20, ..., 100 egyike.
 
 ### beiros
+id: 4
 kerdes: Mi a legnagyobb érték, amit ez a program kiírhat? (Írd be a számot.)
 kod: |
   import random
@@ -67,6 +71,7 @@ elfogad:
 segitseg: Add össze a két hívás legnagyobb lehetséges értékét.
 
 ### kod
+id: 5
 kerdes: Dobj egy kockával kétszer (<code>random.randint(1, 6)</code>), és írd ki a két dobás összegét. <b>Fontos:</b> a tesztek rögzített véletlen sorozattal futnak, ezért pontosan kétszer hívd a <code>randint</code>-et.
 kezdokod: |
   import random
@@ -85,6 +90,7 @@ tesztek:
      || seed: 7
 
 ### kod
+id: 6
 kerdes: Húzz egy véletlen számot 1 és 100 között (<code>randint</code>), és írd ki két sorban: <code>A szám: ...</code> és <code>Az utolsó számjegye: ...</code>.
 kezdokod: |
   import random

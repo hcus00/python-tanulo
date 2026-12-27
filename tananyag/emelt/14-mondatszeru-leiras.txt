@@ -128,6 +128,7 @@ Ha egy ismeretlen leírást kapsz, ne próbáld egyből „megérteni”, hanem 
 A mondatszerű leírás nyelvfüggetlen, magyar kulcsszavas algoritmusleírás. Elemei: értékadás (<code>:=</code>), beolvasás és kiírás (<code>Be</code>, <code>Ki</code>), elágazás, ciklusok és függvények, eljárások. Pythonra fordításnál figyelj az eltérésekre: <code>=</code> és <code>==</code>, <code>div</code> és <code>//</code>, <code>mod</code> és <code>%</code>, a ciklus határa, az 1-től és a 0-tól számozás, és a hátultesztelő ciklus (<code>while True</code> és <code>break</code>). Ismeretlen leírást kövess végig egy kis példán.
 
 ### teszt
+id: 1
 kerdes: Melyik Python szerkezet felel meg a <code>Ciklus i := 1-től n-ig</code> leírásnak?
 valaszok:
 - for i in range(1, n):
@@ -137,6 +138,7 @@ jo: 1
 magyarazat: A leírásban az n is belekerül a ciklusba. A range felső határa nem tartozik bele, ezért n + 1 kell.
 
 ### teszt
+id: 2
 kerdes: A leírásban az <code>A[1..N]</code> tömb 1-től indexelt. A Pythonban egy ugyanilyen <code>a</code> lista esetén melyik felel meg az <code>A[3]</code> elemnek?
 valaszok:
 - a[3]
@@ -146,6 +148,7 @@ jo: 1
 magyarazat: A Python 0-tól számoz, ezért a leírás i. eleme a lista (i − 1). indexű eleme.
 
 ### teszt
+id: 3
 kerdes: Mi a <code>Ki</code> értéke a végén?
 kod: |
   Algoritmus Mi:
@@ -163,6 +166,7 @@ jo: 1
 magyarazat: Az S az 1, 4, 9 és 16 összege: 1 + 4 + 9 + 16 = 30.
 
 ### beiros
+id: 4
 kerdes: Mi lesz a kimenet, ha a bemenet 8, 3, 8? (A számot írd be.)
 kod: |
   Algoritmus Szamol:
@@ -184,6 +188,7 @@ elfogad:
 segitseg: Három feltételt kell megvizsgálni: a = b, a = c, b = c. Hány teljesül 8, 3, 8 esetén?
 
 ### teszt
+id: 5
 kerdes: Mi a hátultesztelő ciklus legfontosabb jellemzője?
 valaszok:
 - legalább egyszer lefut, mert a feltételt a törzs után vizsgálja
@@ -193,6 +198,7 @@ jo: 0
 magyarazat: A feltételt a ciklustörzs végrehajtása után ellenőrzi, ezért a törzs legalább egyszer lefut. Pythonban while True és break szerkezettel valósítjuk meg.
 
 ### teszt
+id: 6
 kerdes: Mit számol ez a függvény?
 kod: |
   Függvény Valami(A, N):
@@ -212,6 +218,7 @@ jo: 0
 magyarazat: A D számláló 1-gyel nő minden páros elemnél: ez a megszámlálás tétele.
 
 ### sorrend
+id: 7
 kerdes: Állítsd sorba a Python programot, amely a fenti leírásnak (az elejétől a <code>Ki: S</code>-ig) megfelel.
 kod: |
   Algoritmus Osszeg:
@@ -234,6 +241,7 @@ tesztek:
 segitseg: A beolvasás és a kezdőérték a ciklus előtt, a kiírás a ciklus után van.
 
 ### kod
+id: 8
 kerdes: Kódold le Pythonban az alábbi leírást! A program olvasson be egy <code>n</code> számot, és írja ki a kimenetet.
 kod: |
   Algoritmus Paros:
@@ -262,6 +270,7 @@ tesztek:
 segitseg: Az i mod 2 = 0 feltétel Pythonban i % 2 == 0.
 
 ### kod
+id: 9
 kerdes: Kódold le Pythonban az alábbi leírást! A bemenet egy sor, szóközzel elválasztott egész számokkal; ezekből áll az <code>A</code> tömb.
 kod: |
   Algoritmus Eldontes:
@@ -297,6 +306,7 @@ tesztek:
 segitseg: A leírás 1-től számoz, ezért az A[i] a Pythonban a[i - 1]. Ügyelj a ciklus feltételére: i ≤ N.
 
 ### kod
+id: 10
 kerdes: Az alábbi leírás a bemeneti sor számai közül a <b>legkisebbet</b> keresi. Módosítsd úgy, hogy a <b>legnagyobbat</b>, és a legnagyobb elem helyét (1-től számozva) is kiírja két sorban: előbb a legnagyobb értéket, utána a helyét. Több legnagyobbnál az első helye kell.
 kod: |
   Algoritmus Minimum:
@@ -330,6 +340,7 @@ tesztek:
 segitseg: A kezdőérték az első elem. Az összehasonlítás iránya megfordul, és a helyet is meg kell jegyezni, szigorúan nagyobbnál.
 
 ### kod
+id: 11
 kerdes: Kódold le Pythonban a leírást! Az első bemeneti sorban <code>n</code> áll, utána az <code>n</code> darab szám <b>soronként</b> egy.
 kod: |
   Algoritmus Osszegzes:
@@ -360,6 +371,7 @@ tesztek:
 segitseg: A ciklus n-szer fut le. Itt a ciklusváltozó értéke nem számít, ezért 0-tól is indulhat.
 
 ### kod
+id: 12
 kerdes: Kódold le Pythonban az alábbi, hátultesztelő ciklust használó leírást! A számokat soronként kapod, az utolsó (0-nál kisebb) szám a lezáró jel.
 kod: |
   Algoritmus Beolvas:
@@ -390,6 +402,7 @@ tesztek:
 segitseg: A hátultesztelő ciklus legalább egyszer lefut. Pythonban while True és break kell. A kilépés az amíg-feltétel tagadása.
 
 ### kod
+id: 13
 kerdes: Kódold le Pythonban a leírást! A program olvasson be egy pozitív egész számot, és írja ki a <code>Ki</code> értékét. (Tipp: járj utána kézzel egy kis példán, hogy mit számol.)
 kod: |
   Algoritmus Fordit:
@@ -418,6 +431,7 @@ tesztek:
 segitseg: A mod a maradék (%), a div az egész osztás (//). Az algoritmus a szám jegyeit fordított sorrendben fűzi össze.
 
 ### hiba
+id: 14
 kerdes: A program a leírás szerint az 1-től számozott tömb elemeinek összegét számolja, de IndexError hibaüzenettel leáll. Javítsd ki!
 kod: |
   Algoritmus Osszeg:
@@ -449,6 +463,7 @@ tesztek:
 segitseg: A leírás 1-től számoz, a Python lista 0-tól. Az A[i] megfelelője a[i - 1].
 
 ### hiba
+id: 15
 kerdes: A program a leírás szerint egy szám jegyeinek összegét számolja ki, de nem egész számot ír ki, és elszámolja magát. Javítsd ki!
 kod: |
   Algoritmus Jegyek:

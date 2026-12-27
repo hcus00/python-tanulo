@@ -49,6 +49,7 @@ A leggyakoribb hiba a határ elrontása: a <code>range(1, n)</code> már nem ér
 A for i in range(...) számlálós ciklus. A range(n) 0-tól n-1-ig, a range(a, b) a-tól b-1-ig számol, a harmadik paraméter a lépésköz. A törzset behúzás jelöli. A felső határ soha nem tartozik bele.
 
 ### teszt
+id: 1
 kerdes: Hányszor ír ki valamit a program?
 kod: |
   for i in range(4):
@@ -61,6 +62,7 @@ jo: 1
 magyarazat: A range(4) négy értéket ad: 0, 1, 2, 3.
 
 ### teszt
+id: 2
 kerdes: Mely számokat írja ki a program?
 kod: |
   for i in range(2, 5):
@@ -73,6 +75,7 @@ jo: 0
 magyarazat: A felső határ, az 5, már nem szerepel.
 
 ### beiros
+id: 3
 kerdes: Hány szám íródik ki? (A számot írd be.)
 kod: |
   for i in range(10, 0, -3):
@@ -82,12 +85,14 @@ elfogad:
 segitseg: Az értékek: 10, 7, 4, 1.
 
 ### beiros
+id: 4
 kerdes: Mi lesz az osszeg értéke n = 4 esetén az összegző programban? (A számot írd be.)
 elfogad:
 - 10
 segitseg: 1 + 2 + 3 + 4.
 
 ### beiros
+id: 5
 kerdes: Mi íródik ki az ábrán látható algoritmusban, ha n = 3? (A számot írd be.)
 abra: for_osszeg
 elfogad:
@@ -95,6 +100,7 @@ elfogad:
 segitseg: 1 + 2 + 3.
 
 ### kod
+id: 6
 kerdes: Olvass be egy pozitív egész számot (n), és írd ki az 1-től n-ig terjedő egész számokat külön sorban.
 kezdokod: |
   n = int(input())
@@ -109,6 +115,7 @@ tesztek:
 - 3
 
 ### kod
+id: 7
 kerdes: Olvass be egy pozitív egész számot (n), és írd ki az n-ig terjedő páros számokat egy sorban, szóközzel elválasztva. (Az n = 1 esetén nem kell kiírni semmit.)
 kezdokod: |
   n = int(input())
@@ -124,6 +131,7 @@ tesztek:
 - 2
 
 ### kod
+id: 8
 kerdes: Olvass be egy nemnegatív egész számot (n), és írd ki az n faktoriálisát (1 · 2 · … · n). A 0 faktoriálisa 1.
 kezdokod: |
   n = int(input())
@@ -142,6 +150,7 @@ tesztek:
 segitseg: A szorzat kezdőértéke nem 0! Miért?
 
 ### kod
+id: 9
 kerdes: Olvass be egy számot (n), és írd ki az n szorzótábláját 1-től 10-ig ebben a formában: <code>3 x 1 = 3</code>.
 kezdokod: |
   n = int(input())
@@ -156,6 +165,7 @@ tesztek:
 - 12
 
 ### hiba
+id: 10
 kerdes: A program az 1-től n-ig terjedő számok összegét számolja, de eggyel hibás az eredmény. Javítsd ki.
 kezdokod: |
   n = int(input())
@@ -176,6 +186,7 @@ tesztek:
 segitseg: A <code>range</code> második paramétere már nem kerül bele a sorozatba.
 
 ### sorrend
+id: 11
 kerdes: Rendezd sorba a sorokat: a program olvasson be egy n számot, és írja ki az 1-től n-ig terjedő számok összegét.
 sorok: |
   n = int(input())
@@ -189,6 +200,7 @@ tesztek:
 - 1
 
 ### nyomkovetes
+id: 12
 kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a ciklus <b>minden lefutása után</b>. Az első sor (a kezdőállapot) példa. Segít a 🔍 Lépésenként gomb a Játszótéren.
 kod: |
   osszeg = 0
@@ -199,6 +211,7 @@ sor: 3
 valtozok: i, osszeg
 
 ### nyomkovetes
+id: 13
 kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a ciklus <b>minden lefutása után</b>. Az első sor (a kezdőállapot) példa. Segít a 🔍 Lépésenként gomb a Játszótéren.
 kod: |
   szorzat = 1
@@ -209,6 +222,7 @@ sor: 3
 valtozok: i, szorzat
 
 ### abrakod
+id: 14
 kerdes: Melyik program felel meg a folyamatábrának?
 abra: for_osszeg
 valaszok:
@@ -231,6 +245,7 @@ jo: 2
 magyarazat: A ciklus <code>i = 1</code>-től <code>i &lt;= n</code>-ig fut, vagyis <code>range(1, n + 1)</code>. Az összeg 0-ról indul.
 
 ### teszt
+id: 15
 kerdes: Mit ír ki a <code>for i in range(2, 10, 3): print(i)</code> ciklus?
 abra: range
 valaszok:
@@ -241,6 +256,7 @@ jo: 0
 magyarazat: A 10 a stop érték, az már nem kerül bele.
 
 ### mikiir
+id: 16
 kod: |
   s = 0
   for i in range(1, 10, 4):
@@ -248,6 +264,7 @@ kod: |
   print(s)
 
 ### mikiir
+id: 17
 kod: |
   db = 0
   for i in range(10):
@@ -256,6 +273,7 @@ kod: |
   print(db)
 
 ### kod
+id: 18
 kerdes: Olvass be egy egész számot (n), és írd ki az n szorzótábláját: a szám szorozva 1-től 10-ig, soronként például <code>5 * 3 = 15</code>. Töltsd ki a hiányzó részeket (<code>___</code>).
 lepcso: 1/3
 kezdokod: |
@@ -274,6 +292,7 @@ tesztek:
 - 12
 
 ### kod
+id: 19
 kerdes: Olvass be egy pozitív egész számot (n), és írd ki az 1-től n-ig (n is) terjedő egész számok összegét. A váz adott, a hiányzó részeket (<code>___</code>) neked kell megírnod.
 lepcso: 2/3
 kezdokod: |
@@ -297,6 +316,7 @@ tesztek:
 - 100
 
 ### kod
+id: 20
 kerdes: Olvass be egy pozitív egész számot (n), és írd ki az 1-től n-ig (n is) terjedő <b>páratlan</b> számok összegét.
 lepcso: 3/3
 kezdokod: |

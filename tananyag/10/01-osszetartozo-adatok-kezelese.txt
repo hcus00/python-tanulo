@@ -54,6 +54,7 @@ print(jegyek)
 A lista sok összetartozó adatot kezel egy néven. Szögletes zárójelben áll, az elemeket vessző választja el. A len() a hossz, az append a végére fűz.
 
 ### teszt
+id: 1
 kerdes: Mi a lista fő előnye a külön változókkal szemben?
 valaszok:
 - sok összetartozó adat egy néven kezelhető, ciklussal feldolgozható
@@ -63,6 +64,7 @@ jo: 0
 magyarazat: A lista nem gyorsabb, de lehetővé teszi az adatok ciklusos feldolgozását.
 
 ### teszt
+id: 2
 kerdes: Melyik helyes lista?
 valaszok:
 - [1, 2, 3]
@@ -72,6 +74,7 @@ jo: 0
 magyarazat: A listát szögletes zárójel jelöli, az elemeket vessző választja el.
 
 ### beiros
+id: 3
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   l = [4, 8, 15, 16]
@@ -80,6 +83,7 @@ elfogad:
 - 4
 
 ### beiros
+id: 4
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   l = []
@@ -91,6 +95,7 @@ elfogad:
 segitseg: Az üres listához két elemet fűztünk.
 
 ### kod
+id: 5
 kerdes: Olvass be három egész számot (külön sorban), tedd őket egy listába, és írd ki a listát (<code>print(lista)</code>). Például 3, 5, 9 → <code>[3, 5, 9]</code>.
 kezdokod: |
   lista = []
@@ -106,6 +111,7 @@ tesztek:
 segitseg: Üres listából indulj, és az <code>append</code> egyesével rakja bele az elemeket.
 
 ### kod
+id: 6
 kerdes: Az első sorban az elemek száma (n), a következő n sorban az elemek vannak. Töltsd fel velük a listát, és írd ki.
 kezdokod: |
   n = int(input())
@@ -123,6 +129,7 @@ tesztek:
 - 5\n1\n2\n3\n4\n5
 
 ### mikiir
+id: 7
 kod: |
   l = []
   l.append(3)

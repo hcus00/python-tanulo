@@ -1,0 +1,47 @@
+/* A PyTanuló böngészős tesztje: Egységes felület (Vissza gomb, címek, gombméretek).
+ * A tests/run.js futtatja (résztesztként: npm test -- --only=egyseg). A T objektum: page, ctx, browser, base, bad, section, AXE, fs, path, ROOT. */
+module.exports = async function (T) {
+  const { page, ctx, browser, base, bad, section, AXE, fs, path, ROOT } = T;
+  /* ---------- 4f2. egységes felület: oldalfej, Vissza gomb, méretek ---------- */
+    section('Egységes felület (Vissza gomb, címek, gombméretek, túlcsordulás)');
+    const VIEWS = [['awards()', 'home()'], ['info()', 'home()'], ['gloss()', 'home()'], ['cheat()', 'home()'], ['projects()', 'home()'], ["project('kocka')", 'projects()'], ['play()', 'home()'], ['exams()', 'home()'], ['exSetup(0)', 'exams()'], ['review()', 'home()']];
+    for (const [w, h] of [[1280, 800], [768, 900], [390, 844]]) {
+      await page.setViewportSize({ width: w, height: h });
+      for (const [js, back] of VIEWS) {
+        const r = await page.evaluate((js) => {
+          home(); eval(js);
+          const v = document.getElementById('v');
+          const bk = v.querySelectorAll('.pgb .pback'), t = v.querySelectorAll('h2.pgt');
+          const small = [...v.querySelectorAll('.btn:not([hidden])')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 34 && !b.closest('.hint,.trb,.exbar')).map(b => b.textContent.trim().slice(0, 20));
+          const chips = [...document.querySelectorAll('.st>span:not([hidden]),.st>button,.st #mnb')].filter(x => x.offsetParent).map(x => Math.round(x.getBoundingClientRect().height));
+          const oldBack = [...v.querySelectorAll('button,a')].filter(b => /^(←\s*)?Vissza/.test(b.textContent.trim())).length;
+          return { inCard: !!v.querySelector('.card .pgb'), nb: bk.length, nt: t.length, small, chips, over: document.documentElement.scrollWidth - document.documentElement.clientWidth, bt: bk[0] ? bk[0].textContent.trim() : '', onclick: bk[0] ? bk[0].getAttribute('onclick') : '', oldBack, bh: bk[0] ? Math.round(bk[0].getBoundingClientRect().height) : 0 };
+        }, js);
+        const id = js + ' @' + w;
+        if (r.nb !== 1 || r.nt !== 1) bad('egységes felület (' + id + '): oldalfej hiányzik vagy kétszeres', JSON.stringify(r));
+        if (r.inCard) bad('egységes felület (' + id + '): a Vissza gomb a tartalom kártyáján belül van, nem fölötte');
+        if (r.onclick !== back) bad('egységes felület (' + id + '): a Vissza gomb rossz helyre visz: ' + r.onclick);
+        if (r.small.length) bad('egységes felület (' + id + '): túl kicsi gomb(ok): ' + r.small.join(', '));
+        if (new Set(r.chips).size > 1) bad('egységes felület (' + id + '): a fejléc elemei nem egyforma magasak: ' + r.chips.join(','));
+        if (r.over > 0) bad('egységes felület (' + id + '): vízszintes túlcsordulás ' + r.over + ' px');
+        if (r.bh < 40) bad('egységes felület (' + id + '): a Vissza gomb túl alacsony: ' + r.bh);
+        if (r.oldBack) bad('egységes felület (' + id + '): maradt a régi, alsó „Vissza” gomb');
+      }
+    }
+    /* a Vissza gomb tényleg visszavisz */
+    await page.setViewportSize({ width: 390, height: 844 });
+    const nav = await page.evaluate(() => {
+      const o = {};
+      project('kocka'); document.querySelector('.pback').click(); o.p = !!document.querySelector('.pjg');
+      document.querySelector('.pback').click(); o.h = !!document.querySelector('.tgrid');
+      exSetup(0); document.querySelector('.pback').click(); o.e = /Érettségi mód/.test(document.querySelector('h2.pgt').textContent);
+      Y = 9; lesson(1); o.l = !!document.querySelector('.jumpback .pback');
+      return o;
+    });
+    if (!nav.p || !nav.h || !nav.e || !nav.l) bad('egységes felület: a Vissza gombok nem a várt oldalra visznek', JSON.stringify(nav));
+    /* a lábléc rövid oldalon is alul van */
+    await page.setViewportSize({ width: 1280, height: 900 });
+    const ft = await page.evaluate(() => { review(); const f = document.querySelector('footer.site').getBoundingClientRect(); return innerHeight - f.bottom; });
+    if (ft > 60) bad('egységes felület: a lábléc rövid oldalon nem az alján van (' + Math.round(ft) + ' px üres hely)');
+    await page.evaluate(() => home());
+};

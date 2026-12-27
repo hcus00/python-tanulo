@@ -101,6 +101,7 @@ print(x)           # 1: a külső x nem változott
 A függvényt a <code>def</code> definiálja, a <code>return</code> adja vissza az eredményt (nélküle <code>None</code> a visszatérési érték). A paraméterek lehetnek alapértelmezettek, a függvény több értéket is visszaadhat. A <code>match</code> az első egyező <code>case</code> ágat hajtja végre, a <code>_</code> az alapértelmezett ág. A függvény <i>számol és visszaad</i>, az eljárás <i>műveletet végez</i>. A függvényben létrehozott változók lokálisak.
 
 ### teszt
+id: 1
 kerdes: Mit ír ki a program?
 kod: |
   def f(x):
@@ -114,6 +115,7 @@ jo: 1
 magyarazat: Először a belső f(1) = 2, majd f(2) = 3.
 
 ### teszt
+id: 2
 kerdes: Mit ír ki a program?
 kod: |
   def duplaz(x):
@@ -127,6 +129,7 @@ jo: 1
 magyarazat: A függvényben nincs return, ezért a hívás értéke None. A szorzás eredménye elvész.
 
 ### mikiir
+id: 3
 kod: |
   def osszead(a, b=10):
       return a + b
@@ -134,6 +137,7 @@ kod: |
 segitseg: A b paraméter alapértéke 10, ha nem adod meg.
 
 ### mikiir
+id: 4
 kod: |
   x = 1
   def f():
@@ -143,6 +147,7 @@ kod: |
 segitseg: A függvényben létrehozott x lokális, nem módosítja a külsőt.
 
 ### nyomkovetes
+id: 5
 kerdes: Töltsd ki a táblázatot: mi az <code>i</code> és az <code>s</code> értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a ciklus <b>minden lefutása után</b>? Az első sor (a kezdőállapot) példa.
 kod: |
   def negyzet(x):
@@ -155,6 +160,7 @@ valtozok: i, s
 segitseg: Az s a már hozzáadott négyzetek összege: 1, majd 1 + 4, és így tovább.
 
 ### kod
+id: 6
 kerdes: Írj <code>elojel</code> nevű függvényt, amely egy számra <code>-1</code>-et ad negatív, <code>0</code>-t nulla, <code>1</code>-et pozitív szám esetén. A főprogram olvasson be egy egész számot, és írja ki az előjelét.
 kezdokod: |
   n = int(input())
@@ -175,6 +181,7 @@ tesztek:
 segitseg: A függvény return-nel adja vissza az eredményt. Három esetet kell megkülönböztetni.
 
 ### kod
+id: 7
 kerdes: Írj <code>keretben</code> nevű eljárást, amely egy szöveget kiír három sorban: felül és alul <code>*</code> jelekből álló sor (a szöveg hosszánál 2-vel hosszabb), középen a szöveg egy-egy <code>*</code> jel között. A főprogram olvasson be egy szót, és hívja meg az eljárást.
 kezdokod: |
   szo = input()
@@ -194,6 +201,7 @@ tesztek:
 segitseg: A felső és alsó sor hossza a szöveg hossza + 2. A karakter ismétléséhez használhatod a "*" * n írásmódot.
 
 ### kod
+id: 8
 kerdes: Írj <code>min_max</code> nevű függvényt, amely egy számlista legkisebb és legnagyobb elemét adja vissza (két értéket). A főprogram olvasson be egy sorban szóközzel elválasztott egész számokat, és írja ki egy sorba a legkisebbet és a legnagyobbat.
 kezdokod: |
   szamok = [int(x) for x in input().split()]
@@ -218,6 +226,7 @@ tesztek:
 segitseg: A függvény return kicsi, nagy alakban két értéket adhat vissza, a főprogram két változóba bonthatja.
 
 ### hiba
+id: 9
 kerdes: A <code>negyzet</code> függvény eredményét ki akarjuk írni, de <code>None</code> jelenik meg. Javítsd ki!
 kezdokod: |
   def negyzet(x):
@@ -237,6 +246,7 @@ tesztek:
 segitseg: A függvénynek vissza kell adnia az eredményt. Melyik kulcsszóval?
 
 ### hiba
+id: 10
 kerdes: A program az <code>n</code>-szer meghívott <code>noveld</code> függvénnyel akarja növelni a <code>db</code> változót, de az mindig 0 marad. Javítsd ki!
 kezdokod: |
   def noveld(x):
@@ -263,6 +273,7 @@ tesztek:
 segitseg: A függvényben a paraméter lokális változó, a számot nem módosíthatja a külső változóban. Adja vissza az új értéket, és a hívó tárolja el.
 
 ### teszt
+id: 11
 kerdes: Mit jelent a <code>case _:</code> ág a <code>match</code> szerkezetben?
 valaszok:
 - minden olyan értékre illeszkedik, amelyre korábbi ág nem, ez az alapértelmezett ág
@@ -272,6 +283,7 @@ jo: 0
 magyarazat: A _ minta mindenre illeszkedik, ezért az utolsó ágként az alapértelmezett viselkedést adja meg.
 
 ### mikiir
+id: 12
 kod: |
   def f(n):
       match n:
@@ -283,6 +295,7 @@ kod: |
 segitseg: A 2 illeszkedik az első ágra (1 | 2).
 
 ### kod
+id: 13
 kerdes: Olvass be egy jegyet (egész szám), és írd ki szövegesen: 5: <code>jeles</code>, 4: <code>jó</code>, 3: <code>közepes</code>, 2: <code>elégséges</code>, 1: <code>elégtelen</code>. Más értékre <code>érvénytelen</code> legyen a kimenet. Használj <code>match</code>-et!
 kezdokod: |
   jegy = int(input())
@@ -310,6 +323,7 @@ tesztek:
 segitseg: Minden jegyhez egy case ág tartozik, az utolsó ág a _.
 
 ### kod
+id: 14
 kerdes: Egy robot az origóból (0, 0) indul. Az első sorban a parancsok száma (<code>n</code>) áll, utána soronként egy parancs: <code>fel</code> (y nő 1-gyel), <code>le</code> (y csökken), <code>jobbra</code> (x nő), <code>balra</code> (x csökken). Írd ki a robot végső helyzetét <code>x y</code> alakban. Használj <code>match</code>-et!
 kezdokod: |
   n = int(input())
@@ -338,6 +352,7 @@ tesztek:
 segitseg: Minden parancs egy-egy case ág. A ciklus n-szer beolvas egy parancsot, a match pedig eldönti, mit tegyen vele.
 
 ### hiba
+id: 15
 kerdes: A függvény a nap sorszámából a nap nevét adná meg, de más értékre <code>None</code> jelenik meg. Javítsd ki úgy, hogy ismeretlen sorszámra <code>ismeretlen</code> legyen az eredmény!
 kezdokod: |
   def nap(n):

@@ -54,6 +54,7 @@ print("Kor:", 16)          # Kor: 16
 Az int(), float(), str() átalakít. Az int() levág, nem kerekít. A + szöveget fűz, a * ismétel. A len() a hosszt adja, az index 0-tól indul. Szöveget és számot nem lehet közvetlenül összeadni.
 
 ### teszt
+id: 1
 kerdes: Mit ír ki a program?
 kod: print(int(7.8))
 valaszok:
@@ -64,6 +65,7 @@ jo: 0
 magyarazat: Az int() levágja a tizedes részt, nem kerekít.
 
 ### teszt
+id: 2
 kerdes: Melyik sor okoz hibát?
 valaszok:
 - print("a" + "b")
@@ -73,6 +75,7 @@ jo: 1
 magyarazat: Szöveghez számot nem lehet hozzáadni, ez TypeError.
 
 ### beiros
+id: 3
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: print("ab" * 3 + "c")
 elfogad:
@@ -80,6 +83,7 @@ elfogad:
 segitseg: Először a szorzás (ismétlés) fut le, utána az összefűzés.
 
 ### beiros
+id: 4
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   szo = "alma"
@@ -89,6 +93,7 @@ elfogad:
 segitseg: Az index 0-tól indul, tehát az 1-es index a második karakter.
 
 ### kod
+id: 5
 kerdes: Olvass be egy szót, és írd ki kétszer egymás után, szóköz nélkül. Például <code>alma</code> → <code>almaalma</code>.
 kezdokod: |
   szo = input()
@@ -102,6 +107,7 @@ tesztek:
 - Python
 
 ### kod
+id: 6
 kerdes: Olvass be egy szót, és írd ki az első és az utolsó betűjét egymás mellett, szóköz nélkül. Például <code>Python</code> → <code>Pn</code>.
 kezdokod: |
   szo = input()
@@ -116,6 +122,7 @@ tesztek:
 - ab
 
 ### kod
+id: 7
 kerdes: Olvass be egy egész számot, és írd ki a számjegyeit kétszer egymás után. Például <code>12</code> → <code>1212</code>. (A szám szövegét kell megismételned.)
 kezdokod: |
   szam = input()
@@ -129,6 +136,7 @@ tesztek:
 - 305
 
 ### hiba
+id: 8
 kerdes: Olvass be egy egész számot, és írd ki a következőjét (eggyel nagyobbat). A program hibát dob: javítsd ki.
 kezdokod: |
   szam = input()
@@ -143,6 +151,7 @@ tesztek:
 segitseg: Az <code>input()</code> mindig szöveget ad vissza. Mit kell tenni, mielőtt számolsz vele?
 
 ### beiros
+id: 9
 kerdes: Mit ír ki a <code>print(szo[-2] + szo[1])</code>, ha a <code>szo</code> értéke <code>"Python"</code>? (A kimenetet írd be, idézőjelek nélkül.)
 abra: szo_index
 elfogad:
@@ -150,9 +159,11 @@ elfogad:
 segitseg: Az ábráról olvasd le a -2 és az 1 indexű betűt.
 
 ### mikiir
+id: 10
 kod: |
   szo = "alma"
   print(szo[1] + szo[-1])
 
 ### mikiir
+id: 11
 kod: print(len("Python") + len("hu"))

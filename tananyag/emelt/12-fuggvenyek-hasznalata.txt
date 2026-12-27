@@ -86,6 +86,7 @@ print(faktorialis(5))
 A listát a függvény módosíthatja, a számot nem. Az algoritmusokat (tételeket) függvényként érdemes megírni, a függvények egymást is hívhatják. A rekurzióhoz alapeset kell, különben a függvény végtelen hívássorozatba kezd, és <code>RecursionError</code> keletkezik.
 
 ### teszt
+id: 1
 kerdes: Hány elemű a <code>t</code> lista a program végén?
 kod: |
   def hozzaad(lista):
@@ -101,12 +102,14 @@ jo: 2
 magyarazat: A függvény ugyanazt a listát kapja, nem másolatot. A két hívás két elemet fűzött hozzá, tehát 4 elem lett.
 
 ### beiros
+id: 2
 kerdes: Mit ad vissza a <code>faktorialis(4)</code> hívás a fejezet példájában? (A számot írd be.)
 elfogad:
 - 24
 segitseg: 4! = 4 · 3 · 2 · 1.
 
 ### sorrend
+id: 3
 kerdes: Állítsd sorba a programot: a függvény eldönti, van-e negatív szám a listában, a főprogram beolvassa a számokat és kiírja az eredményt.
 sorok: |
   def van_negativ(lista):
@@ -125,6 +128,7 @@ tesztek:
 segitseg: A függvényt a használata előtt kell megadni. A return False a ciklus után áll.
 
 ### kod
+id: 4
 kerdes: Írj <code>atlag</code> nevű függvényt, amely egy számlista átlagát adja vissza. A főprogram olvasson be egy sorban szóközzel elválasztott egész számokat, és írja ki az átlagukat két tizedesre kerekítve a <code>round(átlag, 2)</code> segítségével.
 kezdokod: |
   szamok = [int(x) for x in input().split()]
@@ -144,6 +148,7 @@ tesztek:
 segitseg: Az átlag az összeg és a darabszám hányadosa. Az osztás eredménye mindig tizedes tört.
 
 ### kod
+id: 5
 kerdes: Írj <code>prim</code> nevű függvényt, amely egy egész szám prímségét dönti el (<code>True</code> vagy <code>False</code>; az 1 és a nála kisebb számok nem prímek). A főprogram olvasson be egy sorban szóközzel elválasztott egész számokat, és írja ki, hány prím van köztük.
 kezdokod: |
   szamok = [int(x) for x in input().split()]
@@ -170,6 +175,7 @@ tesztek:
 segitseg: A szám akkor nem prím, ha 2 és n−1 között van osztója. Az első osztónál a függvény azonnal visszatérhet.
 
 ### kod
+id: 6
 kerdes: Írj rekurzív <code>fakt</code> nevű függvényt, amely az <code>n</code> faktoriálisát számolja ki (<code>fakt(0) = fakt(1) = 1</code>). A főprogram olvasson be egy <code>n</code> számot (<code>0 ≤ n ≤ 10</code>), és írja ki <code>n!</code> értékét.
 kezdokod: |
   n = int(input())
@@ -188,6 +194,7 @@ tesztek:
 segitseg: Az alapeset az n <= 1, a rekurzív eset n * fakt(n - 1).
 
 ### kod
+id: 7
 kerdes: A <code>szamok.txt</code> fájl soronként egy egész számot tartalmaz. Írj <code>beolvas</code> nevű függvényt, amely egy fájlnevet kap, és a fájl számait listában adja vissza. A főprogram a függvénnyel olvassa be a fájlt, majd írja ki két sorban a számok összegét és a legnagyobb számot.
 fajlok:
 - szamok.txt || 4\n15\n8\n23\n16
@@ -211,6 +218,7 @@ tesztek:
 segitseg: A függvény a with blokkban olvassa a fájlt, a számokat listába gyűjti, és a végén return-nel adja vissza a listát.
 
 ### hiba
+id: 8
 kerdes: A faktoriális függvény RecursionError hibaüzenettel leáll. Javítsd ki!
 kezdokod: |
   def fakt(n):

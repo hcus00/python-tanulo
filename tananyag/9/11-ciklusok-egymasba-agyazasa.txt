@@ -56,6 +56,7 @@ for sor in range(3):
 A belső ciklus a külső minden lépésében lefut, az ismétlések száma szorzódik. A ciklusváltozók neve legyen különböző. A ciklusba elágazás is tehető, ezzel feltételes feldolgozás vagy megszámlálás készíthető.
 
 ### teszt
+id: 1
 kerdes: Hányszor fut le a print?
 kod: |
   for i in range(3):
@@ -69,6 +70,7 @@ jo: 1
 magyarazat: 3 · 4 = 12 ismétlés.
 
 ### teszt
+id: 2
 kerdes: Mit ír ki sorról sorra?
 kod: |
   for i in range(1, 4):
@@ -81,6 +83,7 @@ jo: 0
 magyarazat: Az i értéke 1, 2, 3, ennyiszer ismétlődik a # jel.
 
 ### beiros
+id: 3
 kerdes: Hány 4-gyel osztható szám van 1 és 30 között? (A programot gondold végig, és írd be a kimenetet.)
 kod: |
   db = 0
@@ -93,6 +96,7 @@ elfogad:
 segitseg: A számok: 4, 8, 12, 16, 20, 24, 28.
 
 ### beiros
+id: 4
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   s = 0
@@ -105,6 +109,7 @@ elfogad:
 segitseg: A belső törzs 2 · 3-szor fut le.
 
 ### kod
+id: 5
 kerdes: Olvass be egy pozitív egész számot (n), és rajzolj n sorból és n oszlopból álló csillag-négyzetet. Például n = 3 esetén három sor, mindegyikben <code>***</code>.
 kezdokod: |
   n = int(input())
@@ -121,6 +126,7 @@ tesztek:
 - 4
 
 ### kod
+id: 6
 kerdes: Olvass be egy pozitív egész számot (n), és rajzolj háromszöget: az első sorban 1, a másodikban 2, … az n-edikben n csillag.
 kezdokod: |
   n = int(input())
@@ -137,6 +143,7 @@ tesztek:
 - 1
 
 ### kod
+id: 7
 kerdes: Olvass be egy pozitív egész számot (n), és írd ki az n × n-es szorzótáblát. Egy sorban a számok szóközzel elválasztva szerepeljenek. Például n = 3: <code>1 2 3</code>, <code>2 4 6</code>, <code>3 6 9</code>.
 kezdokod: |
   n = int(input())
@@ -153,6 +160,7 @@ tesztek:
 - 4
 
 ### kod
+id: 8
 kerdes: Olvass be egy pozitív egész számot (n). Az i-edik sorba írd ki az i számjegyet i-szer egymás után: n = 3 esetén <code>1</code>, <code>22</code>, <code>333</code>.
 kezdokod: |
   n = int(input())
@@ -169,6 +177,7 @@ tesztek:
 - 1
 
 ### hiba
+id: 9
 kerdes: A program n × n-es csillag-négyzetet rajzolna, de minden csillag külön sorba kerül. Javítsd ki.
 kezdokod: |
   n = int(input())
@@ -189,6 +198,7 @@ tesztek:
 segitseg: A sortörést (<code>print()</code>) a belső ciklus befejezése után kell kiírni.
 
 ### sorrend
+id: 10
 kerdes: Rendezd sorba a sorokat: a program háromszöget rajzol csillagokból, az i-edik sorban i darabbal.
 sorok: |
   n = int(input())
@@ -201,6 +211,7 @@ tesztek:
 - 4
 
 ### nyomkovetes
+id: 11
 kerdes: Kövesd végig a programot, és töltsd ki a táblázatot: a változók értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a <b>külső</b> ciklus <b>minden lefutása után</b> (a belső ciklus ilyenkor végigfutott). Az első sor (a kezdőállapot) példa. Segít a 🔍 Lépésenként gomb a Játszótéren.
 kod: |
   for i in range(1, 4):
@@ -210,6 +221,7 @@ sor: 1
 valtozok: i, j
 
 ### beiros
+id: 12
 kerdes: Melyik számot kapja az a kör az ábrán, ahol <code>i = 1</code> és <code>j = 2</code>? (A számot írd be.)
 abra: egymasba
 elfogad:
@@ -217,6 +229,7 @@ elfogad:
 segitseg: Az i = 0 sor 1–4, az i = 1 sor 5–8.
 
 ### mikiir
+id: 13
 kod: |
   db = 0
   for i in range(3):
@@ -225,6 +238,7 @@ kod: |
   print(db)
 
 ### mikiir
+id: 14
 kod: |
   s = 0
   for i in range(1, 4):
@@ -233,6 +247,7 @@ kod: |
   print(s)
 
 ### kod
+id: 15
 kerdes: Olvass be egy pozitív egész számot (n), és rajzolj 3 sorból és n oszlopból álló téglalapot <code>#</code> jelekkel. Töltsd ki a hiányzó részeket (<code>___</code>).
 lepcso: 1/3
 kezdokod: |
@@ -255,6 +270,7 @@ tesztek:
 - 8
 
 ### kod
+id: 16
 kerdes: Olvass be egy pozitív egész számot (n), és rajzolj fordított háromszöget: az első sorban n, a másodikban n - 1, …, az utolsóban 1 csillag. A váz adott, a hiányzó részeket (<code>___</code>) neked kell megírnod.
 lepcso: 2/3
 kezdokod: |
@@ -277,6 +293,7 @@ tesztek:
 - 5
 
 ### kod
+id: 17
 kerdes: Olvass be egy pozitív egész számot (n), és rajzolj n × n-es sakktáblamintát: a bal felső mező <code>#</code>, a vele szomszédos mezők <code>.</code>, és így váltakoznak (a sorokban és az oszlopokban is).
 lepcso: 3/3
 kezdokod: |

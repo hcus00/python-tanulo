@@ -69,6 +69,7 @@ print(db)
 Kétdimenziós táblán a tételek váza ugyanaz, mint listán, de két egymásba ágyazott ciklus kell. A főátlón <code>i == j</code>, a mellékátlón <code>i + j == n - 1</code>. Oszlopösszegnél a külső ciklus az oszlopokon fut. A következő fejezet az eldöntéssel, a kereséssel és a kiválasztással folytatódik.
 
 ### teszt
+id: 1
 kerdes: Mi lesz az <code>s</code> értéke a program végén?
 kod: |
   t = [[1, 2], [3, 4], [5, 6]]
@@ -84,6 +85,7 @@ jo: 1
 magyarazat: A program az összes elemet összeadja: 1 + 2 + 3 + 4 + 5 + 6 = 21.
 
 ### mikiir
+id: 2
 kod: |
   t = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
   s = 0
@@ -93,6 +95,7 @@ kod: |
 segitseg: Az elemek: t[0][2], t[1][1], t[2][0], vagyis a mellékátló elemei.
 
 ### teszt
+id: 3
 kerdes: Egy <code>n × n</code>-es tábla mellékátlójának elemeire melyik feltétel igaz?
 valaszok:
 - i == j
@@ -102,12 +105,14 @@ jo: 1
 magyarazat: Az első sorban (i = 0) a mellékátló az utolsó oszlopban van (j = n - 1), a másodikban az utolsó előttiben, és így tovább. Az i + j állandóan n - 1.
 
 ### beiros
+id: 4
 kerdes: Egy 4 × 4-es tábla hány eleme van a táblázat szélén (az első és utolsó sorban, az első és utolsó oszlopban)? (A számot írd be.)
 elfogad:
 - 12
 segitseg: A 16 elemből a belső 2 × 2 elem nem szélső.
 
 ### mikiir
+id: 5
 kod: |
   t = [[3, 8, 5], [6, 4, 2]]
   db = 0
@@ -119,6 +124,7 @@ kod: |
 segitseg: Számold meg, hány elem nagyobb 4-nél: 8, 5, 6.
 
 ### nyomkovetes
+id: 6
 kerdes: Töltsd ki a táblázatot: mi az <code>i</code> és az <code>s</code> értéke a <b>kezdőállapotban</b> (a ciklus előtt), majd a ciklus <b>minden lefutása után</b>? Az első sor (a kezdőállapot) példa.
 kod: |
   t = [[2, 7, 1], [3, 5, 8], [4, 6, 9]]
@@ -130,6 +136,7 @@ valtozok: i, s
 segitseg: Az s a főátló eddig hozzáadott elemeinek összege.
 
 ### sorrend
+id: 7
 kerdes: Állítsd sorba a programot, amely kiírja egy tábla oszlopainak összegét, oszloponként egy sorba.
 sorok: |
   tabla = [[1, 2, 3], [4, 5, 6]]
@@ -141,6 +148,7 @@ sorok: |
 segitseg: Az oszlopösszeg nullázását a belső ciklus előtt, de a külső ciklusban kell elvégezni.
 
 ### kod
+id: 8
 kerdes: A bemenet első sora <code>n m</code>, utána <code>n</code> sor áll, soronként <code>m</code> számmal. Írd ki az egyes sorok összegét, soronként egy számot.
 kezdokod: |
   adat = input().split()
@@ -167,6 +175,7 @@ tesztek:
 segitseg: Minden sor végén írd ki az addig összegyűjtött összeget, és a következő sor előtt nullázd.
 
 ### kod
+id: 9
 kerdes: A bemenet formátuma ugyanaz, mint az előző feladatban. Írd ki az oszlopok összegét egy sorba, szóközzel elválasztva.
 kezdokod: |
   adat = input().split()
@@ -196,6 +205,7 @@ tesztek:
 segitseg: Az oszlopösszegeket gyűjtsd egy listába, és a végén írd ki a print(*lista) formával.
 
 ### kod
+id: 10
 kerdes: A bemenet első sora az <code>n</code> szám, utána egy <code>n × n</code>-es tábla következik. Írd ki két sorba a főátló és a mellékátló elemeinek összegét (először a főátlót).
 kezdokod: |
   n = int(input())
@@ -221,6 +231,7 @@ tesztek:
 segitseg: A főátló eleme tabla[i][i], a mellékátlóé tabla[i][n - 1 - i].
 
 ### kod
+id: 11
 kerdes: A bemenet formátuma: első sor <code>n m</code>, majd a tábla. Számold meg, hány elem nagyobb 10-nél, és írd ki a darabszámot.
 kezdokod: |
   adat = input().split()

@@ -73,6 +73,7 @@ print('Tíz', 'év')   # Tíz év
 A programozási nyelv a gép és az ember közötti közvetítő. A magas szintű nyelven írt forráskódot fordító vagy értelmező alakítja a gép számára érthetővé, a Python értelmezős nyelv. A Python programot fejlesztői környezetben, parancssorból vagy online is futtathatod. A <code>print</code> kiír, a <code>#</code> megjegyzést jelöl, a szöveg idézőjelben áll, a kis- és nagybetű számít, a behúzás jelentéssel bír.
 
 ### teszt
+id: 1
 kerdes: Melyik nyelvet érti közvetlenül a processzor?
 valaszok:
 - a Pythont
@@ -82,6 +83,7 @@ jo: 1
 magyarazat: A processzor csak a gépi kódot (nullák és egyesek sorozatát) érti. Minden programot ilyenné kell alakítani, mielőtt a gép végrehajtja.
 
 ### teszt
+id: 2
 kerdes: Melyik állítás igaz az értelmezőre (interpreter)?
 valaszok:
 - az egész programot előre gépi kóddá alakítja, és csak utána indul el
@@ -91,6 +93,7 @@ jo: 1
 magyarazat: Az értelmező beolvassa a forráskódot, és soronként végrehajtja. A Python ilyen nyelv.
 
 ### teszt
+id: 3
 kerdes: Melyik a magas szintű programozási nyelv?
 valaszok:
 - a gépi kód
@@ -100,12 +103,14 @@ jo: 2
 magyarazat: A Python magas szintű nyelv, az emberi gondolkodáshoz áll közel. A gépi kód és az assembly alacsony szintű.
 
 ### beiros
+id: 4
 kerdes: Milyen kiterjesztéssel mentjük a Python forráskódot tartalmazó fájlt? (Írd be a pontot is.)
 elfogad:
 - .py
 segitseg: A kiterjesztés két betű, a „python” szó rövidítése.
 
 ### teszt
+id: 5
 kerdes: Mit jelent a <code>&gt;&gt;&gt;</code> jel a Python parancssorában?
 valaszok:
 - hogy a program hibaüzenetet írt ki
@@ -115,6 +120,7 @@ jo: 1
 magyarazat: A <code>&gt;&gt;&gt;</code> jel után egyesével begépelhetsz utasításokat, amelyeket a Python azonnal végrehajt. Ez az interaktív mód.
 
 ### teszt
+id: 6
 kerdes: Melyik sor helyes?
 valaszok:
 - Print('Szia')
@@ -124,6 +130,7 @@ jo: 1
 magyarazat: A Pythonban a print csupa kisbetűvel írandó, és a zárójelnek meg az idézőjelnek is pár kell.
 
 ### teszt
+id: 7
 kerdes: Mit ír ki a program?
 kod: |
   # print('Alma')
@@ -136,10 +143,12 @@ jo: 1
 magyarazat: Az első sor megjegyzés, azt a Python nem hajtja végre.
 
 ### mikiir
+id: 8
 kod: print('ez', 'jó')
 segitseg: A vesszővel elválasztott részek közé szóköz kerül.
 
 ### kod
+id: 9
 kerdes: Írj programot, amely két sorba kiírja: <code>Szia, Python!</code> és <code>Ez az első programom.</code>
 kezdokod: |
   # Írd ide a programot
@@ -150,6 +159,7 @@ tesztek:
 -
 
 ### teszt
+id: 10
 kerdes: Mekkora egy behúzási szint Pythonban?
 valaszok:
 - 1 szóköz

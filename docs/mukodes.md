@@ -27,10 +27,19 @@ Sikeres ellenőrzés után (és az érettségi beadás után) az oldal stílus- 
 
 ## Egységes felület
 
-- **Oldalfej** (`js/app.js`: `pgBack`, `pgHead`): minden aloldal a `pgHead("🧩 Cím", "home()", "Összes téma")` függvénnyel kezdődik. Ez egy pirula alakú **Vissza** gombot (`.pback`) és a `h2.pgt` címet rajzolja ki. A beágyazott oldalak (például egy projekt) a szülő oldalukra mutatnak (`projects()`, `exams()`). A lecke telefonos nézetében a `pgBack(…, "jumpback")` adja a gombot (asztali gépen az oldalsó sáv „Összes téma” gombja van). Új aloldalnál ne készíts külön „Vissza a témákhoz” gombot.
+- **Oldalfej** (`js/app.js`: `pgBack`, `pgCard`): minden aloldal a `pgCard("osztály", "Cím", "home()", "Összes téma")` függvénnyel kezdődik. Ez egy pirula alakú **Vissza** gombot (`.pback`) rajzol a tartalom kártyája **fölé** (azon kívül), majd megnyitja a kártyát (`div.card`, a hívó zárja le) a `h2.pgt` címmel. Az `egyseg` teszt ellenőrzi, hogy a Vissza gomb nincs kártyán belül. A beágyazott oldalak (például egy projekt) a szülő oldalukra mutatnak (`projects()`, `exams()`). A lecke telefonos nézetében a `pgBack(…, "jumpback")` adja a gombot (asztali gépen az oldalsó sáv „Összes téma” gombja van). Új aloldalnál ne készíts külön „Vissza a témákhoz” gombot.
 - **Méretek** (`css/style.css`, a fájl végén az „Egységes felület” blokk): `--h: 44px` a gombok, fülek és mezők magassága, `--hc: 38px` a fejléc elemeié, `--r: 12px` a sarokgörbület; a pirula forma (999px) a fejléc elemeié és a Vissza gombé. Gombsor: `.acts` (vagy `.rb`, `.trys`); ≤560 px-en két oszlopba rendeződik.
 - **Oldalszélesség**: a tartalmi aloldalak `setV(html, "nar")` hívással 980 px szélesek, a leckék és a generátor a teljes szélességet használják. A lábléc mindig az oldal alján van.
 - Az `egyseg` teszt (`node run.js --only=egyseg`) három szélességen ellenőrzi az oldalfejet, a Vissza gombok célját, a gombok és a fejléc méretét és a vízszintes túlcsordulást.
+
+## Ikonok (emojik helyett)
+
+Az emojik minden eszközön (Windows, Android, iOS, Linux) másképp néznek ki, ezért az oldal egységes SVG ikonokat mutat helyettük. A forrásban (a `js/*.js` fájlokban és a `tananyag/` szövegeiben) továbbra is emoji áll, a cserét a `js/icons.js` végzi automatikusan: egy `MutationObserver` minden megjelenő szövegben az `EMO` tábla szerint ikonra cseréli az emojit. Kivétel a kód (`pre`, `code`, `textarea`), a program kimenete (`.rout`), az SVG-ábrák, a legördülő listák és a `data-noico` jelű elemek; az attribútumokban (title, aria-label, placeholder) nem cserél. Az ikon a szöveg színét követi (sötét témában is), a jelvényeknél a jelvény szintjének színét kapja. HTML-ből közvetlenül is kérhető: `ico("search")`.
+
+- Az ikonok a [Lucide](https://lucide.dev) készletből valók (ISC licenc, a licencszöveg a `js/icons.js` elején).
+- **Új emoji** használata előtt vedd fel a `tools/icons_gen.py` `EMO` táblájába (emoji → Lucide ikonnév), majd futtasd: `npm pack lucide-static && tar xzf lucide-static-*.tgz && python3 tools/icons_gen.py package/icons`. A `python3 tools/build.py --check` hibát jelez, ha valahol ikon nélküli emoji van.
+- Szöveges jelként maradnak (minden eszközön egyformák): → ← ↓ ↑ ↔ ▲ ▼ ▾ ✓ ✗ ✘ ✕ ⇥ ⇤ ◐.
+- A logó a `icons/icon-192.png` kép (ugyanaz, mint a telepített alkalmazás ikonja).
 
 ## Segédletek, rajzolás, projektek, megosztás
 
@@ -94,8 +103,10 @@ cd tests && npm install && npx playwright install chromium && npm test
 
 A `tests/run.js` egy valódi böngészőben (Playwright, a Pyodide a `tests/node_modules`-ból jön, internet nem kell) végigpróbálja az oldalt: minden téma minden feladatát megoldja a felületen át (teszt, beírós, kódolós, hibakereső, sorbarendezős, nyomkövetési táblázat), minden érettségi feladatsort kipróbál (a mintamegoldás teljes pontot kap, az üres kezdőkód és a „beégetett” kimenet nem; az adat tetszőleges tördelése működik; a feladatlapon nincs táblázat és részpontszám), ellenőrzi a szerkesztő billentyűit és a telefonos gyorsbillentyűket, a nyomkövetőt és a hibamagyarázót, a konzolhibákat, a vízszintes görgetést és az oldalsávos/kétoszlopos elrendezést 1440, 1180, 1024, 768 és 390 px szélességen, és lefuttatja az **axe** akadálymentességi ellenőrzést mindkét témában. Résztesztek: `npm test -- --only=feladat,erettsegi,axe` (további nevek: `adat`, `nyomkoveto`, `szerkeszto`, `tippek`, `elemzes`, `visszajelzes`, `info`, `elrendezes`, `navigacio`, `jatek`).
 
+A tesztek felépítése: a `tests/run.js` a közös rész (helyi webszerver, böngésző, az oldal megnyitása, a `bad()` / `section()` segédfüggvények, a konzolhibák gyűjtése), a résztesztek pedig a `tests/t/` mappában vannak, témánként egy fájl (`01-adat.js`, `02-feladat.js`, …, `16-jatek.js`). A fájlnév sorszáma adja a futás sorrendjét, a sorszám utáni rész a résztest neve (`--only=` kapcsoló). Mindegyik egy `async function (T)` függvényt exportál, a `T` objektumban kapja meg a közös dolgokat (`page`, `ctx`, `browser`, `base`, `bad`, `section`, `AXE`, `fs`, `path`, `ROOT`). A résztesztek ugyanazon az oldalon, egymás után futnak, és néhány az előzőek állapotára épít (például a `16-jatek` a korábban megoldott feladatokra), ezért egy részteszt önmagában futtatva is működik, de a sorrendjüket ne cseréld fel. Új részteszt: új fájl a `tests/t/` mappában, a megfelelő sorszámmal.
+
 A `.github/workflows/test.yml` minden feltöltésnél (push) és pull requestnél lefuttatja a fenti két ellenőrzést, így egy elrontott feladat vagy elfelejtett `build.py` futtatás azonnal kiderül.
 
 ## Mentett haladás
 
-A böngésző `localStorage`-ában a `pyt` (XP, megoldott és elrontott feladatok, sorozat, jelvények, érettségi eredmények), a `pyt-th` (téma), a `pyt-off` (offline előtöltés) és a `pyt-exc-<azonosító>` (az érettségi mód mentett kódja) kulcs alatt tárolódik. Törléséhez a böngésző fejlesztői eszközeiben töröld ezeket a kulcsokat.
+A böngésző `localStorage`-ában a `pyt` (XP, megoldott és elrontott feladatok, sorozat, jelvények, érettségi eredmények; a témák és feladatok stabil azonosítóval, például `9/szamlalos-ciklus` és `9/szamlalos-ciklus/6`, lásd [tananyag.md](tananyag.md); a felület a `tkey()`, `qkey()`, `tpos()`, `qpos()` függvényekkel vált a sorszámos hely és a stabil kulcs között, `js/app.js`), a `pyt-th` (téma), a `pyt-off` (offline előtöltés) és a `pyt-exc-<azonosító>` (az érettségi mód mentett kódja) kulcs alatt tárolódik. Törléséhez a böngésző fejlesztői eszközeiben töröld ezeket a kulcsokat.

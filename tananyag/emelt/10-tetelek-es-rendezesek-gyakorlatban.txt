@@ -131,6 +131,7 @@ for kulcs, nev in parok:
 Az összetett feladatot bontsd beolvasásra, részfeladatokra és kimenetre. A rekordokat szótárak vagy n-esek listájaként tárold, a kiválogatást a rendezés követi. A toplista a rendezett lista szelete. A gyakoriság rendezett kiírásához a gyakoriság ellentettjéből és a szóból álló párokat rendezd. Egy bejárás több tételt is kiszolgálhat. A fájlba íráshoz a <code>print(..., file=f)</code> kényelmes, a magyar ábécé szerinti rendezéshez a szavak betűsorszámaiból álló kulcsot tegyél a pár elejére.
 
 ### teszt
+id: 1
 kerdes: Egy versenyen a legjobb három eredményt kell kiírni. Melyik lépéssorrend a helyes?
 valaszok:
 - rendezés a legjobbtól a leggyengébbig, majd az első három elem kiírása
@@ -140,6 +141,7 @@ jo: 0
 magyarazat: A toplista a rendezett lista első néhány eleme. Ha előbb választod ki az első hármat, nem biztos, hogy a legjobbakat kapod.
 
 ### teszt
+id: 2
 kerdes: A fájlból beolvasott időket szövegként tároljuk (nem alakítjuk számmá), és úgy rendezzük. Mi lesz a gond?
 valaszok:
 - semmi, a szövegek ugyanúgy rendezhetők, mint a számok
@@ -149,6 +151,7 @@ jo: 1
 magyarazat: A szövegeket karakterenként, balról hasonlítja össze, ezért "10" < "9", mert az 1 kisebb a 9-nél. A számokat előbb alakítsd int-té.
 
 ### teszt
+id: 3
 kerdes: Mi a különbség a <code>sort()</code> és a <code>sorted()</code> között?
 valaszok:
 - a sort() helyben rendezi a listát, a sorted() új listát ad, az eredeti marad
@@ -158,6 +161,7 @@ jo: 0
 magyarazat: A sort() a lista metódusa, módosítja a listát, nem ad vissza semmit. A sorted() bármilyen sorozatból új rendezett listát készít.
 
 ### teszt
+id: 4
 kerdes: Miért kerülne a <code>"Ági"</code> a <code>"Zoli"</code> után a Python alapértelmezett rendezésében?
 valaszok:
 - mert az Á nagybetű
@@ -167,18 +171,21 @@ jo: 1
 magyarazat: A rendezés a karakterkódok szerint történik. Az ékezetes betűk kódja a nem ékezetes betűk kódjánál nagyobb, ezért kerülnek a lista végére.
 
 ### mikiir
+id: 5
 kod: |
   nevek = ["Bea", "Anna", "Cili"]
   print(sorted(nevek, reverse=True)[0])
 segitseg: Csökkenő ábécé szerint az első elem az, amelyik a legvégén állna növekvő sorrendben.
 
 ### mikiir
+id: 6
 kod: |
   adat = [[3, "a"], [1, "b"], [2, "c"]]
   print(sorted(adat)[0][1])
 segitseg: A párok az első elemük szerint rendeződnek. A legkisebb első elemű pár második eleme kell.
 
 ### sorrend
+id: 7
 kerdes: Állítsd sorba a programot, amely a <code>versenyzok.csv</code> fájlból kiírja a három legkisebb idejű versenyzőt (név és idő).
 fajlok:
 - versenyzok.csv || nev;ido\nAnna;52\nBence;49\nCili;47\nDani;50\nEszter;55
@@ -198,6 +205,7 @@ tesztek:
 segitseg: Előbb be kell olvasni az adatokat, majd rendezni, és végül kiírni az első hármat.
 
 ### kod
+id: 8
 kerdes: A <code>tanulok.csv</code> fájl első sora fejléc, a többi sor <code>név;osztály;pont</code> alakú. Írd ki osztályonként a pontok összegét <code>osztály összeg</code> alakban, az osztályok neve szerint növekvő sorrendben.
 fajlok:
 - tanulok.csv || nev;osztaly;pont\nAnna;9b;12\nBence;9a;9\nCili;9b;15\nDani;9a;7\nEszter;10a;20
@@ -219,6 +227,7 @@ tesztek:
 segitseg: Gyűjtsd az összegeket szótárban (kulcs: osztály), és a kiíráskor járd be a rendezett kulcsokat.
 
 ### kod
+id: 9
 kerdes: A <code>versenyzok.csv</code> fájl első sora fejléc, a többi sor <code>név;idő</code> alakú (az idő egész szám). Írd ki a három legkisebb idejű versenyzőt <code>név idő</code> alakban, az idő szerint növekvően (azonos időnél a név ábécé szerint). Ha kevesebb mint három versenyző van, mindet írd ki.
 fajlok:
 - versenyzok.csv || nev;ido\nAnna;52\nBence;49\nCili;47\nDani;50\nEszter;55
@@ -241,6 +250,7 @@ tesztek:
 segitseg: Olvasd be az adatokat [idő, név] párként, alakítsd egésszé az időt, rendezd a párokat, és járd be az első három elemet.
 
 ### kod
+id: 10
 kerdes: A <code>tanulok.csv</code> fájl első sora fejléc, a többi sor <code>név;osztály;pont</code>. Írd ki minden osztály legtöbb pontot elért tanulóját <code>osztály név pont</code> alakban, az osztályok neve szerint növekvő sorrendben. Döntetlennél a fájlban előbb szereplő tanuló a jó.
 fajlok:
 - tanulok.csv || nev;osztaly;pont\nAnna;9b;12\nBence;9a;9\nCili;9b;15\nDani;9a;9\nEszter;10a;20
@@ -264,6 +274,7 @@ tesztek:
 segitseg: A szótár értéke a csoport eddigi legjobb (név, pont) párja. Szigorúan nagyobbnál cserélj.
 
 ### kod
+id: 11
 kerdes: A <code>szoveg.txt</code> fájl több sornyi szöveget tartalmaz, a szavakat szóköz választja el. Írd ki a három leggyakoribb szót és darabszámát <code>szó darab</code> alakban, gyakoriság szerint csökkenően, azonos gyakoriságnál ábécé szerint. Ha kevesebb mint három különböző szó van, az összeset írd ki.
 fajlok:
 - szoveg.txt || alma körte alma\nszilva körte alma\nbarack
@@ -288,6 +299,7 @@ tesztek:
 segitseg: Számold meg a szavakat szótárban, aztán készíts [-darab, szó] párokat, és rendezd őket.
 
 ### kod
+id: 12
 kerdes: A <code>szamok.txt</code> fájl soronként egy egész számot tartalmaz. Írd a számokat <b>csökkenő</b> sorrendben a <code>rendezett.txt</code> fájlba, soronként egyet. Utána olvasd vissza a <code>rendezett.txt</code> fájlt, és írd ki az első sorát, majd a sorok számát (két sorba).
 fajlok:
 - szamok.txt || 4\n15\n8\n23\n16
@@ -315,6 +327,7 @@ tesztek:
 segitseg: Írd ki a rendezett számokat a print(x, file=ki) formával, aztán nyisd meg újra a fájlt olvasásra.
 
 ### kod
+id: 13
 kerdes: Egy sorban szóközzel elválasztva magyar neveket kapsz. Írd ki őket <b>magyar ábécé szerint</b> rendezve, egy sorba, szóközzel elválasztva. (A nevek ékezetes betűket is tartalmazhatnak, a kis- és nagybetű különbségét ne vedd figyelembe a rendezésnél.)
 kezdokod: |
   ABC = "aábcdeéfghiíjklmnoóöőpqrstuúüűvwxyz"
@@ -340,6 +353,7 @@ tesztek:
 segitseg: Minden névhez készíts kulcsot (a betűk sorszámainak listáját, az ABC.index(betű) adja a sorszámot), és a [kulcs, név] párokat rendezd.
 
 ### kod
+id: 14
 kerdes: A <code>bevetel.csv</code> fájl első sora fejléc, a többi sor <code>nap;összeg</code> alakú (az összeg egész szám). Egyetlen beolvasás közben számítsd ki és írd ki három sorban: az összes bevételt, azon napok számát, amikor a bevétel legalább 1000 volt, és a legnagyobb bevételű nap nevét (döntetlennél az előbbi).
 fajlok:
 - bevetel.csv || nap;osszeg\nhétfő;800\nkedd;1200\nszerda;950\ncsütörtök;1500
@@ -371,6 +385,7 @@ tesztek:
 segitseg: Egy ciklusban három változót frissíts: az összeget, a darabszámot és a legnagyobb értéket a nevével.
 
 ### hiba
+id: 15
 kerdes: A program a <code>versenyzok.csv</code> fájlból a legkisebb idejű versenyzőt szeretné kiírni, de rossz nevet ad. Javítsd ki!
 fajlok:
 - versenyzok.csv || nev;ido\nAnna;52\nBence;9\nCili;47
@@ -398,6 +413,7 @@ tesztek:
 segitseg: A szövegként tárolt számokat a Python karakterenként hasonlítja össze. Alakítsd számmá az időt.
 
 ### hiba
+id: 16
 kerdes: A program a számokat csökkenő sorrendben írja ki, majd az eredeti sorrendben is ki akarja írni, de az eredeti sorrend is rendezett lesz. Javítsd ki!
 kezdokod: |
   szamok = [int(x) for x in input().split()]

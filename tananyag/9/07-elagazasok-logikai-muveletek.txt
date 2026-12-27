@@ -51,6 +51,7 @@ if szam == 5     # hibás: hiányzik a kettőspont
 Az if feltétel igaz esetén, az else hamis esetén fut. A feltétel logikai érték. Összehasonlítás: ==, !=, <, >, <=, >=. Logikai műveletek: and, or, not. Az ágakat behúzás jelöli.
 
 ### teszt
+id: 1
 kerdes: Melyik kifejezés vizsgálja, hogy x egyenlő-e 5-tel?
 valaszok:
 - x = 5
@@ -60,6 +61,7 @@ jo: 1
 magyarazat: Az = értékadás, az egyenlőség vizsgálata ==.
 
 ### teszt
+id: 2
 kerdes: Mit ír ki a program?
 kod: |
   x = 8
@@ -75,6 +77,7 @@ jo: 0
 magyarazat: Az x > 10 hamis, de az x % 2 == 0 igaz, és az or-nál elég az egyik.
 
 ### teszt
+id: 3
 kerdes: Mi a hiba ebben a kódban?
 kod: |
   if x > 3
@@ -87,6 +90,7 @@ jo: 0
 magyarazat: Az if sor végére kettőspont kell.
 
 ### beiros
+id: 4
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   a = 7
@@ -96,6 +100,7 @@ elfogad:
 segitseg: Az and csak akkor igaz, ha mindkét rész igaz.
 
 ### beiros
+id: 5
 kerdes: Mit ír ki az ábrán látható algoritmus, ha szam = 7? (A kimenetet írd be.)
 abra: paros
 elfogad:
@@ -103,6 +108,7 @@ elfogad:
 segitseg: A 7-et 2-vel osztva 1 a maradék.
 
 ### kod
+id: 6
 kerdes: Olvass be egy egész számot. Ha nagyobb, mint 10, írd ki: <code>nagy</code>, különben: <code>kicsi</code>.
 kezdokod: |
   szam = int(input())
@@ -120,6 +126,7 @@ tesztek:
 - 100
 
 ### kod
+id: 7
 kerdes: Olvass be egy életkort. Ha legalább 18, írd ki: <code>felnőtt</code>, különben: <code>kiskorú</code>.
 kezdokod: |
   kor = int(input())
@@ -137,6 +144,7 @@ tesztek:
 - 0
 
 ### kod
+id: 8
 kerdes: Olvass be egy egész számot. Írd ki: <code>igen</code>, ha a szám 1 és 100 között van (a két határ is beleértve), különben <code>nem</code>.
 kezdokod: |
   szam = int(input())
@@ -156,6 +164,7 @@ tesztek:
 segitseg: Két feltétel kell egyszerre: <code>and</code>.
 
 ### kod
+id: 9
 kerdes: Olvass be egy egész számot. Írd ki <code>igen</code>-t, ha a szám páros <b>és</b> osztható 5-tel is, különben <code>nem</code>-et.
 kezdokod: |
   szam = int(input())
@@ -174,6 +183,7 @@ tesztek:
 - 30
 
 ### hiba
+id: 10
 kerdes: A program akkor írná ki, hogy <code>igen</code>, ha a szám 10 és 20 között van (a határokat is beleértve), különben <code>nem</code>. Néha hibás a kimenet: javítsd ki.
 kezdokod: |
   szam = int(input())
@@ -195,6 +205,7 @@ tesztek:
 - 20
 
 ### sorrend
+id: 11
 kerdes: Rendezd sorba a sorokat: a program olvasson be egy egész számot, és írja ki, hogy páros vagy páratlan.
 sorok: |
   szam = int(input())
@@ -209,6 +220,7 @@ tesztek:
 segitseg: Előbb be kell olvasni a számot, aztán jöhet az elágazás. Az <code>else</code> az <code>if</code>-hez tartozik.
 
 ### abrakod
+id: 12
 kerdes: Melyik programot rajzolja le ez a folyamatábra? (A két szám közül a nagyobbat írja ki.)
 abra: nagyobb
 valaszok:
@@ -231,6 +243,7 @@ jo: 1
 magyarazat: A rombusz kérdése <code>a &gt; b</code>. Ha igaz, az <code>a</code>-t írjuk ki, különben a <code>b</code>-t.
 
 ### abrakod
+id: 13
 kerdes: Melyik program felel meg a folyamatábrának?
 abra: paros
 valaszok:
@@ -253,17 +266,20 @@ jo: 1
 magyarazat: A páros szám 2-vel osztva 0 maradékot ad: <code>szam % 2 == 0</code>.
 
 ### mikiir
+id: 14
 kod: |
   x = 7
   print(x % 2 == 1 or x > 10)
 
 ### mikiir
+id: 15
 kod: |
   a = 5
   b = 8
   print(a > 3 and b < 8)
 
 ### kod
+id: 16
 kerdes: Olvass be egy egész számot. Ha osztható 5-tel, írd ki: <code>igen</code>, különben: <code>nem</code>. A hiányzó részeket (<code>___</code>) töltsd ki. Az oszthatóságot a maradék dönti el.
 lepcso: 1/3
 kezdokod: |
@@ -288,6 +304,7 @@ tesztek:
 segitseg: Ha egy szám osztható 5-tel, a 5-tel osztva a maradék 0.
 
 ### kod
+id: 17
 kerdes: Olvass be egy egész számot. Ha pozitív, írd ki a négyzetét, különben azt, hogy <code>nem pozitív</code>. A szerkezet adott, a három hiányzó részt (<code>___</code>) neked kell megírnod.
 lepcso: 2/3
 kezdokod: |
@@ -311,6 +328,7 @@ tesztek:
 - 12
 
 ### kod
+id: 18
 kerdes: Olvass be két egész számot külön sorban, és írd ki a nagyobbikat. Egyenlő számoknál bármelyiket (ugyanaz az érték).
 lepcso: 3/3
 kezdokod: |

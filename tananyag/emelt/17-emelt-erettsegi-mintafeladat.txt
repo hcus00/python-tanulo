@@ -170,6 +170,7 @@ with open("dobogo.txt", encoding="utf-8") as f:
 Egy emelt szintű feladat részfeladatokból áll, amelyek ugyanarra az adatra épülnek. A jó munkamenet: elolvasod az egészet, beolvasod az adatokat rekordok listájába, részfeladatonként haladsz, a kiírást a feladat szövege szerint végzed, és kisebb, saját adatsorral is kipróbálod a megoldást. Ha a feladat mondatszerű leírást ad, nyugodtan kövesd végig egy példán, és írd át Pythonra. Az alábbi feladatok ugyanazt a versenyadatot használják, mint a lecke, és fokozatosan nehezednek. Ha kész vagy velük, az Érettségi mód <b>Emelt szint</b> lapján teljes, 50 pontos programozási feladatokat oldhatsz meg időmérővel, fájlkezeléssel és a hivatalos útmutatók szerinti részpontozással.
 
 ### teszt
+id: 1
 kerdes: A versenyzők összpontszám szerinti ranglistáját szeretnéd előállítani. Mi a megfelelő lépéssorrend?
 valaszok:
 - beolvasás rekordokba, majd rendezés az összpontszám szerint
@@ -179,6 +180,7 @@ jo: 0
 magyarazat: Először be kell olvasni az adatokat egy rendezhető szerkezetbe, utána rendezünk, majd kiírjuk az eredményt.
 
 ### teszt
+id: 2
 kerdes: Melyik tétel kell ahhoz, hogy megtudd, hány versenyző van az A kategóriában?
 valaszok:
 - megszámlálás
@@ -188,6 +190,7 @@ jo: 0
 magyarazat: A kategória szerinti feltétellel számlálunk: ez a megszámlálás tétele.
 
 ### teszt
+id: 3
 kerdes: Mit ír ki ez a kód? (A párok első eleme a pontszám ellentettje: Anna 52, Bence 54, Cili 52.)
 kod: |
   rangsor = [[-52, "Anna"], [-54, "Bence"], [-52, "Cili"]]
@@ -201,6 +204,7 @@ jo: 0
 magyarazat: A legkisebb szám a −54 (Bence). A két döntetlen (−52) esetén a név szerinti növekvő sorrend dönt: Anna, majd Cili.
 
 ### sorrend
+id: 4
 kerdes: Állítsd sorba a programot, amely kategóriánként megszámolja a versenyzőket, és ábécésorrendben kiírja az eredményt.
 fajlok:
 - verseny.csv || nev;iskola;kat;p1;p2;p3\nAnna;Kossuth;A;18;15;20\nBence;Petőfi;B;12;17;9\nCili;Kossuth;A;20;20;14\nDávid;Arany;B;8;11;13\nEszter;Petőfi;A;16;19;17\nFlóra;Arany;A;10;14;12\nGergő;Kossuth;B;19;13;15\nHanna;Petőfi;B;14;14;14
@@ -219,6 +223,7 @@ tesztek:
 segitseg: A fejlécet a sorok bejárása előtt kell elolvasni. A kiírás a with blokk után jön.
 
 ### kod
+id: 5
 kerdes: A <code>verseny.csv</code> fájl a verseny adatait tartalmazza. Írd ki az első sorba a versenyzők számát, a másodikba a legmagasabb összpontszámú versenyző nevét és az összpontszámát szóközzel elválasztva. Döntetlennél a fájlban előbb szereplő versenyző legyen az eredmény.
 fajlok:
 - verseny.csv || nev;iskola;kat;p1;p2;p3\nAnna;Kossuth;A;18;15;20\nBence;Petőfi;B;12;17;9\nCili;Kossuth;A;20;20;14\nDávid;Arany;B;8;11;13\nEszter;Petőfi;A;16;19;17\nFlóra;Arany;A;10;14;12\nGergő;Kossuth;B;19;13;15\nHanna;Petőfi;B;14;14;14
@@ -246,6 +251,7 @@ tesztek:
 segitseg: A fejlécet külön olvasd el. Egy bejárással megszámolhatsz és maximumot is kereshetsz. A kezdő legjobb pont legyen kisebb bármilyen valódi pontszámnál.
 
 ### kod
+id: 6
 kerdes: Számítsd ki iskolánként a versenyzők összpontszámának átlagát! Az iskolák ábécésorrendjében írd ki soronként az iskola nevét, kettőspontot, szóközt és az átlagot egy tizedesre kerekítve (például <code>Arany: 34.0</code>).
 fajlok:
 - verseny.csv || nev;iskola;kat;p1;p2;p3\nAnna;Kossuth;A;18;15;20\nBence;Petőfi;B;12;17;9\nCili;Kossuth;A;20;20;14\nDávid;Arany;B;8;11;13\nEszter;Petőfi;A;16;19;17\nFlóra;Arany;A;10;14;12\nGergő;Kossuth;B;19;13;15\nHanna;Petőfi;B;14;14;14
@@ -270,6 +276,7 @@ tesztek:
 segitseg: Két szótárra van szükség: az egyikben az összegek, a másikban a darabszámok. A kiíráshoz járd be a kulcsokat rendezve.
 
 ### kod
+id: 7
 kerdes: Készíts ranglistát az <b>A kategória</b> versenyzőiből! Az összpontszám szerint csökkenő sorrendben írd ki soronként a nevet és az összpontszámot szóközzel elválasztva. Azonos pontszámnál a nevek ábécésorrendje döntsön.
 fajlok:
 - verseny.csv || nev;iskola;kat;p1;p2;p3\nAnna;Kossuth;A;18;15;20\nBence;Petőfi;B;12;17;9\nCili;Kossuth;A;20;20;14\nDávid;Arany;B;8;11;13\nEszter;Petőfi;A;16;19;17\nFlóra;Arany;A;10;14;12\nGergő;Kossuth;B;19;13;15\nHanna;Petőfi;B;14;14;14
@@ -294,6 +301,7 @@ tesztek:
 segitseg: Előbb válogass (kategória A), utána rendezz. A rendezendő pár: [-összpont, név].
 
 ### kod
+id: 8
 kerdes: Írd a három legjobb összpontszámú versenyző nevét a <code>dobogo.txt</code> fájlba, soronként egyet, a legjobbtól kezdve (döntetlennél a név ábécésorrendje döntsön). Ezután olvasd vissza a fájlt, és a tartalmát írd ki a képernyőre.
 fajlok:
 - verseny.csv || nev;iskola;kat;p1;p2;p3\nAnna;Kossuth;A;18;15;20\nBence;Petőfi;B;12;17;9\nCili;Kossuth;A;20;20;14\nDávid;Arany;B;8;11;13\nEszter;Petőfi;A;16;19;17\nFlóra;Arany;A;10;14;12\nGergő;Kossuth;B;19;13;15\nHanna;Petőfi;B;14;14;14
@@ -319,6 +327,7 @@ tesztek:
 segitseg: Rendezd a rekordokat, a lista első három elemét írd ki a fájlba. Az írás után külön nyisd meg a fájlt olvasásra.
 
 ### kod
+id: 9
 kerdes: A mondatszerű leírás azt számolja meg, hány versenyzőnek <b>nagyobb</b> az összpontszáma az összes versenyző átlagánál. Az <code>O</code> tömb az összpontszámokat tartalmazza (1-től <code>N</code>-ig). Kódold le a leírást úgy, hogy az <code>O</code> értékeit a <code>verseny.csv</code> fájlból számolod ki!
 kod: |
   Algoritmus Felette:
@@ -361,6 +370,7 @@ tesztek:
 segitseg: Előbb tedd listába az összpontszámokat. A leírás kétszer járja be a tömböt: összegez, majd megszámol. Az indexnél ne feledd a -1-et.
 
 ### kod
+id: 10
 kerdes: Írd ki kategóriánként (ábécésorrendben) a legjobb versenyző nevét és összpontszámát, soronként egy kategóriát, a következő formában: <code>A Cili 54</code>. Azonos pontszámnál a fájlban előbb szereplő versenyző a legjobb.
 fajlok:
 - verseny.csv || nev;iskola;kat;p1;p2;p3\nAnna;Kossuth;A;18;15;20\nBence;Petőfi;B;12;17;9\nCili;Kossuth;A;20;20;14\nDávid;Arany;B;8;11;13\nEszter;Petőfi;A;16;19;17\nFlóra;Arany;A;10;14;12\nGergő;Kossuth;B;19;13;15\nHanna;Petőfi;B;14;14;14
@@ -385,6 +395,7 @@ tesztek:
 segitseg: Szótárba gyűjtsd kategóriánként az eddigi legjobb versenyző nevét és pontszámát. Az első versenyző az adott kategóriában automatikusan a legjobb.
 
 ### hiba
+id: 11
 kerdes: A program a legmagasabb összpontszámot szeretné kiírni, de hibaüzenet jelenik meg. Javítsd ki!
 fajlok:
 - verseny.csv || nev;iskola;kat;p1;p2;p3\nAnna;Kossuth;A;18;15;20\nBence;Petőfi;B;12;17;9\nCili;Kossuth;A;20;20;14\nDávid;Arany;B;8;11;13\nEszter;Petőfi;A;16;19;17\nFlóra;Arany;A;10;14;12\nGergő;Kossuth;B;19;13;15\nHanna;Petőfi;B;14;14;14
@@ -413,6 +424,7 @@ tesztek:
 segitseg: A fájl első sora a fejléc: a p1 szöveget nem lehet számmá alakítani. Olvasd el külön az első sort a ciklus előtt.
 
 ### hiba
+id: 12
 kerdes: A program az iskolák átlagpontját szeretné kiírni, de az eredmény rossz: csak az utolsó versenyző adata számít iskolánként. Javítsd ki!
 fajlok:
 - verseny.csv || nev;iskola;kat;p1;p2;p3\nAnna;Kossuth;A;18;15;20\nBence;Petőfi;B;12;17;9\nCili;Kossuth;A;20;20;14\nDávid;Arany;B;8;11;13\nEszter;Petőfi;A;16;19;17\nFlóra;Arany;A;10;14;12\nGergő;Kossuth;B;19;13;15\nHanna;Petőfi;B;14;14;14
@@ -446,6 +458,7 @@ tesztek:
 segitseg: Az összegző szótárnál hozzá kell adni az új értéket a régihez, nem felülírni.
 
 ### teszt
+id: 13
 kerdes: Hány pontot ér az emelt szintű gyakorlati vizsgán a programozási feladat?
 valaszok:
 - 50 pontot a 120-ból
@@ -455,6 +468,7 @@ jo: 0
 magyarazat: Az emelt szintű gyakorlati vizsga 120 pontos: az 1. és a 2. feladat 35-35, a programozás 50 pontot ér. (A 15 pontos feladat a középszintű vizsga programozási feladata.)
 
 ### teszt
+id: 14
 kerdes: A feladat szerint a program a felhasználótól kér be egy rendszámot, és kiírja a hozzá tartozó parkolási időt. Mit kell a képernyőre írnod a bekérés előtt?
 valaszok:
 - a részfeladat sorszámát, és hogy milyen adatot várunk (például <code>Rendszám:</code>)
@@ -464,6 +478,7 @@ jo: 0
 magyarazat: Az emelt szintű feladatok előírják, hogy minden képernyőre írás előtt megjelenjen a részfeladat sorszáma, a bekérésnél pedig az, hogy milyen értéket vár a program. Ezekért külön pont jár.
 
 ### teszt
+id: 15
 kerdes: A programod a mintaadatokra jó eredményt ad, de más adatokkal hibásan működik, mert a mintaadat egyik számát beleírtad a kódba. Hogyan pontozzák?
 valaszok:
 - csak a mintaadatra jó logikai egységek pontját
@@ -473,6 +488,7 @@ jo: 0
 magyarazat: A javítás logikai egységenként történik. A minta szerinti kiírásért és a beolvasásért járhat pont, de azokért az egységekért nem, amelyek más adatokra is helyes működést kérnek.
 
 ### kod
+id: 16
 kerdes: Készíts az emelt szintű vizsga mintájára programot a <code>homero.txt</code> fájlhoz! A fájl első sora a mérések száma, a további sorokban szóközzel elválasztva az állomás azonosítója, a nap sorszáma és a hőmérséklet (egész szám) szerepel. Írd ki először a <code>2. feladat</code> sort, majd a mérések számát <code>Mérések száma: 5</code> alakban. Ezután írd ki a <code>3. feladat</code> sort, majd a legmagasabb hőmérsékletet és az első olyan mérés állomását és napját: <code>Legmagasabb hőmérséklet: 21 (B állomás, 3. nap)</code>.
 fajlok:
 - homero.txt || 5\nA 1 12\nB 1 18\nA 2 9\nC 2 15\nB 3 21

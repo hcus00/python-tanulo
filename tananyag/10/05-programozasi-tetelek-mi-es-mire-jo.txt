@@ -44,6 +44,7 @@ Egy tételes feladatnál mindig tedd fel ezeket a kérdéseket:
 A programozási tétel bevált megoldási minta gyakori feladattípusra. A feladat szövegéből ismerjük fel. A következő témákban egyenként tanuljuk meg az összegzést, megszámlálást, eldöntést, keresést és kiválasztást.
 
 ### teszt
+id: 1
 kerdes: Mi a programozási tétel?
 valaszok:
 - bevált megoldási minta gyakori feladattípusra
@@ -53,6 +54,7 @@ jo: 0
 magyarazat: A tétel olyan, mint egy recept: a feladattípushoz kész megoldási vázat ad.
 
 ### teszt
+id: 2
 kerdes: Melyik tétel kell ehhez a feladathoz: „Hány páros szám van a listában?”
 valaszok:
 - összegzés
@@ -62,6 +64,7 @@ jo: 1
 magyarazat: Azt kell megmondani, hány elem teljesít egy feltételt, ez a megszámlálás.
 
 ### teszt
+id: 3
 kerdes: Melyik tétel kell ehhez a feladathoz: „Van-e a listában 100-nál nagyobb szám?”
 valaszok:
 - eldöntés
@@ -71,6 +74,7 @@ jo: 0
 magyarazat: Igen/nem választ várunk arra, van-e ilyen elem.
 
 ### teszt
+id: 4
 kerdes: Melyik tétel kell ehhez a feladathoz: „Mennyi az elemek összege?”
 valaszok:
 - keresés

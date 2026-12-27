@@ -53,7 +53,7 @@ var nSolved = function () { return cnt(one); };
 var nDone = function () { return Object.keys(S.done).length; };
 var nFirst = function () { return Object.keys(S.ft || {}).length; };
 var nPerf = function () { return Object.keys(S.pt || {}).length; };
-var gDone = function (y) { return function () { return topics(y).filter(function (_, i) { return S.done[y + "-" + i]; }).length; }; };
+var gDone = function (y) { return function () { return topics(y).filter(function (_, i) { return isDone(y + "-" + i); }).length; }; };
 var gTot = function (y) { return function () { return topics(y).length; }; };
 var BADGES = [
   { id: "elso", i: "🌱", n: "Első lépés", d: "Oldd meg az első feladatot.", t: 1, m: 1, v: nSolved },
@@ -107,7 +107,7 @@ var BADGES = [
   { id: "g9", i: "🎓", n: "9. évfolyam kész", d: "Teljesítsd az összes 9. évfolyamos témát.", t: 3, m: gTot(9), v: gDone(9) },
   { id: "g10", i: "🎓", n: "10. évfolyam kész", d: "Teljesítsd az összes 10. évfolyamos témát.", t: 3, m: gTot(10), v: gDone(10) },
   { id: "g11", i: "🏆", n: "11. évfolyam kész", d: "Teljesítsd az összes 11. évfolyamos témát.", t: 3, m: gTot(11), v: gDone(11) },
-  { id: "e1", i: "🧭", n: "Emelt belépő", d: "Oldj meg egy feladatot az emelt szintű fakultáción.", t: 1, m: 1, v: function () { return Object.keys(S.t).filter(function (k) { return /^12-/.test(k); }).length; } },
+  { id: "e1", i: "🧭", n: "Emelt belépő", d: "Oldj meg egy feladatot az emelt szintű fakultáción.", t: 1, m: 1, v: function () { return Object.keys(S.t).filter(function (k) { return /^12\//.test(k); }).length; } },
   { id: "g12", i: "🚀", n: "Emelt szint kész", d: "Teljesítsd az emelt szintű fakultáció összes témáját.", t: 3, m: gTot(12), v: gDone(12) },
   { id: "ex1", i: "📝", n: "Érettségiző", d: "Adj be egy érettségi feladatsort.", t: 1, m: 1, v: function () { return exCount(); } },
   { id: "ex80", i: "📈", n: "Jeles érettségi", d: "Érj el legalább 80%-ot egy érettségi feladatsoron.", t: 2, m: 1, v: function () { return exBest(0.8) ? 1 : 0; } },
@@ -162,7 +162,9 @@ function confetti(n) {
   cv.className = "cnf"; cv.setAttribute("aria-hidden", "true");
   document.body.appendChild(cv);
   var g = cv.getContext("2d"), C = ["#f43f5e", "#f59e0b", "#10b981", "#3b82f6", "#a855f7", "#eab308"], P = [], i;
-  for (i = 0; i < n; i++) P.push({ x: W / 2 + (Math.random() - .5) * W * .3, y: H * .32, vx: (Math.random() - .5) * 11, vy: -Math.random() * 11 - 3, s: 5 + Math.random() * 6, c: C[i % C.length], r: Math.random() * 6, vr: (Math.random() - .5) * .4 });
+  for (i = 0; i < n; i++) P.push({ x: W / 2 +
+      (Math.random() - .5) * W * .3, y: H * .32, vx: (Math.random() - .5) * 11, vy: -Math.random() * 11 - 3, s: 5 +
+      Math.random() * 6, c: C[i % C.length], r: Math.random() * 6, vr: (Math.random() - .5) * .4 });
   var t0 = Date.now();
   (function step() {
     var el = Date.now() - t0;

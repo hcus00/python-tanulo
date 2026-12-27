@@ -4,12 +4,16 @@
 Használat (a projekt gyökeréből):
     python3 tools/build.py            # legenerálja a js/data/*.js fájlokat
     python3 tools/build.py --check    # csak ellenőriz: a generált fájlok egyeznek-e a meglévőkkel
+    python3 tools/build.py --no-cache # a gyorsítótár nélkül (minden mintamegoldást újra lefuttat)
+
+A mintamegoldások futtatásának eredménye a tools/.build-cache.json fájlba kerül (nincs a tárolóban), így egy
+újabb build csak a megváltozott feladatok programjait futtatja le. A futtatások több szálon, párhuzamosan mennek.
 
 Csak Python 3 kell hozzá, külső csomag nem. A kódolós feladatok elvárt kimenetét, a nyomkövetési
 táblázatok celláit és a „Mit ír ki?” feladatok válaszát a szkript a megoldás valódi lefuttatásával számolja.
 A forrásfájlok formátumát a README.md írja le.
 """
-import ast, contextlib, difflib, io, os, re, subprocess, sys, tempfile
+import ast, concurrent.futures, contextlib, difflib, hashlib, io, json, os, re, subprocess, sys, tempfile, threading
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'tananyag')
@@ -21,6 +25,44 @@ TRACE_COL = 'Állapot'
 
 class BuildError(Exception):
     pass
+
+
+def pmap(fn, items):
+    """fn alkalmazása az elemekre párhuzamosan, a sorrend megmarad (a munka nagy része külön Python-folyamatban fut)."""
+    items = list(items)
+    if len(items) < 2:
+        return [fn(x) for x in items]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(16, (os.cpu_count() or 2) * 2)) as ex:
+        return list(ex.map(fn, items))
+
+
+# ======================= a futtatások gyorsítótára =======================
+# kulcs: a futtatás minden bemenete (kód, stdin, seed, időkorlát, fájlok, a Python verziója) -> [stdout vagy None, stderr, írt fájlok]
+CACHE_PATH = os.path.join(ROOT, 'tools', '.build-cache.json')
+CACHE_VER = 1
+_cache, _used, _cache_lock = {}, {}, threading.Lock()
+_stdout_lock = threading.Lock()   # a contextlib.redirect_stdout az egész folyamatra hat
+_gen_lock = threading.Lock()
+
+
+def cache_load():
+    global _cache
+    try:
+        with open(CACHE_PATH, encoding='utf-8') as fh:
+            d = json.load(fh)
+        _cache = d['runs'] if d.get('v') == CACHE_VER and d.get('py') == sys.version else {}
+    except (OSError, ValueError, KeyError):
+        _cache = {}
+
+
+def cache_save(prune):
+    """prune: csak az ebben a buildben használt bejegyzések maradnak meg (sikeres buildnél), így a fájl nem nő a végtelenségig."""
+    try:
+        with open(CACHE_PATH + '.tmp', 'w', encoding='utf-8') as fh:
+            json.dump({'v': CACHE_VER, 'py': sys.version, 'runs': _used if prune else dict(_cache, **_used)}, fh, ensure_ascii=False, separators=(',', ':'))
+        os.replace(CACHE_PATH + '.tmp', CACHE_PATH)
+    except OSError:
+        pass
 
 
 # ======================= a forrásfájlok olvasása =======================
@@ -174,6 +216,14 @@ def run_try(code, stdin, seed=None, timeout=2, disp=False, files=None, wr=None):
     files: [[név, tartalom], ...]: a futtatás előtt létrejövő szövegfájlok (üres ideiglenes mappában fut a program)."""
     pre = 'import random\nrandom.seed(%d)\n' % seed if seed is not None else ''
     pre += '_DISP = %s\n' % disp + INPUT_PRE
+    key = hashlib.sha256(json.dumps([pre + code, stdin, timeout, files or [], wr is not None], ensure_ascii=False).encode()).hexdigest()
+    with _cache_lock:
+        hit = _cache.get(key)
+    if hit is not None:
+        if wr is not None: wr.update(hit[2])
+        with _cache_lock: _used[key] = hit
+        return hit[0], hit[1]
+    written = {}
     with tempfile.TemporaryDirectory() as tmp:
         for name, content in files or []:
             with open(os.path.join(tmp, name), 'w', encoding='utf-8', newline='\n') as fh:
@@ -189,8 +239,12 @@ def run_try(code, stdin, seed=None, timeout=2, disp=False, files=None, wr=None):
             for n in sorted(os.listdir(tmp)):
                 if n not in ins and os.path.isfile(os.path.join(tmp, n)):
                     with open(os.path.join(tmp, n), encoding='utf-8', newline='') as fh:
-                        wr[n] = fh.read()
-    return (r.stdout if r.returncode == 0 else None), r.stderr
+                        written[n] = fh.read()
+            wr.update(written)
+    res = [(r.stdout if r.returncode == 0 else None), r.stderr, written]
+    with _cache_lock:
+        _used[key] = res
+    return res[0], res[1]
 
 
 def run_sol(code, stdin, seed=None, disp=False, files=None, wr=None):
@@ -444,7 +498,7 @@ def build_task(kind, f, where):
         names = [x.strip() for x in f['valtozok'].split(',')]
         buf = io.StringIO()
         head, tail = trace_loop(f['kod'], as_int(f['sor'], where), where)
-        with contextlib.redirect_stdout(buf):
+        with _stdout_lock, contextlib.redirect_stdout(buf):
             rows = trace_rows(f['kod'], head, names)
         if not 4 <= len(rows) <= 10:
             raise BuildError('%s: a nyomkövetési táblázat %d soros (kezdőállapot + a ciklus lefutásai), 4 és 10 között jó' % (where, len(rows)))
@@ -585,7 +639,9 @@ def build_exam(path, num, group='e'):
     def tfiles(t):
         if not emelt: return None
         if 'files' in t: return t['files']
-        return [[n, c if c.endswith('\n') else c + '\n'] for n, c in gen(t.get('gen', 0))]
+        with _gen_lock:   # a generátor a saját random.Random példányát használja, de a biztonság kedvéért egyszerre csak egy fut
+            out = gen(t.get('gen', 0))
+        return [[n, c if c.endswith('\n') else c + '\n'] for n, c in out]
     if emelt and ('gen' in tests[0] or 'files' in tests[0]):
         raise BuildError('%s: az első teszt a mintateszt (generalo: gen(0)), ahhoz nem adható meg gen/files' % where)
     for ti, t in enumerate(tests):
@@ -668,7 +724,7 @@ def js_val(v):
     raise TypeError(v)
 
 
-TASK_KEYS = ['q', 'g', 'c', 'o', 'a', 'e', 'i', 'h', 'k', 'st', 'ts', 'm', 'bug', 'hs', 'pz', 'tr', 'oc', 'fl', 'sb', 'bm', 'lp']
+TASK_KEYS = ['id', 'q', 'g', 'c', 'o', 'a', 'e', 'i', 'h', 'k', 'st', 'ts', 'm', 'bug', 'hs', 'pz', 'tr', 'oc', 'fl', 'sb', 'bm', 'lp']
 
 
 def js_task(t):
@@ -685,34 +741,114 @@ def js_sec(s):
 
 HEADER = ('/* GENERÁLT FÁJL – ne ezt szerkeszd! A forrás: tananyag/%s/ (lásd a README.md-t), újragenerálás: python3 tools/build.py\n'
           ' * %s tananyaga.\n'
-          ' * Egy téma: R["%s-<sorszám>"] = {n: cím, s: [szakaszok], t: [feladatok]}\n'
+          ' * Egy téma: R["%s-<sorszám>"] = {id: stabil azonosító, n: cím, s: [szakaszok], t: [feladatok]}\n'
           ' * Szakasz: [cím, szöveg, kód (elhagyható), ábra-kulcs (elhagyható)]\n'
-          ' * Feladat: {q, g (ábra), c (kód), o (válaszok), a (jó válasz indexe), e (magyarázat), i (elfogadott beírt válaszok), h (segítség)} */')
+          ' * Feladat: {id (stabil sorszám a témán belül), q, g (ábra), c (kód), o (válaszok), a (jó válasz indexe), e (magyarázat), i (elfogadott beírt válaszok), h (segítség)}\n'
+          ' * A haladás a stabil azonosítókhoz kötődik („<téma id>/<feladat id>”), így a fejezetek és feladatok átrendezhetők. */')
 
 
 GRADES = [('9', '9', '9. évfolyam'), ('10', '10', '10. évfolyam'), ('11', '11', '11. évfolyam'),
           ('emelt', '12', 'Emelt szintű fakultáció')]   # (mappa, azonosító a kulcsokban, név)
 
 
-def grade_files():
+def topic_slug(fn):
+    """A téma stabil neve a fájlnévből: a sorszám és a kiterjesztés nélkül (10/06-osszegzes-tetele.txt -> osszegzes-tetele)."""
+    return re.sub(r'^\d+-', '', fn[:-4])
+
+
+def task_header_lines(lines):
+    """A feladatfejlécek („### típus”) sorszámai a leckefájlban, a parse_topic() szabályai szerint."""
+    res, fence, in_tasks = [], False, False
+    for i, ln in enumerate(lines):
+        if in_tasks:
+            if ln.startswith('### '): res.append(i)
+            continue
+        if not fence and ln.startswith('### '):
+            in_tasks = True
+            res.append(i)
+            continue
+        if ln.startswith('```'):
+            fence = not fence
+    return res
+
+
+ID_RE = re.compile(r'^id:\s*(.*?)\s*$')
+
+
+def ensure_task_ids(path, where, write):
+    """Minden feladatnak legyen „id: N” mezője (a témán belül egyedi pozitív egész). A hiányzókat a build pótolja
+    (a legnagyobb meglévő + 1, + 2, …) és visszaírja a forrásfájlba; --check módban a hiány hiba."""
+    text = open(path, encoding='utf-8').read()
+    lines = text.split('\n')
+    heads = task_header_lines(lines)
+    ids, missing = {}, []
+    for n, h in enumerate(heads):
+        end = heads[n + 1] if n + 1 < len(heads) else len(lines)
+        found = [ID_RE.match(lines[i]).group(1) for i in range(h + 1, end) if ID_RE.match(lines[i])]
+        if not found:
+            missing.append(h)
+            continue
+        if len(found) > 1 or not re.match(r'^[1-9]\d*$', found[0]):
+            raise BuildError('%s %d. feladat: az „id” mező egyszer szerepeljen, pozitív egész számmal' % (where, n + 1))
+        v = int(found[0])
+        if v in ids:
+            raise BuildError('%s: a(z) %d. és a(z) %d. feladat azonosítója (id: %d) megegyezik' % (where, ids[v] + 1, n + 1, v))
+        ids[v] = n
+    if not missing:
+        return 0
+    if not write:
+        raise BuildError('%s: %d feladatnak nincs „id” mezője; futtasd: python3 tools/build.py (pótolja őket)' % (where, len(missing)))
+    nxt = max(ids, default=0) + 1
+    for h in reversed(missing):
+        lines.insert(h + 1, 'id: %d' % (nxt + missing.index(h)))
+    with open(path, 'w', encoding='utf-8', newline='') as fh:
+        fh.write('\n'.join(lines))
+    return len(missing)
+
+
+def topic_files(dn):
+    d = os.path.join(SRC, dn)
+    if not os.path.isdir(d):
+        raise BuildError('hiányzik a mappa: ' + d)
+    files = sorted(x for x in os.listdir(d) if x.endswith('.txt'))
+    seen = {}
+    for idx, fn in enumerate(files):
+        m = re.match(r'^(\d+)-', fn)
+        if not m or int(m.group(1)) != idx:
+            raise BuildError('%s/%s: a fájlnevek 00-, 01-, 02- … sorszámmal kezdődjenek, hézag nélkül' % (dn, fn))
+        sl = topic_slug(fn)
+        if sl in seen:
+            raise BuildError('%s: a(z) %s és a(z) %s fájl neve a sorszám nélkül azonos; a név a téma azonosítója, legyen egyedi' % (dn, seen[sl], fn))
+        seen[sl] = fn
+    return files
+
+
+def build_topic(job):
+    dn, g, idx, fn = job
+    where = dn + '/' + fn
+    title, secs, tasks = parse_topic(open(os.path.join(SRC, dn, fn), encoding='utf-8').read(), where)
+    T = []
+    for i, (kind, f) in enumerate(tasks):
+        t = build_task(kind, f, '%s %d. feladat (%s)' % (where, i + 1, kind))
+        t['id'] = int(f['id'])
+        T.append(t)
+    return ('R[' + js_str(g + '-' + str(idx)) + ']={id:' + js_str(g + '/' + topic_slug(fn)) + ',n:' + js_str(title) + ',\ns:[\n' +
+            ',\n'.join(js_sec(s) for s in secs) + '],\nt:[\n' + ',\n'.join(js_task(t) for t in T) + ']};')
+
+
+def grade_files(write_ids=False):
+    jobs, added = [], 0
+    for dn, g, label in GRADES:
+        for idx, fn in enumerate(topic_files(dn)):
+            added += ensure_task_ids(os.path.join(SRC, dn, fn), dn + '/' + fn, write_ids)
+            jobs.append((dn, g, idx, fn))
+    if added:
+        print('azonosító pótolva %d feladatnál (a tananyag/ fájljaiban)' % added)
+    parts = pmap(build_topic, jobs)
     res = {}
     for dn, g, label in GRADES:
-        d = os.path.join(SRC, dn)
-        if not os.path.isdir(d):
-            raise BuildError('hiányzik a mappa: ' + d)
-        files = sorted(x for x in os.listdir(d) if x.endswith('.txt'))
-        lines = [HEADER % (dn, label, g)]
-        for idx, fn in enumerate(files):
-            m = re.match(r'^(\d+)-', fn)
-            if not m or int(m.group(1)) != idx:
-                raise BuildError('%s/%s: a fájlnevek 00-, 01-, 02- … sorszámmal kezdődjenek, hézag nélkül' % (dn, fn))
-            where = dn + '/' + fn
-            title, secs, tasks = parse_topic(open(os.path.join(d, fn), encoding='utf-8').read(), where)
-            T = [build_task(kind, f, '%s %d. feladat (%s)' % (where, i + 1, kind)) for i, (kind, f) in enumerate(tasks)]
-            lines.append('R[' + js_str(g + '-' + str(idx)) + ']={n:' + js_str(title) + ',\ns:[')
-            lines.append(',\n'.join(js_sec(s) for s in secs) + '],\nt:[')
-            lines.append(',\n'.join(js_task(t) for t in T) + ']};')
-        res['grade' + g + '.js'] = '\n'.join(lines) + '\n'
+        body = [p for j, p in zip(jobs, parts) if j[0] == dn]
+        res['grade' + g + '.js'] = '\n'.join([HEADER % (dn, label, g)] + body) + '\n'
     return res
 
 
@@ -768,30 +904,36 @@ def lapbank_file():
          ' * A feladatlap generátor feladatbankja. WB["<évfolyam>-<téma sorszáma>"] = [feladatok]; a feladat alakja a leckékéivel megegyezik,\n'
          ' * a sb mező azonos sablonból jött feladatokat jelöl (egy lapra csak egy kerül ilyen), a bm a „kimenet” feladat bemenete. */',
          'var WB={};']
-    total = 0
+    jobs = []
     for dn, g, label in GRADES:
         d = os.path.join(root, dn)
         if not os.path.isdir(d):
             continue
-        topic_files = sorted(x for x in os.listdir(os.path.join(SRC, dn)) if x.endswith('.txt'))
+        tfiles = topic_files(dn)
         for fn in sorted(x for x in os.listdir(d) if x.endswith('.txt')):
-            if fn not in topic_files:
+            if fn not in tfiles:
                 raise BuildError('feladatlap/%s/%s: nincs ilyen nevű lecke a(z) %s mappában' % (dn, fn, dn))
-            idx = topic_files.index(fn)
-            where = 'feladatlap/%s/%s' % (dn, fn)
-            title, secs, tasks = parse_topic(open(os.path.join(d, fn), encoding='utf-8').read(), where)
-            if secs:
-                raise BuildError('%s: a feladatlap-bank fájljában csak feladatok lehetnek, szakasz („## …”) nem' % where)
-            T = []
-            for i, (kind, f) in enumerate(tasks):
-                for kd, ff, is_t in expand_task(kind, f, '%s %d. blokk (%s)' % (where, i + 1, kind)):
-                    t = build_task(kd, ff, '%s %d. blokk (%s)' % (where, i + 1, kd))
-                    t.pop('hs', None)
-                    if is_t:
-                        t['sb'] = '%s-%d-%d' % (g, idx, i + 1)
-                    T.append(t)
-            total += len(T)
-            L.append('WB[' + js_str(g + '-' + str(idx)) + ']=[\n' + ',\n'.join(js_task(t) for t in T) + '];')
+            jobs.append((dn, g, tfiles.index(fn), fn))
+
+    def one(job):
+        dn, g, idx, fn = job
+        where = 'feladatlap/%s/%s' % (dn, fn)
+        title, secs, tasks = parse_topic(open(os.path.join(root, dn, fn), encoding='utf-8').read(), where)
+        if secs:
+            raise BuildError('%s: a feladatlap-bank fájljában csak feladatok lehetnek, szakasz („## …”) nem' % where)
+        T = []
+        for i, (kind, f) in enumerate(tasks):
+            for kd, ff, is_t in expand_task(kind, f, '%s %d. blokk (%s)' % (where, i + 1, kind)):
+                t = build_task(kd, ff, '%s %d. blokk (%s)' % (where, i + 1, kd))
+                t.pop('hs', None)
+                if is_t:
+                    t['sb'] = '%s-%d-%d' % (g, idx, i + 1)
+                T.append(t)
+        return len(T), 'WB[' + js_str(g + '-' + str(idx)) + ']=[\n' + ',\n'.join(js_task(t) for t in T) + '];'
+
+    parts = pmap(one, jobs)
+    total = sum(n for n, _ in parts)
+    L += [x for _, x in parts]
     return {'lapbank.js': '\n'.join(L) + '\n'}, total
 
 
@@ -805,7 +947,7 @@ def exam_file():
             m = re.match(r'^(\d+)-', fn)
             if not m: raise BuildError('erettsegi/%s: a fájlnév sorszámmal kezdődjön' % fn)
             files.setdefault('%02d' % int(m.group(1)), []).append(os.path.join('erettsegi', sub, fn))
-            L.append(build_exam(os.path.join(d, fn), int(m.group(1)), group))
+            L.append((os.path.join(d, fn), int(m.group(1)), group))
     dup = {i: f for i, f in files.items() if len(f) > 1}
     if dup:
         raise BuildError('erettsegi: két feladatsor azonosítója (a fájlnév sorszáma) megegyezik:\n' +
@@ -816,7 +958,7 @@ def exam_file():
            ' * Érettségi feladatsorok: {id, g (e: érettségi típusú, h: hosszabb gyakorló), n (cím), t (perc), d (leírás), c (a feladatban megadott adatok oszlopai), cl (az oszlopok címkéi), st (kezdőkód), parts: [{n, p (pont, csak beadás után látszik), t (szöveg), h (van-e kimenete), k: [{p, k (kulcs), t}] (pontozási szempontok)}],\n'
            ' * ts: [[bemenet, várt kimenet, adat-oszlopok (a rejtett tesztekben, különben 0), seed (vagy null), (emelt:) bemeneti fájlok [[név, tartalom]] (0: a minta, lásd fa), a mintamegoldás által írt fájlok {név: tartalom}]], m (mintamegoldás), fa (emelt: a minta bemeneti fájljai)} */',
            'var EX=[']
-    out.append(',\n'.join(js_val(e) for e in L))
+    out.append(',\n'.join(js_val(e) for e in pmap(lambda a: build_exam(*a), L)))
     out.append('];')
     return {'erettsegi.js': '\n'.join(out) + '\n'}
 
@@ -829,17 +971,15 @@ def analyzer_file():
 
 
 # ======================= szószedet (tananyag/szotar.txt) =======================
-# Sorok: „kifejezés | meghatározás | téma” (a téma „9-2” alakú: évfolyam-azonosító és a téma sorszáma, emeltnél 12-N).
+# Sorok: „kifejezés | meghatározás | téma”; a téma stabil azonosítója „évfolyam/fájlnév a sorszám nélkül” (például 9/valtozok-es-tipusok,
+# emeltnél 12/szotarak). A kimenetbe a téma aktuális helye („9-2”) kerül, így a fejezetek átrendezése után sem kell a szószedethez nyúlni.
 # A „#” kezdetű sorok megjegyzések. A kifejezések egyediek.
 
 def glossary_file():
     p = os.path.join(SRC, 'szotar.txt')
     if not os.path.exists(p):
         return {}
-    n = {}
-    for dn, g, _ in GRADES:
-        d = os.path.join(SRC, dn)
-        n[g] = len([x for x in os.listdir(d) if x.endswith('.txt')])
+    pos = {g + '/' + topic_slug(fn): '%s-%d' % (g, i) for dn, g, _ in GRADES for i, fn in enumerate(topic_files(dn))}
     rows, seen = [], set()
     for ln_no, ln in enumerate(open(p, encoding='utf-8').read().split('\n'), 1):
         if not ln.strip() or ln.startswith('#'):
@@ -849,9 +989,9 @@ def glossary_file():
         if len(parts) != 3 or not all(parts):
             raise BuildError('%s: „kifejezés | meghatározás | téma” alakú legyen' % where)
         term, de, top = parts
-        m = re.match(r'^(9|10|11|12)-(\d+)$', top)
-        if not m or int(m.group(2)) >= n[m.group(1)]:
-            raise BuildError('%s: ismeretlen téma: %s' % (where, top))
+        if top not in pos:
+            raise BuildError('%s: ismeretlen téma: %s (évfolyam/fájlnév a sorszám nélkül, például 9/valtozok-es-tipusok)' % (where, top))
+        top = pos[top]
         if term.lower() in seen:
             raise BuildError('%s: a(z) „%s” kifejezés már szerepel' % (where, term))
         seen.add(term.lower())
@@ -860,19 +1000,114 @@ def glossary_file():
     return {'szotar.js': out}
 
 
+# ======================= egyezés-ellenőrzés (több helyen szereplő adatok) =======================
+
+def check_consistency():
+    """Hibalista: a service worker (sw.js) SHELL listája tartalmazza-e az oldal minden saját fájlját,
+    és ugyanaz-e a Pyodide verziója az oldalon (js/runner.js) és a tesztekben (tests/package.json)."""
+    errs = []
+    rd = lambda *p: open(os.path.join(ROOT, *p), encoding='utf-8').read()
+    sw = rd('sw.js')
+    m = re.search(r'var SHELL = \[(.*?)\];', sw, re.S)
+    shell = set(re.findall(r'"([^"]+)"', m.group(1))) if m else set()
+    if not m:
+        errs.append('sw.js: nem találom a SHELL listát')
+    html = rd('index.html')
+    need_ = set(re.findall(r'<(?:script|link)[^>]+(?:src|href)="([^":]+)"', html))
+    need_ |= {'js/' + f for f in os.listdir(os.path.join(ROOT, 'js')) if f.endswith('.js')}
+    need_ |= {'js/data/' + f for f in os.listdir(OUT) if f.endswith('.js')}
+    for f in sorted(need_ - shell):
+        errs.append('sw.js: a SHELL listából hiányzik: %s (offline nem lenne elérhető)' % f)
+    for f in sorted(shell - {'./'}):
+        if not os.path.exists(os.path.join(ROOT, f)):
+            errs.append('sw.js: a SHELL listában nem létező fájl: %s' % f)
+    for f in sorted(re.findall(r'<script src="([^"]+)"', html)):
+        if not os.path.exists(os.path.join(ROOT, f)):
+            errs.append('index.html: nem létező szkript: %s' % f)
+    v1 = re.search(r'pyodide@([\d.]+)/', rd('js', 'runner.js'))
+    v2 = json.loads(rd('tests', 'package.json')).get('devDependencies', {}).get('pyodide')
+    if not v1 or v1.group(1) != (v2 or '').lstrip('^~'):
+        errs.append('a Pyodide verziója eltér: js/runner.js: %s, tests/package.json: %s (a kettő legyen azonos)' % (v1 and v1.group(1), v2))
+    errs += check_icons()
+    errs += check_css()
+    return errs
+
+
+CSS_DUP_OK = {'.btn', '.btn.go'}   # szándékosan kétszer szereplő szelektorok (lásd a css/style.css megjegyzését)
+
+
+def check_css():
+    """css/style.css: a kapcsos zárójelek párosak-e (egy fölösleges } a böngészőben a következő szabályt is érvényteleníti),
+    és nincs-e ugyanabban a @media-környezetben kétszer ugyanaz a szelektor (az ismétlést a meglévő szabályba írd)."""
+    s = open(os.path.join(ROOT, 'css', 'style.css'), encoding='utf-8').read()
+    s2 = re.sub(r'/\*.*?\*/', lambda m: re.sub(r'[^\n]', ' ', m.group()), s, flags=re.S)
+    s2 = re.sub(r'"[^"\n]*"', lambda m: '"' + '_' * (len(m.group()) - 2) + '"', s2)
+    stack, last, seen, errs = [], 0, {}, []
+    for m in re.finditer(r'[{}]', s2):
+        ln = s2.count('\n', 0, m.start()) + 1
+        if m.group() == '{':
+            stack.append(s2[last:m.start()].strip()); last = m.end(); continue
+        if not stack:
+            errs.append('css/style.css %d. sor: fölösleges „}” (a következő szabály érvénytelenné válik)' % ln); last = m.end(); continue
+        sel = ' '.join(stack.pop().split()); last = m.end()
+        if sel.startswith('@'): continue
+        key = (' '.join(stack), sel)
+        if key in seen and sel not in CSS_DUP_OK:
+            errs.append('css/style.css %d. sor: a(z) „%s” szelektor már szerepel a(z) %d. sorban; írd a meglévő szabályba' % (ln, sel[:60], seen[key]))
+        seen.setdefault(key, ln)
+    if stack:
+        errs.append('css/style.css: %d le nem zárt „{”' % len(stack))
+    return errs
+
+
+# Szöveges jelek, amelyek minden eszközön egyformán jelennek meg, ezért nem kell helyettük ikon.
+TEXT_SYMBOLS = set('→←↓↑↔▲▼▾✓✗✘✕⇥⇤◐')
+
+
+def check_icons():
+    """Minden emojinak legyen ikonja a js/icons.js EMO táblájában (bővítés: tools/icons_gen.py), különben az oldalon
+    eszközönként eltérő emoji jelenne meg."""
+    import glob, unicodedata
+    p = os.path.join(ROOT, 'js', 'icons.js')
+    if not os.path.exists(p):
+        return ['hiányzik a js/icons.js (python3 tools/icons_gen.py)']
+    m = re.search(r'var EMO = (\{.*?\});', open(p, encoding='utf-8').read())
+    keys = sorted({k.replace('\ufe0f', '') for k in json.loads(m.group(1))}, key=len, reverse=True)
+    files = [f for f in glob.glob(os.path.join(ROOT, 'js', '*.js')) if not f.endswith('icons.js')]
+    files += [os.path.join(ROOT, 'index.html')] + glob.glob(os.path.join(SRC, '**', '*.txt'), recursive=True)
+    errs = []
+    for f in sorted(files):
+        s = open(f, encoding='utf-8').read()
+        for k in keys:
+            s = s.replace(k, '')
+        bad = sorted({ch for ch in s if ord(ch) >= 0x2100 and unicodedata.category(ch) == 'So' and ch not in TEXT_SYMBOLS})
+        if bad:
+            errs.append('%s: ikon nélküli emoji: %s (vedd fel a tools/icons_gen.py EMO táblájába, és futtasd)' % (os.path.relpath(f, ROOT), ' '.join(bad)))
+    return errs
+
+
 def main():
     check = '--check' in sys.argv
+    if '--no-cache' not in sys.argv:
+        cache_load()
+    ok = False
     try:
-        files = grade_files()
+        files = grade_files(write_ids=not check)
         files.update(exam_file())
         lb, nlb = lapbank_file()
         files.update(lb)
         files['analyzer.js'] = analyzer_file()
         files.update(glossary_file())
+        ok = True
     except BuildError as e:
         print('HIBA:', e)
         return 1
+    finally:
+        cache_save(prune=ok)
     bad = 0
+    for e in check_consistency():
+        print('ELTÉRÉS:', e)
+        bad += 1
     for name, content in files.items():
         p = os.path.join(OUT, name)
         if check:
@@ -887,7 +1122,7 @@ def main():
         print('rendben' if not bad else 'hibák: %d' % bad)
         return 1 if bad else 0
     print('kész:', ', '.join(sorted(files)), '(feladatlap-bank: %d feladat)' % nlb)
-    return 0
+    return 1 if bad else 0
 
 
 if __name__ == '__main__':

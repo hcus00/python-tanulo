@@ -45,16 +45,17 @@ tananyag/                   a tananyag szöveges forrásai (ezt szerkeszd)
   erettsegi/                  középszintű érettségi feladatsorok (+ hosszu/, emelt/)
   feladatlap/                 a feladatlap generátor bankja (sablonos feladatok, lásd docs/tananyag.md)
   szotar.txt                  a szószedet (kifejezés | meghatározás | téma)
-tools/build.py              a tananyag/ mappából legenerálja a js/data/*.js fájlokat
+tools/build.py              a tananyag/ mappából legenerálja a js/data/*.js fájlokat (gyorsítótárral, párhuzamosan)
 tools/analyze.py            a kódelemzés szabályai (a build beágyazza a böngészőbe)
 tools/lektor.py             tartalmi ellenőrzés a tananyaghoz (stílus, következetesség)
-tests/                      automatikus böngészős tesztek (Playwright)
+tools/icons_gen.py          a js/icons.js előállítása (emoji -> Lucide ikon tábla)
+tests/                      automatikus böngészős tesztek (Playwright): run.js (közös rész), t/ (témánként egy fájl)
 docs/                       részletes dokumentáció
 sw.js, manifest.webmanifest, icons/    offline használat, telepíthető alkalmazás
 .github/workflows/          GitHub Actions: tesztek minden feltöltésnél
 ```
 
-A `js/` fájljai: `config.js` (**beállítások**: GitHub-tároló és e-mail a visszajelzéshez), `app.js` (témalista, leckék, haladás, tippek), `runner.js` (Python-futtató és szerkesztő), `exam.js` (érettségi mód), `game.js` (játékosítás), `feedback.js` (visszajelzés ablak), `info.js` (Információ oldal és **Újdonságok**), `flowchart.js` (SVG ábrák), `hibak.js` (hibaüzenet-magyarázó), `sheet.js` (feladatlap generátor), `lap.js` (digitális feladatlap), `ref.js` (szószedet, hibakártyák, puska), `proj.js` (mini-projektek), `turtle.js` (teknősgrafika), `util.js` (segédfüggvények).
+A `js/` fájljai: `config.js` (**beállítások**: GitHub-tároló és e-mail a visszajelzéshez), `app.js` (témalista, leckék, haladás, tippek), `migrate.js` (a mentett haladás átírása régi változatokról), `runner.js` (Python-futtató és szerkesztő), `exam.js` (érettségi mód), `game.js` (játékosítás), `feedback.js` (visszajelzés ablak), `info.js` (Információ oldal és **Újdonságok**), `flowchart.js` (SVG ábrák), `hibak.js` (hibaüzenet-magyarázó), `sheet.js` (feladatlap generátor), `lap.js` (digitális feladatlap), `ref.js` (szószedet, hibakártyák, puska), `proj.js` (mini-projektek), `turtle.js` (teknősgrafika), `util.js` (segédfüggvények), `icons.js` (SVG ikonok az emojik helyett, generált: `tools/icons_gen.py`).
 
 ## A tananyag bővítése
 
@@ -63,7 +64,8 @@ A `js/` fájljai: `config.js` (**beállítások**: GitHub-tároló és e-mail a 
    ```
    python3 tools/build.py
    ```
-   A szkript legenerálja az oldal adatfájljait, és **lefuttatja az összes mintamegoldást**: a feladatok várt kimenetét ebből számolja, hibás feladatnál hibaüzenettel megáll.
+   A szkript legenerálja az oldal adatfájljait, és **lefuttatja az összes mintamegoldást**: a feladatok várt kimenetét ebből számolja, hibás feladatnál hibaüzenettel megáll. Az új feladatoknak stabil azonosítót (`id:`) ad, ezt visszaírja a forrásfájlba. A futtatások eredményét gyorsítótárazza, így egy újabb build csak pár másodperc.
+   A fejezetek szabadon átszámozhatók, a feladatok átrendezhetők: a diákok haladása a stabil azonosítókhoz kötődik (lásd [docs/tananyag.md](docs/tananyag.md)).
 3. Nyisd meg az oldalt, próbáld ki, majd töltsd fel a módosított forrásokat és a generált `js/data/` fájlokat.
 
 A formátumok leírása a dokumentációban van:
@@ -80,7 +82,7 @@ A formátumok leírása a dokumentációban van:
 ## Tesztek
 
 ```
-python3 tools/build.py --check                              # a js/data/ egyezik-e a forrásokkal
+python3 tools/build.py --check                              # a js/data/ egyezik-e a forrásokkal; sw.js, Pyodide-verzió, ikonok, CSS rendben van-e
 python3 tools/lektor.py                                     # tartalmi ellenőrzés (--strict: hibakóddal lép ki hibánál)
 cd tests && npm install && npx playwright install chromium && npm test
 ```

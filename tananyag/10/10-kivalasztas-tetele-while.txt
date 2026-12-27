@@ -48,6 +48,7 @@ Ha az előfeltétel mégsem teljesül, vagyis nincs megfelelő elem, az index t�
 A kiválasztás megadja az első megfelelő elem helyét, ha biztosan van ilyen. Az index 0-ról indul, és addig nő, amíg az elem nem megfelelő. A lista végét nem kell ellenőrizni, de ha mégsem volt találat, IndexError keletkezik. Az eredmény lehet index, sorszám vagy az elem értéke.
 
 ### teszt
+id: 1
 kerdes: Mi a különbség a keresés és a kiválasztás között?
 valaszok:
 - a kiválasztásnál biztosan van megfelelő elem, ezért nem kell ellenőrizni a lista végét
@@ -57,6 +58,7 @@ jo: 0
 magyarazat: A kiválasztás előfeltétele, hogy biztosan van találat.
 
 ### beiros
+id: 2
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   l = [3, 8, 12, 5, 20]
@@ -68,6 +70,7 @@ elfogad:
 - 2
 
 ### beiros
+id: 3
 kerdes: Mit ír ki? (A számot írd be.)
 kod: |
   l = [3, 8, 12, 5, 20]
@@ -80,6 +83,7 @@ elfogad:
 segitseg: Az érték a lista[index] elem.
 
 ### beiros
+id: 4
 kerdes: Mit ír ki? (A számot írd be.)
 kod: |
   l = [3, 8, 12, 5, 20]
@@ -91,6 +95,7 @@ elfogad:
 - 3
 
 ### teszt
+id: 5
 kerdes: Mi történik, ha a listában mégsem volt megfelelő elem?
 valaszok:
 - IndexError keletkezik
@@ -100,6 +105,7 @@ jo: 0
 magyarazat: Az index túlfut a lista végén.
 
 ### teszt
+id: 6
 kerdes: Miért nincs az ábrán „nincs ilyen elem” ág?
 abra: kivalasztas
 valaszok:
@@ -110,6 +116,7 @@ jo: 0
 magyarazat: A kiválasztást akkor használjuk, ha a találat garantált.
 
 ### kod
+id: 7
 kerdes: A listában biztosan van 10-zel osztható szám. Írd ki az <b>indexét</b> az elsőnek. <b>Az első sort ne módosítsd.</b>
 kezdokod: |
   lista = [3, 7, 20, 5, 30]
@@ -130,6 +137,7 @@ tesztek:
      || pre: lista = [1, 2, 3, 40]
 
 ### kod
+id: 8
 kerdes: A szavak között biztosan van legalább 6 betűs. Írd ki az elsőt. <b>Az első sort ne módosítsd.</b>
 kezdokod: |
   szavak = ["fa", "alma", "szilva", "kör"]

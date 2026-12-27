@@ -1,0 +1,27 @@
+/* A PyTanuló böngészős tesztje: Akadálymentesség (axe).
+ * A tests/run.js futtatja (résztesztként: npm test -- --only=axe). A T objektum: page, ctx, browser, base, bad, section, AXE, fs, path, ROOT. */
+module.exports = async function (T) {
+  const { page, ctx, browser, base, bad, section, AXE, fs, path, ROOT } = T;
+  if (!AXE) return;
+  /* ---------- 5. akadálymentesség (axe) ---------- */
+    section('Akadálymentesség (axe)');
+    const views = [
+      ['témalista', () => home()], ['lecke', () => { Y = 9; lesson(9); }], ['kódszerkesztő', () => play()],
+      ['10. évfolyam lecke', () => { Y = 10; lesson(6); }], ['11. évfolyam lecke', () => { Y = 11; lesson(2); }],
+      ['eredmények', () => awards()], ['információ', () => info('sze')], ['feladatlap generátor', () => sheet()], ['információ – újdonságok', () => info('uj')], ['visszajelzés ablak', () => fbOpen('9-2-0')], ['érettségi lista', () => exams()], ['érettségi indítás', () => exSetup(0)], ['érettségi feladat', () => exRun(0)]
+    ];
+    for (const th of ['light', 'dark']) {
+      for (const [name, fn] of views) {
+        await page.evaluate(th => { document.documentElement.dataset.theme = th; }, th);
+        await page.evaluate(`(${fn.toString()})()`);
+        await page.evaluate(() => { const t = document.getElementById('toast'); t.style.transition = 'none'; t.className = ''; t.textContent = ''; });
+        await page.waitForTimeout(300);
+        await page.addScriptTag({ content: AXE }).catch(() => {});
+        const res = await page.evaluate(async () => {
+          const r = await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } });
+          return r.violations.map(v => v.id + ' (' + v.nodes.length + '): ' + v.nodes.slice(0, 4).map(n => n.target.join(' ') + ' – ' + ((n.any[0] || n.all[0] || n.none[0] || {}).message || v.help).slice(0, 110)).join(' || '));
+        });
+        res.forEach(v => bad('axe [' + name + ', ' + th + ']', v));
+      }
+    }
+};

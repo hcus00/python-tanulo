@@ -117,6 +117,7 @@ print(len(mondat.split()))    # 3
 A szövegmetódusok új szöveget adnak vissza, az eredeti nem változik. Kis- és nagybetű: upper, lower, capitalize, title. Tisztítás: strip. Keresés: in, find, index, count, startswith, endswith. Csere: replace. Vizsgálat: isdigit, isalpha. Karakterkód: ord, chr.
 
 ### teszt
+id: 1
 kerdes: Mit ír ki a program?
 kod: |
   s = "Python"
@@ -130,12 +131,14 @@ jo: 1
 magyarazat: A szöveg nem módosítható, a lower() új szöveget ad vissza, de azt nem tároltuk el.
 
 ### beiros
+id: 2
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: print("alma".replace("a", "e"))
 elfogad:
 - elme
 
 ### beiros
+id: 3
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: print("banana".count("a"), "banana".find("n"))
 elfogad:
@@ -143,12 +146,14 @@ elfogad:
 segitseg: Az a háromszor szerepel, az n első előfordulásának indexe 2.
 
 ### beiros
+id: 4
 kerdes: Mit ír ki? (A számot írd be.)
 kod: print(ord("c") - ord("a"))
 elfogad:
 - 2
 
 ### teszt
+id: 5
 kerdes: Mi a különbség a find és az index között, ha a keresett részszöveg nincs meg?
 valaszok:
 - a find -1-et ad, az index ValueError-t okoz
@@ -158,6 +163,7 @@ jo: 0
 magyarazat: A find hibaüzenet helyett -1-et ad vissza.
 
 ### beiros
+id: 6
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
   szo = "kajak"
@@ -167,6 +173,7 @@ elfogad:
 segitseg: A szöveg visszafelé olvasva is ugyanaz.
 
 ### kod
+id: 7
 kerdes: Olvass be egy szót, és írd ki úgy, hogy az első betűje nagybetű, a többi kisbetű. Például <code>pYTHON</code> → <code>Python</code>.
 kezdokod: |
   szo = input()
@@ -181,6 +188,7 @@ tesztek:
 - x
 
 ### kod
+id: 8
 kerdes: Olvass be egy szöveget, és számold meg, hány <code>a</code> betű van benne, a kis- és nagybetűt nem megkülönböztetve.
 kezdokod: |
   szoveg = input()
@@ -194,6 +202,7 @@ tesztek:
 - AaAa
 
 ### kod
+id: 9
 kerdes: Olvass be egy szöveget. A szóközeit cseréld kötőjelre, majd írd ki csupa nagybetűvel. Például <code>alma fa</code> → <code>ALMA-FA</code>.
 kezdokod: |
   szoveg = input()
@@ -207,6 +216,7 @@ tesztek:
 - a b c
 
 ### kod
+id: 10
 kerdes: Titkosítsd a szöveget: minden kisbetű (a–z) helyett az ábécében következő betűt írd ki (a z után újra az a jön), a szóközöket hagyd. Például <code>abc xyz</code> → <code>bcd yza</code>. (Ékezetes betű nem lesz.)
 kezdokod: |
   szoveg = input()
@@ -227,6 +237,7 @@ tesztek:
 segitseg: Az <code>ord</code> kódot ad, a <code>chr</code> betűt. Az ábécé végén a maradékos osztás visz vissza az elejére.
 
 ### kod
+id: 11
 kerdes: Olvass be egy szót. Írd ki <code>igen</code>-t, ha palindrom (visszafelé olvasva is ugyanaz, a kis- és nagybetűt nem számítjuk különbözőnek), különben <code>nem</code>-et.
 kezdokod: |
   szo = input()
@@ -246,6 +257,7 @@ tesztek:
 - ab
 
 ### hiba
+id: 12
 kerdes: A program a szöveget csupa nagybetűvel akarja kiírni, de furcsa szöveget ír ki. Javítsd ki.
 kezdokod: |
   szoveg = input()
@@ -260,7 +272,9 @@ tesztek:
 segitseg: A metódusok hívásához zárójel kell, akkor is, ha nincs benne paraméter.
 
 ### mikiir
+id: 13
 kod: print("Alma Fa".lower().count("a"))
 
 ### mikiir
+id: 14
 kod: print(ord("c") - ord("a"))
