@@ -1,7 +1,7 @@
 /* GENERÁLT FÁJL – a tools/icons_gen.py készíti (az emoji -> ikon táblát ott bővítsd), ne ezt szerkeszd.
  *
  * Ikonok emojik helyett. Az emojik minden eszközön (Windows, Android, iOS, Linux) másképp néznek ki, ezért az oldal
- * megjelenítéskor egységes, a szöveg színét követő SVG ikonokra cseréli őket. A szövegben (js/*.js, tananyag/) tehát
+ * megjelenítéskor egységes SVG ikonokra cseréli őket (színesek, lásd ICOL; színes gombokon a gomb szövegszínét kapják). A szövegben (js/*.js, tananyag/) tehát
  * továbbra is emoji áll, a csere automatikus: egy MutationObserver minden újonnan megjelenő szövegben elvégzi.
  * Kivétel: kód (pre, code, textarea), a program kimenete (.rout), SVG-ábrák, legördülő listák és a data-noico elemek.
  * Az attribútumokban (title, aria-label, placeholder) nem cserél.
@@ -13,10 +13,12 @@
  */
 var ICONS = /*ICONS*/;
 var EMO = /*EMO*/;
+/* ikonszínek: ikonnév -> színcsoport (a színek a css/style.css-ben, világos és sötét témához); ami nincs benne, a szöveg színét kapja */
+var ICOL = /*ICOL*/;
 
 /* ikon HTML-ként: ico("search"), ico("search", "big") */
 function ico(name, cls) {
-  return '<svg class="ic' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (ICONS[name] || "") + "</svg>";
+  return '<svg class="ic' + (ICOL[name] ? " k-" + ICOL[name] : "") + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (ICONS[name] || "") + "</svg>";
 }
 
 (function () {
@@ -31,7 +33,7 @@ function ico(name, cls) {
     var s = t.data, out = "", last = 0, m;
     RE.lastIndex = 0;
     while ((m = RE.exec(s))) {
-      out += esc(s.slice(last, m.index)) + ico(EMO[key(m[0])]).replace('class="ic"', 'class="ic emo" data-e="' + m[0] + '"');
+      out += esc(s.slice(last, m.index)) + ico(EMO[key(m[0])]).replace('<svg class="ic', '<svg data-e="' + m[0] + '" class="ic emo');
       last = RE.lastIndex;
     }
     tpl.innerHTML = out + esc(s.slice(last));

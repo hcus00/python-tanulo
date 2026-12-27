@@ -48,6 +48,16 @@ module.exports = async function (T) {
       return { gap: Math.round(gap), fb: !!fb, fbRow, fbOld: !!document.querySelector('.fbp'), pr: !!pr && /print/.test(pr.getAttribute('onclick')) };
     });
     if (hd.gap < 12 || !hd.fb || !hd.fbRow || hd.fbOld || !hd.pr) bad('egységes felület: fejléc-távolság / cím melletti gombok hibásak', JSON.stringify(hd));
+    /* az emojik helyén színes SVG ikonok vannak; színes gombon az ikon a gomb szövegszínét kapja */
+    const ic = await page.evaluate(async () => {
+      cheat(); await new Promise(r => setTimeout(r, 50));
+      const t = document.querySelector('#v h2.pgt svg.ic.emo'), b = document.querySelector('#v .chk svg.ic.emo'), bulb = b && getComputedStyle(b).color;
+      home(); await new Promise(r => setTimeout(r, 50));
+      const go = document.querySelector('#v .btn:not(.gh) svg.ic'), gb = go && go.closest('.btn');
+      return { title: !!t, bulb, text: getComputedStyle(document.body).color,
+        emoLeft: /[\u{1F300}-\u{1FAFF}]/u.test(document.getElementById('v').textContent), go: go ? getComputedStyle(go).color === getComputedStyle(gb).color : null };
+    });
+    if (!ic.title || !ic.bulb || ic.bulb === ic.text || ic.emoLeft || ic.go === false) bad('egységes felület: az ikonok nem színesek / maradt emoji', JSON.stringify(ic));
     /* a lábléc rövid oldalon is alul van */
     await page.setViewportSize({ width: 1280, height: 900 });
     const ft = await page.evaluate(() => { review(); const f = document.querySelector('footer.site').getBoundingClientRect(); return innerHeight - f.bottom; });

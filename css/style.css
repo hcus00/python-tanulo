@@ -1,6 +1,6 @@
-:root{--bg:#f6f7fb;--card:#fff;--tx:#1f2430;--mut:#5a5f72;--ac:#2f5bdc;--ok:#15803d;--bad:#c53030;--fire:#c2410c;--onac:#fff;--code:#1e2433;--cf:#e8ecf7;--bd:#dfe3ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--pbg:#f6f8fa;--ptx:#24292f;--ck:#cf222e;--cs:#0a3069;--cc:#59636e;--cn:#0550ae;--cb:#8250df;--r:12px;--h:44px;--hc:38px}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171f;--card:#1d2230;--tx:#e8ebf3;--mut:#9aa3b8;--ac:#7c9bff;--ok:#4cc783;--bad:#ff7a7a;--fire:#fb923c;--onac:#0b1020;--code:#0e111a;--cf:#dbe3ff;--bd:#2c3345;color-scheme:dark;--pbg:#0d1117;--ptx:#c9d1d9;--ck:#ff7b72;--cs:#a5d6ff;--cc:#8b949e;--cn:#79c0ff;--cb:#d2a8ff}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#14171f;--card:#1d2230;--tx:#e8ebf3;--mut:#9aa3b8;--ac:#7c9bff;--ok:#4cc783;--bad:#ff7a7a;--fire:#fb923c;--onac:#0b1020;--code:#0e111a;--cf:#dbe3ff;--bd:#2c3345;--pbg:#0d1117;--ptx:#c9d1d9;--ck:#ff7b72;--cs:#a5d6ff;--cc:#8b949e;--cn:#79c0ff;--cb:#d2a8ff}
+:root{--i-blue:#2563eb;--i-green:#16a34a;--i-amber:#b45309;--i-red:#dc2626;--i-orange:#ea580c;--i-purple:#7c3aed;--i-teal:#0d9488;--i-pink:#db2777;--bg:#f6f7fb;--card:#fff;--tx:#1f2430;--mut:#5a5f72;--ac:#2f5bdc;--ok:#15803d;--bad:#c53030;--fire:#c2410c;--onac:#fff;--code:#1e2433;--cf:#e8ecf7;--bd:#dfe3ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--pbg:#f6f8fa;--ptx:#24292f;--ck:#cf222e;--cs:#0a3069;--cc:#59636e;--cn:#0550ae;--cb:#8250df;--r:12px;--h:44px;--hc:38px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--i-blue:#60a5fa;--i-green:#4ade80;--i-amber:#fbbf24;--i-red:#f87171;--i-orange:#fb923c;--i-purple:#a78bfa;--i-teal:#2dd4bf;--i-pink:#f472b6;--bg:#14171f;--card:#1d2230;--tx:#e8ebf3;--mut:#9aa3b8;--ac:#7c9bff;--ok:#4cc783;--bad:#ff7a7a;--fire:#fb923c;--onac:#0b1020;--code:#0e111a;--cf:#dbe3ff;--bd:#2c3345;color-scheme:dark;--pbg:#0d1117;--ptx:#c9d1d9;--ck:#ff7b72;--cs:#a5d6ff;--cc:#8b949e;--cn:#79c0ff;--cb:#d2a8ff}}
+:root[data-theme="dark"]{--i-blue:#60a5fa;--i-green:#4ade80;--i-amber:#fbbf24;--i-red:#f87171;--i-orange:#fb923c;--i-purple:#a78bfa;--i-teal:#2dd4bf;--i-pink:#f472b6;color-scheme:dark;--bg:#14171f;--card:#1d2230;--tx:#e8ebf3;--mut:#9aa3b8;--ac:#7c9bff;--ok:#4cc783;--bad:#ff7a7a;--fire:#fb923c;--onac:#0b1020;--code:#0e111a;--cf:#dbe3ff;--bd:#2c3345;--pbg:#0d1117;--ptx:#c9d1d9;--ck:#ff7b72;--cs:#a5d6ff;--cc:#8b949e;--cn:#79c0ff;--cb:#d2a8ff}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{display:block}
@@ -734,8 +734,17 @@ body.lapmode #logo{pointer-events:none;cursor:default}
 .lapchip.y{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
 .lapchip.n{border-color:var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--card))}
 
-/* ===== Ikonok az emojik helyén (js/icons.js): egységes megjelenés minden eszközön, a szöveg színét követik ===== */
+/* ===== Ikonok az emojik helyén (js/icons.js): egységes megjelenés minden eszközön ===== */
 .ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+/* színes ikonok: a színcsoportot a tools/icons_gen.py COLOR táblája adja, a színek (--i-*) a fájl elején, világos és sötét témához */
+.ic.k-blue{color:var(--i-blue)}.ic.k-green{color:var(--i-green)}.ic.k-amber{color:var(--i-amber)}.ic.k-red{color:var(--i-red)}
+.ic.k-orange{color:var(--i-orange)}.ic.k-purple{color:var(--i-purple)}.ic.k-teal{color:var(--i-teal)}.ic.k-pink{color:var(--i-pink)}
+/* az oldalcímekben és a kezdőlap gombjain az ikon halvány, saját színű lapkán ül */
+.pgt .ic,.side .tools .btn .ic{box-sizing:content-box;padding:5px;border-radius:10px;background:color-mix(in srgb,currentColor 15%,transparent)}
+.pgt .ic{width:.9em;height:.9em;vertical-align:-.25em;margin-right:2px}
+.side .tools .btn .ic{width:16px;height:16px;padding:4px;border-radius:8px}
+/* színes hátterű gombon (kiemelt gomb, kiválasztott fül, lebegő Következő) az ikon a gomb szövegszínét kapja */
+.btn:not(.gh) .ic,.tabs button.on .ic,.chip.on .ic,.fnb.nx .ic,.seg input:checked+span .ic,.lvn .ic,.shnb .ic{color:inherit}
 .btn .ic,.pback .ic,.tabs .ic,.mnl .ic{vertical-align:middle}
 #logo{min-height:var(--hc);background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left;display:inline-flex;align-items:center;gap:10px}
 .logoi{width:1.25em;height:1.25em;border-radius:22%;flex:none}
