@@ -657,9 +657,11 @@ header{display:flex;justify-content:space-between;align-items:center;flex-wrap:w
   #v.sub>.pgb .pback{width:44px;padding:0;justify-content:center}
   #v.sub>.pgb .pback .bt{display:none}
 }
+/* felirattal csak a keskeny (középre rendezett) aloldalakon, ahol a bal margóban elfér; a széles oldalakon
+   (például a Feladatlap generátor) a 44 px-es oszlopban csak a kerek nyíl van */
 @media screen and (min-width:1440px){
-  #v.sub>.pgb .pback{width:auto;padding:0 16px 0 10px}
-  #v.sub>.pgb .pback .bt{display:inline}
+  #v.sub.nar>.pgb .pback{width:auto;padding:0 16px 0 10px}
+  #v.sub.nar>.pgb .pback .bt{display:inline}
 }
 .pback{display:inline-flex;align-items:center;gap:6px;min-height:var(--h);margin:0;padding:0 16px 0 10px;border:1px solid var(--bd);border-radius:999px;background:transparent;color:var(--tx);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
 .pback .arw{display:grid;place-items:center;flex:none;width:24px;height:24px;color:var(--ac);transition:transform .15s}
