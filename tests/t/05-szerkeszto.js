@@ -38,7 +38,7 @@ module.exports = async function (T) {
     if ((await val()) !== '    a\n    b') bad('a behúzás gomb több sort nem húz be:', JSON.stringify(await val()));
     await page.click('.rn .qk button[aria-label="Visszaléptetés"]');
     if ((await val()) !== 'a\nb') bad('a visszaléptetés gomb hibás:', JSON.stringify(await val()));
-    await page.evaluate(() => { Y = 9; lesson(2); });
+    await page.evaluate(() => { curGrade = 9; lesson(2); });
     await page.waitForTimeout(150);
     const nav = await page.evaluate(() => [document.activeElement.id, document.title]);
     if (nav[0] !== 'v' || !/Változók/.test(nav[1])) bad('oldalváltás után a fókusz vagy az oldalcím hibás:', JSON.stringify(nav));

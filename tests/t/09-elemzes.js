@@ -20,11 +20,11 @@ module.exports = async function (T) {
     /* a sikeres ellenőrzés után megjelenik az elemzés (feladatnál és érettségi beadás után is) */
     const u = await page.evaluate(async () => {
       let key = null, jj = null;
-      Object.keys(R).forEach(k => R[k].t.forEach((t, j) => { if (!key && t.k && !t.bug && R[k].t.length) { key = k; jj = j; } }));
+      Object.keys(TOPICS).forEach(k => TOPICS[k].t.forEach((t, j) => { if (!key && t.k && !t.bug && TOPICS[k].t.length) { key = k; jj = j; } }));
       const [y, i] = key.split('-').map(Number);
-      delete S.t[qkey(key, jj)];   /* a feladatot a tesztsor korábban már megoldotta; megoldott feladat nem adható be újra */
-      Y = y; lesson(i);
-      const q = R[key].t[jj], box = document.getElementById('f_' + key + '-' + jj), rn = box.parentNode.querySelector('.rn');
+      delete State.t[qkey(key, jj)];   /* a feladatot a tesztsor korábban már megoldotta; megoldott feladat nem adható be újra */
+      curGrade = y; lesson(i);
+      const q = TOPICS[key].t[jj], box = document.getElementById('f_' + key + '-' + jj), rn = box.parentNode.querySelector('.rn');
       rn.querySelector('textarea').value = q.m; rnSync(rn.id); rnCheck(rn.id);
       for (let k = 0; k < 300; k++) { await new Promise(r => setTimeout(r, 100)); if (rn.querySelector('.ana') && rn.querySelector('.ana').innerHTML) break; }
       const task = rn.querySelector('.ana').innerHTML.length > 0;

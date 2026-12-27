@@ -4,10 +4,10 @@ module.exports = async function (T) {
   const { page, ctx, browser, base, bad, section, AXE, fs, path, ROOT } = T;
   /* ---------- 4e. visszajelzés ablak ---------- */
     section('Visszajelzés ablak');
-    await page.evaluate(() => { Y = 9; lesson(2); });
+    await page.evaluate(() => { curGrade = 9; lesson(2); });
     const fb1 = await page.evaluate(async () => {
       const saved = [CFG.repo, CFG.mail]; CFG.repo = ''; CFG.mail = '';
-      const key = Object.keys(R['9-2'].t).filter(j => R['9-2'].t[j].k)[0];
+      const key = Object.keys(TOPICS['9-2'].t).filter(j => TOPICS['9-2'].t[j].k)[0];
       const box = document.getElementById('f_9-2-' + key);
       box.parentNode.querySelector('.fbi').click();
       const d = document.getElementById('fbm');

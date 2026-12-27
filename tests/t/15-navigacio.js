@@ -8,9 +8,9 @@ module.exports = async function (T) {
   /* telefon: lenyíló ugrólista */
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(base);
-  await page.evaluate(() => { Y = 12; lesson(2); });
+  await page.evaluate(() => { curGrade = 12; lesson(2); });
   const nj = await page.evaluate(() => document.querySelectorAll('.ji').length);
-  const ns = await page.evaluate(() => R['12-2'].s.length);
+  const ns = await page.evaluate(() => TOPICS['12-2'].s.length);
   if (nj !== ns + 2) bad('ugrás: a lenyíló lista elemeinek száma ' + nj + ', várt ' + (ns + 2));
   await page.click('details.jump summary');
   await page.click('.ji >> text=Gyakorló feladatok');
@@ -23,7 +23,7 @@ module.exports = async function (T) {
   if (!(await inView('#progr'))) bad('ugrás: a Programozz! szakaszhoz nem görgetett');
   /* asztali: oldalsáv alcímekkel */
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.evaluate(() => { Y = 12; lesson(2); });
+  await page.evaluate(() => { curGrade = 12; lesson(2); });
   const nsi = await page.evaluate(() => document.querySelectorAll('.toc .si').length);
   if (nsi !== ns + 2) bad('ugrás: az oldalsáv ugrópontjainak száma ' + nsi + ', várt ' + (ns + 2));
   await page.click('.toc .si >> nth=4');
@@ -37,7 +37,7 @@ module.exports = async function (T) {
   const t1 = await page.evaluate(() => ({ w: document.querySelector('.toc').getBoundingClientRect().width, off: document.querySelector('.layout').classList.contains('tocoff'), ex: document.getElementById('tocx').getAttribute('aria-expanded'), vis: [...document.querySelectorAll('.toc>:not(.tochd)')].some(e => e.offsetParent), mn: document.querySelector('.mn').getBoundingClientRect().width, ov: document.documentElement.scrollWidth > innerWidth }));
   if (!t1.off || t1.ex !== 'false' || t1.vis || t1.w > 80 || t1.w >= w0 / 2) bad('tartalomjegyzék: az összecsukás nem működik', JSON.stringify([w0, t1]));
   if (t1.ov) bad('tartalomjegyzék: összecsukva vízszintes görgetés van');
-  await page.evaluate(() => { Y = 12; lesson(3); });
+  await page.evaluate(() => { curGrade = 12; lesson(3); });
   if (!(await page.evaluate(() => document.querySelector('.layout').classList.contains('tocoff')))) bad('tartalomjegyzék: másik leckén nem marad összecsukva');
   await page.click('#tocx');
   if (await page.evaluate(() => document.querySelector('.layout').classList.contains('tocoff') || document.getElementById('tocx').getAttribute('aria-expanded') !== 'true')) bad('tartalomjegyzék: a kinyitás nem működik');
@@ -56,9 +56,9 @@ module.exports = async function (T) {
   if (/évf/.test(tabs.split(',').map(x => x.split('|')[0]).join(','))) bad('az évfolyamgombokon még szerepel az „évf.” felirat: ' + tabs);
   /* .py mentése */
   await page.evaluate(() => play());
-  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('text=Mentés .py fájlba')]);
-  if (dl.suggestedFilename() !== 'program.py') bad('mentés: a fájl neve ' + dl.suggestedFilename());
-  const txt = fs.readFileSync(await dl.path(), 'utf8');
+  const [textHtml] = await Promise.all([page.waitForEvent('download'), page.click('text=Mentés .py fájlba')]);
+  if (textHtml.suggestedFilename() !== 'program.py') bad('mentés: a fájl neve ' + textHtml.suggestedFilename());
+  const txt = fs.readFileSync(await textHtml.path(), 'utf8');
   if (!/input\(/.test(txt) || !txt.endsWith('\n')) bad('mentés: a letöltött fájl tartalma hibás: ' + JSON.stringify(txt.slice(0, 60)));
   await page.setViewportSize({ width: 390, height: 844 });
 };

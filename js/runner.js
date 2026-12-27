@@ -6,8 +6,8 @@
  */
 /* A Pyodide helye. Saját szerveren is tárolható: az index.html-ben a runner.js elé írd be: <script>PY_BASE = "pyodide/";</script> */
 var PY_BASE = window.PY_BASE || "https://cdn.jsdelivr.net/npm/pyodide@0.26.4/";
-var PY = { py: null, loading: null, fn: null };
-var RN = {};      /* a szerkesztők állapota: azonosító -> {orig, task, tests} */
+var pyState = { py: null, loading: null, fn: null };
+var editors = {};      /* a szerkesztők állapota: azonosító -> {orig, task, tests} */
 var RN_N = 0;
 
 var PY_HARNESS = [
@@ -182,23 +182,23 @@ var PY_HARNESS = [
 
 /* A Pyodide betöltése (csak egyszer, az első futtatáskor). */
 function pyLoad() {
-  if (PY.fn) return Promise.resolve(PY.fn);
-  if (PY.loading) return PY.loading;
-  PY.loading = new Promise(function (res, rej) {
+  if (pyState.fn) return Promise.resolve(pyState.fn);
+  if (pyState.loading) return pyState.loading;
+  pyState.loading = new Promise(function (res, rej) {
     var s = document.createElement("script");
     s.src = PY_BASE + "pyodide.js";
-    s.onerror = function () { PY.loading = null; rej(new Error("load")); };
+    s.onerror = function () { pyState.loading = null; rej(new Error("load")); };
     s.onload = function () {
       loadPyodide({ indexURL: PY_BASE }).then(function (p) {
         p.runPython(PY_HARNESS);
         p.runPython(PY_TURTLE);
-        PY.py = p; PY.fn = p.globals.get("_run");
-        res(PY.fn);
-      }).catch(function (e) { PY.loading = null; rej(e); });
+        pyState.py = p; pyState.fn = p.globals.get("_run");
+        res(pyState.fn);
+      }).catch(function (e) { pyState.loading = null; rej(e); });
     };
     document.head.appendChild(s);
   });
-  return PY.loading;
+  return pyState.loading;
 }
 
 /* Egy program futtatása: {out, err}. */
@@ -209,7 +209,7 @@ function pyRun(code, stdin, seed, echo, sep, files) {
   return pyLoad().then(function (fn) {
     var r = fn(code, stdin || "", 5, seed == null ? null : seed, !!echo, !!sep, files && files.length ? JSON.stringify(files) : null), a = r.toJs();
     r.destroy();
-    var td = PY.py.globals.get("_tur_dump"), tj = td();
+    var td = pyState.py.globals.get("_tur_dump"), tj = td();
     td.destroy();
     return { out: a[0], err: a[1], prompts: a[2] || "", wr: a[3] ? JSON.parse(a[3]) : {}, tur: tj ? JSON.parse(tj) : null };
   });
@@ -225,7 +225,7 @@ var rnNorm = function (s) {
 
 /* opt: {task:[i,j], tests:[[bemenet, kimenet],...], input:true/false, file:true/false, check:true/false} */
 /* Gyorsbillentyűk telefonhoz: [kód, felirat, képernyőolvasós név] */
-var QK = [
+var QUICK_KEYS = [
   ["tab", "⇥", "Behúzás"], ["untab", "⇤", "Visszaléptetés"],
   [":", ":", "kettőspont"], ["()", "( )", "zárójelpár"], ["[]", "[ ]", "szögletes zárójelpár"], ['""', "\" \"", "idézőjelpár"],
   ["=", "=", "egyenlőségjel"], ["==", "==", "dupla egyenlőségjel"], ["#", "#", "kettőskereszt"], [".", ".", "pont"], [",", ",", "vessző"],
@@ -236,7 +236,7 @@ var QK = [
 function rnHtml(code, opt) {
   opt = opt || {};
   var id = "rn" + (++RN_N);
-  RN[id] = { orig: code, task: opt.task || null, tests: opt.tests || null, files: opt.files || null, model: opt.model || null };
+  editors[id] = { orig: code, task: opt.task || null, tests: opt.tests || null, files: opt.files || null, model: opt.model || null };
   var inp = opt.input !== false;
   return '<div class="rn" id="' + id + '">' +
     '<div class="ed"><pre class="hlp" aria-hidden="true"></pre>' +
@@ -244,7 +244,7 @@ function rnHtml(code, opt) {
       id + 'h" rows="' + Math.max(4, Math.min(16, code.split("\n").length + 1)) + '" oninput="rnSync(\'' + id +
       '\')" onscroll="rnScroll(\'' + id + '\')" onkeydown="rnKey(event,\'' + id + '\')">' + esc(code) + '</textarea></div>' +
     '<p class="kbh" id="' + id + 'h">Billentyűzet: a Tab behúzást ad, a Shift+Tab visszaléptet, az Esc után a Tab kilép a szerkesztőből, a Ctrl+Enter futtat.</p>' +
-    '<div class="qk" role="toolbar" aria-label="Gyorsbillentyűk a kódíráshoz">' + QK.map(function (q, n) {
+    '<div class="qk" role="toolbar" aria-label="Gyorsbillentyűk a kódíráshoz">' + QUICK_KEYS.map(function (q, n) {
       return '<button type="button" aria-label="' + q[2] + '" onmousedown="event.preventDefault()" onclick="rnQuick(\'' + id + "'," + n + ')">' + esc(q[1]) + "</button>";
     }).join("") + "</div>" +
     (inp ? '<label class="rl" for="' + id + 'i">Bemenet (soronként egy érték)</label><textarea class="rin" id="' + id +
@@ -263,11 +263,11 @@ function rnHtml(code, opt) {
 /* Kódelemzés: stílus- és hatékonysági megjegyzések egy működő programhoz (tools/analyze.py, ast alapján). Hibánál null. */
 function pyAnalyze(code, model) {
   return pyLoad().then(function () {
-    if (!PY.an) {
-      PY.py.runPython(PY_ANALYZER + "\ndef _an(code, model=None):\n    import json\n    return json.dumps(analyze(code, model), ensure_ascii=False)");
-      PY.an = PY.py.globals.get("_an");
+    if (!pyState.an) {
+      pyState.py.runPython(PY_ANALYZER + "\ndef _an(code, model=None):\n    import json\n    return json.dumps(analyze(code, model), ensure_ascii=False)");
+      pyState.an = pyState.py.globals.get("_an");
     }
-    return JSON.parse(PY.an(code, model || null));
+    return JSON.parse(pyState.an(code, model || null));
   }).catch(function () { return null; });
 }
 function anHtml(L) {
@@ -281,7 +281,7 @@ function anHtml(L) {
 
 /* A szerkesztő tartalmának letöltése .py fájlként. */
 function rnSave(id) {
-  var st = RN[id], t = $(id).querySelector("textarea");
+  var st = editors[id], t = $(id).querySelector("textarea");
   var name = st.task ? "feladat_" + st.task[0] + "_" + (+st.task[1] + 1) + ".py" : "program.py";
   var blob = new Blob([t.value.replace(/\n$/, "") + "\n"], { type: "text/x-python;charset=utf-8" });
   var a = document.createElement("a");
@@ -289,13 +289,13 @@ function rnSave(id) {
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   rnMsg($(id), "Mentve: " + name);
-  S.sv = (S.sv || 0) + 1; checkBadges(); save();
+  State.sv = (State.sv || 0) + 1; checkBadges(); save();
 }
 
 /* A színezett réteg szinkronja a szövegmezővel. */
 function rnSync(id) {
   var r = $(id), t = r.querySelector("textarea"), p = r.querySelector(".hlp");
-  p.innerHTML = hl(t.value) + "\n ";
+  p.innerHTML = highlight(t.value) + "\n ";
   rnScroll(id);
 }
 function rnScroll(id) {
@@ -324,7 +324,7 @@ function rnIndent(id, dir) {
 
 /* A telefonos gyorsbillentyű-sor gombjai. A párok (zárójel, idézőjel) közé teszik a kurzort, kijelölt szöveget körbevesznek. */
 function rnQuick(id, n) {
-  var q = QK[n][0], t = $(id).querySelector("textarea");
+  var q = QUICK_KEYS[n][0], t = $(id).querySelector("textarea");
   if (q === "tab") return rnIndent(id, 1);
   if (q === "untab") return rnIndent(id, -1);
   if (["()", "[]", '""', "{}"].indexOf(q) >= 0) {
@@ -367,11 +367,11 @@ function rnLoadErr(r) {
 
 function rnRun(id) {
   var r = $(id), code = r.querySelector("textarea").value, i = r.querySelector(".rin");
-  var first = !PY.fn;
+  var first = !pyState.fn;
   rnMsg(r, first ? "A Python betöltődik… (az első alkalommal pár másodpercig tart)" : "Fut…");
   r.querySelector(".rres").innerHTML = "";
   r.querySelector(".rtr").innerHTML = "";
-  pyRun(code, i ? i.value : "", null, true, false, RN[id].files).then(function (x) {
+  pyRun(code, i ? i.value : "", null, true, false, editors[id].files).then(function (x) {
     r.querySelector(".rout").textContent = x.out + (x.err ? (x.out && !/\n$/.test(x.out) ? "\n" : "") +
         x.err : "") || (x.tur ? "(a program nem írt ki szöveget, a rajza alább látható)" : "(a program nem írt ki semmit)");
     r.querySelector(".rout").classList.toggle("er", !!x.err);
@@ -389,7 +389,7 @@ function rnWrote(wr) {
 }
 
 function rnReset(id) {
-  var r = $(id); r.querySelector("textarea").value = RN[id].orig; rnSync(id);
+  var r = $(id); r.querySelector("textarea").value = editors[id].orig; rnSync(id);
   rnMsg(r, ""); r.querySelector(".rres").innerHTML = ""; r.querySelector(".rtr").innerHTML = "";
 }
 
@@ -406,17 +406,17 @@ function rnFile(e, id) {
 
 /* A feladat tesztjeinek lefuttatása sorban. */
 function rnCheck(id) {
-  if (RN[id] && RN[id].task && RN[id].task[0] === "0-0" && LAP && LAP.nf) return;
-  if (RN[id] && RN[id].task && locked(RN[id].task[0], RN[id].task[1])) return;   /* megoldott feladat: nem adható be újra */
-  var r = $(id), st = RN[id], code = r.querySelector("textarea").value, res = r.querySelector(".rres");
+  if (editors[id] && editors[id].task && editors[id].task[0] === "0-0" && LAP && LAP.nf) return;
+  if (editors[id] && editors[id].task && locked(editors[id].task[0], editors[id].task[1])) return;   /* megoldott feladat: nem adható be újra */
+  var r = $(id), st = editors[id], code = r.querySelector("textarea").value, res = r.querySelector(".rres");
   var T = st.tests, k = 0;
-  rnMsg(r, !PY.fn ? "A Python betöltődik…" : "Tesztelés…");
+  rnMsg(r, !pyState.fn ? "A Python betöltődik…" : "Tesztelés…");
   res.innerHTML = "";
   (function next() {
     if (k >= T.length) {
       rnMsg(r, "");
       res.innerHTML = '<span class="gd">Mind a ' + T.length + ' teszt sikerült!</span><div class="ana"></div>';
-      if (st.task) rok(st.task[0], st.task[1]);
+      if (st.task) onCorrect(st.task[0], st.task[1]);
       pyAnalyze(code, st.model).then(function (L) { var a = res.querySelector(".ana"); if (a) a.innerHTML = anHtml(L); });
       return;
     }
@@ -500,19 +500,19 @@ function rnPredict(btn, code) {
   box.dataset.m = "p";
   box.innerHTML = '<div class="pred" id="' + id +
       '"><p><b>Mit ír ki a program?</b> Előbb írd le a tippedet, aztán futtasd, és hasonlítsd össze a kettőt. A sor végi megjegyzéseket most elrejtettük.</p>' +
-    "<pre>" + hl(dq(predCode(code))) + '</pre><label class="rl" for="' + id +
+    "<pre>" + highlight(dblQuotes(predCode(code))) + '</pre><label class="rl" for="' + id +
       'g">Szerinted mit ír ki? (soronként egy kiírás; ha hibát vársz, írd le a hiba nevét)</label>' +
     '<textarea class="rin" id="' + id + 'g" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>' +
     '<div class="rb"><button class="btn" onclick="predGo(\'' + id + '\')">▶ Futtatás és összevetés</button></div>' +
     '<div class="pres" aria-live="polite"></div></div>';
-  RN[id] = { code: code };
+  editors[id] = { code: code };
   btn.textContent = "✕ Bezárás";
   $(id + "g").focus();
 }
 function predGo(id) {
-  var r = $(id), code = RN[id].code, g = $(id + "g").value, res = r.querySelector(".pres");
+  var r = $(id), code = editors[id].code, g = $(id + "g").value, res = r.querySelector(".pres");
   if (g.trim() === "") { res.innerHTML = '<p class="fb">Írj be egy tippet, mielőtt lefuttatod: ettől lesz belőle gyakorlás.</p>'; $(id + "g").focus(); return; }
-  res.textContent = PY.fn ? "Fut…" : "A Python betöltődik… (az első alkalommal pár másodpercig tart)";
+  res.textContent = pyState.fn ? "Fut…" : "A Python betöltődik… (az első alkalommal pár másodpercig tart)";
   pyRun(code, "", null, false, false, null).then(function (x) {
     var ok, want;
     if (x.err) {
@@ -523,14 +523,14 @@ function predGo(id) {
       want = x.out;
       ok = rnNorm(g) === rnNorm(x.out);
     }
-    S.pg = (S.pg || 0) + 1;
+    State.pg = (State.pg || 0) + 1;
     var key = predKey(code), xp = 0;
     if (ok) {
-      S.pc = (S.pc || 0) + 1;
-      S.pk = S.pk || {};
-      if (!S.pk[key]) { S.pk[key] = 1; xp = gain(3); touch(); }
+      State.pc = (State.pc || 0) + 1;
+      State.pk = State.pk || {};
+      if (!State.pk[key]) { State.pk[key] = 1; xp = gain(3); touch(); }
     }
-    checkBadges(); save(); hdr();
+    checkBadges(); save(); updateHeader();
     var cmp = '<div class="pcmp"><div><b>A te tipped</b><pre>' + (esc(g) || " ") + "</pre></div><div><b>" +
         (x.err ? "A program hibával áll le" : "A program kimenete") + "</b><pre" + (x.err ? ' class="er"' : "") + ">" +
         (esc(want) || "(nem írt ki semmit)") + "</pre></div></div>";
@@ -543,7 +543,7 @@ function predGo(id) {
 /* Ha a tipp nem jött be: ugyanaz a példa lépésenkénti nyomkövetéssel */
 function predStep(id) {
   var st = $(id).querySelector(".pst");
-  st.innerHTML = rnHtml(RN[id].code, { input: false });
+  st.innerHTML = rnHtml(editors[id].code, { input: false });
   var n = st.querySelector(".rn");
   rnInit(st);
   rnTrace(n.id);
@@ -555,7 +555,7 @@ var runnable = function (c) { return !/^(START|\d\.|Be:|Ki:|Algoritmus|Eljárás
 /* ---- lépésenkénti futtatás ---- */
 function pyTrace(code, stdin, files) {
   return pyLoad().then(function () {
-    var f = PY.py.globals.get("_trace"), s = f(code, stdin || "", 5, files && files.length ? JSON.stringify(files) : null);
+    var f = pyState.py.globals.get("_trace"), s = f(code, stdin || "", 5, files && files.length ? JSON.stringify(files) : null);
     f.destroy();
     return JSON.parse(s);
   });
@@ -563,13 +563,13 @@ function pyTrace(code, stdin, files) {
 
 function rnTrace(id) {
   var r = $(id), code = r.querySelector("textarea").value, i = r.querySelector(".rin");
-  rnMsg(r, !PY.fn ? "A Python betöltődik… (az első alkalommal pár másodpercig tart)" : "Nyomkövetés…");
+  rnMsg(r, !pyState.fn ? "A Python betöltődik… (az első alkalommal pár másodpercig tart)" : "Nyomkövetés…");
   r.querySelector(".rres").innerHTML = "";
   r.querySelector(".rtr").innerHTML = "";
-  pyTrace(code, i ? i.value : "", RN[id].files).then(function (t) {
+  pyTrace(code, i ? i.value : "", editors[id].files).then(function (t) {
     rnMsg(r, "");
-    S.tr = (S.tr || 0) + 1; checkBadges(); save();
-    RN[id].tr = { t: t, code: code.split("\n"), k: 0 };
+    State.tr = (State.tr || 0) + 1; checkBadges(); save();
+    editors[id].tr = { t: t, code: code.split("\n"), k: 0 };
     rnTrFrame(id, t.steps.length);
     rnTr(id, 0);
   }).catch(function () { rnLoadErr(r); });
@@ -588,7 +588,7 @@ function rnTrFrame(id, N) {
     '<input type="range" aria-label="Lépés" min="0" max="' + N + '" value="0" oninput="rnTr(\'' + id + '\',+this.value)">' +
     '<p class="trn"></p><div class="trg"></div><div class="tre"></div></div>';
 }
-function rnTrGo(id, d) { rnTr(id, RN[id].tr.k + d); }
+function rnTrGo(id, d) { rnTr(id, editors[id].tr.k + d); }
 
 /* A változó típusa az értékének szöveges alakjából (a nyomkövető idézőjeles, repr-szerű alakot ad). */
 function vtype(v) {
@@ -605,14 +605,14 @@ function vtype(v) {
 
 /* A k. lépés kirajzolása: a következőnek végrehajtandó sor, a változók és a kimenet addig. */
 function rnTr(id, k) {
-  var r = $(id), st = RN[id].tr, t = st.t, N = t.steps.length;
+  var r = $(id), st = editors[id].tr, t = st.t, N = t.steps.length;
   k = Math.max(0, Math.min(N, k));
   st.k = k;
   var q = function (c) { return r.querySelector(".rtr ." + c); };
   var fin = k >= N, s = fin ? null : t.steps[k], vars = fin ? t.end : s.v;
   var prev = k > 0 ? t.steps[k - 1].v : {};
   var lines = st.code.map(function (ln, i) {
-    return '<div class="tl' + (!fin && i + 1 === s.l ? " cur" : "") + '"><span class="ln">' + (i + 1) + "</span>" + (hl(ln) || " ") + "</div>";
+    return '<div class="tl' + (!fin && i + 1 === s.l ? " cur" : "") + '"><span class="ln">' + (i + 1) + "</span>" + (highlight(ln) || " ") + "</div>";
   }).join("");
   var names = Object.keys(vars);
   var vt = names.length ? '<div class="vbx">' + names.map(function (n) {

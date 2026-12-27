@@ -15,7 +15,7 @@ module.exports = async function (T) {
         if (ft.pad > 24) bad('a lábléc alatt ne legyen nagy üres hely (alsó kitöltés):', ft.pad);
       }
       /* a lap alján a lebegő gombok a lábléc fölött vannak, nem takarják */
-      await page.evaluate(() => { Y = 10; lesson(6); });
+      await page.evaluate(() => { curGrade = 10; lesson(6); });
       await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
       await page.waitForTimeout(300);
       const ov = await page.evaluate(() => { const n = document.querySelector('.fnav'), f = document.querySelector('footer.site'); if (!n) return null; const a = n.getBoundingClientRect(), b = f.getBoundingClientRect(); return a.bottom > b.top + 1 && a.top < b.bottom - 1; });
@@ -25,7 +25,7 @@ module.exports = async function (T) {
       if (ap !== 'none') bad('a csúszka a böngésző alapmegjelenését használja:', ap);
     }
     const views = [
-      ['témalista', () => { Y = 9; home(); }], ['lecke', () => { Y = 10; lesson(6); }], ['kódolós lecke', () => { Y = 11; lesson(6); }],
+      ['témalista', () => { curGrade = 9; home(); }], ['lecke', () => { curGrade = 10; lesson(6); }], ['kódolós lecke', () => { curGrade = 11; lesson(6); }],
       ['kódszerkesztő', () => play()], ['eredmények', () => awards()], ['információ', () => info('sze')], ['feladatlap generátor', () => sheet()], ['érettségi lista', () => exams()], ['emelt lista', () => exams('m')], ['érettségi feladat', () => { exSetup(2); exRun(2); }], ['emelt feladat', () => { const i = EX.findIndex(e => e.g === 'm'); exSetup(i); exRun(i); }]
     ];
     const sizes = [[1440, 900], [1180, 800], [1024, 768], [768, 1024], [390, 844]];

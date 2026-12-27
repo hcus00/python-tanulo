@@ -3,7 +3,7 @@
  * Egy projekt: {id, ic (jel), t (cím), k (fajta), lv (ajánlott előtte: a téma stabil azonosítója, például "9/szamlalos-ciklus"), d (leírás), code, sin (minta-bemenet), draw (turtle),
  *   steps (próbáld ki), plus (bővítsd)}. A kódokban kettős idézőjel van, lambda nincs. Az építés (tests/run.js) minden projektet lefuttat.
  */
-var PJ = [
+var PROJECTS = [
   { id: "kocka", ic: "🎲", t: "Dobókocka-kísérlet", k: "Szimuláció", lv: "10/lista-elemei-elemek-lekerese-indexszel",
     d: "Dobj fel 600-szor egy kockát, és nézd meg, hányszor jön ki az egyes számok. Vajon tényleg mindegyik egyformán gyakori?",
     code: "import random\n\ndb = 600\nszamlalo = [0, 0, 0, 0, 0, 0]\nfor i in range(db):\n    dobas = random.randint(1, 6)\n    szamlalo[dobas - 1] += 1\n\nfor lap in range(1, 7):\n    print(lap, \":\", szamlalo[lap - 1], \"#\" * (szamlalo[lap - 1] // 5))\n", sin: "",
@@ -61,8 +61,8 @@ var PJ = [
     plus: ["Az ágak színe legyen barna a törzsnél és zöld a leveleknél (a szint szerint).", "Az ágak hossza véletlenszerűen ingadozzon (<code>random.randint</code>).", "Rajzold meg a Koch-pelyhet vagy a Sierpinski-háromszöget."] }
 ];
 
-function pjDone(id) { return !!(S.pj && S.pj[id]); }
-function pjN() { return Object.keys(S.pj || {}).length; }
+function pjDone(id) { return !!(State.pj && State.pj[id]); }
+function projCount() { return Object.keys(State.pj || {}).length; }
 function pjReq(p) {
   var lp = tpos(p.lv), g = p.lv.split("/")[0];   /* a projekt a téma stabil azonosítójára hivatkozik */
   if (!lp) return "";
@@ -70,18 +70,18 @@ function pjReq(p) {
   return '<span class="pjr' + (ok ? " ok" : "") + '">' + (ok ? "✓ " : "") + "Ajánlott előtte: " + esc(refTitle(lp)) + " (" + (g === "12" ? "emelt" : g + ". évf.") + ")</span>";
 }
 function projects() {
-  REV = false;
+  reviewMode = false;
   scrollTo(0, 0);
   setV(pgCard("", "🧩 Mini-projektek", "home()", "Összes téma") + '<p>Kész, működő kis programok: <b>futtasd, értsd meg, írd át, bővítsd</b>, és küldd el a barátaidnak. Mindegyiknél ott van, melyik téma után érdemes elővenni (de bármikor kipróbálhatod).</p>' +
-    '<p class="mut">' + pjN() + "/" + PJ.length + ' projektet bővítettél ki.</p>' +
-    '<div class="pjg">' + PJ.map(function (p) {
+    '<p class="mut">' + projCount() + "/" + PROJECTS.length + ' projektet bővítettél ki.</p>' +
+    '<div class="pjg">' + PROJECTS.map(function (p) {
       return '<button class="pjc' + (pjDone(p.id) ? " d" : "") + '" onclick="project(\'' + p.id + '\')"><span class="pji" aria-hidden="true">' + p.ic + '</span><b>' + esc(p.t) + "</b><span class=\"pjk\">" + p.k + (pjDone(p.id) ? " · ✓ kész" : "") + "</span><span class=\"pjd\">" + esc(p.d) + "</span>" + pjReq(p) + "</button>";
     }).join("") + '</div></div>', "nar");
 }
 function project(id) {
-  var p = PJ.filter(function (x) { return x.id === id; })[0];
+  var p = PROJECTS.filter(function (x) { return x.id === id; })[0];
   if (!p) return projects();
-  REV = false;
+  reviewMode = false;
   scrollTo(0, 0);
   setV(pgCard("", p.ic + " " + esc(p.t), "projects()", "Mini-projektek") +
     '<p class="mut">' + p.k + " · " + pjReq(p) + "</p><p>" + esc(p.d) + "</p>" +
@@ -94,11 +94,11 @@ function project(id) {
   rnInit();
 }
 function pjFinish(id) {
-  var p = PJ.filter(function (x) { return x.id === id; })[0];
+  var p = PROJECTS.filter(function (x) { return x.id === id; })[0];
   if (!p || pjDone(id)) return;
-  S.pj = S.pj || {}; S.pj[id] = 1;
+  State.pj = State.pj || {}; State.pj[id] = 1;
   var xp = gain(30);
-  touch(); checkBadges(); save(); hdr();
+  touch(); checkBadges(); save(); updateHeader();
   var b = $("pjb"); if (b) { b.disabled = true; b.textContent = "✓ Kész"; }
   celebrate({ i: p.ic, t: "Mini-projekt kész!", s: p.t + " (+" + xp + " XP)", big: true });
 }

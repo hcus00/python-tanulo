@@ -727,7 +727,7 @@ input.tc.no{border-color:var(--bad);border:0;background:color-mix(in srgb,var(--
 body.lapmode .st>:not(#th){display:none}
 body.lapmode header{flex-direction:row;align-items:center;flex-wrap:nowrap}
 body.lapmode #logo{pointer-events:none;cursor:default}
-.lapnf .rb .btn.ck,.lapnf button[onclick^="rin("],.lapnf button[onclick^="trCheck("],.lapnf button[onclick^="pzCheck("],.lapnf button[onclick^="lapKim("]{display:none}
+.lapnf .rb .btn.ck,.lapnf button[onclick^="checkInput("],.lapnf button[onclick^="trCheck("],.lapnf button[onclick^="pzCheck("],.lapnf button[onclick^="lapKim("]{display:none}
 .o.sel{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--bg));font-weight:600}
 .lapchips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
 .lapchip{padding:4px 10px;border-radius:999px;border:1px solid var(--bd);font-size:14px}

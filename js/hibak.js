@@ -1,10 +1,10 @@
 /*
  * Magyar hibaüzenet-magyarázó.
  * A Python hibaüzenetének utolsó sorából megmondja, mit jelent a hiba és mit érdemes tenni.
- * Új szabály: vegyél fel egy [reguláris kifejezés, függvény] párt a HB tömbbe.
+ * Új szabály: vegyél fel egy [reguláris kifejezés, függvény] párt az ERROR_CARDS tömbbe.
  * A függvény [mit jelent, mit tegyél] párt ad vissza.
  */
-var HB = [
+var ERROR_CARDS = [
   /* ---- szintaktikai hibák ---- */
   [/^SyntaxError: '(.)' was never closed/, function (m) { return ["Nincs lezárva a(z) <code>" + m[1] + "</code> jel: a nyitó zárójelnek kell egy záró párja is.", "Nézd meg a megjelölt sort (és az előtte lévőt): minden <code>(</code>-hez, <code>[</code>-hez tartozik egy záró jel."]; }],
   [/^SyntaxError: unterminated string literal/, function () { return ["A szöveg elején van idézőjel, de a végéről hiányzik.", "A szövegeket mindkét oldalon <code>\"</code> idézőjel zárja: <code>\"alma\"</code>."]; }],
@@ -76,7 +76,7 @@ var HB = [
 ];
 
 /* Elírt változónév keresése: Levenshtein-távolság a kódban értéket kapó nevekhez. */
-function lev(a, b) {
+function levenshtein(a, b) {
   var d = [], i, j;
   for (i = 0; i <= a.length; i++) { d[i] = [i]; }
   for (j = 1; j <= b.length; j++) d[0][j] = j;
@@ -91,7 +91,7 @@ function nameHelp(name, code) {
   while ((m = fr.exec(code || ""))) defs[m[1]] = 1;
   var best = null;
   Object.keys(defs).forEach(function (n) {
-    var d = lev(n.toLowerCase(), name.toLowerCase());
+    var d = levenshtein(n.toLowerCase(), name.toLowerCase());
     if (n !== name && d <= 2 && (!best || d < best.d)) best = { n: n, d: d };
   });
   var base = "A(z) <code>" + name + "</code> nevű változót még nem hoztad létre, amikor használod.";
@@ -103,9 +103,9 @@ function nameHelp(name, code) {
 /* A hibaüzenet magyarázata kész HTML-ként. A hiba sorát is megmutatja. */
 function hibaMagyaraz(err, code) {
   var last = err.trim().split("\n").pop(), r = null, i, m;
-  for (i = 0; i < HB.length; i++) {
-    m = HB[i][0].exec(last);
-    if (m) { r = HB[i][1](m, code); break; }
+  for (i = 0; i < ERROR_CARDS.length; i++) {
+    m = ERROR_CARDS[i][0].exec(last);
+    if (m) { r = ERROR_CARDS[i][1](m, code); break; }
   }
   if (!r) return "";
   var ln = null, re = /File "program\.py", line (\d+)/g, mm;

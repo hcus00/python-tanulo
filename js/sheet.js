@@ -7,7 +7,7 @@
  * Feladatlap-bank: a fájlok nevei megegyeznek a leckékével; a „valtozatok:” listás sablonok külön feladatokat adnak, ezekből egy lapra egy kerül,
  * a B csoport lapján pedig ugyanannak a sablonnak egy másik változata (párhuzamos feladat, más számokkal).
  */
-var SHK = [   /* feladattípusok: kulcs, név, alapértelmezett darabszám és pont, rövid leírás */
+var SHEET_TYPES = [   /* feladattípusok: kulcs, név, alapértelmezett darabszám és pont, rövid leírás */
   { k: "teszt", n: "Tesztkérdés", c: 4, p: 1, d: "egy jó válaszos kérdés" },
   { k: "rovid", n: "Rövid válasz", c: 2, p: 1, d: "kérdésre egy szót vagy számot kell írni" },
   { k: "kimenet", n: "Kódolvasás", c: 3, p: 2, d: "mit ír ki, mi az eredménye a programnak" },
@@ -16,9 +16,9 @@ var SHK = [   /* feladattípusok: kulcs, név, alapértelmezett darabszám és p
   { k: "hiba", n: "Hibakeresés", c: 1, p: 3, d: "hibás program javítása" },
   { k: "program", n: "Programírás", c: 2, p: 5, d: "programot kell írni papíron" }
 ];
-var SHC = null;      /* az aktuális beállítások */
-var SHD = null;      /* az utolsó összeállított lap */
-var SHL = false;     /* a bank be van-e töltve */
+var sheetCfg = null;      /* az aktuális beállítások */
+var sheetDoc = null;      /* az utolsó összeállított lap */
+var sheetLoaded = false;     /* a bank be van-e töltve */
 
 /* ---- kis segédek ---- */
 function shRng(str) {
@@ -46,7 +46,7 @@ function shKind(q) {
   return q.c ? "kimenet" : "rovid";
 }
 function shKeyOrd(k) { var m = k.split("-"); return +m[0] * 100 + +m[1]; }
-function shTopicName(k) { var m = k.split("-"), g = m[0] === "12" ? "E" : m[0]; return g + "." + (+m[1] + 1) + " " + R[k].n; }
+function shTopicName(k) { var m = k.split("-"), g = m[0] === "12" ? "E" : m[0]; return g + "." + (+m[1] + 1) + " " + TOPICS[k].n; }
 /* papíron nem értelmezhető vagy véletlentől függő feladatok kimaradnak */
 function shOk(q) {
   /* a lecke korábbi példaprogramjára hivatkozó, önmagában nem értelmezhető kérdések */
@@ -56,7 +56,7 @@ function shOk(q) {
   return true;
 }
 function shClean(t) {
-  return dp(t).replace(/\s*\([^()]*írd be[^()]*\)/g, "").replace(/\s*Segít a[^.]*Játszótér[^.]*\./, "").replace(/\s*\(Az első sor példa\.\)/, " Az első sor példa.");
+  return codeQuotes(t).replace(/\s*\([^()]*írd be[^()]*\)/g, "").replace(/\s*Segít a[^.]*Játszótér[^.]*\./, "").replace(/\s*\(Az első sor példa\.\)/, " Az első sor példa.");
 }
 function shPt(p) { return p + " pont"; }
 var shEsc = esc;
@@ -66,23 +66,23 @@ function shGiven(q) {
   var real = L.filter(function (l) { return !/^\s*\w+\s*=\s*(int|float|str)?\(?\s*input\(\s*\)\s*\)?\s*$/.test(l); });
   return real.length ? q.st.replace(/\n+$/, "") : "";
 }
-function shCode(c) { return "<pre>" + hl(dq(c.replace(/\n+$/, ""))) + "</pre>"; }
+function shCode(c) { return "<pre>" + highlight(dblQuotes(c.replace(/\n+$/, ""))) + "</pre>"; }
 /* nyomkövetési feladat kódja: sorszámokkal, a figyelt sor megjelölve */
 function shTraceCode(q) {
   var at = q.tr && q.tr.at;
   if (!at) return shCode(q.c);
-  return '<pre class="shtrc">' + dq(q.c.replace(/\n+$/, "")).split("\n").map(function (s, i) {
+  return '<pre class="shtrc">' + dblQuotes(q.c.replace(/\n+$/, "")).split("\n").map(function (s, i) {
     return '<span class="shl' + (i + 1 === at ? " on" : i + 1 > at && i + 1 <= (q.tr.to || at) ? " lp" : "") + '"><i>' + (i +
-        1) + "</i>" + (hl(s) || "&#8203;") + "</span>";
+        1) + "</i>" + (highlight(s) || "&#8203;") + "</span>";
   }).join("") + "</pre>";
 }
 
 /* ---- beállítások ---- */
 function shDefault() {
   var g = [];
-  for (var i = 0; R[Y + "-" + i]; i++) g.push(Y + "-" + i);
+  for (var i = 0; TOPICS[curGrade + "-" + i]; i++) g.push(curGrade + "-" + i);
   var n = {}, p = {};
-  SHK.forEach(function (t) { n[t.k] = t.c; p[t.k] = t.p; });
+  SHEET_TYPES.forEach(function (t) { n[t.k] = t.c; p[t.k] = t.p; });
   return { title: "Python gyakorló feladatlap", sub: "", g: g, n: n, p: p, name: true, tag: false, pts: true, bands: true, band: [40, 55, 70, 85],
     grp: 1, order: "tipus", key: "sep", space: "m", size: "m", bw: false, nofb: false, fcap: true, seed: shSeed() };
 }
@@ -95,19 +95,19 @@ function shLoadCfg() {
       if (k === "n" || k === "p") { Object.keys(d[k]).forEach(function (t) { if (typeof s[k][t] === "number") d[k][t] = s[k][t]; }); }
       else d[k] = s[k];
     });
-    d.g = (d.g || []).filter(function (k) { return R[k]; });
+    d.g = (d.g || []).filter(function (k) { return TOPICS[k]; });
     if (!Array.isArray(d.band) || d.band.length !== 4) d.band = [40, 55, 70, 85];
   }
   return d;
 }
-function shSave() { try { localStorage.setItem("pyt-lap", JSON.stringify(SHC)); } catch (e) {} }
+function shSave() { try { localStorage.setItem("pyt-lap", JSON.stringify(sheetCfg)); } catch (e) {} }
 
 /* ---- feladatok összegyűjtése és kiválasztása ---- */
 function shPool(keys) {
   var P = [];
   keys.slice().sort(function (a, b) { return shKeyOrd(a) - shKeyOrd(b); }).forEach(function (k) {
     var add = function (q, id) { if (shOk(q)) P.push({ id: id, q: q, kind: shKind(q), topic: k, sb: q.sb || "" }); };
-    if (R[k]) R[k].t.forEach(function (q, j) { add(q, "L" + k + "-" + j); });
+    if (TOPICS[k]) TOPICS[k].t.forEach(function (q, j) { add(q, "L" + k + "-" + j); });
     if (typeof WB !== "undefined" && WB[k]) WB[k].forEach(function (q, j) { add(q, "W" + k + "-" + j); });
   });
   return P;
@@ -115,7 +115,7 @@ function shPool(keys) {
 /* hány különböző „hely” van egy típusból (az azonos sablonú változatok egy helynek számítanak) */
 function shAvail(pool) {
   var A = {}, seen = {};
-  SHK.forEach(function (t) { A[t.k] = 0; });
+  SHEET_TYPES.forEach(function (t) { A[t.k] = 0; });
   pool.forEach(function (it) { var s = it.kind + "|" + (it.sb || it.id); if (!seen[s]) { seen[s] = 1; A[it.kind]++; } });
   return A;
 }
@@ -135,7 +135,7 @@ function shPrep(it, rnd) {
 /* Egy csoport (A, B, …) összeállítása. A „prev” az előző csoport kiválasztása: a B csoport ugyanazt a szerkezetet kapja más változatokkal. */
 function shPick(pool, c, prev, used, warn) {
   var byKind = {}, chosen = [], gid = {};
-  SHK.forEach(function (t) { byKind[t.k] = []; });
+  SHEET_TYPES.forEach(function (t) { byKind[t.k] = []; });
   pool.forEach(function (it) { byKind[it.kind].push(it); });
   var sbUsed = {};
   if (prev) {
@@ -148,13 +148,13 @@ function shPick(pool, c, prev, used, warn) {
       var p = same.length ? same : cand, rb = shRng(c.seed + "|B|" + it.id);
       var o = p.length ? p[Math.floor(rb() * p.length)] : it;
       if (o === it && !(it.sb && !cand.length)) warn.push("Nincs elég különböző „" +
-          SHK.filter(function (t) { return t.k === it.kind; })[0].n.toLowerCase() + "” feladat, ezért az egyik feladat mindkét csoportban ugyanaz.");
+          SHEET_TYPES.filter(function (t) { return t.k === it.kind; })[0].n.toLowerCase() + "” feladat, ezért az egyik feladat mindkét csoportban ugyanaz.");
       used[o.id] = 1; sbUsed[o.sb || o.id] = 1;
       chosen.push(shPrep(o, rb));
     });
     return chosen;
   }
-  SHK.forEach(function (t) {
+  SHEET_TYPES.forEach(function (t) {
     var n = c.n[t.k] || 0;
     if (!n) return;
     var rnd = shRng(c.seed + "|" + t.k + "|" + c.g.join(",")), cand = shShuf(byKind[t.k], rnd), got = [];
@@ -183,7 +183,7 @@ function shPick(pool, c, prev, used, warn) {
 function shSort(L, c) {
   if (c.order === "veletlen") return shShuf(L, shRng(c.seed + "|sorrend|" + c.g.join(",")));
   var ko = {};
-  SHK.forEach(function (t, i) { ko[t.k] = i; });
+  SHEET_TYPES.forEach(function (t, i) { ko[t.k] = i; });
   return L.slice().sort(function (a, b) {
     var ta = shKeyOrd(a.it.topic), tb = shKeyOrd(b.it.topic);
     if (c.order === "tema") return ta - tb || ko[a.it.kind] - ko[b.it.kind];
@@ -226,12 +226,12 @@ function shTable(q, key) {
   return '<table class="shtr"><tr><th>' + shEsc(T.h || "") + "</th>" + T.cols.map(function (cc) { return "<th>" + shEsc(cc) + "</th>"; }).join("") + "</tr>" +
     T.rows.map(function (r, ri) {
       return "<tr><th>" + trLabel(ri) + "</th>" + r.map(function (v, ci) { return hid[ri + "," +
-          ci] && !key ? "<td></td>" : "<td>" + shEsc(dq(v)) + "</td>"; }).join("") + "</tr>";
+          ci] && !key ? "<td></td>" : "<td>" + shEsc(dblQuotes(v)) + "</td>"; }).join("") + "</tr>";
     }).join("") + "</table>";
 }
 function shTask(x, num, c) {
   var q = x.it.q, kind = x.it.kind, pt = c.p[kind] || 0, h = "", body = "";
-  if (q.g) h += '<div class="shfig">' + fig(q.g) + "</div>";
+  if (q.g) h += '<div class="shfig">' + flowFig(q.g) + "</div>";
   if (kind === "kimenet" || kind === "teszt" || kind === "nyomk") { if (q.c) h += kind === "nyomk" ? shTraceCode(q) : shCode(q.c); }
   if (kind === "kimenet") {
     if (q.bm !== undefined) h += "<div><b>Bemenet</b> (a billentyűzetről, soronként):<pre>" + shEsc(q.bm) + "</pre></div>";
@@ -249,14 +249,14 @@ function shTask(x, num, c) {
   } else if (kind === "sorrend") {
     h += shFiles(q);
     body = '<div class="shpz">' + x.sh.map(function (o, i) { return '<div class="shpl"><span class="shlt">' +
-        String.fromCharCode(65 + i) + "</span><code>" + hl(dq(o.s)) + "</code></div>"; }).join("") + "</div>" +
+        String.fromCharCode(65 + i) + "</span><code>" + highlight(dblQuotes(o.s)) + "</code></div>"; }).join("") + "</div>" +
       '<div class="sha"><b>A helyes sorrend betűi:</b> ' + x.sh.map(function () { return '<span class="shbx"></span>'; }).join("") + "</div>";
   } else if (kind === "hiba") {
-    h += shFiles(q) + "<pre>" + hl(dq(q.st.replace(/\n+$/, ""))) + "</pre>" + shExample(q);
+    h += shFiles(q) + "<pre>" + highlight(dblQuotes(q.st.replace(/\n+$/, ""))) + "</pre>" + shExample(q);
     body = '<div class="sha"><b>A hiba helye és a javítás:</b>' + shLines(shSp(c, 5)) + "</div>";
   } else {   /* program */
     var gv = shGiven(q);
-    h += shFiles(q) + (gv ? '<div class="shgv"><b>Adott kód:</b><pre>' + hl(dq(gv)) + "</pre></div>" : "") + shExample(q);
+    h += shFiles(q) + (gv ? '<div class="shgv"><b>Adott kód:</b><pre>' + highlight(dblQuotes(gv)) + "</pre></div>" : "") + shExample(q);
     body = '<div class="sha">' + shLines(shSp(c, Math.min(22, Math.max(8, q.m.split("\n").length + 5)))) + "</div>";
   }
   return '<div class="sht"><div class="shq"><b class="shn">' + num + ".</b> <span>" + shClean(q.q) + "</span>" +
@@ -289,7 +289,7 @@ function shKeyItem(x, num, c) {
   var q = x.it.q, kind = x.it.kind, pt = c.p[kind] || 0, a = "";
   if (kind === "teszt") {
     var pos = x.ord.indexOf(q.a);
-    a = "<b>" + shLetter(pos) + ")</b> " + (q.oc ? "" : optHtml(q.o[q.a])) + (q.oc ? shCode(q.o[q.a]) : "") + (q.e ? '<div class="shex2">' + dp(q.e) + "</div>" : "");
+    a = "<b>" + shLetter(pos) + ")</b> " + (q.oc ? "" : optHtml(q.o[q.a])) + (q.oc ? shCode(q.o[q.a]) : "") + (q.e ? '<div class="shex2">' + codeQuotes(q.e) + "</div>" : "");
   } else if (kind === "rovid" || kind === "kimenet") {
     a = /\n/.test(q.i[0]) ? "<pre>" + shEsc(q.i[0]) + "</pre>" : "<b>" + shEsc(q.i[0]) + "</b>";
     if (q.i.length > 1) a += '<div class="shex2">Elfogadható még: ' + q.i.slice(1, 4).map(function (s) { return "<code>" + shEsc(s) + "</code>"; }).join(", ") + "</div>";
@@ -335,11 +335,11 @@ function shDoc(D, c) {
 
 /* ---- a felület ---- */
 function sheet() {
-  REV = false; scrollTo(0, 0);
-  if (!SHC) SHC = shLoadCfg();
-  if (!SHL) {
+  reviewMode = false; scrollTo(0, 0);
+  if (!sheetCfg) sheetCfg = shLoadCfg();
+  if (!sheetLoaded) {
     setV(pgCard("", "📝 Feladatlap generátor", "home()", "Összes téma") + '<p class="mut" id="shld">A feladatbank betöltése…</p></div>', "nar");
-    var done = function () { SHL = true; shUi(); };
+    var done = function () { sheetLoaded = true; shUi(); };
     if (typeof WB !== "undefined") return done();
     var s = document.createElement("script");
     s.src = "js/data/lapbank.js";
@@ -351,7 +351,7 @@ function sheet() {
   shUi();
 }
 function shTopicCount(k) {
-  var a = R[k].t.filter(shOk).length, b = (typeof WB !== "undefined" && WB[k] ? WB[k] : []).filter(shOk).length;
+  var a = TOPICS[k].t.filter(shOk).length, b = (typeof WB !== "undefined" && WB[k] ? WB[k] : []).filter(shOk).length;
   return a + b;
 }
 /* beállítás-vezérlők: szegmentált választó (rádiógombok) és kapcsoló (jelölőnégyzet), a témalista és az Információ lapjaival egységes megjelenéssel */
@@ -369,7 +369,7 @@ function shSw(id, v, t, hint) {
       '</span><input type="checkbox" role="switch" id="' + id + '"' + (v ? " checked" : "") + ' onchange="shUpd()"></label>';
 }
 function shUi() {
-  var c = SHC, h = pgCard("shui", "📝 Feladatlap generátor", "home()", "Összes téma") +
+  var c = sheetCfg, h = pgCard("shui", "📝 Feladatlap generátor", "home()", "Összes téma") +
     '<p class="mut">Válassz témákat és feladattípusokat, add meg a darabszámot: a lap és a megoldókulcs azonnal megjelenik. A <b>Nyomtatás</b> gombbal a böngésző nyomtatási ablakában a <b>Mentés PDF-ként</b> célt is választhatod.</p>' +
     '<p class="shact">' + btnHtml("🖨 Nyomtatás / mentés PDF-ként", "shPrint()") +
       '<button class="btn gh" id="shnew" onclick="shNew()"><span class="shdice" aria-hidden="true">🎲</span> <span id="shnewt">Új sorsolás</span></button>' +
@@ -386,19 +386,19 @@ function shUi() {
   /* 2. témák */
   h += '<section class="card shset" aria-labelledby="shh2"><h3 class="shh3" id="shh2"><span class="shnb">2</span> Témák</h3><p ' +
       'class="mut shnote">A bejelölt témák feladataiból válogat a program. A zárójeles szám a használható feladatok száma.</p>';
-  GR.forEach(function (y) {
+  GRADES.forEach(function (y) {
     var ks = [];
-    for (var i = 0; R[y + "-" + i]; i++) ks.push(y + "-" + i);
+    for (var i = 0; TOPICS[y + "-" + i]; i++) ks.push(y + "-" + i);
     var sel = ks.filter(function (k) { return c.g.indexOf(k) >= 0; }).length;
     h += '<div class="shgd" id="shgd' + y + '"><div class="shgh"><label class="chk"><input type="checkbox" data-y="' + y +
-        '" onchange="shGrade(' + y + ',this.checked)"' + (sel === ks.length ? " checked" : "") + '> <b>' + GL[y] +
+        '" onchange="shGrade(' + y + ',this.checked)"' + (sel === ks.length ? " checked" : "") + '> <b>' + GRADE_NAME[y] +
         '</b></label> <span class="mut" id="shgc' + y + '">' + sel + "/" + ks.length + '</span>' +
-      '<button class="shgt" aria-expanded="' + (sel > 0) + '" aria-controls="shgl' + y + '" aria-label="' + GL[y] +
+      '<button class="shgt" aria-expanded="' + (sel > 0) + '" aria-controls="shgl' + y + '" aria-label="' + GRADE_NAME[y] +
         ' témáinak mutatása vagy elrejtése" onclick="shTog(' + y + ')">▾</button></div>' +
       '<div class="shgl" id="shgl' + y + '"' + (sel ? "" : " hidden") + ">" +
       ks.map(function (k) {
         return '<label class="chk shtp"><input type="checkbox" data-k="' + k + '" onchange="shUpd()"' +
-            (c.g.indexOf(k) >= 0 ? " checked" : "") + "> <span>" + (+k.split("-")[1] + 1) + ". " + shEsc(R[k].n) +
+            (c.g.indexOf(k) >= 0 ? " checked" : "") + "> <span>" + (+k.split("-")[1] + 1) + ". " + shEsc(TOPICS[k].n) +
             ' <span class="mut">(' + shTopicCount(k) + ")</span></span></label>";
       }).join("") + "</div></div>";
   });
@@ -406,7 +406,7 @@ function shUi() {
   /* 3. típusok */
   h += '<section class="card shset" aria-labelledby="shh3"><h3 class="shh3" id="shh3"><span class="shnb">3</span> ' +
       'Feladattípusok</h3><div class="shty"><div class="shth" aria-hidden="true"><span></span><span>darab</span><span>pont</span></div>' +
-    SHK.map(function (t) {
+    SHEET_TYPES.map(function (t) {
       return '<div class="shtr2"><label for="shn_' + t.k + '"><b>' + t.n + '</b><small>' + t.d + ' · <span id="sha_' + t.k + '"></span></small></label>' +
         '<input id="shn_' + t.k + '" class="o shnum" type="number" min="0" max="30" value="' + c.n[t.k] + '" oninput="shUpd()" aria-label="' + t.n + ' darabszáma">' +
         '<input id="shp_' + t.k + '" class="o shnum" type="number" min="0" max="50" value="' + c.p[t.k] +
@@ -443,12 +443,12 @@ function shUi() {
 }
 function shRv(name, d) { var e = document.querySelector('input[name="' + name + '"]:checked'); return e ? e.value : d; }
 function shRead() {
-  var c = SHC, g = [];
+  var c = sheetCfg, g = [];
   document.querySelectorAll("input[data-k]").forEach(function (e) { if (e.checked) g.push(e.dataset.k); });
   var num = function (id, d, lo, hi) { var e = $(id), n = e ? parseInt(e.value, 10) : NaN; return isNaN(n) ? d : Math.min(hi, Math.max(lo, n)); };
   c.g = g;
   c.title = $("shti").value; c.sub = $("shsu").value;
-  SHK.forEach(function (t) { c.n[t.k] = num("shn_" + t.k, 0, 0, 30); c.p[t.k] = num("shp_" + t.k, 0, 0, 50); });
+  SHEET_TYPES.forEach(function (t) { c.n[t.k] = num("shn_" + t.k, 0, 0, 30); c.p[t.k] = num("shp_" + t.k, 0, 0, 50); });
   c.grp = +shRv("shgrp", "1"); c.order = shRv("shord", "tipus"); c.key = shRv("shkey", "sep"); c.space = shRv("shsp", "m"); c.size = shRv("shsz", "m");
   c.name = $("shnm").checked; c.pts = $("shpts").checked; c.tag = $("shtg").checked; c.bw = $("shbw").checked; c.bands = $("shbd").checked; c.nofb = $("shnf").checked; c.fcap = $("shfc").checked;
   c.band = [0, 1, 2, 3].map(function (i) { return num("shb" + i, c.band[i], 1, 100); });
@@ -457,13 +457,13 @@ function shRead() {
 function shUpd() {
   shRead();
   shSave();
-  var c = SHC, D = shBuild(c);
-  SHD = D;
-  SHK.forEach(function (t) { var e = $("sha_" + t.k); if (e) e.textContent = "elérhető: " + D.avail[t.k]; });
-  var cnt = {};
-  GR.forEach(function (y) { var n = 0, all = 0; for (var i = 0; R[y + "-" + i]; i++) { all++; if (c.g.indexOf(y + "-" +
-      i) >= 0) n++; } cnt[y] = [n, all]; var e = $("shgc" + y); if (e) e.textContent = n + "/" + all; });
-  document.querySelectorAll("input[data-y]").forEach(function (e) { var y = e.dataset.y; e.checked = cnt[y][0] === cnt[y][1]; e.indeterminate = cnt[y][0] > 0 && cnt[y][0] < cnt[y][1]; });
+  var c = sheetCfg, D = shBuild(c);
+  sheetDoc = D;
+  SHEET_TYPES.forEach(function (t) { var e = $("sha_" + t.k); if (e) e.textContent = "elérhető: " + D.avail[t.k]; });
+  var perGrade = {};
+  GRADES.forEach(function (y) { var n = 0, all = 0; for (var i = 0; TOPICS[y + "-" + i]; i++) { all++; if (c.g.indexOf(y + "-" +
+      i) >= 0) n++; } perGrade[y] = [n, all]; var e = $("shgc" + y); if (e) e.textContent = n + "/" + all; });
+  document.querySelectorAll("input[data-y]").forEach(function (e) { var y = e.dataset.y; e.checked = perGrade[y][0] === perGrade[y][1]; e.indeterminate = perGrade[y][0] > 0 && perGrade[y][0] < perGrade[y][1]; });
   var nt = D.groups[0].L.length, W = D.warn.slice();
   if (!c.g.length) W = ["Jelölj be legalább egy témát."];
   else if (!nt) W.unshift("A választott témákból és típusokból nem jön ki feladat: növeld a darabszámot, vagy jelölj be több témát.");
@@ -486,22 +486,22 @@ function shGrade(y, on) {
   shUpd();
 }
 function shNew() {
-  SHC.seed = shSeed();
-  var e = $("shsd"); if (e) e.value = SHC.seed;
+  sheetCfg.seed = shSeed();
+  var e = $("shsd"); if (e) e.value = sheetCfg.seed;
   shUpd();
   /* látható visszajelzés: forgó kocka, a gomb felirata, felvillanó előnézet és üzenet (kis ablakban az előnézet nem látszik) */
-  var b = $("shnew"), t = $("shnewt"), d = $("shdoc"), n = SHD ? SHD.groups[0].L.length : 0;
+  var b = $("shnew"), t = $("shnewt"), d = $("shdoc"), n = sheetDoc ? sheetDoc.groups[0].L.length : 0;
   if (b) { b.classList.remove("rolled"); void b.offsetWidth; b.classList.add("rolled"); }
   if (t) t.textContent = "Kész: új lap!";
   if (d) { d.classList.remove("shflash"); void d.offsetWidth; d.classList.add("shflash"); }
   clearTimeout(shNew.tm);
   shNew.tm = setTimeout(function () { var b2 = $("shnew"), t2 = $("shnewt"); if (b2) b2.classList.remove("rolled"); if (t2) t2.textContent = "Új sorsolás"; }, 1500);
-  toast(n ? "Új feladatlap készült (" + SHC.seed + "): " + n + " feladat, " + SHD.total + " pont" : "Nincs mit sorsolni: jelölj be témákat és növeld a darabszámot.");
+  toast(n ? "Új feladatlap készült (" + sheetCfg.seed + "): " + n + " feladat, " + sheetDoc.total + " pont" : "Nincs mit sorsolni: jelölj be témákat és növeld a darabszámot.");
 }
 function shJump() {
   var p = $("shpv"); if (p) { p.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); p.focus({ preventScroll: true }); }
 }
 function shPrint() {
-  if (!SHD || !SHD.groups[0].L.length) { toast("Előbb jelölj be témákat és feladatokat."); return; }
+  if (!sheetDoc || !sheetDoc.groups[0].L.length) { toast("Előbb jelölj be témákat és feladatokat."); return; }
   try { window.print(); } catch (e) { toast("A nyomtatás ebben a nézetben nem érhető el. Nyisd meg az oldalt külön böngészőlapon."); }
 }

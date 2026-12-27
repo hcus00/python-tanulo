@@ -54,8 +54,8 @@ var SNAP5 = {"9-0":["problemamegoldas-algoritmusok","00000"],
   "12-16":["rovidites-2-szotar-halmaz-fajl","0001111"],
   "12-17":["emelt-erettsegi-mintafeladat","0000111111110001"]};
 
-/* Tananyag-átrendezések: a mentett haladás (S.done, S.t, S.w) kulcsait átírjuk, hogy a megoldott feladatok megoldottak maradjanak.
-   S.mv a már elvégzett átírások száma. Ha újra átrendezed a tananyagot, adj hozzá új lépést (a régieket ne töröld).
+/* Tananyag-átrendezések: a mentett haladás (State.done, State.t, State.w) kulcsait átírjuk, hogy a megoldott feladatok megoldottak maradjanak.
+   State.mv a már elvégzett átírások száma. Ha újra átrendezed a tananyagot, adj hozzá új lépést (a régieket ne töröld).
    1. lépés: a 9. évfolyam 2. fejezetéből kivált a „Hibaüzenetek és hibakeresés” fejezet, a Python alapjai feladatai átrendeződtek.
    2. lépés: a hibaüzenetes fejezet a 9. évfolyam végére (12. fejezet, a vegyes gyakorlók elé) került.
    3. lépés: az emelt szint új 12. fejezete (Rövidítések) a mintafeladat elé került.
@@ -64,17 +64,17 @@ var SNAP5 = {"9-0":["problemamegoldas-algoritmusok","00000"],
       és a feladat „id” mezője („9/szamlalos-ciklus/6”). Ettől kezdve a fejezetek és a feladatok átrendezéséhez NEM kell új lépés:
       új lépés csak akkor kell, ha egy téma fájlnevét (a sorszám utáni részt) vagy egy feladat azonosítóját megváltoztatod. */
 function migrate() {
-  var v = S.mv || 0;
+  var v = State.mv || 0;
   if (v >= 5) return;
   if (v < 4) migrateOld(v);
   /* 5. lépés: a 4. lépés utáni sorszámos kulcsok -> stabil kulcsok, a SNAP5 pillanatkép szerint (a tananyag akkori elrendezése) */
   var tk = function (k) { var m = /^(\d+)-(\d+)$/.exec(k), e = SNAP5[k]; return e ? m[1] + "/" + e[0] : null; };
   var qk = function (k) { var m = /^(\d+-\d+)-(\d+)$/.exec(k), e = m && SNAP5[m[1]]; return e && +m[2] < e[1].length ? tk(m[1]) + "/" + (+m[2] + 1) : null; };
   var conv = function (o, f) { var r = {}; for (var k in o || {}) r[f(k) || k] = o[k]; return r; };
-  S.t = conv(S.t, qk); S.w = conv(S.w, qk); S.ft = conv(S.ft, qk);
-  if (S.hu) S.hu = conv(S.hu, qk);
-  S.done = conv(S.done, tk); S.pt = conv(S.pt, tk);
-  S.mv = 5;
+  State.t = conv(State.t, qk); State.w = conv(State.w, qk); State.ft = conv(State.ft, qk);
+  if (State.hu) State.hu = conv(State.hu, qk);
+  State.done = conv(State.done, tk); State.pt = conv(State.pt, tk);
+  State.mv = 5;
   save();
 }
 
@@ -105,29 +105,29 @@ function migrateOld(v) {
     }
     return r;
   }
-  var had = S.done["9-1"];
+  var had = State.done["9-1"];
   var old12 = {};
-  if (v < 4) for (var dk in S.done) if (/^12-\d+$/.test(dk)) old12[v < 3 && dk === "12-12" ? "12-13" : dk] = 1;   /* a 3. lépés előtt a mintafeladat még a 12. volt */
-  S.t = mk(S.t); S.w = mk(S.w); S.done = mk(S.done);
+  if (v < 4) for (var dk in State.done) if (/^12-\d+$/.test(dk)) old12[v < 3 && dk === "12-12" ? "12-13" : dk] = 1;   /* a 3. lépés előtt a mintafeladat még a 12. volt */
+  State.t = mk(State.t); State.w = mk(State.w); State.done = mk(State.done);
   if (v < 4) {
     /* kész fejezetek: a nem bontottak új sorszámot kapnak, a kettébontottak két részre oszlanak (mindkettő kész, ha a régi kész volt) */
-    for (dk in old12) delete S.done[dk];
+    for (dk in old12) delete State.done[dk];
     for (dk in old12) {
       var oc = +dk.slice(3);
-      if (CH4[oc] != null) S.done["12-" + CH4[oc]] = 1;
-      else if (oc < 2) S.done[dk] = 1;
-      else [[2, 2, 3], [7, 8, 9], [9, 11, 12], [12, 15, 16]].forEach(function (g) { if (g[0] === oc) { S.done["12-" + g[1]] = 1; S.done["12-" + g[2]] = 1; } });
+      if (CH4[oc] != null) State.done["12-" + CH4[oc]] = 1;
+      else if (oc < 2) State.done[dk] = 1;
+      else [[2, 2, 3], [7, 8, 9], [9, 11, 12], [12, 15, 16]].forEach(function (g) { if (g[0] === oc) { State.done["12-" + g[1]] = 1; State.done["12-" + g[2]] = 1; } });
     }
     /* a régi állapotból nem kész, de most teljesen megoldott fejezetek */
     for (var ci = 0; OLDR("12-" + ci); ci++) {
       var ce = OLDR("12-" + ci), cn = ce.t.filter(function (t) { return !t.k; });
-      if (!S.done["12-" + ci] && cn.length && ce.t.every(function (t, x) { return t.k || S.t["12-" + ci + "-" + x]; }) && Object.keys(S.t).some(function (k) { return k.indexOf("12-" + ci + "-") === 0; })) S.done["12-" + ci] = 1;
+      if (!State.done["12-" + ci] && cn.length && ce.t.every(function (t, x) { return t.k || State.t["12-" + ci + "-" + x]; }) && Object.keys(State.t).some(function (k) { return k.indexOf("12-" + ci + "-") === 0; })) State.done["12-" + ci] = 1;
     }
   }
   if (v < 1) [1, 12].forEach(function (c) {
     var e = OLDR("9-" + c);
-    if (e && (c === 1 ? had : e.t.some(function (t, x) { return S.t["9-" + c + "-" + x]; })))
-      S.done["9-" + c] = e.t.every(function (t, x) { return t.k || S.t["9-" + c + "-" + x]; }) ? 1 : 0;
-    if (!S.done["9-" + c]) delete S.done["9-" + c];
+    if (e && (c === 1 ? had : e.t.some(function (t, x) { return State.t["9-" + c + "-" + x]; })))
+      State.done["9-" + c] = e.t.every(function (t, x) { return t.k || State.t["9-" + c + "-" + x]; }) ? 1 : 0;
+    if (!State.done["9-" + c]) delete State.done["9-" + c];
   });
 }

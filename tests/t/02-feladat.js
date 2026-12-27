@@ -3,21 +3,21 @@
 module.exports = async function (T) {
   const { page, ctx, browser, base, bad, section, AXE, fs, path, ROOT } = T;
   /* ---------- 2. minden feladat megoldása a felületen ---------- */
-  const cnt = {}, overflow = [];
+  const solved = {}, overflow = [];
   section('Feladatok végigkattintása');
   for (const y of [9, 10, 11, 12]) {
-    const n = await page.evaluate(y => { Y = y; home(); return topics(y).length; }, y);
+    const n = await page.evaluate(y => { curGrade = y; home(); return topics(y).length; }, y);
     for (let i = 0; i < n; i++) {
       await page.evaluate(i => lesson(i), i);
       const w = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
       if (w[0] > w[1]) overflow.push(y + '-' + i);
-      const tasks = await page.evaluate(([y, i]) => R[y + '-' + i].t.map(t => ({ k: !!t.k, bug: !!t.bug, pz: !!t.pz, tr: !!t.tr, oc: !!t.oc, o: !!t.o })), [y, i]);
+      const tasks = await page.evaluate(([y, i]) => TOPICS[y + '-' + i].t.map(t => ({ k: !!t.k, bug: !!t.bug, pz: !!t.pz, tr: !!t.tr, oc: !!t.oc, o: !!t.o })), [y, i]);
       for (let j = 0; j < tasks.length; j++) {
         const t = tasks[j], key = y + '-' + i;
         const r = await page.evaluate(async ([key, j, t]) => {
           const id = key + '-' + j, sid = qkey(key, j), box = document.getElementById('f_' + id);
           if (!box) return 'nincs feladatdoboz';
-          const q = R[key].t[j], wrap = box.parentNode;
+          const q = TOPICS[key].t[j], wrap = box.parentNode;
           /* a szerző által írt HTML (<code>, &lt;) sehol se jelenhet meg szövegként: sem a feladatban, sem a rossz válaszra adott súgóban */
           const raw = /<\/?(code|b|i|em|strong|br|pre|span)>|&(lt|gt|amp|nbsp);/;
           if (raw.test(wrap.innerText)) return 'nyers HTML a feladat szövegében: ' + raw.exec(wrap.innerText)[0];
@@ -34,20 +34,20 @@ module.exports = async function (T) {
             const ol = wrap.querySelector('ol.pz'), lis = [...ol.children], used = new Set();
             q.pz.map(s => { const l = lis.find(l => !used.has(l) && l.querySelector('.pl').textContent === s); used.add(l); return l; }).forEach(l => ol.appendChild(l));
             wrap.querySelector('button.btn').click();
-            for (let k = 0; k < 100; k++) { await new Promise(r => setTimeout(r, 100)); if (S.t[sid]) break; }
-            return S.t[sid] ? 'ok' : 'sorbarendezés: ' + box.textContent;
+            for (let k = 0; k < 100; k++) { await new Promise(r => setTimeout(r, 100)); if (State.t[sid]) break; }
+            return State.t[sid] ? 'ok' : 'sorbarendezés: ' + box.textContent;
           }
-          if (t.tr) { wrap.querySelectorAll('input.tc').forEach(inp => { inp.value = q.tr.rows[+inp.dataset.r][+inp.dataset.c]; }); wrap.querySelector('button.btn').click(); return S.t[sid] ? 'ok' : 'táblázat: ' + box.textContent; }
-          if (t.o) { wrap.querySelector('button.o[data-i="' + q.a + '"]').click(); return S.t[sid] ? 'ok' : 'teszt: ' + box.textContent; }
+          if (t.tr) { wrap.querySelectorAll('input.tc').forEach(inp => { inp.value = q.tr.rows[+inp.dataset.r][+inp.dataset.c]; }); wrap.querySelector('button.btn').click(); return State.t[sid] ? 'ok' : 'táblázat: ' + box.textContent; }
+          if (t.o) { wrap.querySelector('button.o[data-i="' + q.a + '"]').click(); return State.t[sid] ? 'ok' : 'teszt: ' + box.textContent; }
           document.getElementById('in_' + id).value = q.i[0]; wrap.querySelector('button.btn').click();
-          return S.t[sid] ? 'ok' : 'beírós: ' + box.textContent;
+          return State.t[sid] ? 'ok' : 'beírós: ' + box.textContent;
         }, [key, j, t]);
         const kind = t.k ? (t.bug ? 'hibakereső' : 'kódolós') : t.pz ? 'sorbarendezős' : t.tr ? 'nyomkövetés' : t.oc ? 'ábra–kód' : t.o ? 'teszt' : 'beírós';
-        if (r === 'ok') cnt[kind] = (cnt[kind] || 0) + 1; else bad(key + ' ' + (j + 1) + '. feladat (' + kind + '):', r);
+        if (r === 'ok') solved[kind] = (solved[kind] || 0) + 1; else bad(key + ' ' + (j + 1) + '. feladat (' + kind + '):', r);
       }
       if (!(await page.evaluate(k => isDone(k), y + '-' + i))) bad(y + '-' + i, 'a téma nem teljesíthető');
     }
   }
-  console.log('  megoldva:', JSON.stringify(cnt));
+  console.log('  megoldva:', JSON.stringify(solved));
   if (overflow.length) bad('vízszintes görgetés telefonméreten:', overflow.join(', '));
 };

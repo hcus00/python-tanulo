@@ -6,8 +6,8 @@ module.exports = async function (T) {
   /* ---------- 5. akadálymentesség (axe) ---------- */
     section('Akadálymentesség (axe)');
     const views = [
-      ['témalista', () => home()], ['lecke', () => { Y = 9; lesson(9); }], ['kódszerkesztő', () => play()],
-      ['10. évfolyam lecke', () => { Y = 10; lesson(6); }], ['11. évfolyam lecke', () => { Y = 11; lesson(2); }],
+      ['témalista', () => home()], ['lecke', () => { curGrade = 9; lesson(9); }], ['kódszerkesztő', () => play()],
+      ['10. évfolyam lecke', () => { curGrade = 10; lesson(6); }], ['11. évfolyam lecke', () => { curGrade = 11; lesson(2); }],
       ['eredmények', () => awards()], ['információ', () => info('sze')], ['feladatlap generátor', () => sheet()], ['információ – újdonságok', () => info('uj')], ['visszajelzés ablak', () => fbOpen('9-2-0')], ['érettségi lista', () => exams()], ['érettségi indítás', () => exSetup(0)], ['érettségi feladat', () => exRun(0)]
     ];
     for (const th of ['light', 'dark']) {

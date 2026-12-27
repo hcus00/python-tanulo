@@ -7,7 +7,7 @@ module.exports = async function (T) {
     const r = await page.evaluate(async () => {
       const out = { few: [], steps: null };
       let hb = null, kd = null;
-      Object.keys(R).forEach(key => R[key].t.forEach((t, j) => {
+      Object.keys(TOPICS).forEach(key => TOPICS[key].t.forEach((t, j) => {
         if (!t.k) return;
         if (!t.hs || t.hs.length + 1 < 2) out.few.push(key + '-' + j);
         if (t.bug && !hb && t.hs && t.hs.some(h => h[0] === 'l')) hb = [key, j];
@@ -15,19 +15,19 @@ module.exports = async function (T) {
       }));
       const run = async ([key, j]) => {
         const [y, i] = key.split('-').map(Number);
-        Y = y; lesson(i);
-        const id = key + '-' + j, sid = qkey(key, j), q = R[key].t[j], titles = [];
-        S.cb = 3; delete S.hu; delete S.w[sid]; delete S.t[sid]; delete S.ft[sid];
+        curGrade = y; lesson(i);
+        const id = key + '-' + j, sid = qkey(key, j), q = TOPICS[key].t[j], titles = [];
+        State.cb = 3; delete State.hu; delete State.w[sid]; delete State.t[sid]; delete State.ft[sid];
         for (let n = 0; n < 12; n++) {
           const b = document.querySelector('#tp_' + id + ' .tpb button');
           if (!b) break;
           b.click();
           titles.push(document.querySelector('#tp_' + id + ' .tpl .tpi:last-child b').textContent);
-          if (n === 0 && S.hu && S.hu[sid]) return { err: 'az első (ingyenes) tipp is elvette a bónuszt' };
+          if (n === 0 && State.hu && State.hu[sid]) return { err: 'az első (ingyenes) tipp is elvette a bónuszt' };
         }
         const sol = document.querySelector('#tp_' + id + ' .tpl .tpi:last-child pre');
-        rok(key, j);
-        return { titles, last: sol && sol.textContent.trim() === q.m.replace(/'/g, '"').trim(), hu: !!(S.hu && S.hu[sid]), cb: S.cb, ft: !!S.ft[sid], btn: !!document.querySelector('#tp_' + id + ' .tpb button') };
+        onCorrect(key, j);
+        return { titles, last: sol && sol.textContent.trim() === q.m.replace(/'/g, '"').trim(), hu: !!(State.hu && State.hu[sid]), cb: State.cb, ft: !!State.ft[sid], btn: !!document.querySelector('#tp_' + id + ' .tpb button') };
       };
       out.bug = hb && await run(hb); out.kod = kd && await run(kd);
       return out;
