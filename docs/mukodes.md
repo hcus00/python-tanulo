@@ -32,6 +32,15 @@ Sikeres ellenőrzés után (és az érettségi beadás után) az oldal stílus- 
 - **Oldalszélesség**: a tartalmi aloldalak `setV(html, "nar")` hívással 980 px szélesek, a leckék és a generátor a teljes szélességet használják. A lábléc mindig az oldal alján van.
 - Az `egyseg` teszt (`node run.js --only=egyseg`) három szélességen ellenőrzi az oldalfejet, a Vissza gombok célját, a gombok és a fejléc méretét és a vízszintes túlcsordulást.
 
+## Ikonok (emojik helyett)
+
+Az emojik minden eszközön (Windows, Android, iOS, Linux) másképp néznek ki, ezért az oldal egységes SVG ikonokat mutat helyettük. A forrásban (a `js/*.js` fájlokban és a `tananyag/` szövegeiben) továbbra is emoji áll, a cserét a `js/icons.js` végzi automatikusan: egy `MutationObserver` minden megjelenő szövegben az `EMO` tábla szerint ikonra cseréli az emojit. Kivétel a kód (`pre`, `code`, `textarea`), a program kimenete (`.rout`), az SVG-ábrák, a legördülő listák és a `data-noico` jelű elemek; az attribútumokban (title, aria-label, placeholder) nem cserél. Az ikon a szöveg színét követi (sötét témában is), a jelvényeknél a jelvény szintjének színét kapja. HTML-ből közvetlenül is kérhető: `ico("search")`.
+
+- Az ikonok a [Lucide](https://lucide.dev) készletből valók (ISC licenc, a licencszöveg a `js/icons.js` elején).
+- **Új emoji** használata előtt vedd fel a `tools/icons_gen.py` `EMO` táblájába (emoji → Lucide ikonnév), majd futtasd: `npm pack lucide-static && tar xzf lucide-static-*.tgz && python3 tools/icons_gen.py package/icons`. A `python3 tools/build.py --check` hibát jelez, ha valahol ikon nélküli emoji van.
+- Szöveges jelként maradnak (minden eszközön egyformák): → ← ↓ ↑ ↔ ▲ ▼ ▾ ✓ ✗ ✘ ✕ ⇥ ⇤ ◐.
+- A logó a `icons/icon-192.png` kép (ugyanaz, mint a telepített alkalmazás ikonja).
+
 ## Segédletek, rajzolás, projektek, megosztás
 
 - **Menü** (`js/app.js`, `menu()`): a fejléc ☰ gombja nyitja (Eredmények, Szószedet és hibakártyák, Feladatlap generátor, Információ; a Puska a kezdőlapon van). Billentyűzettel is kezelhető (nyilak, Esc), kívülre kattintva bezáródik; az „új” jelzést az `infoNew()` adja (`menuDot()`).

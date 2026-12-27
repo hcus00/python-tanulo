@@ -29,7 +29,7 @@ function gloss(tab) {
     '<div class="tabs itabs" role="group" aria-label="A szószedet lapjai">' + REFT.map(function (t) {
       return '<button id="rt_' + t[0] + '" class="' + (t[0] === cur ? "on" : "") + '" aria-pressed="' + (t[0] === cur) + '" onclick="glTab(\'' + t[0] + '\')">' + t[1] + "</button>";
     }).join("") + "</div>" +
-    '<div class="rfl"><input id="glq" class="o shin" type="search" aria-label="Keresés" placeholder="🔎 Keresés…" oninput="glFilter()" autocomplete="off">' +
+    '<div class="rfl"><input id="glq" class="o shin" type="search" aria-label="Keresés" placeholder="Keresés…" oninput="glFilter()" autocomplete="off">' +
     '<select id="gly" class="o" aria-label="Évfolyam szűrése" onchange="glFilter()"><option value="">Minden évfolyam</option>' + GR.map(function (y) { return '<option value="' + y + '">' + GL[y] + "</option>"; }).join("") + "</select></div>" +
     '<p class="mut" id="glc" aria-live="polite"></p>' +
     '<div id="rp_sz"' + (cur === "sz" ? "" : " hidden") + '></div><div id="rp_hk"' + (cur === "hk" ? "" : " hidden") + "></div>" +

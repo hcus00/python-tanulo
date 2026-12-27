@@ -345,7 +345,7 @@ const section = (s) => console.log('\n== ' + s);
     const ys = [(await btn.evaluate(e => e.getBoundingClientRect().top + scrollY))];
     await page.locator('.rn textarea').first().click(); ys.push((await btn.evaluate(e => e.getBoundingClientRect().top + scrollY)));
     await btn.click(); ys.push((await btn.evaluate(e => e.getBoundingClientRect().top + scrollY)));
-    await page.locator('.rn .trb .btn', { hasText: '◀' }).first().click(); ys.push((await btn.evaluate(e => e.getBoundingClientRect().top + scrollY)));
+    await page.locator('.rn .trb .btn[aria-label="Előző lépés"]').first().click(); ys.push((await btn.evaluate(e => e.getBoundingClientRect().top + scrollY)));
     await btn.click(); await btn.click(); ys.push((await btn.evaluate(e => e.getBoundingClientRect().top + scrollY)));
     const tn = await page.locator('.rn .tn').first().innerText();
     if (!/^3 \//.test(tn)) bad('a nyomkövető gombjai nem minden kattintásra léptek:', tn);
@@ -546,6 +546,7 @@ const section = (s) => console.log('\n== ' + s);
       let key = null, jj = null;
       Object.keys(R).forEach(k => R[k].t.forEach((t, j) => { if (!key && t.k && !t.bug && R[k].t.length) { key = k; jj = j; } }));
       const [y, i] = key.split('-').map(Number);
+      delete S.t[qkey(key, jj)];   /* a feladatot a tesztsor korábban már megoldotta; megoldott feladat nem adható be újra */
       Y = y; lesson(i);
       const q = R[key].t[jj], box = document.getElementById('f_' + key + '-' + jj), rn = box.parentNode.querySelector('.rn');
       rn.querySelector('textarea').value = q.m; rnSync(rn.id); rnCheck(rn.id);

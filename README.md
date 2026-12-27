@@ -48,13 +48,14 @@ tananyag/                   a tananyag szöveges forrásai (ezt szerkeszd)
 tools/build.py              a tananyag/ mappából legenerálja a js/data/*.js fájlokat (gyorsítótárral, párhuzamosan)
 tools/analyze.py            a kódelemzés szabályai (a build beágyazza a böngészőbe)
 tools/lektor.py             tartalmi ellenőrzés a tananyaghoz (stílus, következetesség)
+tools/icons_gen.py          a js/icons.js előállítása (emoji -> Lucide ikon tábla)
 tests/                      automatikus böngészős tesztek (Playwright)
 docs/                       részletes dokumentáció
 sw.js, manifest.webmanifest, icons/    offline használat, telepíthető alkalmazás
 .github/workflows/          GitHub Actions: tesztek minden feltöltésnél
 ```
 
-A `js/` fájljai: `config.js` (**beállítások**: GitHub-tároló és e-mail a visszajelzéshez), `app.js` (témalista, leckék, haladás, tippek), `migrate.js` (a mentett haladás átírása régi változatokról), `runner.js` (Python-futtató és szerkesztő), `exam.js` (érettségi mód), `game.js` (játékosítás), `feedback.js` (visszajelzés ablak), `info.js` (Információ oldal és **Újdonságok**), `flowchart.js` (SVG ábrák), `hibak.js` (hibaüzenet-magyarázó), `sheet.js` (feladatlap generátor), `lap.js` (digitális feladatlap), `ref.js` (szószedet, hibakártyák, puska), `proj.js` (mini-projektek), `turtle.js` (teknősgrafika), `util.js` (segédfüggvények).
+A `js/` fájljai: `config.js` (**beállítások**: GitHub-tároló és e-mail a visszajelzéshez), `app.js` (témalista, leckék, haladás, tippek), `migrate.js` (a mentett haladás átírása régi változatokról), `runner.js` (Python-futtató és szerkesztő), `exam.js` (érettségi mód), `game.js` (játékosítás), `feedback.js` (visszajelzés ablak), `info.js` (Információ oldal és **Újdonságok**), `flowchart.js` (SVG ábrák), `hibak.js` (hibaüzenet-magyarázó), `sheet.js` (feladatlap generátor), `lap.js` (digitális feladatlap), `ref.js` (szószedet, hibakártyák, puska), `proj.js` (mini-projektek), `turtle.js` (teknősgrafika), `util.js` (segédfüggvények), `icons.js` (SVG ikonok az emojik helyett, generált: `tools/icons_gen.py`).
 
 ## A tananyag bővítése
 

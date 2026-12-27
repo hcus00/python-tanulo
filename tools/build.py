@@ -1028,6 +1028,33 @@ def check_consistency():
     v2 = json.loads(rd('tests', 'package.json')).get('devDependencies', {}).get('pyodide')
     if not v1 or v1.group(1) != (v2 or '').lstrip('^~'):
         errs.append('a Pyodide verziója eltér: js/runner.js: %s, tests/package.json: %s (a kettő legyen azonos)' % (v1 and v1.group(1), v2))
+    errs += check_icons()
+    return errs
+
+
+# Szöveges jelek, amelyek minden eszközön egyformán jelennek meg, ezért nem kell helyettük ikon.
+TEXT_SYMBOLS = set('→←↓↑↔▲▼▾✓✗✘✕⇥⇤◐')
+
+
+def check_icons():
+    """Minden emojinak legyen ikonja a js/icons.js EMO táblájában (bővítés: tools/icons_gen.py), különben az oldalon
+    eszközönként eltérő emoji jelenne meg."""
+    import glob, unicodedata
+    p = os.path.join(ROOT, 'js', 'icons.js')
+    if not os.path.exists(p):
+        return ['hiányzik a js/icons.js (python3 tools/icons_gen.py)']
+    m = re.search(r'var EMO = (\{.*?\});', open(p, encoding='utf-8').read())
+    keys = sorted({k.replace('\ufe0f', '') for k in json.loads(m.group(1))}, key=len, reverse=True)
+    files = [f for f in glob.glob(os.path.join(ROOT, 'js', '*.js')) if not f.endswith('icons.js')]
+    files += [os.path.join(ROOT, 'index.html')] + glob.glob(os.path.join(SRC, '**', '*.txt'), recursive=True)
+    errs = []
+    for f in sorted(files):
+        s = open(f, encoding='utf-8').read()
+        for k in keys:
+            s = s.replace(k, '')
+        bad = sorted({ch for ch in s if ord(ch) >= 0x2100 and unicodedata.category(ch) == 'So' and ch not in TEXT_SYMBOLS})
+        if bad:
+            errs.append('%s: ikon nélküli emoji: %s (vedd fel a tools/icons_gen.py EMO táblájába, és futtasd)' % (os.path.relpath(f, ROOT), ' '.join(bad)))
     return errs
 
 

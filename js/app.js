@@ -181,7 +181,7 @@ function home() {
   var nx = -1;
   L.forEach(function (_, i) { if (nx < 0 && !isDone(Y + "-" + i)) nx = i; });
   setV('<div class="layout"><aside class="side" id="side" aria-label="Keresés, évfolyamok és eszközök">' +
-    '<input id="sq" class="o sq" type="search" aria-label="Keresés a tananyagban" placeholder="🔎 Keresés a tananyagban…" oninput="srch(this.value)" autocomplete="off">' +
+    '<input id="sq" class="o sq" type="search" aria-label="Keresés a tananyagban" placeholder="Keresés a tananyagban…" oninput="srch(this.value)" autocomplete="off">' +
     '<div class="sx"><div class="tabs">' + GR.map(function (y) { return '<button class="' + (y == Y ? "on" : "") + '" aria-label="' + GL[y] + '" aria-pressed="' + (y == Y) + '" onclick="Y=' + y + ';home()">' + GN[y] + "</button>"; }).join("") + "</div>" +
     '<div class="prog"><span>' + GL[Y] + "</span><span>" + n + "/" + L.length + " téma kész</span></div>" +
     '<div class="bar"><i style="width:' + n / L.length * 100 + '%"></i></div>' +

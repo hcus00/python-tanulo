@@ -743,3 +743,19 @@ body.lapmode #logo{pointer-events:none;cursor:default}
 .lapchip{padding:4px 10px;border-radius:999px;border:1px solid var(--bd);font-size:14px}
 .lapchip.y{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
 .lapchip.n{border-color:var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--card))}
+
+/* ===== Ikonok az emojik helyén (js/icons.js): egységes megjelenés minden eszközön, a szöveg színét követik ===== */
+.ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+.btn .ic,.pback .ic,.tabs .ic,.mnl .ic{vertical-align:middle}
+#logo{display:inline-flex;align-items:center;gap:10px}
+.logoi{width:1.25em;height:1.25em;border-radius:22%;flex:none}
+/* jelvények és ünneplés: a megszerzett jelvény ikonja a szintje színét kapja, a még meg nem szerzetté halvány */
+.bdg .bg i .ic{color:var(--mut)}
+.bdg .bg.got i .ic{color:var(--ac)}
+.bdg .bg.t1.got i .ic{color:#b45309}
+.bdg .bg.t2.got i .ic{color:#64748b}
+.bdg .bg.t3.got i .ic{color:#a16207}
+.acd i .ic{color:var(--ac)}
+:root[data-theme="dark"] .bdg .bg.t1.got i .ic{color:#f59e0b}
+:root[data-theme="dark"] .bdg .bg.t2.got i .ic{color:#cbd5e1}
+:root[data-theme="dark"] .bdg .bg.t3.got i .ic{color:#facc15}
