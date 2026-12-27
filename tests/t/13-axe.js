@@ -6,15 +6,20 @@ module.exports = async function (T) {
   /* ---------- 5. akadálymentesség (axe) ---------- */
     section('Akadálymentesség (axe)');
     const views = [
-      ['témalista', () => home()], ['lecke', () => { Y = 9; lesson(9); }], ['kódszerkesztő', () => play()],
-      ['10. évfolyam lecke', () => { Y = 10; lesson(6); }], ['11. évfolyam lecke', () => { Y = 11; lesson(2); }],
+      ['témalista', () => home()], ['lecke', () => { curGrade = 9; lesson(9); }], ['kódszerkesztő', () => play()],
+      ['10. évfolyam lecke', () => { curGrade = 10; lesson(6); }], ['11. évfolyam lecke', () => { curGrade = 11; lesson(2); }],
       ['eredmények', () => awards()], ['információ', () => info('sze')], ['feladatlap generátor', () => sheet()], ['információ – újdonságok', () => info('uj')], ['visszajelzés ablak', () => fbOpen('9-2-0')], ['érettségi lista', () => exams()], ['érettségi indítás', () => exSetup(0)], ['érettségi feladat', () => exRun(0)]
     ];
     for (const th of ['light', 'dark']) {
       for (const [name, fn] of views) {
         await page.evaluate(th => { document.documentElement.dataset.theme = th; }, th);
         await page.evaluate(`(${fn.toString()})()`);
-        await page.evaluate(() => { const t = document.getElementById('toast'); t.style.transition = 'none'; t.className = ''; t.textContent = ''; });
+        /* az átmeneti értesítések (toast, ünneplő kártyák) be- és kiúszás közben félig átlátszók, ezért mérés előtt eltüntetjük őket:
+           a kontrasztjuk teljesen látható állapotban rendben van, az elhalványuló szöveget viszont az axe hibának mérné */
+        await page.evaluate(() => {
+          const t = document.getElementById('toast'); t.style.transition = 'none'; t.className = ''; t.textContent = '';
+          celQueue.length = 0; const a = document.getElementById('ach'); if (a) a.innerHTML = '';
+        });
         await page.waitForTimeout(300);
         await page.addScriptTag({ content: AXE }).catch(() => {});
         const res = await page.evaluate(async () => {
@@ -23,5 +28,16 @@ module.exports = async function (T) {
         });
         res.forEach(v => bad('axe [' + name + ', ' + th + ']', v));
       }
+    }
+    /* az ünneplő kártya teljesen látható állapotban (a beúszás után) */
+    for (const th of ['light', 'dark']) {
+      await page.evaluate(th => { document.documentElement.dataset.theme = th; home(); celebrate({ i: '🏆', t: 'Új jelvény: próba', s: 'Ellenőrző kártya', big: true }); }, th);
+      await page.waitForTimeout(900);
+      const res = await page.evaluate(async () => {
+        const r = await axe.run('#ach', { runOnly: { type: 'tag', values: ['wcag2aa'] } });
+        return r.violations.map(v => v.id + ': ' + v.nodes.slice(0, 2).map(n => ((n.any[0] || n.all[0] || n.none[0] || {}).message || v.help).slice(0, 110)).join(' || '));
+      });
+      res.forEach(v => bad('axe [ünneplő kártya, ' + th + ']', v));
+      await page.evaluate(() => { celQueue.length = 0; document.getElementById('ach').innerHTML = ''; });
     }
 };

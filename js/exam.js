@@ -4,14 +4,14 @@
    gyakorlati feladatok (g = "m": 50 pont, bemeneti és kimeneti szövegfájlokkal, a hivatalos emelt szintű 3. feladat mintájára).
    A diák üres szerkesztővel indul: a bemenetet (input) és a feladat szövegében megadott adatokat is neki kell beírnia.
    Az adatok: EX (js/data/erettsegi.js, a tananyag/erettsegi/*.txt fájlokból generálva). */
-var EXS = null;   /* az éppen futó feladatsor állapota */
+var examState = null;   /* az éppen futó feladatsor állapota */
 var EXTAB = "k";  /* az Érettségi mód aktív lapja: k = középszint, m = emelt szint */
 
-function exInfo(id) { return (S.ex && S.ex[id]) || null; }
+function exInfo(id) { return (State.ex && State.ex[id]) || null; }
 function exTotal(e) { return e.parts.reduce(function (a, p) { return a + p.p; }, e.gen ? e.gen.p : 0); }
 /* A teszt bemeneti fájljai: a mintatesztnél a feladat mintafájljai (fa), a rejtett teszteknél a saját fájlok. */
 function exFiles(e, t) { return t[4] || e.fa || null; }
-function exCount() { return Object.keys(S.ex || {}).length; }
+function exCount() { return Object.keys(State.ex || {}).length; }
 function exBest(frac) {
   return EX.some(function (e) { var r = exInfo(e.id); return r && r.b >= frac * exTotal(e); });
 }
@@ -85,7 +85,7 @@ var EXSUB = [
 function exSub(code, samp, hid) {
   if (!hid) return Promise.resolve({ code: code, ok: true });
   return pyLoad().then(function () {
-    var P = PY.py;
+    var P = pyState.py;
     if (!P.globals.get("_exsub")) P.runPython(EXSUB);
     return JSON.parse(P.globals.get("_exsub")(code, JSON.stringify(samp), JSON.stringify(hid)));
   });
@@ -105,8 +105,8 @@ function exItem(e, i, n) {
         (r ? " · legjobb eredményed: " + r.b + "/" + r.tot : "") + "</small></span></button>";
 }
 function exams(tab) {
-  REV = false; scrollTo(0, 0);
-  if (!S.ex) S.ex = {};
+  reviewMode = false; scrollTo(0, 0);
+  if (!State.ex) State.ex = {};
   if (tab) EXTAB = tab;
   var hasM = EX.some(function (e) { return e.g === "m"; }), m = EXTAB === "m" && hasM;
   var h = pgCard("", "🎓 Érettségi mód", "home()", "Összes téma") +
@@ -181,7 +181,7 @@ function exRun(i) {
   setV('<div class="exbar"><span id="extimer" role="timer" aria-live="off"></span><span class="mut" id="exinfo">Összesen ' +
       exTotal(e) + ' pont</span>' + btnHtml("📤 Beadás és értékelés", "exSubmit()") + '</div>' +
     '<div class="exsplit"><section class="card exleft" tabindex="0" role="region" aria-label="A feladat leírása"><h2>🎓 ' +
-      esc(e.n) + '</h2><div class="tx">' + dl(e.d) + "</div>" +
+      esc(e.n) + '</h2><div class="tx">' + textHtml(e.d) + "</div>" +
     (e.c.length ? "<p><b>Az adatok</b> (ezeket neked kell a programban eltárolnod; az azonos sorszámú elemek összetartoznak):</p>" + exData(e, e.c) : "") +
     (e.fa ? exFileBox(e.fa, "Bemeneti állomány") +
       '<p class="mut"><small>A program a futtatáskor ezt a fájlt a saját mappájában találja, a megadott néven.</small></p>' : "") +
@@ -208,21 +208,21 @@ function exRun(i) {
   ta.addEventListener("input", function () { try { localStorage.setItem(key, ta.value); } catch (x) {} });
   rnInit();
   scrollTo(0, 0);
-  EXS = { i: i, acc: acc, end: min ? Date.now() + min * 60000 : 0, rn: r.id, over: false, busy: false, key: key, warned: false };
+  examState = { i: i, acc: acc, end: min ? Date.now() + min * 60000 : 0, rn: r.id, over: false, busy: false, key: key, warned: false };
   clearInterval(exTick.h);
   exTick(); exTick.h = setInterval(exTick, 1000);
 }
 
 function exTick() {
   var el = $("extimer");
-  if (!el || !EXS) { clearInterval(exTick.h); return; }
-  if (!EXS.end) { el.textContent = "⏱ időkorlát nélkül"; return; }
-  var left = Math.max(0, Math.round((EXS.end - Date.now()) / 1000));
+  if (!el || !examState) { clearInterval(exTick.h); return; }
+  if (!examState.end) { el.textContent = "⏱ időkorlát nélkül"; return; }
+  var left = Math.max(0, Math.round((examState.end - Date.now()) / 1000));
   el.textContent = "⏱ " + String(Math.floor(left / 60)).padStart(2, "0") + ":" + String(left % 60).padStart(2, "0");
   el.classList.toggle("warn", left <= 300);
-  if (left <= 300 && left > 0 && !EXS.warned) { EXS.warned = true; toast("⏱ Még 5 perced van."); }
-  if (left <= 0 && !EXS.over) {
-    EXS.over = true; el.textContent = "⏱ Lejárt az idő"; clearInterval(exTick.h);
+  if (left <= 300 && left > 0 && !examState.warned) { examState.warned = true; toast("⏱ Még 5 perced van."); }
+  if (left <= 0 && !examState.over) {
+    examState.over = true; el.textContent = "⏱ Lejárt az idő"; clearInterval(exTick.h);
     toast("⏱ Lejárt az idő, a program beadásra került.");
     exSubmit(true);
   }
@@ -230,7 +230,7 @@ function exTick() {
 
 /* ---- beadás és értékelés ---- */
 function exSubmit(auto) {
-  var st = EXS;
+  var st = examState;
   if (!st || st.busy) return;
   var e = EX[st.i], r = $(st.rn), code = r.querySelector("textarea").value, box = $("exres"), res = [], k = 0, dataOk = true;
   st.busy = true;
@@ -340,7 +340,7 @@ function exCrit(e, res, p, c, nz, dataOk) {
     return { ok: !!g0 && g0.length > 0 && g0.every(function (l) { return l.indexOf("\t") >= 0; }), kind: "tab" };
   }
   if (/^(fnev|fsor|ftab|ftart)$/.test(ks[0])) {
-    var nm = ks[1], fnz = exFnz(EXS && EXS.acc);
+    var nm = ks[1], fnz = exFnz(examState && examState.acc);
     if (ks[0] === "fnev") return { ok: !x0.skip && !!(x0.wr && nm in x0.wr), kind: "fnev", name: nm };
     if (ks[0] === "fsor") return { ok: !!(x0.wr && nm in x0.wr) && exFLines(x0.wr[nm]).length === exFLines(e.ts[0][5][nm]).length, kind: "fsor", name: nm };
     if (ks[0] === "ftab") { var fl = x0.wr && nm in x0.wr ? exFLines(x0.wr[nm]) : []; return { ok: fl.length > 0 && fl.every(function (l) { return l.indexOf("\t") >= 0; }), kind: "ftab", name: nm }; }
@@ -370,7 +370,7 @@ function exPartRows(e, res, p, nz, dataOk) {
 }
 
 function exScore(e, res, code, auto, dataOk) {
-  var st = EXS, box = $("exres");
+  var st = examState, box = $("exres");
   if (!st || !box) return;
   var nz = exNz(st.acc);
   var pts = 0, total = exTotal(e), li = "", errShown = false, nskip = res.filter(function (x) { return x.skip; }).length;
@@ -449,11 +449,11 @@ function exScore(e, res, code, auto, dataOk) {
   var pc = Math.round(pts / total * 100), jegy = exJegy(pc, e.g === "m"), cnts = !st.over || auto, em = e.g === "m";
   var msg = "";
   if (cnts) {
-    var r = (S.ex = S.ex || {})[e.id] || { b: 0, tot: total, n: 0 }, old = r.b;
+    var r = (State.ex = State.ex || {})[e.id] || { b: 0, tot: total, n: 0 }, old = r.b;
     r.n++; r.tot = total;
     if (pts > r.b) { gain((pts - r.b) * 2); r.b = pts; msg = "Új legjobb eredmény! +" + (pts - old) * 2 + " XP"; }
-    S.ex[e.id] = r;
-    touch(); checkBadges(); save(); hdr();
+    State.ex[e.id] = r;
+    touch(); checkBadges(); save(); updateHeader();
   } else msg = "Ez már időn túli próba, ezért nem számít bele a legjobb eredményedbe.";
   box.innerHTML = '<h3>' + (auto ? "Lejárt az idő – " : "") + "Eredményed: " + pts + "/" + total + " pont (" + pc + "%)</h3>" +
     '<p class="exj">' +
@@ -465,7 +465,7 @@ function exScore(e, res, code, auto, dataOk) {
     (nskip ? '<p class="mut">⚠ A rejtett adatokkal futtatott tesztek közül ' + nskip +
       " db-ot nem tudtam elvégezni, mert nem ismertem fel, hogyan tárolod el a feladatban megadott adatokat (a program az adatokat ugyanazokkal az elemekkel, ugyanabban a sorrendben várja, például külön sorozatokban, soronként vagy szótárban). Az ezektől függő szempontokra nem járt pont.</p>" : "") +
     '<ul class="exl">' + li + '</ul><div id="exan"></div>' +
-    "<details><summary>Mintamegoldás (előbb próbálkozz magad!)</summary><pre>" + hl(dq(e.m)) + "</pre></details>" +
+    "<details><summary>Mintamegoldás (előbb próbálkozz magad!)</summary><pre>" + highlight(dblQuotes(e.m)) + "</pre></details>" +
     '<div class="rb"><button class="btn gh" onclick="exSetup(' + st.i + ')">Új próba</button>' + btnHtml("Másik feladatsor", "exams()", "gh") + '</div>';
   box.scrollIntoView({ block: "start" });
   pyAnalyze(code, e.m).then(function (L) { var a = $("exan"); if (a) a.innerHTML = anHtml(L); });

@@ -248,6 +248,6 @@ function turSave(id) {
   var a = document.createElement("a");
   a.download = "rajz.png"; a.href = el._cv.toDataURL("image/png");
   document.body.appendChild(a); a.click(); a.remove();
-  S.sv = (S.sv || 0) + 1; checkBadges(); save();
+  State.sv = (State.sv || 0) + 1; checkBadges(); save();
   toast("A rajz képként mentve (rajz.png).");
 }

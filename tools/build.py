@@ -741,7 +741,7 @@ def js_sec(s):
 
 HEADER = ('/* GENERÁLT FÁJL – ne ezt szerkeszd! A forrás: tananyag/%s/ (lásd a README.md-t), újragenerálás: python3 tools/build.py\n'
           ' * %s tananyaga.\n'
-          ' * Egy téma: R["%s-<sorszám>"] = {id: stabil azonosító, n: cím, s: [szakaszok], t: [feladatok]}\n'
+          ' * Egy téma: TOPICS["%s-<sorszám>"] = {id: stabil azonosító, n: cím, s: [szakaszok], t: [feladatok]}\n'
           ' * Szakasz: [cím, szöveg, kód (elhagyható), ábra-kulcs (elhagyható)]\n'
           ' * Feladat: {id (stabil sorszám a témán belül), q, g (ábra), c (kód), o (válaszok), a (jó válasz indexe), e (magyarázat), i (elfogadott beírt válaszok), h (segítség)}\n'
           ' * A haladás a stabil azonosítókhoz kötődik („<téma id>/<feladat id>”), így a fejezetek és feladatok átrendezhetők. */')
@@ -832,7 +832,7 @@ def build_topic(job):
         t = build_task(kind, f, '%s %d. feladat (%s)' % (where, i + 1, kind))
         t['id'] = int(f['id'])
         T.append(t)
-    return ('R[' + js_str(g + '-' + str(idx)) + ']={id:' + js_str(g + '/' + topic_slug(fn)) + ',n:' + js_str(title) + ',\ns:[\n' +
+    return ('TOPICS[' + js_str(g + '-' + str(idx)) + ']={id:' + js_str(g + '/' + topic_slug(fn)) + ',n:' + js_str(title) + ',\ns:[\n' +
             ',\n'.join(js_sec(s) for s in secs) + '],\nt:[\n' + ',\n'.join(js_task(t) for t in T) + ']};')
 
 

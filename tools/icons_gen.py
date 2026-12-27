@@ -33,6 +33,21 @@ EMO = {
 }
 
 
+# színcsoportok (a CSS-ben: .ic.k-<csoport>); ami egyikben sincs (nyilak, menü, vissza), a szöveg színét kapja
+COLOR = {
+    'blue': 'info search link link-2 paperclip file-text book-open library-big download send mail smartphone image map compass '
+            'save clipboard-copy scroll-text calendar-check calendar-days users bird moon-star',
+    'green': 'check circle-check badge-check sprout tree-pine play list-checks repeat activity footprints turtle chart-line',
+    'amber': 'lightbulb star sparkle sparkles trophy medal award crown zap key-round sun-moon',
+    'red': 'bug bug-off circle-x target crosshair lock-keyhole',
+    'orange': 'flame triangle-alert rocket volcano timer shopping-cart stairs-arrow-up-right',
+    'purple': 'graduation-cap brain gem notebook-pen wand-sparkles puzzle scan-eye flask-conical orbit tornado dice-5 shuffle '
+              'chess-pawn landmark',
+    'teal': 'laptop keyboard square-terminal binary pencil wrench sliders-horizontal chart-column message-circle mountain '
+            'mountain-snow plane-takeoff arrow-big-up badge-plus printer scissors move-horizontal',
+    'pink': 'party-popper flower-2',
+}
+
 EXTRA = ['chevrons-left']   # emojihoz nem kötött, a kódból ico()-val kért ikonok
 
 
@@ -53,6 +68,11 @@ def main():
     out = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'icons_tpl.js'), encoding='utf-8').read()
     out = out.replace('/*ICONS*/', json.dumps(icons, ensure_ascii=False, indent=0, sort_keys=True).replace('\n', ''))
     out = out.replace('/*EMO*/', json.dumps(EMO, ensure_ascii=False, sort_keys=True))
+    icol = {n: c for c, ns in COLOR.items() for n in ns.split()}
+    bad = [n for n in icol if n not in icons]
+    if bad:
+        sys.exit('színezett, de nem használt ikon: ' + ', '.join(bad))
+    out = out.replace('/*ICOL*/', json.dumps(icol, sort_keys=True))
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     open(os.path.join(root, 'js', 'icons.js'), 'w', encoding='utf-8').write(out)
     print('js/icons.js: %d ikon, %d emoji' % (len(icons), len(EMO)))

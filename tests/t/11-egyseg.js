@@ -35,10 +35,29 @@ module.exports = async function (T) {
       project('kocka'); document.querySelector('.pback').click(); o.p = !!document.querySelector('.pjg');
       document.querySelector('.pback').click(); o.h = !!document.querySelector('.tgrid');
       exSetup(0); document.querySelector('.pback').click(); o.e = /Érettségi mód/.test(document.querySelector('h2.pgt').textContent);
-      Y = 9; lesson(1); o.l = !!document.querySelector('.jumpback .pback');
+      curGrade = 9; lesson(1); o.l = !!document.querySelector('.jumpback .pback');
       return o;
     });
     if (!nav.p || !nav.h || !nav.e || !nav.l) bad('egységes felület: a Vissza gombok nem a várt oldalra visznek', JSON.stringify(nav));
+    /* a fejléc és a Vissza gomb között telefonon is van hely; a Visszajelzés és a Nyomtatás gomb a cím mellett van */
+    const hd = await page.evaluate(() => {
+      info(); const gap = document.querySelector('#v .pgb').getBoundingClientRect().top - document.querySelector('header').getBoundingClientRect().bottom;
+      curGrade = 9; lesson(2); const fb = document.querySelector('#v .card .pgh h2.lt + .hact');
+      const fbRow = fb && Math.abs(fb.getBoundingClientRect().top - document.querySelector('#v .card .pgh h2').getBoundingClientRect().top) < 20;
+      cheat(); const pr = document.querySelector('#v .card .pgh .hact');
+      return { gap: Math.round(gap), fb: !!fb, fbRow, fbOld: !!document.querySelector('.fbp'), pr: !!pr && /print/.test(pr.getAttribute('onclick')) };
+    });
+    if (hd.gap < 12 || !hd.fb || !hd.fbRow || hd.fbOld || !hd.pr) bad('egységes felület: fejléc-távolság / cím melletti gombok hibásak', JSON.stringify(hd));
+    /* az emojik helyén színes SVG ikonok vannak; színes gombon az ikon a gomb szövegszínét kapja */
+    const ic = await page.evaluate(async () => {
+      cheat(); await new Promise(r => setTimeout(r, 50));
+      const t = document.querySelector('#v h2.pgt svg.ic.emo'), b = document.querySelector('#v .chk svg.ic.emo'), bulb = b && getComputedStyle(b).color;
+      home(); await new Promise(r => setTimeout(r, 50));
+      const go = document.querySelector('#v .btn:not(.gh) svg.ic'), gb = go && go.closest('.btn');
+      return { title: !!t, bulb, text: getComputedStyle(document.body).color,
+        emoLeft: /[\u{1F300}-\u{1FAFF}]/u.test(document.getElementById('v').textContent), go: go ? getComputedStyle(go).color === getComputedStyle(gb).color : null };
+    });
+    if (!ic.title || !ic.bulb || ic.bulb === ic.text || ic.emoLeft || ic.go === false) bad('egységes felület: az ikonok nem színesek / maradt emoji', JSON.stringify(ic));
     /* a lábléc rövid oldalon is alul van */
     await page.setViewportSize({ width: 1280, height: 900 });
     const ft = await page.evaluate(() => { review(); const f = document.querySelector('footer.site').getBoundingClientRect(); return innerHeight - f.bottom; });

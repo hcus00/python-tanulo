@@ -6,10 +6,10 @@ module.exports = async function (T) {
   /* ---------- 1. az adatok szerkezete ---------- */
   section('Az adatok szerkezete');
   const data = await page.evaluate(() => {
-    const out = [], keys = Object.keys(FCD);
+    const out = [], keys = Object.keys(FLOWCHARTS);
     for (const y of [9, 10, 11, 12]) {
-      for (let i = 0; R[y + '-' + i]; i++) {
-        const e = R[y + '-' + i], w = y + '-' + i;
+      for (let i = 0; TOPICS[y + '-' + i]; i++) {
+        const e = TOPICS[y + '-' + i], w = y + '-' + i;
         if (!e.n || !e.s.length || !e.t.length) out.push(w + ': üres téma');
         e.s.forEach(s => { if (s[3] && !keys.includes(s[3])) out.push(w + ': ismeretlen ábra: ' + s[3]); });
         e.t.forEach((t, j) => {
@@ -22,7 +22,7 @@ module.exports = async function (T) {
       }
     }
     EX.forEach(e => { if (e.parts.reduce((a, p) => a + p.p, e.gen ? e.gen.p : 0) !== (e.g === 'm' ? 50 : 15)) out.push('érettségi ' + e.id + ': nem ' + (e.g === 'm' ? 50 : 15) + ' pontos'); });
-    return { problems: out, topics: Object.keys(R).length, exams: EX.length };
+    return { problems: out, topics: Object.keys(TOPICS).length, exams: EX.length };
   });
   data.problems.forEach(p => bad(p));
   console.log('  témák:', data.topics, ', érettségi feladatsorok:', data.exams);
@@ -62,20 +62,20 @@ module.exports = async function (T) {
     await mctx.addInitScript((o) => { window.PY_BASE = '/__pyodide/'; try { if (!localStorage.getItem('pyt')) localStorage.setItem('pyt', JSON.stringify(o)); } catch (e) {} }, c.old);
     const mp = await mctx.newPage();
     await mp.goto(base);
-    const ms = await mp.evaluate(() => JSON.parse(JSON.stringify(S)));
+    const ms = await mp.evaluate(() => JSON.parse(JSON.stringify(State)));
     const want2 = await mp.evaluate('(' + toStable.toString() + ')(' + JSON.stringify(c.want) + ')');
     for (const k of ['done', 't', 'w', 'ft', 'pt', 'hu']) {
       if (!want2[k]) continue;
       const got = Object.keys(ms[k] || {}).sort().join(','), exp = want2[k].slice().sort().join(',');
-      if (got !== exp) bad('haladás-átírás (' + c.nev + '): S.' + k + ' = [' + got + '], várt: [' + exp + ']');
+      if (got !== exp) bad('haladás-átírás (' + c.nev + '): State.' + k + ' = [' + got + '], várt: [' + exp + ']');
     }
     if (ms.w[want2.wc[0]] !== want2.wc[1]) bad('haladás-átírás (' + c.nev + '): a hibaszámláló nem maradt meg');
-    if (ms.mv !== 5) bad('haladás-átírás (' + c.nev + '): S.mv nem 5');
+    if (ms.mv !== 5) bad('haladás-átírás (' + c.nev + '): State.mv nem 5');
     /* a stabil kulcsok a mostani tananyagban is létező feladatokra mutatnak */
-    const lost = await mp.evaluate(() => Object.keys(S.t).filter(k => !qpos(k)).concat(Object.keys(S.done).filter(k => !tpos(k))));
+    const lost = await mp.evaluate(() => Object.keys(State.t).filter(k => !qpos(k)).concat(Object.keys(State.done).filter(k => !tpos(k))));
     if (lost.length) bad('haladás-átírás (' + c.nev + '): ismeretlen kulcsok az átírás után:', lost.join(', '));
     await mp.reload();
-    const ms2 = await mp.evaluate(() => JSON.stringify(S.t) + JSON.stringify(S.done));
+    const ms2 = await mp.evaluate(() => JSON.stringify(State.t) + JSON.stringify(State.done));
     if (ms2 !== JSON.stringify(ms.t) + JSON.stringify(ms.done)) bad('haladás-átírás (' + c.nev + '): újratöltés után másodszor is átírta');
     await mctx.close();
   }

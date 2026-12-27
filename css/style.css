@@ -1,6 +1,6 @@
-:root{--bg:#f6f7fb;--card:#fff;--tx:#1f2430;--mut:#5a5f72;--ac:#2f5bdc;--ok:#15803d;--bad:#c53030;--fire:#c2410c;--onac:#fff;--code:#1e2433;--cf:#e8ecf7;--bd:#dfe3ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--pbg:#f6f8fa;--ptx:#24292f;--ck:#cf222e;--cs:#0a3069;--cc:#59636e;--cn:#0550ae;--cb:#8250df;--r:12px;--h:44px;--hc:38px}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171f;--card:#1d2230;--tx:#e8ebf3;--mut:#9aa3b8;--ac:#7c9bff;--ok:#4cc783;--bad:#ff7a7a;--fire:#fb923c;--onac:#0b1020;--code:#0e111a;--cf:#dbe3ff;--bd:#2c3345;color-scheme:dark;--pbg:#0d1117;--ptx:#c9d1d9;--ck:#ff7b72;--cs:#a5d6ff;--cc:#8b949e;--cn:#79c0ff;--cb:#d2a8ff}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#14171f;--card:#1d2230;--tx:#e8ebf3;--mut:#9aa3b8;--ac:#7c9bff;--ok:#4cc783;--bad:#ff7a7a;--fire:#fb923c;--onac:#0b1020;--code:#0e111a;--cf:#dbe3ff;--bd:#2c3345;--pbg:#0d1117;--ptx:#c9d1d9;--ck:#ff7b72;--cs:#a5d6ff;--cc:#8b949e;--cn:#79c0ff;--cb:#d2a8ff}
+:root{--i-blue:#2563eb;--i-green:#16a34a;--i-amber:#b45309;--i-red:#dc2626;--i-orange:#ea580c;--i-purple:#7c3aed;--i-teal:#0d9488;--i-pink:#db2777;--bg:#f6f7fb;--card:#fff;--tx:#1f2430;--mut:#5a5f72;--ac:#2f5bdc;--ok:#15803d;--bad:#c53030;--fire:#c2410c;--onac:#fff;--code:#1e2433;--cf:#e8ecf7;--bd:#dfe3ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--pbg:#f6f8fa;--ptx:#24292f;--ck:#cf222e;--cs:#0a3069;--cc:#59636e;--cn:#0550ae;--cb:#8250df;--r:12px;--h:44px;--hc:38px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--i-blue:#60a5fa;--i-green:#4ade80;--i-amber:#fbbf24;--i-red:#f87171;--i-orange:#fb923c;--i-purple:#a78bfa;--i-teal:#2dd4bf;--i-pink:#f472b6;--bg:#14171f;--card:#1d2230;--tx:#e8ebf3;--mut:#9aa3b8;--ac:#7c9bff;--ok:#4cc783;--bad:#ff7a7a;--fire:#fb923c;--onac:#0b1020;--code:#0e111a;--cf:#dbe3ff;--bd:#2c3345;color-scheme:dark;--pbg:#0d1117;--ptx:#c9d1d9;--ck:#ff7b72;--cs:#a5d6ff;--cc:#8b949e;--cn:#79c0ff;--cb:#d2a8ff}}
+:root[data-theme="dark"]{--i-blue:#60a5fa;--i-green:#4ade80;--i-amber:#fbbf24;--i-red:#f87171;--i-orange:#fb923c;--i-purple:#a78bfa;--i-teal:#2dd4bf;--i-pink:#f472b6;color-scheme:dark;--bg:#14171f;--card:#1d2230;--tx:#e8ebf3;--mut:#9aa3b8;--ac:#7c9bff;--ok:#4cc783;--bad:#ff7a7a;--fire:#fb923c;--onac:#0b1020;--code:#0e111a;--cf:#dbe3ff;--bd:#2c3345;--pbg:#0d1117;--ptx:#c9d1d9;--ck:#ff7b72;--cs:#a5d6ff;--cc:#8b949e;--cn:#79c0ff;--cb:#d2a8ff}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{display:block}
@@ -355,7 +355,6 @@ p.an.ok{color:var(--ok)}
 /* visszajelzés */
 .fbl{display:inline-block;background:var(--bg);border:1px solid var(--bd);border-radius:999px;padding:4px 12px;margin:10px 0 0;color:var(--mut);font:inherit;font-size:13px;text-decoration:none;cursor:pointer;transition:border-color .15s,color .15s}
 .fbl:hover{color:var(--ac);border-color:var(--ac)}
-.fbp{margin:14px 0 0}
 .qh{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
 .qh p{flex:1;min-width:0;margin-top:0}
 .fbi{flex:none;width:32px;height:32px;padding:0;border:1px solid var(--bd);border-radius:50%;background:var(--bg);font-size:14px;line-height:1;cursor:pointer;opacity:.75;transition:opacity .15s,border-color .15s}
@@ -493,7 +492,7 @@ input.shnum{width:100%;padding:8px;text-align:center}
 @page{size:A4;margin:14mm 15mm}
 @media print{
   html,body{background:#fff!important;color:#000}
-  header,footer.site,.fnav,#toast,.skip,.shui,.shwn,#shwarn,.fbl,.fbp{display:none!important}
+  header,footer.site,.fnav,#toast,.skip,.shui,.shwn,#shwarn,.fbl{display:none!important}
   .wrap{max-width:none;padding:0}
   #v,#v.shwide{max-width:none;margin:0;padding:0}
   .shgrid{display:block;margin:0}
@@ -636,14 +635,34 @@ header{display:flex;justify-content:space-between;align-items:center;flex-wrap:w
 .rb,.trys{margin-top:12px}
 .shui .shact{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;align-items:stretch}
 
-/* oldalfej: Vissza gomb + cím, minden aloldalon ugyanott */
-.pgb{margin:0 0 12px}
+/* oldalfej: Vissza gomb + cím, minden aloldalon ugyanott. Keskeny képernyőn a gomb a tartalom fölött van (a fejléctől
+   jól elválasztva), asztali gépen a tartalom mellett, balra, és görgetéskor is látszik, mint a leckék oldalsávja. */
+.pgb{margin:16px 0 12px}
+@media screen and (min-width:960px){
+  #v.sub{display:grid;grid-template-columns:190px minmax(0,1fr);gap:0 24px;align-items:start;margin-top:16px}
+  #v.sub.nar{max-width:1194px}
+  #v.sub>*{grid-column:2}
+  #v.sub>.pgb{grid-column:1;grid-row:1/span 9;position:sticky;top:16px;margin:0}
+  #v.sub>.pgb .pback{width:100%}
+  #v.sub>.pgb+.card{margin-top:0}
+}
 .pback{display:inline-flex;align-items:center;gap:6px;min-height:var(--h);margin:0;padding:0 16px 0 10px;border:1px solid var(--bd);border-radius:999px;background:transparent;color:var(--tx);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
 .pback .arw{display:grid;place-items:center;flex:none;width:24px;height:24px;color:var(--ac);transition:transform .15s}
 .pback:hover{background:color-mix(in srgb,var(--ac) 10%,var(--card));border-color:var(--ac)}
 .pback:hover .arw{transform:translateX(-3px)}
 .pback:active{transform:scale(.96)}
 .pgt{margin:0 0 14px;font-size:24px;line-height:1.25}
+h2.lt{margin:0 0 .83em}
+/* cím és mellette egy kisebb gomb (Visszajelzés, Nyomtatás) */
+.pgh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 14px}
+.pgh>h2{margin:0;min-width:0}
+.pgh>h2.lt{margin:0 0 .3em}
+.hact{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;margin:-2px 0 0;padding:0 14px;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--mut);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.hact:hover{color:var(--ac);border-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--card))}
+.hact:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.hact .ic{width:18px;height:18px}
+@media(max-width:560px){.hact{width:40px;padding:0;justify-content:center}.hact .hl{display:none}}
+@media print{.hact{display:none!important}}
 
 /* fülek és szűrők: egy forma */
 .tabs{display:flex;gap:8px;margin:0 0 16px}
@@ -666,7 +685,7 @@ select.o,input.o{min-height:var(--h)}
   .pgt{font-size:22px}
 }
 @media(min-width:960px){.jumpback{display:none}}
-@media(max-width:959px){.jumpback{margin:4px 0 0}.jumpback+.jump{margin-top:10px}}
+@media(max-width:959px){.jumpback{margin:16px 0 0}.jumpback+.jump{margin-top:10px}}
 @media(max-width:560px){.itabs{display:grid;grid-template-columns:1fr 1fr}.itabs button:last-child:nth-child(odd){grid-column:1/-1}}
 @media(min-width:960px){.side .tools{margin:14px 0 0;grid-template-columns:1fr}.side .tools .btn{justify-content:flex-start;padding:0 14px;font-size:15px;text-align:left}}
 @media print{.pgb{display:none!important}}
@@ -708,15 +727,24 @@ input.tc.no{border-color:var(--bad);border:0;background:color-mix(in srgb,var(--
 body.lapmode .st>:not(#th){display:none}
 body.lapmode header{flex-direction:row;align-items:center;flex-wrap:nowrap}
 body.lapmode #logo{pointer-events:none;cursor:default}
-.lapnf .rb .btn.ck,.lapnf button[onclick^="rin("],.lapnf button[onclick^="trCheck("],.lapnf button[onclick^="pzCheck("],.lapnf button[onclick^="lapKim("]{display:none}
+.lapnf .rb .btn.ck,.lapnf button[onclick^="checkInput("],.lapnf button[onclick^="trCheck("],.lapnf button[onclick^="pzCheck("],.lapnf button[onclick^="lapKim("]{display:none}
 .o.sel{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--bg));font-weight:600}
 .lapchips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
 .lapchip{padding:4px 10px;border-radius:999px;border:1px solid var(--bd);font-size:14px}
 .lapchip.y{border-color:var(--ok);color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--card))}
 .lapchip.n{border-color:var(--bad);color:var(--bad);background:color-mix(in srgb,var(--bad) 8%,var(--card))}
 
-/* ===== Ikonok az emojik helyén (js/icons.js): egységes megjelenés minden eszközön, a szöveg színét követik ===== */
+/* ===== Ikonok az emojik helyén (js/icons.js): egységes megjelenés minden eszközön ===== */
 .ic{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+/* színes ikonok: a színcsoportot a tools/icons_gen.py COLOR táblája adja, a színek (--i-*) a fájl elején, világos és sötét témához */
+.ic.k-blue{color:var(--i-blue)}.ic.k-green{color:var(--i-green)}.ic.k-amber{color:var(--i-amber)}.ic.k-red{color:var(--i-red)}
+.ic.k-orange{color:var(--i-orange)}.ic.k-purple{color:var(--i-purple)}.ic.k-teal{color:var(--i-teal)}.ic.k-pink{color:var(--i-pink)}
+/* az oldalcímekben és a kezdőlap gombjain az ikon halvány, saját színű lapkán ül */
+.pgt .ic,.side .tools .btn .ic{box-sizing:content-box;padding:5px;border-radius:10px;background:color-mix(in srgb,currentColor 15%,transparent)}
+.pgt .ic{width:.9em;height:.9em;vertical-align:-.25em;margin-right:2px}
+.side .tools .btn .ic{width:16px;height:16px;padding:4px;border-radius:8px}
+/* színes hátterű gombon (kiemelt gomb, kiválasztott fül, lebegő Következő) az ikon a gomb szövegszínét kapja */
+.btn:not(.gh) .ic,.tabs button.on .ic,.chip.on .ic,.fnb.nx .ic,.seg input:checked+span .ic,.lvn .ic,.shnb .ic{color:inherit}
 .btn .ic,.pback .ic,.tabs .ic,.mnl .ic{vertical-align:middle}
 #logo{min-height:var(--hc);background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:left;display:inline-flex;align-items:center;gap:10px}
 .logoi{width:1.25em;height:1.25em;border-radius:22%;flex:none}

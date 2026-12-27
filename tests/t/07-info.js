@@ -6,9 +6,9 @@ module.exports = async function (T) {
     section('Információ oldal');
     const r = await page.evaluate(() => {
       const o = {};
-      S.nv = '';
+      State.nv = '';
       home(); o.dot = !!document.querySelector('#mnb.nw');
-      info(); o.firstTab = document.querySelector('.itabs button.on').id; o.seen = S.nv === NEWS[0].v;
+      info(); o.firstTab = document.querySelector('.itabs button.on').id; o.seen = State.nv === NEWS[0].v;
       o.hid = [...document.querySelectorAll('.ipn')].filter(x => !x.hidden).length;
       home(); o.dot2 = !!document.querySelector('#mnb.nw');
       info('sze'); o.sze = /Bemenet<\/b> mezőbe|Bemenet mezőbe/.test(document.querySelector('.ipn:not([hidden])').textContent);

@@ -1,18 +1,18 @@
 /*
  * Segédletek: Szószedet, Hibakártyák (a leckék „Gyakori hiba” dobozaiból) és a nyomtatható Puska.
- * Az adatok a leckékből (R[...].s[k][4]: {k: kulcsgondolatok, h: hibakártyák}) és a js/data/szotar.js-ből (GLOS) jönnek.
+ * Az adatok a leckékből (TOPICS[...].s[k][4]: {k: kulcsgondolatok, h: hibakártyák}) és a js/data/szotar.js-ből (GLOS) jönnek.
  */
 function goTopic(k) {
   var m = /^(\d+)-(\d+)$/.exec(k);
-  if (!m || !R[k]) return;
-  Y = +m[1];
+  if (!m || !TOPICS[k]) return;
+  curGrade = +m[1];
   lesson(+m[2]);
 }
-function refTitle(k) { return (R[k] ? (+k.split("-")[1] + 1) + ". " + R[k].n : k); }
+function refTitle(k) { return (TOPICS[k] ? (+k.split("-")[1] + 1) + ". " + TOPICS[k].n : k); }
 function refLink(k) { return '<button class="lnk" onclick="goTopic(\'' + k + '\')">→ ' + esc(refTitle(k)) + "</button>"; }
 function refCards() {
   var L = [];
-  GR.forEach(function (y) {
+  GRADES.forEach(function (y) {
     topics(y).forEach(function (e, i) {
       e.s.forEach(function (s) { if (s[4]) s[4].h.forEach(function (h) { L.push({ k: y + "-" + i, h: h }); }); });
     });
@@ -22,7 +22,7 @@ function refCards() {
 
 var REFT = [["sz", "📖 Szószedet"], ["hk", "⚠️ Hibakártyák"]];
 function gloss(tab) {
-  REV = false;
+  reviewMode = false;
   scrollTo(0, 0);
   var cur = tab || "sz";
   setV(pgCard("info", "📖 Szószedet és hibakártyák", "home()", "Összes téma") +
@@ -32,7 +32,7 @@ function gloss(tab) {
     }).join("") + "</div>" +
     '<div class="rfl"><input id="glq" class="o shin" type="search" aria-label="Keresés" placeholder="Keresés…" oninput="glFilter()" autocomplete="off">' +
     '<select id="gly" class="o" aria-label="Évfolyam szűrése" onchange="glFilter()"><option value="">Minden évfolyam</option>' +
-      GR.map(function (y) { return '<option value="' + y + '">' + GL[y] + "</option>"; }).join("") + "</select></div>" +
+      GRADES.map(function (y) { return '<option value="' + y + '">' + GRADE_NAME[y] + "</option>"; }).join("") + "</select></div>" +
     '<p class="mut" id="glc" aria-live="polite"></p>' +
     '<div id="rp_sz"' + (cur === "sz" ? "" : " hidden") + '></div><div id="rp_hk"' + (cur === "hk" ? "" : " hidden") + "></div>" +
     '</div>', "nar");
@@ -55,11 +55,11 @@ function glFilter() {
     L.sort(function (a, b) { return a[0].localeCompare(b[0], "hu"); });
     n = L.length;
     h = L.map(function (g) {
-      return '<div class="gli"><b>' + esc(g[0]) + "</b><p>" + esc(dq(g[1])) + "</p>" + refLink(g[2]) + "</div>";
+      return '<div class="gli"><b>' + esc(g[0]) + "</b><p>" + esc(dblQuotes(g[1])) + "</p>" + refLink(g[2]) + "</div>";
     }).join("");
     $("glc").textContent = n + " szó" + (T.length || y ? " a szűrésnek megfelelően" : "");
   } else {
-    var C = refCards().filter(function (c) { return ok(c.h.join(" ") + " " + R[c.k].n, c.k); });
+    var C = refCards().filter(function (c) { return ok(c.h.join(" ") + " " + TOPICS[c.k].n, c.k); });
     n = C.length;
     h = C.map(function (c) { return hbox(c.h) + '<p class="gll">' + refLink(c.k) + "</p>"; }).join("");
     $("glc").textContent = n + " hibakártya" + (T.length || y ? " a szűrésnek megfelelően" : "") + ". A kártyák a leckék „Gyakori hiba” dobozaiból jönnek.";
@@ -68,17 +68,17 @@ function glFilter() {
 }
 
 /* ---- Puska: a leckék Összefoglalás-szakaszaiból és Kulcsgondolat-dobozaiból, nyomtatható ---- */
-var CHY = 9;
+var cheatGrade = 9;
 function cheat(y) {
-  REV = false;
+  reviewMode = false;
   scrollTo(0, 0);
-  if (y) CHY = y;
-  var h = pgCard("cheat", "🧾 Puska", "home()", "Összes téma") +
+  if (y) cheatGrade = y;
+  var h = pgCard("cheat", "🧾 Puska", "home()", "Összes téma", hdBtn("🖨", "Nyomtatás", "print()", "Nyomtatás vagy mentés PDF-ként")) +
       '<p class="mut noprint">A leckék kulcsgondolataiból és összefoglalásaiból készül, évfolyamonként. A <b>Nyomtatás</b> gombbal papírra vagy PDF-be mentheted.</p>' +
-    '<div class="tabs itabs noprint" role="group" aria-label="Évfolyam">' + GR.map(function (g) {
-      return '<button class="' + (g == CHY ? "on" : "") + '" aria-pressed="' + (g == CHY) + '" onclick="cheat(' + g + ')">' + GN[g] + "</button>";
-    }).join("") + '</div><p class="noprint">' + btnHtml("🖨 Nyomtatás / mentés PDF-ként", "print()") + '</p><h3 class="chh">' + GL[CHY] + '</h3><div class="chg">';
-  topics(CHY).forEach(function (e, i) {
+    '<div class="tabs itabs noprint" role="group" aria-label="Évfolyam">' + GRADES.map(function (g) {
+      return '<button class="' + (g == cheatGrade ? "on" : "") + '" aria-pressed="' + (g == cheatGrade) + '" onclick="cheat(' + g + ')">' + GRADE_SHORT[g] + "</button>";
+    }).join("") + '</div><h3 class="chh">' + GRADE_NAME[cheatGrade] + '</h3><div class="chg">';
+  topics(cheatGrade).forEach(function (e, i) {
     var K = [], S2 = null;
     e.s.forEach(function (s) {
       if (s[4]) s[4].k.forEach(function (x) { K.push(x); });
@@ -86,8 +86,8 @@ function cheat(y) {
     });
     if (!K.length && !S2) return;
     h += '<section class="chs"><h4>' + (i + 1) + ". " + esc(e.n) + "</h4>" +
-      (K.length ? "<ul class=\"chk\">" + K.map(function (x) { return "<li>💡 " + dl(x) + "</li>"; }).join("") + "</ul>" : "") +
-      (S2 ? '<div class="tx">' + dl(S2[1]) + "</div>" : "") + "</section>";
+      (K.length ? "<ul class=\"chk\">" + K.map(function (x) { return "<li>💡 " + textHtml(x) + "</li>"; }).join("") + "</ul>" : "") +
+      (S2 ? '<div class="tx">' + textHtml(S2[1]) + "</div>" : "") + "</section>";
   });
   h += '</div></div>';
   setV(h, "nar");

@@ -6,8 +6,9 @@
 var NEWS = [
   { v: "2026.12.27", d: "2026. december 27.", t: "Egyszer beadható feladatok, egységes ikonok", i: [
     "✅ Egy feladatot <b>csak egyszer lehet sikeresen beadni</b>: a megoldott feladat lezárul, és a helyes válasz látszik rajta. Az <b>🔁 Ismétlőben</b> a korábban elrontott feladat egyszer még megoldható (+5 XP), utána ott is lezárul.",
-    "🖼️ Az emojik helyett <b>egységes ikonok</b> jelennek meg, így az oldal minden telefonon és gépen ugyanúgy néz ki.",
-    "↩️ Az aloldalakon a <b>Vissza</b> gomb a tartalom fölé, a kártyán kívülre került.",
+    "🖼️ Az emojik helyett <b>egységes, színes ikonok</b> jelennek meg, így az oldal minden telefonon és gépen ugyanúgy néz ki.",
+    "↩️ Az aloldalakon a <b>Vissza</b> gomb a tartalmon kívülre került: számítógépen a tartalom mellett, balra (mint a leckéknél), telefonon fölötte.",
+    "💬 A leckéknél a <b>Visszajelzés</b>, a Puskán a <b>Nyomtatás</b> gomb a cím mellé került.",
     "🛠 A háttérben: a haladásod a tananyag átrendezése után is megmarad, a fejezetek sorrendje szabadon változhat."
   ] },
   { v: "2026.12.07e", d: "2026. december 7.", t: "Következetesebb nyomkövetés, Puska a kezdőlapon", i: [
@@ -63,12 +64,12 @@ var NEWS = [
 
 var INFO_TABS = [["uj", "🆕 Újdonságok"], ["rol", "Az oldalról"], ["fel", "Felépítés"], ["sze", "Kódszerkesztő"], ["tip", "Tippek, elemzés"], ["tan", "Tanároknak"], ["adat", "Adatok"]];
 
-function infoNew() { try { return !!(window.NEWS && NEWS.length && S.nv !== NEWS[0].v); } catch (e) { return false; } }
+function infoNew() { try { return !!(window.NEWS && NEWS.length && State.nv !== NEWS[0].v); } catch (e) { return false; } }
 function infoDot() { var b = $("infob"); if (b) b.classList.toggle("nw", infoNew()); if (window.menuDot) menuDot(); }
 
 function infoPanel(id) {
   var nT = 0, nQ = 0, c = {};
-  GR.forEach(function (y) { topics(y).forEach(function (e) { nT++; nQ += e.t.length; }); });
+  GRADES.forEach(function (y) { topics(y).forEach(function (e) { nT++; nQ += e.t.length; }); });
   EX.forEach(function (e) { c[e.g] = (c[e.g] || 0) + 1; });
   if (id === "uj") return NEWS.map(function (n) {
     return '<h3>' + esc(n.t) + ' <small class="mut">· ' + esc(n.d) + "</small></h3><ul>" + n.i.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
@@ -112,7 +113,7 @@ function infoPanel(id) {
 }
 
 function info(tab) {
-  REV = false;
+  reviewMode = false;
   scrollTo(0, 0);
   var cur = tab || (infoNew() ? "uj" : "rol");
   setV(pgCard("info", "ℹ️ Információ", "home()", "Összes téma") +
@@ -132,6 +133,6 @@ function infoTab(id) {
   if (id === "uj") infoSeen();
 }
 function infoSeen() {
-  if (NEWS.length && S.nv !== NEWS[0].v) { S.nv = NEWS[0].v; save(); menuDot(); }
+  if (NEWS.length && State.nv !== NEWS[0].v) { State.nv = NEWS[0].v; save(); menuDot(); }
   var b = $("it_uj"); if (b) b.classList.remove("nw");
 }

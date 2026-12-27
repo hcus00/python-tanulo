@@ -1,19 +1,19 @@
 /*
  * Digitális feladatlap: a tanár a Feladatlap generátorból linket készít, a tanuló a linket megnyitva a lapot az oldalon oldja meg,
  * azonnali ellenőrzéssel (vagy, ha a tanár úgy kéri, csak a beadás után értékelve). A link a lap beállításait tartalmazza (nincs szerver), a feladatok a generátor ugyanazon összeállításából jönnek.
- * A feladatok egy virtuális témában (R["0-0"]) élnek, hogy a lecke-feladatok megjelenítői és ellenőrzői használhatók legyenek;
- * a válaszokat a rok() / bad() a lapOk() / lapBad() függvényekhez irányítja, a haladást, XP-t és jelvényeket nem érintik.
+ * A feladatok egy virtuális témában (TOPICS["0-0"]) élnek, hogy a lecke-feladatok megjelenítői és ellenőrzői használhatók legyenek;
+ * a válaszokat a onCorrect() / bad() a lapOk() / lapBad() függvényekhez irányítja, a haladást, XP-t és jelvényeket nem érintik.
  */
 var LAP = null;
 var LAPQ = "0-0";
 
 /* ---- tanári oldal: link készítése ---- */
 function lapLink(gi) {
-  var c = SHC, o = { t: c.title, s: c.sub, g: c.g, n: c.n, p: c.p, grp: c.grp, ord: c.order, seed: c.seed, b: c.band, bd: c.bands, gi: gi || 0, pl: SHD ? SHD.pool.length : 0, nf: c.nofb ? 1 : 0, nc: c.fcap === false ? 1 : 0 };
+  var c = sheetCfg, o = { t: c.title, s: c.sub, g: c.g, n: c.n, p: c.p, grp: c.grp, ord: c.order, seed: c.seed, b: c.band, bd: c.bands, gi: gi || 0, pl: sheetDoc ? sheetDoc.pool.length : 0, nf: c.nofb ? 1 : 0, nc: c.fcap === false ? 1 : 0 };
   return location.href.split("#")[0] + "#lap=" + b64e(JSON.stringify(o));
 }
 function lapCopy(gi) {
-  if (!SHD || !SHD.groups[0].L.length) { toast("Előbb jelölj be témákat és feladatokat."); return; }
+  if (!sheetDoc || !sheetDoc.groups[0].L.length) { toast("Előbb jelölj be témákat és feladatokat."); return; }
   var url = lapLink(gi), done = function () { toast("A link a vágólapra került. Küldd el a tanulóknak (például a naplóban vagy e-mailben)."); };
   var fb = function () {
     var e = $("shlkb");
@@ -25,7 +25,7 @@ function lapCopy(gi) {
 function lapLinks() {
   var e = $("shlk");
   if (!e) return;
-  var g2 = SHC.grp > 1;
+  var g2 = sheetCfg.grp > 1;
   e.innerHTML = '<button class="btn gh" onclick="lapCopy(0)">🔗 Digitális változat' + (g2 ? " (A)" : "") + "</button>" +
       (g2 ? btnHtml("🔗 Digitális változat (B)", "lapCopy(1)", "gh") : "");
 }
@@ -36,7 +36,7 @@ function lapOpen(b64) {
   try { o = JSON.parse(b64d(b64)); } catch (e) { o = null; }
   if (!o || !Array.isArray(o.g) || !o.n || !o.p) { toast("A feladatlap linkje sérült."); return false; }
   setV('<div class="card"><h2 class="pgt">📝 Feladatlap</h2><p class="mut" id="shld">A feladatok betöltése…</p></div>', "nar lap");
-  var go = function () { SHL = true; lapStart(o); };
+  var go = function () { sheetLoaded = true; lapStart(o); };
   if (typeof WB !== "undefined") go();
   else {
     var s = document.createElement("script");
@@ -50,8 +50,8 @@ function lapOpen(b64) {
 function lapStart(o, gi) {
   var c = shDefault();
   c.title = String(o.t || c.title).slice(0, 80); c.sub = String(o.s || "").slice(0, 80);
-  c.g = o.g.filter(function (k) { return R[k]; });
-  SHK.forEach(function (t) { if (typeof o.n[t.k] === "number") c.n[t.k] = Math.max(0, Math.min(30, o.n[t.k])); if (typeof o.p[t.k] === "number") c.p[t.k] = Math.max(0, Math.min(50, o.p[t.k])); });
+  c.g = o.g.filter(function (k) { return TOPICS[k]; });
+  SHEET_TYPES.forEach(function (t) { if (typeof o.n[t.k] === "number") c.n[t.k] = Math.max(0, Math.min(30, o.n[t.k])); if (typeof o.p[t.k] === "number") c.p[t.k] = Math.max(0, Math.min(50, o.p[t.k])); });
   c.grp = o.grp > 1 ? 2 : 1; c.order = o.ord || "tipus"; c.seed = String(o.seed || c.seed).replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 12);
   if (Array.isArray(o.b) && o.b.length === 4) c.band = o.b.map(function (x) { return Math.max(1, Math.min(100, +x || 50)); });
   c.bands = o.bd !== false; c.fcap = !o.nc;
@@ -61,7 +61,7 @@ function lapStart(o, gi) {
   var L = D.groups[gi].L;
   if (!L.length) { setV('<div class="card"><h2 class="pgt">📝 Feladatlap</h2><p>Ebből a linkből nem jött ki feladat. Kérj új linket a tanárodtól.</p><p class="acts">' +
       btnHtml("Az oldal kezdőlapja", "home()", "gh") + '</p></div>', "nar lap"); return; }
-  R[LAPQ] = { n: c.title, s: [], t: L.map(function (x) { return x.it.q; }) };
+  TOPICS[LAPQ] = { n: c.title, s: [], t: L.map(function (x) { return x.it.q; }) };
   LAP = { c: c, D: D, gi: gi, L: L, o: o, ok: {}, bad: {}, name: (LAP && LAP.name) || "", fin: false, nf: !!o.nf, sel: {} };
   lapView();
 }
@@ -76,20 +76,20 @@ function lapTask(x, j) {
   var pill = pt ? ' <span class="lappt">(' + pt + " pont)</span>" : "";
   if (kind === "kimenet" && /\n/.test(q.i[0])) {
     return '<div style="margin-bottom:20px"><p><b>' + (j + 1) + ". " + q.q + "</b>" + pill + "</p>" +
-        (q.g ? '<div class="task-fig">' + fig(q.g) + "</div>" : "") + (q.c ? "<pre>" + hl(dq(q.c)) + "</pre>" : "") +
+        (q.g ? '<div class="task-fig">' + flowFig(q.g) + "</div>" : "") + (q.c ? "<pre>" + highlight(dblQuotes(q.c)) + "</pre>" : "") +
       (q.bm !== undefined ? "<p><b>Bemenet</b> (soronként)</p><pre>" + esc(q.bm) + "</pre>" : "") +
       '<label class="rl" for="lk_' + j + '">A program kimenete (soronként egy kiírás):</label><textarea class="rin" id="lk_' +
         j + '" rows="' + Math.min(10, (q.i[0].match(/\n/g) || []).length + 2) + '" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>' +
-      '<button class="btn" onclick="lapKim(' + j + ')">Ellenőrzés</button><div class="fb" id="f_' + fid(LAPQ, j) + '" aria-live="polite"></div></div>';
+      '<button class="btn" onclick="lapKim(' + j + ')">Ellenőrzés</button><div class="fb" id="f_' + elemId(LAPQ, j) + '" aria-live="polite"></div></div>';
   }
   return taskHtml(q, LAPQ, j, j + 1).replace("</b></p><button", "</b>" + pill + "</p><button");
 }
 function lapKim(j) {
   if (LAP.nf) return;
   var q = LAP.L[j].it.q, v = $("lk_" + j).value;
-  if (rnNorm(v) === rnNorm(q.i[0])) return rok(LAPQ, j);
+  if (rnNorm(v) === rnNorm(q.i[0])) return onCorrect(LAPQ, j);
   bad(LAPQ, j);
-  $("f_" + fid(LAPQ, j)).textContent = "Még nem egyezik a kimenet. Kövesd végig a programot sorról sorra!";
+  $("f_" + elemId(LAPQ, j)).textContent = "Még nem egyezik a kimenet. Kövesd végig a programot sorról sorra!";
 }
 function lapView() {
   var c = LAP.c, N = LAP.L.length, g2 = LAP.D.groups.length > 1;
@@ -132,7 +132,7 @@ function lapStatus() {
 }
 function lapOk(j) {
   if (!LAP.ok[j]) LAP.ok[j] = 1;
-  var box = $("f_" + fid(LAPQ, j));
+  var box = $("f_" + elemId(LAPQ, j));
   if (box) { box.textContent = LAP.bad[j] ? "Helyes! (de nem elsőre, így nem jár érte pont)" : "Helyes! 🎉" + (lapPts(j) ? " +" + lapPts(j) + " pont" : ""); }
   var q = LAP.L[j].it.q;
   if (box && q.e && !q.k) box.innerHTML += '<br><span style="font-weight:400">' + q.e + "</span>";
@@ -140,7 +140,7 @@ function lapOk(j) {
 }
 function lapBad(j) {
   if (!LAP.ok[j]) LAP.bad[j] = (LAP.bad[j] || 0) + 1;
-  var b = $("f_" + fid(LAPQ, j));
+  var b = $("f_" + elemId(LAPQ, j));
   if (b && !reduced()) fxTask(b.parentNode, "shk");
 }
 /* ---- „csak a beadás után” mód: a válaszok a beadáskor értékelődnek ---- */
@@ -152,7 +152,7 @@ function lapSel(j, k, b) {
 }
 function lapNz(x) { return String(x).trim().toLowerCase().replace(/\s+/g, " "); }
 function lapAnswered(j) {
-  var q = LAP.L[j].it.q, b = lapBox(j), f = fid(LAPQ, j), e;
+  var q = LAP.L[j].it.q, b = lapBox(j), f = elemId(LAPQ, j), e;
   if (!b) return false;
   if (q.k) { e = b.querySelector(".rn textarea"); return !!e && e.value.trim() !== (q.st || "").trim(); }
   if (q.pz) return true;
@@ -174,11 +174,11 @@ function lapTests(code, T, files) {
   return run(0);
 }
 function lapEvalOne(j) {
-  var q = LAP.L[j].it.q, b = lapBox(j), f = fid(LAPQ, j), e;
+  var q = LAP.L[j].it.q, b = lapBox(j), f = elemId(LAPQ, j), e;
   if (!b) return Promise.resolve(false);
   if (q.k) {
     e = b.querySelector(".rn");
-    return e && RN[e.id] ? lapTests(e.querySelector("textarea").value, RN[e.id].tests, RN[e.id].files) : Promise.resolve(false);
+    return e && editors[e.id] ? lapTests(e.querySelector("textarea").value, editors[e.id].tests, editors[e.id].files) : Promise.resolve(false);
   }
   if (q.pz) {
     var tx = [].map.call($("pz_" + f).querySelectorAll(".pl"), function (x) { return x.textContent; });
@@ -217,7 +217,7 @@ function lapFinish() {
     LAP.ok = {}; LAP.bad = {}; LAP.fin = true;
     V.forEach(function (v, j) {
       if (v) LAP.ok[j] = 1;
-      var fb = $("f_" + fid(LAPQ, j));
+      var fb = $("f_" + elemId(LAPQ, j));
       if (fb) fb.innerHTML = v ? "✅ Helyes" + (lapPts(j) ? " (+" + lapPts(j) + " pont)" : "") : "❌ Nem helyes";
     });
     var t = $("lapt"); if (t) t.inert = true;
