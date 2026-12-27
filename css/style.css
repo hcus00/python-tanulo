@@ -639,6 +639,14 @@ header{display:flex;justify-content:space-between;align-items:center;flex-wrap:w
    jól elválasztva). Asztali gépen a tartalom középen marad, a gomb a bal oldali margóba, a kártya tetejével egy vonalba kerül,
    és görgetéskor is látszik; ha a margó keskeny, csak a kerek nyíl látszik (a felirat a title / aria-label). */
 .pgb{margin:16px 0 12px}
+/* telefonon és tableten a Vissza gomb lent lebeg, mint a leckék lapozója (gépelés közben elbújik) */
+@media screen and (max-width:959px){
+  #v.sub{padding-bottom:76px}
+  #v.sub>.pgb{position:fixed;left:50%;bottom:calc(14px + var(--fb,0px) + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:8;margin:0;padding:5px;background:var(--card);border:1px solid var(--bd);border-radius:999px;box-shadow:0 6px 22px rgba(20,25,45,.22);transition:transform .25s,opacity .25s}
+  #v.sub>.pgb .pback{border-color:transparent}
+  #v.sub>.pgb+.card{margin-top:16px}
+  .typing #v.sub>.pgb{transform:translate(-50%,160%);opacity:0;pointer-events:none}
+}
 @media screen and (min-width:960px){
   #v.sub{display:grid;grid-template-columns:minmax(44px,1fr) minmax(0,980px) minmax(44px,1fr);gap:0 16px;align-items:start;margin-top:16px}
   #v.sub.nar{max-width:none}
@@ -771,14 +779,3 @@ body.lapmode #logo{pointer-events:none;cursor:default}
 :root[data-theme="dark"] .bdg .bg.t2.got i .ic{color:#cbd5e1}
 :root[data-theme="dark"] .bdg .bg.t3.got i .ic{color:#facc15}
 .pback .arw .ic,.toc .back .ic,.tocx .ic{width:18px;height:18px;stroke-width:2.4}
-
-/* ===== Digitális feladatlap kóddal: tanári panel és tanulói kezdőfelület ===== */
-.lapsh{margin:12px 0 0;padding:14px 16px;border:1px solid var(--bd);border-radius:var(--r);background:var(--bg)}
-.lapsh h3{margin:0 0 8px}
-.lapsh .shact{margin-top:10px}
-.lapkod{margin:8px 0;font:700 clamp(20px,3.2vw,30px)/1.3 ui-monospace,Consolas,monospace;letter-spacing:.08em;color:var(--tx);word-break:break-all;user-select:all}
-.lapfrow{display:flex;gap:8px;flex-wrap:wrap}
-.lapfrow input{flex:1 1 260px;min-height:var(--h);font:600 18px ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
-.lapfrow input::placeholder{text-transform:none;letter-spacing:0;font-weight:400}
-.lapfrow .btn{margin:0}
-.lapform .fb.no{color:var(--bad)}

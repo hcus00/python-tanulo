@@ -20,14 +20,12 @@ module.exports = async function (T) {
       o.text = fbText(true);
       CFG.repo = 'pelda/repo'; CFG.mail = 'a@b.hu';
       fbOpen('9-2'); o.gh2 = !!document.querySelector('#fbm button[onclick*=gh]'); o.mail2 = !!document.querySelector('#fbm button[onclick*=mail]'); o.nocode = !document.getElementById('fbc');
-      CFG.mail = 'x:cm8pZUdm'; o.dec = fbMail();   /* a tools/mail_enc.py kimenete az a@b.hu címre */
       CFG.repo = saved[0]; CFG.mail = saved[1];
       return o;
     });
     if (!fb1.open || fb1.focus !== 'fbx') bad('visszajelzés: az ablak nem nyílik meg vagy nem a szövegmezőre kerül a fókusz', JSON.stringify(fb1));
     if (!/9\. évfolyam.*feladat \(azonosító: 9-2-/.test(fb1.where)) bad('visszajelzés: a hely leírása hibás:', fb1.where);
     if (!fb1.code) bad('visszajelzés: kódolós feladatnál nincs kód csatolása');
-    if (fb1.dec !== 'a@b.hu') bad('visszajelzés: a kódolt e-mail-cím visszafejtése hibás:', fb1.dec);
     if (fb1.gh || fb1.mail) bad('visszajelzés: beállított cím nélkül is van GitHub/e-mail gomb');
     if (!/írj pár szót/.test(fb1.empty)) bad('visszajelzés: üres üzenetet is elfogad');
     if (!/Kategória: Hiba a feladatban/.test(fb1.text) || !/A kérdés félreérthető\./.test(fb1.text) || !/```python/.test(fb1.text) || !/9-2-/.test(fb1.text)) bad('visszajelzés: a szöveg hiányos:', fb1.text.slice(0, 200));

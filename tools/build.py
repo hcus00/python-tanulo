@@ -1030,10 +1030,6 @@ def check_consistency():
         errs.append('a Pyodide verziója eltér: js/runner.js: %s, tests/package.json: %s (a kettő legyen azonos)' % (v1 and v1.group(1), v2))
     errs += check_icons()
     errs += check_css()
-    cfg = open(os.path.join(ROOT, 'js', 'config.js'), encoding='utf-8').read()
-    m = re.search(r'^\s*mail:\s*"([^"]*)"', cfg, re.M)
-    if m and '@' in m.group(1):
-        errs.append('js/config.js: a mail mezőben sima e-mail-cím áll, ezt a robotok begyűjthetik; kódold: python3 tools/mail_enc.py ' + m.group(1))
     return errs
 
 

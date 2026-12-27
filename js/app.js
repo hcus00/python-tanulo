@@ -210,7 +210,7 @@ function home() {
     '<div class="bar"><i style="width:' + n / L.length * 100 + '%"></i></div>' +
     (nx >= 0 ? '<button class="btn go" onclick="lesson(' + nx + ')">▶ ' + (n ? "Folytatás" : "Kezdés") + ": " + (nx + 1) + ". " + L[nx].n + "</button>" : "") +
     '<div class="tools">' + btnHtml("⌨️ Kódszerkesztő", "play()", "gh") + btnHtml("🧩 Mini-projektek", "projects()", "gh") +
-      btnHtml("🎓 Érettségi mód", "exams()", "gh") + btnHtml("🧾 Puska", "cheat()", "gh") + btnHtml("🔑 Feladatlap kóddal", "lapEnter()", "gh") +
+      btnHtml("🎓 Érettségi mód", "exams()", "gh") + btnHtml("🧾 Puska", "cheat()", "gh") +
     (mk ? '<button class="btn gh" onclick="review()">🔁 Ismétlő (' + mk + ")</button>" : "") + "</div></div></aside>" +
     '<div class="mn"><h2 class="mh">' + GRADE_NAME[curGrade] + "</h2>" + '<div id="sr"></div><div id="tl"><div class="tgrid col" style="--rows:' + Math.ceil(L.length / 2) + '">' +
     L.map(function (e, i) { var d = isDone(curGrade + "-" + i); return '<button class="tp' + (d ? " d" : "") + '" onclick="lesson(' +
@@ -547,7 +547,7 @@ function play(code, sin, shared) {
   rnInit();
 }
 
-/* ---- útválasztás a link # utáni részéből: #k=… (megosztott program), #lap=… (digitális feladatlap), #l=… (feladatlap kóddal) ---- */
+/* ---- útválasztás a link # utáni részéből: #k=… (megosztott program), #lap=… (digitális feladatlap) ---- */
 function route() {
   var h = location.hash || "", m, r = routeGo(h);
   if (r) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
@@ -560,10 +560,6 @@ function routeGo(h) {
     toast("A link sérült, ezt a programot nem sikerült megnyitni.");
   } else if ((m = /^#lap=([\w-]+)$/.exec(h)) && window.lapOpen) {
     return lapOpen(m[1]);
-  } else if ((m = /^#l=([\w-]+)$/.exec(h)) && window.lapDecode) {   /* rövid link: #l=<kód> */
-    var o = lapDecode(m[1]);
-    if (o.err) lapEnter(o.err); else lapOpenObj(o);
-    return true;
   }
   return false;
 }

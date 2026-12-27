@@ -12,28 +12,15 @@ function lapLink(gi) {
   var c = sheetCfg, o = { t: c.title, s: c.sub, g: c.g, n: c.n, p: c.p, grp: c.grp, ord: c.order, seed: c.seed, b: c.band, bd: c.bands, gi: gi || 0, pl: sheetDoc ? sheetDoc.pool.length : 0, nf: c.nofb ? 1 : 0, nc: c.fcap === false ? 1 : 0 };
   return location.href.split("#")[0] + "#lap=" + b64e(JSON.stringify(o));
 }
-/* a Digitális változat panel: a begépelhető kód (táblára felírható) és a link; a link a vágólapra is kerül */
 function lapCopy(gi) {
   if (!sheetDoc || !sheetDoc.groups[0].L.length) { toast("Előbb jelölj be témákat és feladatokat."); return; }
-  var url = lapLink(gi), code = lapCode(gi), e = $("shlkb"), g2 = sheetCfg.grp > 1, dt = shDefault().title;
-  var cust = (sheetCfg.title && sheetCfg.title !== dt) || sheetCfg.sub;
-  if (e) e.innerHTML = '<div class="lapsh"><h3>🔗 Digitális változat' + (g2 ? " (" + (gi ? "B" : "A") + " csoport)" : "") + "</h3>" +
-    (code ? '<p>A tanulók a PyTanuló kezdőlapján a <b>Feladatlap kóddal</b> gombra kattintva írják be ezt a kódot:</p>' +
-      '<p class="lapkod" id="lapkod">' + code + "</p>" +
-      (cust ? '<p class="mut"><small>A kód a lap címét és alcímét nem tartalmazza (a tanulóknál „' + shEsc(dt) +
-          '” cím jelenik meg). Ha a cím fontos, a linket küldd el.</small></p>' : "") : "") +
-    '<label class="rl" for="lapurl">' + (code ? "Vagy küldd el a linket" : "A tanulóknak szánt link") + ' (például a naplóban vagy e-mailben):</label>' +
-    '<input id="lapurl" class="o shin" readonly value="' + shEsc(url) + '" onfocus="this.select()">' +
-    '<p class="shact">' + (code ? btnHtml("📋 Kód másolása", "lapClip('lapkod')", "gh") : "") + btnHtml("📋 Link másolása", "lapClip('lapurl')", "gh") +
-      btnHtml("Bezárás", "$('shlkb').innerHTML=''", "gh") + "</p></div>";
-  lapClip("lapurl", true);
-}
-function lapClip(id, quiet) {
-  var el = $(id); if (!el) return;
-  var t = el.value != null && el.tagName === "INPUT" ? el.value : el.textContent;
-  var ok = function () { toast(id === "lapkod" ? "A kód a vágólapra került." : "A link a vágólapra került. Küldd el a tanulóknak (például a naplóban vagy e-mailben)."); };
-  var fb = function () { if (el.tagName === "INPUT") { el.focus(); el.select(); } if (!quiet) toast("Nem sikerült a vágólapra másolni: jelöld ki és másold kézzel."); };
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, fb); else fb();
+  var url = lapLink(gi), done = function () { toast("A link a vágólapra került. Küldd el a tanulóknak (például a naplóban vagy e-mailben)."); };
+  var fb = function () {
+    var e = $("shlkb");
+    if (e) { e.innerHTML = '<input class="o shin" readonly value="' + shEsc(url) +
+        '" aria-label="A tanulóknak szánt link" onfocus="this.select()">'; var i = e.querySelector("input"); i.focus(); i.select(); }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fb); else fb();
 }
 function lapLinks() {
   var e = $("shlk");
@@ -43,122 +30,11 @@ function lapLinks() {
       (g2 ? btnHtml("🔗 Digitális változat (B)", "lapCopy(1)", "gh") : "");
 }
 
-/* ---- rövid kód: ugyanaz a lap, mint a linkkel, csak begépelhető formában ----
- * A kód a lap beállításait bitenként, tömören tárolja (szerver nincs, minden adat magában a kódban van), Crockford-féle
- * base32 betűkkel (0-9, A-Z az I, L, O, U nélkül; kis- és nagybetű, kötőjel, szóköz mindegy; I/L -> 1, O -> 0).
- * Felépítés (bitek): verzió 2 | csoport (A/B) 1 | két csoport 1 | csak beadás után 1 | ábrafelirat ki 1 | jegyhatárok 1 |
- * sorrend 2 | évfolyamok 4 + évfolyamonként a témák bitmaszkja | darabszámok (1 bit: alapértelmezett, különben típusonként
- * 1 + 5 bit) | pontok (1 bit: alapértelmezett, különben a használt típusokra 6 bit) | jegyhatárok (1 bit: alapértelmezett,
- * különben 4 × 7 bit) | azonosító (1 + 3 + 32 bit, ha legfeljebb 6 jegyű; különben 1 + 5 + 6 bit/jegy) | feladatbank mérete
- * mod 64 (6 bit) | ellenőrző összeg 10 bit. A cím és az alcím nem fér bele, azt csak a link viszi át.
- * Az ellenőrző összegbe az évfolyamok témaszáma is beleszámít: ha az oldal tananyaga azóta átrendeződött, a régi kód nem
- * nyit meg rossz lapot, hanem hibát jelez. */
-var LC_ABC = "0123456789ABCDEFGHJKMNPQRSTVWXYZ", LC_ORD = ["tipus", "tema", "veletlen"], LC_BAND = [40, 55, 70, 85];
-function lcSig() { return GRADES.map(function (y) { return topics(y).length; }).join(","); }
-function lcSum(bits) {   /* 10 bites ellenőrző összeg (FNV-1a) a bitekből és a tananyag témaszámaiból */
-  var h = 2166136261, s = bits + "|" + lcSig();
-  for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
-  return (h ^ (h >>> 10) ^ (h >>> 20)) & 1023;
-}
-function lcPut(a, v, n) { for (var i = n - 1; i >= 0; i--) a.push(Math.floor(v / Math.pow(2, i)) % 2); }
-/* a lap beállításaiból kód (null, ha valami nem fér bele) */
-function lapCode(gi) {
-  var c = sheetCfg, a = [], dflt = shDefault();
-  lcPut(a, 1, 2); lcPut(a, gi ? 1 : 0, 1); lcPut(a, c.grp > 1 ? 1 : 0, 1); lcPut(a, c.nofb ? 1 : 0, 1); lcPut(a, c.fcap === false ? 1 : 0, 1);
-  lcPut(a, c.bands ? 1 : 0, 1); lcPut(a, Math.max(0, LC_ORD.indexOf(c.order)), 2);
-  var gs = GRADES.map(function (y) { return c.g.some(function (k) { return k.split("-")[0] == y; }); });
-  gs.forEach(function (b) { lcPut(a, b ? 1 : 0, 1); });
-  GRADES.forEach(function (y, k) { if (gs[k]) topics(y).forEach(function (t, i) { lcPut(a, c.g.indexOf(y + "-" + i) >= 0 ? 1 : 0, 1); }); });
-  var nd = SHEET_TYPES.every(function (t) { return c.n[t.k] === dflt.n[t.k]; });
-  lcPut(a, nd ? 1 : 0, 1);
-  if (!nd) SHEET_TYPES.forEach(function (t) { var n = c.n[t.k] | 0; lcPut(a, n ? 1 : 0, 1); if (n) lcPut(a, Math.min(31, n), 5); });
-  var pd = SHEET_TYPES.every(function (t) { return !c.n[t.k] || c.p[t.k] === dflt.p[t.k]; });
-  lcPut(a, pd ? 1 : 0, 1);
-  if (!pd) SHEET_TYPES.forEach(function (t) { if (c.n[t.k]) lcPut(a, Math.max(0, Math.min(63, c.p[t.k] | 0)), 6); });
-  var bdf = c.band.every(function (x, i) { return x === LC_BAND[i]; });
-  lcPut(a, bdf ? 1 : 0, 1);
-  if (!bdf) c.band.forEach(function (x) { lcPut(a, Math.max(1, Math.min(100, x | 0)), 7); });
-  var sd = String(c.seed || "");
-  if (!/^[0-9A-Z]{1,31}$/.test(sd)) return null;
-  if (sd.length <= 6) { lcPut(a, 1, 1); lcPut(a, sd.length - 1, 3); lcPut(a, parseInt(sd, 36), 32); }
-  else { lcPut(a, 0, 1); lcPut(a, sd.length, 5); sd.split("").forEach(function (ch) { lcPut(a, parseInt(ch, 36), 6); }); }
-  lcPut(a, (sheetDoc ? sheetDoc.pool.length : 0) % 64, 6);
-  lcPut(a, lcSum(a.join("")), 10);
-  while (a.length % 5) a.push(0);
-  var s = "";
-  for (var i = 0; i < a.length; i += 5) s += LC_ABC[parseInt(a.slice(i, i + 5).join(""), 2)];
-  return s.replace(/(.{4})(?=.)/g, "$1-");
-}
-/* kódból a link JSON-jával azonos szerkezetű objektum; hibánál {err: "…"} */
-function lapDecode(code) {
-  var s = String(code || "").toUpperCase().replace(/[\s-]/g, "").replace(/[IL]/g, "1").replace(/O/g, "0"), a = [];
-  if (s.length < 15) return { err: "Ez túl rövid: a kód legalább 15 jelből áll (például AB12-CD34-EF56-GH78-J)." };
-  for (var i = 0; i < s.length; i++) {
-    var v = LC_ABC.indexOf(s[i]);
-    if (v < 0) return { err: "A kódban nem szereplő jel van benne: „" + s[i] + "”." };
-    lcPut(a, v, 5);
-  }
-  var p = 0, rd = function (n) { var v = 0; for (var k = 0; k < n; k++) { if (p >= a.length) throw 0; v = v * 2 + a[p++]; } return v; };
-  try {
-    if (rd(2) !== 1) throw 0;
-    var o = { t: "", s: "", g: [], n: {}, p: {}, gi: rd(1) }, dflt = shDefault();
-    o.grp = rd(1) ? 2 : 1; o.nf = rd(1); o.nc = rd(1); o.bd = !!rd(1); o.ord = LC_ORD[rd(2)] || "tipus";
-    var gs = GRADES.map(function () { return rd(1); });
-    GRADES.forEach(function (y, k) { if (gs[k]) topics(y).forEach(function (t, i) { if (rd(1)) o.g.push(y + "-" + i); }); });
-    if (rd(1)) SHEET_TYPES.forEach(function (t) { o.n[t.k] = dflt.n[t.k]; });
-    else SHEET_TYPES.forEach(function (t) { o.n[t.k] = rd(1) ? rd(5) : 0; });
-    if (rd(1)) SHEET_TYPES.forEach(function (t) { o.p[t.k] = dflt.p[t.k]; });
-    else SHEET_TYPES.forEach(function (t) { o.p[t.k] = o.n[t.k] ? rd(6) : dflt.p[t.k]; });
-    o.b = rd(1) ? LC_BAND.slice() : [rd(7), rd(7), rd(7), rd(7)];
-    if (rd(1)) { var ln = rd(3) + 1; o.seed = rd(32).toString(36).toUpperCase(); while (o.seed.length < ln) o.seed = "0" + o.seed; }
-    else { var n2 = rd(5); o.seed = ""; for (var k = 0; k < n2; k++) o.seed += rd(6).toString(36).toUpperCase(); }
-    o.plm = rd(6);
-    var body = a.slice(0, p).join(""), sum = rd(10);
-    if (a.slice(p).some(function (b) { return b; }) || a.length - p >= 5) throw 0;
-    if (sum !== lcSum(body)) return { err: "A kód nem érvényes: valószínűleg elírás van benne, vagy az oldal tananyaga azóta megváltozott. Ellenőrizd, vagy kérd el a linket." };
-    if (!o.g.length) throw 0;
-    return o;
-  } catch (e) {
-    return { err: "A kód nem érvényes: valószínűleg elírás van benne (hiányzik vagy fölösleges egy jel). Ellenőrizd még egyszer." };
-  }
-}
-/* tanulói kezdőfelület: kód (vagy a teljes link) beírása */
-function lapEnter(msg) {
-  reviewMode = false; scrollTo(0, 0);
-  setV(pgCard("lapin", "📝 Digitális feladatlap", "home()", "Összes téma") +
-    '<p>Írd be a tanárodtól kapott <b>kódot</b> (vagy illeszd be a feladatlap <b>linkjét</b>), és indítsd el a lapot. ' +
-      'A kis- és nagybetű, a kötőjel és a szóköz nem számít.</p>' +
-    '<form class="lapform" onsubmit="lapEnterGo();return false"><label class="rl" for="lapcode">A feladatlap kódja</label>' +
-    '<div class="lapfrow"><input id="lapcode" class="o shin" autocomplete="off" autocapitalize="characters" spellcheck="false" ' +
-      'placeholder="pl. AB12-CD34-EF56-GH78-J" aria-describedby="lapcerr"' + (msg ? ' aria-invalid="true"' : "") + ">" +
-      '<button class="btn" type="submit">▶ Megnyitás</button></div>' +
-    '<p id="lapcerr" class="fb' + (msg ? " no" : "") + '" aria-live="polite">' + (msg ? esc(msg) : "") + "</p></form>" +
-    '<p class="mut"><small>A lap nem számít bele a tanulási haladásodba és az XP-dbe. A kódot a tanár a ' +
-      "Feladatlap generátorban, a Digitális változat gombbal készíti.</small></p></div>", "nar");
-  var i = $("lapcode"); if (i) i.focus();
-}
-function lapEnterGo() {
-  var v = ($("lapcode").value || "").trim(), m = /#(lap|l)=([\w-]+)/.exec(v);
-  if (!v) return lapErr("Írd be a kódot.");
-  if (m && m[1] === "lap") { if (!lapOpen(m[2])) lapErr("A link sérült. Kérd el újra a tanárodtól."); return; }
-  var o = lapDecode(m ? m[2] : v);
-  if (o.err) return lapErr(o.err);
-  lapOpenObj(o);
-}
-function lapErr(t) {
-  var e = $("lapcerr"), i = $("lapcode");
-  if (!e) return lapEnter(t);
-  e.textContent = t; e.className = "fb no"; if (i) { i.setAttribute("aria-invalid", "true"); i.focus(); }
-}
-
 /* ---- tanulói oldal ---- */
 function lapOpen(b64) {
   var o;
   try { o = JSON.parse(b64d(b64)); } catch (e) { o = null; }
   if (!o || !Array.isArray(o.g) || !o.n || !o.p) { toast("A feladatlap linkje sérült."); return false; }
-  return lapOpenObj(o);
-}
-function lapOpenObj(o) {
   setV('<div class="card"><h2 class="pgt">📝 Feladatlap</h2><p class="mut" id="shld">A feladatok betöltése…</p></div>', "nar lap");
   var go = function () { sheetLoaded = true; lapStart(o); };
   if (typeof WB !== "undefined") go();
@@ -217,7 +93,7 @@ function lapKim(j) {
 }
 function lapView() {
   var c = LAP.c, N = LAP.L.length, g2 = LAP.D.groups.length > 1;
-  var stale = LAP.o.plm != null ? LAP.D.pool.length % 64 !== LAP.o.plm : LAP.o.pl && LAP.D.pool.length !== LAP.o.pl;
+  var stale = LAP.o.pl && LAP.D.pool.length !== LAP.o.pl;
   setV('<div class="card lapv"><h2 class="pgt">📝 ' + shEsc(c.title) + (g2 ? " – " + LAP.D.groups[LAP.gi].n + " csoport" : "") + "</h2>" +
     (c.sub ? '<p class="mut">' + shEsc(c.sub) + "</p>" : "") +
     (LAP.nf ? '<p>Oldd meg a feladatokat. A válaszaid helyességét <b>most még nem látod</b>: a lap végén a <b>Beadom</b> gombra ' +
