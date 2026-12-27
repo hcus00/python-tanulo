@@ -73,11 +73,11 @@ function cheat(y) {
   REV = false;
   scrollTo(0, 0);
   if (y) CHY = y;
-  var h = pgCard("cheat", "🧾 Puska", "home()", "Összes téma") +
+  var h = pgCard("cheat", "🧾 Puska", "home()", "Összes téma", hdBtn("🖨", "Nyomtatás", "print()", "Nyomtatás vagy mentés PDF-ként")) +
       '<p class="mut noprint">A leckék kulcsgondolataiból és összefoglalásaiból készül, évfolyamonként. A <b>Nyomtatás</b> gombbal papírra vagy PDF-be mentheted.</p>' +
     '<div class="tabs itabs noprint" role="group" aria-label="Évfolyam">' + GR.map(function (g) {
       return '<button class="' + (g == CHY ? "on" : "") + '" aria-pressed="' + (g == CHY) + '" onclick="cheat(' + g + ')">' + GN[g] + "</button>";
-    }).join("") + '</div><p class="noprint">' + btnHtml("🖨 Nyomtatás / mentés PDF-ként", "print()") + '</p><h3 class="chh">' + GL[CHY] + '</h3><div class="chg">';
+    }).join("") + '</div><h3 class="chh">' + GL[CHY] + '</h3><div class="chg">';
   topics(CHY).forEach(function (e, i) {
     var K = [], S2 = null;
     e.s.forEach(function (s) {

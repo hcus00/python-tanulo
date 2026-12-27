@@ -355,7 +355,6 @@ p.an.ok{color:var(--ok)}
 /* visszajelzés */
 .fbl{display:inline-block;background:var(--bg);border:1px solid var(--bd);border-radius:999px;padding:4px 12px;margin:10px 0 0;color:var(--mut);font:inherit;font-size:13px;text-decoration:none;cursor:pointer;transition:border-color .15s,color .15s}
 .fbl:hover{color:var(--ac);border-color:var(--ac)}
-.fbp{margin:14px 0 0}
 .qh{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
 .qh p{flex:1;min-width:0;margin-top:0}
 .fbi{flex:none;width:32px;height:32px;padding:0;border:1px solid var(--bd);border-radius:50%;background:var(--bg);font-size:14px;line-height:1;cursor:pointer;opacity:.75;transition:opacity .15s,border-color .15s}
@@ -493,7 +492,7 @@ input.shnum{width:100%;padding:8px;text-align:center}
 @page{size:A4;margin:14mm 15mm}
 @media print{
   html,body{background:#fff!important;color:#000}
-  header,footer.site,.fnav,#toast,.skip,.shui,.shwn,#shwarn,.fbl,.fbp{display:none!important}
+  header,footer.site,.fnav,#toast,.skip,.shui,.shwn,#shwarn,.fbl{display:none!important}
   .wrap{max-width:none;padding:0}
   #v,#v.shwide{max-width:none;margin:0;padding:0}
   .shgrid{display:block;margin:0}
@@ -636,14 +635,34 @@ header{display:flex;justify-content:space-between;align-items:center;flex-wrap:w
 .rb,.trys{margin-top:12px}
 .shui .shact{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;align-items:stretch}
 
-/* oldalfej: Vissza gomb + cím, minden aloldalon ugyanott */
-.pgb{margin:0 0 12px}
+/* oldalfej: Vissza gomb + cím, minden aloldalon ugyanott. Keskeny képernyőn a gomb a tartalom fölött van (a fejléctől
+   jól elválasztva), asztali gépen a tartalom mellett, balra, és görgetéskor is látszik, mint a leckék oldalsávja. */
+.pgb{margin:16px 0 12px}
+@media screen and (min-width:960px){
+  #v.sub{display:grid;grid-template-columns:190px minmax(0,1fr);gap:0 24px;align-items:start;margin-top:16px}
+  #v.sub.nar{max-width:1194px}
+  #v.sub>*{grid-column:2}
+  #v.sub>.pgb{grid-column:1;grid-row:1/span 9;position:sticky;top:16px;margin:0}
+  #v.sub>.pgb .pback{width:100%}
+  #v.sub>.pgb+.card{margin-top:0}
+}
 .pback{display:inline-flex;align-items:center;gap:6px;min-height:var(--h);margin:0;padding:0 16px 0 10px;border:1px solid var(--bd);border-radius:999px;background:transparent;color:var(--tx);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
 .pback .arw{display:grid;place-items:center;flex:none;width:24px;height:24px;color:var(--ac);transition:transform .15s}
 .pback:hover{background:color-mix(in srgb,var(--ac) 10%,var(--card));border-color:var(--ac)}
 .pback:hover .arw{transform:translateX(-3px)}
 .pback:active{transform:scale(.96)}
 .pgt{margin:0 0 14px;font-size:24px;line-height:1.25}
+h2.lt{margin:0 0 .83em}
+/* cím és mellette egy kisebb gomb (Visszajelzés, Nyomtatás) */
+.pgh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 14px}
+.pgh>h2{margin:0;min-width:0}
+.pgh>h2.lt{margin:0 0 .3em}
+.hact{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;margin:-2px 0 0;padding:0 14px;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--mut);font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.hact:hover{color:var(--ac);border-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--card))}
+.hact:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.hact .ic{width:18px;height:18px}
+@media(max-width:560px){.hact{width:40px;padding:0;justify-content:center}.hact .hl{display:none}}
+@media print{.hact{display:none!important}}
 
 /* fülek és szűrők: egy forma */
 .tabs{display:flex;gap:8px;margin:0 0 16px}
@@ -666,7 +685,7 @@ select.o,input.o{min-height:var(--h)}
   .pgt{font-size:22px}
 }
 @media(min-width:960px){.jumpback{display:none}}
-@media(max-width:959px){.jumpback{margin:4px 0 0}.jumpback+.jump{margin-top:10px}}
+@media(max-width:959px){.jumpback{margin:16px 0 0}.jumpback+.jump{margin-top:10px}}
 @media(max-width:560px){.itabs{display:grid;grid-template-columns:1fr 1fr}.itabs button:last-child:nth-child(odd){grid-column:1/-1}}
 @media(min-width:960px){.side .tools{margin:14px 0 0;grid-template-columns:1fr}.side .tools .btn{justify-content:flex-start;padding:0 14px;font-size:15px;text-align:left}}
 @media print{.pgb{display:none!important}}

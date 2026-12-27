@@ -39,6 +39,15 @@ module.exports = async function (T) {
       return o;
     });
     if (!nav.p || !nav.h || !nav.e || !nav.l) bad('egységes felület: a Vissza gombok nem a várt oldalra visznek', JSON.stringify(nav));
+    /* a fejléc és a Vissza gomb között telefonon is van hely; a Visszajelzés és a Nyomtatás gomb a cím mellett van */
+    const hd = await page.evaluate(() => {
+      info(); const gap = document.querySelector('#v .pgb').getBoundingClientRect().top - document.querySelector('header').getBoundingClientRect().bottom;
+      Y = 9; lesson(2); const fb = document.querySelector('#v .card .pgh h2.lt + .hact');
+      const fbRow = fb && Math.abs(fb.getBoundingClientRect().top - document.querySelector('#v .card .pgh h2').getBoundingClientRect().top) < 20;
+      cheat(); const pr = document.querySelector('#v .card .pgh .hact');
+      return { gap: Math.round(gap), fb: !!fb, fbRow, fbOld: !!document.querySelector('.fbp'), pr: !!pr && /print/.test(pr.getAttribute('onclick')) };
+    });
+    if (hd.gap < 12 || !hd.fb || !hd.fbRow || hd.fbOld || !hd.pr) bad('egységes felület: fejléc-távolság / cím melletti gombok hibásak', JSON.stringify(hd));
     /* a lábléc rövid oldalon is alul van */
     await page.setViewportSize({ width: 1280, height: 900 });
     const ft = await page.evaluate(() => { review(); const f = document.querySelector('footer.site').getBoundingClientRect(); return innerHeight - f.bottom; });

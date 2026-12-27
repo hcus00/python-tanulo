@@ -59,11 +59,26 @@ function pgBack(fn, label, cls) {
   return '<div class="pgb noprint' + (cls ? " " + cls : "") + '"><button type="button" class="pback" onclick="' + fn +
       '"><span class="arw" aria-hidden="true">' + ico("chevron-left") + '</span><span class="bt">' + label + '</span></button></div>';
 }
-/* aloldal: a Vissza gomb a tartalom (kártya) fölött, azon kívül; a cím a kártya első sora. A kártyát a hívó zárja le. */
-function pgCard(cls, title, fn, label) { return pgBack(fn, label) + '<div class="card' + (cls ? " " + cls : "") + '"><h2 class="pgt">' + title + "</h2>"; }
+/* aloldal: a Vissza gomb a tartalom (kártya) mellett (asztali gépen balra, keskeny képernyőn fölötte), azon kívül; a cím a kártya
+   első sora, mellette az opcionális act gomb (lásd hdBtn). A kártyát a hívó zárja le. */
+function pgCard(cls, title, fn, label, act) {
+  return pgBack(fn, label) + '<div class="card' + (cls ? " " + cls : "") + '">' + pgTitle("h2", "pgt", title, act);
+}
+/* cím és mellette, jobbra egy kisebb gomb (például Visszajelzés, Nyomtatás) */
+function pgTitle(tag, cls, title, act) {
+  var h = "<" + tag + ' class="' + cls + '">' + title + "</" + tag + ">";
+  return act ? '<div class="pgh">' + h + act + "</div>" : h;
+}
+/* a cím melletti gomb: ikon + rövid felirat (telefonon csak az ikon); a hosszabb leírás a title / aria-label */
+function hdBtn(icon, label, onclick, desc) {
+  return '<button type="button" class="hact noprint" onclick="' + onclick + '" title="' + desc + '" aria-label="' + desc + '">' +
+      '<span aria-hidden="true">' + icon + '</span><span class="hl" aria-hidden="true">' + label + "</span></button>";
+}
 function setV(html, cls) {
   var v = $("v"), lm = /(^| )lap( |$)/.test(cls || ""), lg = $("logo");
-  v.className = cls || ""; v.innerHTML = html; document.body.classList.remove("typing");
+  /* sub: aloldal (a tartalom a Vissza gombbal kezdődik), asztali gépen a gomb a tartalom mellé, balra kerül */
+  v.className = (cls || "") + (/^<div class="pgb noprint">/.test(html) ? " sub" : ""); v.innerHTML = html;
+  document.body.classList.remove("typing");
   /* a digitális feladatlapon a fejlécben csak a téma váltó gomb marad, a logó nem visz el a lapról */
   document.body.classList.toggle("lapmode", lm);
   if (lg) { lg.tabIndex = lm ? -1 : 0; if (lm) lg.setAttribute("aria-disabled", "true"); else lg.removeAttribute("aria-disabled"); }
@@ -436,7 +451,8 @@ function lesson(i, goto) {
     }).join("") + "</div></nav>";
   setV('<div class="layout' + (tocOff ? " tocoff" : "") + '">' + toc + '<div class="mn">' + pgBack("home()", "Összes téma", "jumpback") +
     '<details class="jump"><summary>☰ Ugrás a lecke részeihez</summary><div class="jl">' + jb("ji") + "</div></details>" +
-    '<div class="card"><h2 style="margin-top:0">' + e.n + "</h2>" + e.s.map(sec).join("") + "</div>" +
+    '<div class="card">' + pgTitle("h2", "lt", e.n, hdBtn("💬", "Visszajelzés", "fbOpen(\'" + p + "\')", "Visszajelzés ehhez a leckéhez")) +
+      e.s.map(sec).join("") + "</div>" +
     '<div class="card" id="gyak"><h3 style="margin-top:0">Gyakorló feladatok</h3>' + A + '<div id="fb" aria-live="polite"></div></div>' +
     (B ? '<div class="card" id="progr"><h3 style="margin-top:0">💻 Programozz!</h3><div class="tx"><p>Írd meg a programot a ' +
         'szerkesztőben, és az <b>Ellenőrzés</b> gomb több tesztadattal is kipróbálja. ' +
@@ -444,7 +460,7 @@ function lesson(i, goto) {
         (e.t.some(function (q) { return q.fl; }) ? 'A fájlt használó feladatoknál a fájl tartalma a feladat leírásában látható, a ' +
             'futtató a program indulásakor létrehozza a fájlt a program mappájában. ' : '') +
         'Ezek a feladatok nem kötelezők a téma teljesítéséhez, de mindegyik 15 XP-t ér. Ha elakadsz, a <b>🔍 Lépésenként</b> gomb megmutatja, mit csinál a program. Saját gépen írt <code>.py</code> fájlt is betölthetsz.</p></div>' +
-        B + "</div>" : "") + '<p class="fbp"><button class="fbl" onclick="fbOpen(\'' + p + '\')">💬 Visszajelzés ehhez a leckéhez</button></p>' + nav(i) + "</div></div>");
+        B + "</div>" : "") + nav(i) + "</div></div>");
   rnInit();
   lockSolved();
   if (goto != null) requestAnimationFrame(function () { jump("sec-" + goto, true); });
