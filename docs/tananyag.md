@@ -8,7 +8,7 @@ python3 tools/build.py --check    # csak azt ellenőrzi, hogy a js/data/ egyezik
 python3 tools/build.py --no-cache # gyorsítótár nélkül, minden mintamegoldást újra lefuttat
 ```
 
-A build a mintamegoldások futtatásának eredményét a `tools/.build-cache.json` fájlban tárolja (nincs a repóban), és párhuzamosan dolgozik, így egy szövegjavítás után néhány másodperc alatt lefut. A `--check` azt is ellenőrzi, hogy a `sw.js` offline listája (`SHELL`) tartalmazza-e az oldal minden saját fájlját, és hogy a Pyodide verziója a `js/runner.js`-ben és a `tests/package.json`-ban azonos-e.
+A build a mintamegoldások futtatásának eredményét a `tools/.build-cache.json` fájlban tárolja (nincs a repóban), és párhuzamosan dolgozik, így egy szövegjavítás után néhány másodperc alatt lefut. A `--check` azt is ellenőrzi, hogy a `sw.js` offline listája (`SHELL`) tartalmazza-e az oldal minden saját fájlját, hogy a Pyodide verziója a `js/runner.js`-ben és a `tests/package.json`-ban azonos-e, hogy minden emojinak van-e ikonja (`js/icons.js`), és hogy a `css/style.css` kapcsos zárójelei párosak-e, illetve nincs-e benne kétszer ugyanaz a szelektor.
 
 **Stabil azonosítók: fejezet beszúrása vagy átrendezése.** A mentett haladás nem a sorszámokhoz, hanem stabil azonosítókhoz kötődik:
 

@@ -1029,6 +1029,34 @@ def check_consistency():
     if not v1 or v1.group(1) != (v2 or '').lstrip('^~'):
         errs.append('a Pyodide verziója eltér: js/runner.js: %s, tests/package.json: %s (a kettő legyen azonos)' % (v1 and v1.group(1), v2))
     errs += check_icons()
+    errs += check_css()
+    return errs
+
+
+CSS_DUP_OK = {'.btn', '.btn.go'}   # szándékosan kétszer szereplő szelektorok (lásd a css/style.css megjegyzését)
+
+
+def check_css():
+    """css/style.css: a kapcsos zárójelek párosak-e (egy fölösleges } a böngészőben a következő szabályt is érvényteleníti),
+    és nincs-e ugyanabban a @media-környezetben kétszer ugyanaz a szelektor (az ismétlést a meglévő szabályba írd)."""
+    s = open(os.path.join(ROOT, 'css', 'style.css'), encoding='utf-8').read()
+    s2 = re.sub(r'/\*.*?\*/', lambda m: re.sub(r'[^\n]', ' ', m.group()), s, flags=re.S)
+    s2 = re.sub(r'"[^"\n]*"', lambda m: '"' + '_' * (len(m.group()) - 2) + '"', s2)
+    stack, last, seen, errs = [], 0, {}, []
+    for m in re.finditer(r'[{}]', s2):
+        ln = s2.count('\n', 0, m.start()) + 1
+        if m.group() == '{':
+            stack.append(s2[last:m.start()].strip()); last = m.end(); continue
+        if not stack:
+            errs.append('css/style.css %d. sor: fölösleges „}” (a következő szabály érvénytelenné válik)' % ln); last = m.end(); continue
+        sel = ' '.join(stack.pop().split()); last = m.end()
+        if sel.startswith('@'): continue
+        key = (' '.join(stack), sel)
+        if key in seen and sel not in CSS_DUP_OK:
+            errs.append('css/style.css %d. sor: a(z) „%s” szelektor már szerepel a(z) %d. sorban; írd a meglévő szabályba' % (ln, sel[:60], seen[key]))
+        seen.setdefault(key, ln)
+    if stack:
+        errs.append('css/style.css: %d le nem zárt „{”' % len(stack))
     return errs
 
 

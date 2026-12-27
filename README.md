@@ -49,7 +49,7 @@ tools/build.py              a tananyag/ mappából legenerálja a js/data/*.js f
 tools/analyze.py            a kódelemzés szabályai (a build beágyazza a böngészőbe)
 tools/lektor.py             tartalmi ellenőrzés a tananyaghoz (stílus, következetesség)
 tools/icons_gen.py          a js/icons.js előállítása (emoji -> Lucide ikon tábla)
-tests/                      automatikus böngészős tesztek (Playwright)
+tests/                      automatikus böngészős tesztek (Playwright): run.js (közös rész), t/ (témánként egy fájl)
 docs/                       részletes dokumentáció
 sw.js, manifest.webmanifest, icons/    offline használat, telepíthető alkalmazás
 .github/workflows/          GitHub Actions: tesztek minden feltöltésnél
@@ -82,7 +82,7 @@ A formátumok leírása a dokumentációban van:
 ## Tesztek
 
 ```
-python3 tools/build.py --check                              # a js/data/ egyezik-e a forrásokkal, a sw.js és a Pyodide-verzió rendben van-e
+python3 tools/build.py --check                              # a js/data/ egyezik-e a forrásokkal; sw.js, Pyodide-verzió, ikonok, CSS rendben van-e
 python3 tools/lektor.py                                     # tartalmi ellenőrzés (--strict: hibakóddal lép ki hibánál)
 cd tests && npm install && npx playwright install chromium && npm test
 ```
