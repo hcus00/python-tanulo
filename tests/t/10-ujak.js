@@ -145,8 +145,28 @@ module.exports = async function (T) {
       document.getElementById('shsd').value = 'LAPTST'; shUpd();
       document.querySelector('input[name="shgrp"][value="2"]').click(); const two = document.querySelectorAll('#shlk .btn').length;
       document.querySelector('input[name="shgrp"][value="1"]').click(); const one = document.querySelectorAll('#shlk .btn').length;
-      return { url: lapLink(0), ids: sheetDoc.groups[0].L.map(x => x.it.id), two, one };
+      lapCopy(0); const panel = { code: (document.getElementById('lapkod') || {}).textContent, url: (document.getElementById('lapurl') || {}).value };
+      return { url: lapLink(0), code: lapCode(0), panel, ids: sheetDoc.groups[0].L.map(x => x.it.id), two, one };
     });
+    /* ugyanez a lap rövid kóddal: a kezdőlapi beíró felületen és #l= linkkel is ugyanazok a feladatok jönnek */
+    if (!lk.code || lk.panel.code !== lk.code || lk.panel.url !== lk.url) bad('digitális lap: a Digitális változat panel nem mutatja a kódot / linket', JSON.stringify(lk.panel));
+    const byCode = await page.evaluate(async (code) => {
+      const o = {};
+      home(); o.btn = !!document.querySelector('.tools .btn[onclick="lapEnter()"]');
+      lapEnter(); document.getElementById('lapcode').value = code.toLowerCase().replace(/-/g, ' ').replace(/0/g, 'o'); lapEnterGo();
+      for (let k = 0; k < 150 && !(LAP && LAP.L); k++) await new Promise(r => setTimeout(r, 100));
+      o.ids = LAP && LAP.L.map(x => x.it.id);
+      LAP = null; lapEnter(); const s = code.replace(/-/g, ''), typo = s.slice(0, 5) + (s[5] === 'A' ? 'B' : 'A') + s.slice(6);
+      document.getElementById('lapcode').value = typo; lapEnterGo();
+      o.err = document.getElementById('lapcerr').textContent; o.inv = document.getElementById('lapcode').getAttribute('aria-invalid'); o.noLap = !LAP;
+      return o;
+    }, lk.code);
+    if (!byCode.btn || JSON.stringify(byCode.ids) !== JSON.stringify(lk.ids)) bad('digitális lap kóddal: nem ugyanazok a feladatok, vagy nincs gomb a kezdőlapon', JSON.stringify([byCode, lk.ids]));
+    if (!/nem érvényes/.test(byCode.err) || byCode.inv !== 'true' || !byCode.noLap) bad('digitális lap kóddal: az elírt kód nem ad hibaüzenetet', JSON.stringify(byCode));
+    await page.evaluate(c => { home(); location.hash = '#l=' + c; }, lk.code);
+    await page.waitForFunction(() => LAP && LAP.L, null, { timeout: 15000 }).catch(() => bad('digitális lap: a #l= link nem nyílt meg'));
+    if (JSON.stringify(await page.evaluate(() => LAP.L.map(x => x.it.id))) !== JSON.stringify(lk.ids)) bad('digitális lap: a #l= link más feladatokat ad');
+    await page.evaluate(() => { LAP = null; home(); });
     if (lk.two !== 2 || lk.one !== 1) bad('feladatlap-link: a gombok száma a csoportoktól függ', JSON.stringify([lk.one, lk.two]));
     const xpA = await page.evaluate(() => [State.xp, Object.keys(State.t).length]);
     await page.evaluate(u => { location.hash = u.slice(u.indexOf('#')); }, lk.url);

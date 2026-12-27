@@ -76,7 +76,7 @@ A formátumok leírása a dokumentációban van:
 
 ## Beállítások és újdonságok
 
-- **Visszajelzés:** a `js/config.js` fájlban add meg a GitHub-tárolót (`repo: "felhasználó/tároló"`) és/vagy az e-mail-címet (`mail`). Ha egyik sincs megadva, a diák az előre összeállított üzenetet kimásolhatja, és elküldheti neked.
+- **Visszajelzés:** a `js/config.js` fájlban add meg a GitHub-tárolót (`repo: "felhasználó/tároló"`) és/vagy az e-mail-címet (`mail`; kódolva, hogy a robotok ne gyűjthessék be: `python3 tools/mail_enc.py cim@pelda.hu`, a kiírt `x:…` szöveget írd be). Ha egyik sincs megadva, a diák az előre összeállított üzenetet kimásolhatja, és elküldheti neked.
 - **Újdonságok:** a `js/info.js` elején lévő `NEWS` tömb elejére írj új bejegyzést; a diákoknak az **Információ** gombon „új” jelzés látszik, amíg meg nem nézik.
 
 ## Tesztek

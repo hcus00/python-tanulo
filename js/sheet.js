@@ -373,7 +373,7 @@ function shUi() {
     '<p class="mut">Válassz témákat és feladattípusokat, add meg a darabszámot: a lap és a megoldókulcs azonnal megjelenik. A <b>Nyomtatás</b> gombbal a böngésző nyomtatási ablakában a <b>Mentés PDF-ként</b> célt is választhatod.</p>' +
     '<p class="shact">' + btnHtml("🖨 Nyomtatás / mentés PDF-ként", "shPrint()") +
       '<button class="btn gh" id="shnew" onclick="shNew()"><span class="shdice" aria-hidden="true">🎲</span> <span id="shnewt">Új sorsolás</span></button>' +
-    btnHtml("↓ Az előnézethez", "shJump()", "gh shjump") + '<span id="shlk" class="shlk"></span></p>' +
+    btnHtml("↓ Az előnézethez", "shJump()", "gh shjump") + '<span id="shlk" class="shlk"></span></p><div id="shlkb" aria-live="polite"></div>' +
     (window.top !== window ? '<p class="mut"><small>Ez a beágyazott megjelenítés a nyomtatást letilthatja. Ha a gomb nem csinál ' +
         'semmit, nyisd meg az oldalt külön böngészőlapon, ott működik.</small></p>' : "") + "</div>";
   h += '<div class="shgrid"><div class="shui">';

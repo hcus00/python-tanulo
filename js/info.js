@@ -4,6 +4,11 @@
  * és ettől látják a diákok a „új” jelzést az Információ gombon, amíg meg nem nyitják az Újdonságok lapot).
  */
 var NEWS = [
+  { v: "2026.12.28", d: "2026. december 28.", t: "Digitális feladatlap kóddal", i: [
+    "🔑 A kezdőlapon új gomb: <b>Feladatlap kóddal</b>. Írd be a tanárodtól kapott rövid kódot (például a tábláról), és már indul is a digitális feladatlap. A kis- és nagybetű, a kötőjel és a szóköz nem számít, elírásnál az oldal szól.",
+    "📝 Tanároknak: a Feladatlap generátor <b>Digitális változat</b> gombja most a link mellett ezt a kódot is megmutatja.",
+    "↩️ Számítógépen az aloldalak tartalma középre került, a <b>Vissza</b> gomb a bal margóban van. Telefonon a leckéknél az <b>Összes téma</b> gomb (dupla nyíl) a lebegő lapozóra került."
+  ] },
   { v: "2026.12.27", d: "2026. december 27.", t: "Egyszer beadható feladatok, egységes ikonok", i: [
     "✅ Egy feladatot <b>csak egyszer lehet sikeresen beadni</b>: a megoldott feladat lezárul, és a helyes válasz látszik rajta. Az <b>🔁 Ismétlőben</b> a korábban elrontott feladat egyszer még megoldható (+5 XP), utána ott is lezárul.",
     "🖼️ Az emojik helyett <b>egységes, színes ikonok</b> jelennek meg, így az oldal minden telefonon és gépen ugyanúgy néz ki.",
