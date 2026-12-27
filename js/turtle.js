@@ -197,8 +197,10 @@ var TUR_N = 0;
 function turDraw(host, d) {
   var id = "tc" + (++TUR_N), W = 480, H = 360, dpr = Math.min(2, window.devicePixelRatio || 1);
   var n = d.ops.length;
-  host.insertAdjacentHTML("beforeend", '<div class="tcv" id="' + id + '"><canvas width="' + W * dpr + '" height="' + H * dpr + '" role="img" aria-label="A program rajza: ' + n + ' rajzolási művelet"></canvas>' +
-    '<div class="tcb"><button class="btn gh" onclick="turPlay(\'' + id + '\')">▶ Újrajátszás</button><button class="btn gh" onclick="turSave(\'' + id + '\')">🖼 Kép mentése (PNG)</button></div></div>');
+  host.insertAdjacentHTML("beforeend", '<div class="tcv" id="' + id + '"><canvas width="' + W * dpr + '" height="' + H * dpr +
+      '" role="img" aria-label="A program rajza: ' + n + ' rajzolási művelet"></canvas>' +
+    '<div class="tcb"><button class="btn gh" onclick="turPlay(\'' + id +
+        '\')">▶ Újrajátszás</button><button class="btn gh" onclick="turSave(\'' + id + '\')">🖼 Kép mentése (PNG)</button></div></div>');
   var el = $(id), cv = el.querySelector("canvas");
   el._d = d; el._cv = cv; el._dpr = dpr; el._W = W; el._H = H;
   /* a rajz befér-e: ha nem, kicsinyítjük */
@@ -223,7 +225,8 @@ function turFrame(el, upto) {
     if (o[0] === "s") { c.strokeStyle = o[5]; c.lineWidth = Math.max(o[6], 1.6 / k); c.beginPath(); c.moveTo(o[1], o[2]); c.lineTo(o[3], o[4]); c.stroke(); }
     else if (o[0] === "f") { c.fillStyle = o[2]; c.beginPath(); o[1].forEach(function (p, j) { if (j) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); c.closePath(); c.fill(); }
     else if (o[0] === "d") { c.fillStyle = o[4]; c.beginPath(); c.arc(o[1], o[2], o[3] / 2, 0, 6.2832); c.fill(); }
-    else if (o[0] === "t") { c.save(); c.scale(1, -1); c.fillStyle = o[4]; c.font = (o[5] * 1.3) + "px sans-serif"; c.textAlign = o[6] === "center" ? "center" : o[6] === "right" ? "right" : "left"; c.fillText(o[3], o[1], -o[2]); c.restore(); }
+    else if (o[0] === "t") { c.save(); c.scale(1, -1); c.fillStyle = o[4]; c.font = (o[5] * 1.3) +
+        "px sans-serif"; c.textAlign = o[6] === "center" ? "center" : o[6] === "right" ? "right" : "left"; c.fillText(o[3], o[1], -o[2]); c.restore(); }
   }
 }
 function turPlay(id, first) {

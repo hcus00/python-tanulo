@@ -56,7 +56,8 @@ function tgl() {
 /* A tartalom kirakása: cls = "nar" (keskeny, egyoszlopos oldal) vagy üres (széles, oldalsávos elrendezés). */
 /* közös oldalfej: Vissza gomb (pirula) és cím; minden aloldal ezt használja */
 function pgBack(fn, label, cls) {
-  return '<div class="pgb noprint' + (cls ? " " + cls : "") + '"><button type="button" class="pback" onclick="' + fn + '"><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span><span class="bt">' + label + '</span></button></div>';
+  return '<div class="pgb noprint' + (cls ? " " + cls : "") + '"><button type="button" class="pback" onclick="' + fn +
+      '"><span class="arw" aria-hidden="true">' + ico("chevron-left") + '</span><span class="bt">' + label + '</span></button></div>';
 }
 /* aloldal: a Vissza gomb a tartalom (kártya) fölött, azon kívül; a cím a kártya első sora. A kártyát a hívó zárja le. */
 function pgCard(cls, title, fn, label) { return pgBack(fn, label) + '<div class="card' + (cls ? " " + cls : "") + '"><h2 class="pgt">' + title + "</h2>"; }
@@ -97,7 +98,8 @@ function gradeDone(y) { var L = topics(y); return L.length > 0 && L.every(functi
 function nav(i) {
   var L = topics(Y), n = L.length;
   var btn = function (cls, j, ar, txt, lab) {
-    return '<button class="fnb ' + cls + '" onclick="lesson(' + j + ')" aria-label="' + lab + ': ' + esc(L[j].n) + '" title="' + esc(L[j].n) + '"><span class="ar" aria-hidden="true">' + ar + '</span><span class="fl">' + txt + "</span></button>";
+    return '<button class="fnb ' + cls + '" onclick="lesson(' + j + ')" aria-label="' + lab + ': ' + esc(L[j].n) + '" title="' +
+        esc(L[j].n) + '"><span class="ar" aria-hidden="true">' + ar + '</span><span class="fl">' + txt + "</span></button>";
   };
   return '<div class="fnav" role="navigation" aria-label="Lépés a leckék között">' +
     (i > 0 ? btn("pv", i - 1, "←", "Előző", "Előző lecke") : '<span class="fnb sp"></span>') +
@@ -128,7 +130,8 @@ function code(c) {
 /* Kulcsgondolat és Gyakori hiba dobozok (a szakasz s[4] eleme: {k: [szöveg], h: [[hibaüzenet, emberi nyelven, javítás]]}) */
 function kbox(x) { return '<aside class="kb"><b>💡 Kulcsgondolat</b><p>' + dl(x) + "</p></aside>"; }
 function hbox(h) {
-  return '<aside class="hb"><b>⚠️ Gyakori hiba</b><code class="hbe">' + esc(dq(h[0])) + '</code><p><span>Emberi nyelven:</span> ' + dl(h[1]) + '</p><p><span>Javítás:</span> ' + dl(h[2]) + "</p></aside>";
+  return '<aside class="hb"><b>⚠️ Gyakori hiba</b><code class="hbe">' + esc(dq(h[0])) +
+      '</code><p><span>Emberi nyelven:</span> ' + dl(h[1]) + '</p><p><span>Javítás:</span> ' + dl(h[2]) + "</p></aside>";
 }
 function boxes(x) { return x ? x.k.map(kbox).join("") + x.h.map(hbox).join("") : ""; }
 function sec(s, k) {
@@ -145,7 +148,8 @@ function buildIdx() {
   IDX = [];
   GR.forEach(function (y) {
     topics(y).forEach(function (e, i) {
-      IDX.push({ y: y, i: i, n: e.n, fn: fold(e.n), s: e.s.map(function (s, k) { return { k: k, t: s[0], ft: fold(s[0]), f: fold(s[0] + " " + s[1].replace(/<[^>]*>/g, "") + " " + (s[2] || "")) }; }) });
+      IDX.push({ y: y, i: i, n: e.n, fn: fold(e.n), s: e.s.map(function (s, k) { return { k: k, t: s[0], ft: fold(s[0]), f: fold(s[0] +
+          " " + s[1].replace(/<[^>]*>/g, "") + " " + (s[2] || "")) }; }) });
     });
   });
 }
@@ -166,7 +170,8 @@ function srch(q) {
   res.sort(function (a, b) { return a.sc - b.sc; });
   tl.style.display = "none";
   sr.innerHTML = res.length ? '<div class="tgrid">' + res.slice(0, 20).map(function (r) {
-    return '<button class="tp" onclick="openL(' + r.e.y + "," + r.e.i + (r.h ? "," + r.h.k : "") + ')"><b>' + (r.e.y === 12 ? "E" : r.e.y + ".") + '</b><span>' + esc(r.e.n) + (r.h ? '<br><small class="mut">' + esc(r.h.t) + "</small>" : "") + "</span></button>";
+    return '<button class="tp" onclick="openL(' + r.e.y + "," + r.e.i + (r.h ? "," + r.h.k : "") + ')"><b>' +
+        (r.e.y === 12 ? "E" : r.e.y + ".") + '</b><span>' + esc(r.e.n) + (r.h ? '<br><small class="mut">' + esc(r.h.t) + "</small>" : "") + "</span></button>";
   }).join("") + "</div>" : '<p class="mut">Nincs találat.</p>';
 }
 function openL(y, i, k) { Y = y; lesson(i, k); }
@@ -182,14 +187,18 @@ function home() {
   L.forEach(function (_, i) { if (nx < 0 && !isDone(Y + "-" + i)) nx = i; });
   setV('<div class="layout"><aside class="side" id="side" aria-label="Keresés, évfolyamok és eszközök">' +
     '<input id="sq" class="o sq" type="search" aria-label="Keresés a tananyagban" placeholder="Keresés a tananyagban…" oninput="srch(this.value)" autocomplete="off">' +
-    '<div class="sx"><div class="tabs">' + GR.map(function (y) { return '<button class="' + (y == Y ? "on" : "") + '" aria-label="' + GL[y] + '" aria-pressed="' + (y == Y) + '" onclick="Y=' + y + ';home()">' + GN[y] + "</button>"; }).join("") + "</div>" +
+    '<div class="sx"><div class="tabs">' + GR.map(function (y) { return '<button class="' + (y == Y ? "on" : "") +
+      '" aria-label="' + GL[y] + '" aria-pressed="' + (y == Y) + '" onclick="Y=' + y + ';home()">' + GN[y] + "</button>"; }).join("") + "</div>" +
     '<div class="prog"><span>' + GL[Y] + "</span><span>" + n + "/" + L.length + " téma kész</span></div>" +
     '<div class="bar"><i style="width:' + n / L.length * 100 + '%"></i></div>' +
     (nx >= 0 ? '<button class="btn go" onclick="lesson(' + nx + ')">▶ ' + (n ? "Folytatás" : "Kezdés") + ": " + (nx + 1) + ". " + L[nx].n + "</button>" : "") +
-    '<div class="tools"><button class="btn gh" onclick="play()">⌨️ Kódszerkesztő</button><button class="btn gh" onclick="projects()">🧩 Mini-projektek</button><button class="btn gh" onclick="exams()">🎓 Érettségi mód</button><button class="btn gh" onclick="cheat()">🧾 Puska</button>' +
+    '<div class="tools">' + btnHtml("⌨️ Kódszerkesztő", "play()", "gh") + btnHtml("🧩 Mini-projektek", "projects()", "gh") +
+      btnHtml("🎓 Érettségi mód", "exams()", "gh") + btnHtml("🧾 Puska", "cheat()", "gh") +
     (mk ? '<button class="btn gh" onclick="review()">🔁 Ismétlő (' + mk + ")</button>" : "") + "</div></div></aside>" +
     '<div class="mn"><h2 class="mh">' + GL[Y] + "</h2>" + '<div id="sr"></div><div id="tl"><div class="tgrid col" style="--rows:' + Math.ceil(L.length / 2) + '">' +
-    L.map(function (e, i) { var d = isDone(Y + "-" + i); return '<button class="tp' + (d ? " d" : "") + '" onclick="lesson(' + i + ')"><b aria-hidden="true">' + (d ? "✓" : i + 1) + "</b>" + (d ? '<span class="sr">Kész: </span>' : "") + "<span>" + e.n + "</span></button>"; }).join("") + "</div></div></div></div>");
+    L.map(function (e, i) { var d = isDone(Y + "-" + i); return '<button class="tp' + (d ? " d" : "") + '" onclick="lesson(' +
+        i + ')"><b aria-hidden="true">' + (d ? "✓" : i + 1) + "</b>" + (d ? '<span class="sr">Kész: </span>' : "") + "<span>" +
+        e.n + "</span></button>"; }).join("") + "</div></div></div></div>");
 }
 
 /* ---- feladatok ---- */
@@ -227,13 +236,15 @@ function hintBtn(q, k) {
   if (n >= T.length) return "";
   var x = T[n], cost = x[0] === "b" || x[0] === "m";
   var lab = x[0] === "b" && q.bug ? "🛠 A javított sorok" : HT[x[0]][1];
-  return '<button class="btn gh" onclick="hintNext(\'' + k + '\')">' + lab + " <small>(" + (n + 1) + "/" + T.length + (cost ? ", nincs „elsőre” bónusz" : "") + ")</small></button>";
+  return '<button class="btn gh" onclick="hintNext(\'' + k + '\')">' + lab + " <small>(" + (n + 1) + "/" + T.length +
+      (cost ? ", nincs „elsőre” bónusz" : "") + ")</small></button>";
 }
 function hintBox(q, p, j) {
   if (p === "0-0") return "";
   var k = fid(p, j), T = hintTiers(q);
   if (!T.length) return "";
-  return '<div class="tipp" id="tp_' + k + '"><div class="tpl" aria-live="polite">' + T.slice(0, HV[k] || 0).map(function (x) { return hintOne(q, x); }).join("") + "</div>" +
+  return '<div class="tipp" id="tp_' + k + '"><div class="tpl" aria-live="polite">' +
+      T.slice(0, HV[k] || 0).map(function (x) { return hintOne(q, x); }).join("") + "</div>" +
     '<div class="tpb">' + hintBtn(q, k) + "</div></div>";
 }
 function hintNext(k) {
@@ -256,7 +267,9 @@ function parsonsHtml(q, p, j) {
     for (var a = L.length - 1; a > 0; a--) { var b = Math.floor(Math.random() * (a + 1)), x = L[a]; L[a] = L[b]; L[b] = x; }
   } while (L.every(function (o, i) { return o.s === q.pz[i]; }) && ++tries < 20);
   return '<ol class="pz" id="pz_' + fid(p, j) + '">' + L.map(function (o) {
-    return '<li><span class="pl">' + hl(dq(o.s)) + '</span><span class="pb"><button onclick="pzMove(this,-1)" aria-label="Feljebb: ' + esc(dq(o.s).trim()) + '">▲</button><button onclick="pzMove(this,1)" aria-label="Lejjebb: ' + esc(dq(o.s).trim()) + '">▼</button></span></li>';
+    return '<li><span class="pl">' + hl(dq(o.s)) +
+        '</span><span class="pb"><button onclick="pzMove(this,-1)" aria-label="Feljebb: ' + esc(dq(o.s).trim()) +
+        '">▲</button><button onclick="pzMove(this,1)" aria-label="Lejjebb: ' + esc(dq(o.s).trim()) + '">▼</button></span></li>';
   }).join("") + '</ol><button class="btn chk" onclick="pzCheck(\'' + p + "'," + j + ')">Ellenőrzés</button>';
 }
 function pzMove(b, d) {
@@ -303,11 +316,15 @@ function trPre(q) {
 function traceHtml(q, p, j) {
   var T = q.tr, hid = {}, rowHid = {}, id = fid(p, j);
   T.hid.forEach(function (h) { hid[h[0] + "," + h[1]] = 1; rowHid[h[0]] = 1; });
-  return (T.at ? '<p class="trcap" id="trc_' + id + '"><b>🔍 Figyelt ciklus: ' + T.at + '. sor.</b> A táblázat a ciklus <b>lefutásai utáni</b> állapotot mutatja. Az 1. sor a kezdőállapot (a ciklus előtt), ez a minta.</p>' : "") +
-    '<div class="tw"><table class="trt"' + (T.at ? ' aria-describedby="trc_' + id + '"' : "") + '><thead><tr><th scope="col">' + esc(T.h || "") + "</th>" + T.cols.map(function (c) { return '<th scope="col">' + esc(c) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+  return (T.at ? '<p class="trcap" id="trc_' + id + '"><b>🔍 Figyelt ciklus: ' + T.at +
+      '. sor.</b> A táblázat a ciklus <b>lefutásai utáni</b> állapotot mutatja. Az 1. sor a kezdőállapot (a ciklus előtt), ez a minta.</p>' : "") +
+    '<div class="tw"><table class="trt"' + (T.at ? ' aria-describedby="trc_' + id + '"' : "") + '><thead><tr><th scope="col">' +
+      esc(T.h || "") + "</th>" + T.cols.map(function (c) { return '<th scope="col">' + esc(c) + "</th>"; }).join("") + "</tr></thead><tbody>" +
     T.rows.map(function (r, ri) {
-      return '<tr' + (rowHid[ri] ? "" : ' class="ex"') + '><th scope="row">' + trLabel(ri) + (rowHid[ri] ? "" : '<span class="trm">minta</span>') + "</th>" + r.map(function (v, ci) {
-        return hid[ri + "," + ci] ? '<td><input class="tc" data-r="' + ri + '" data-c="' + ci + '" aria-label="' + esc(T.cols[ci]) + ", " + trLabel(ri) + '" autocomplete="off" autocapitalize="off" spellcheck="false"></td>' : "<td>" + esc(v) + "</td>";
+      return '<tr' + (rowHid[ri] ? "" : ' class="ex"') + '><th scope="row">' + trLabel(ri) +
+          (rowHid[ri] ? "" : '<span class="trm">minta</span>') + "</th>" + r.map(function (v, ci) {
+        return hid[ri + "," + ci] ? '<td><input class="tc" data-r="' + ri + '" data-c="' + ci + '" aria-label="' +
+            esc(T.cols[ci]) + ", " + trLabel(ri) + '" autocomplete="off" autocapitalize="off" spellcheck="false"></td>' : "<td>" + esc(v) + "</td>";
       }).join("") + "</tr>";
     }).join("") + '</tbody></table></div><button class="btn chk" onclick="trCheck(\'' + p + "'," + j + ')">Ellenőrzés</button>';
 }
@@ -326,7 +343,8 @@ function trCheck(p, j) {
   if (!wrong) return rok(p, j);
   bad(p, j);
   $("f_" + fid(p, j)).innerHTML = wrong + " cella nem jó" + (empty ? " (ebből " + empty + " üres)" : "") + ". " +
-    (shifted ? "Úgy látom, minden sorba az <b>előző</b> sor értékét írtad be, vagyis a futás <b>előtti</b> állapotot. A táblázat a futás <b>utáni</b> állapotot kéri: az <i>k.</i> sorba az kerül, amit a változók a ciklus <i>k.</i> lefutásának a végén tárolnak." : (q.h || "Kövesd végig a programot lépésenként!"));
+    (shifted ? "Úgy látom, minden sorba az <b>előző</b> sor értékét írtad be, vagyis a futás <b>előtti</b> állapotot. A táblázat " +
+        "a futás <b>utáni</b> állapotot kéri: az <i>k.</i> sorba az kerül, amit a változók a ciklus <i>k.</i> lefutásának a végén tárolnak." : (q.h || "Kövesd végig a programot lépésenként!"));
 }
 
 /* Válaszlehetőség szövege: ha a szerző HTML-t írt bele (<code>, &lt; ...), azt megjelenítjük, különben szövegként kezeljük. */
@@ -351,10 +369,14 @@ function taskHtml(q, p, j, n) {
   else if (q.tr) body = traceHtml(q, p, j);
   else if (q.o) body = optOrder(q).map(function (k) {
     var o = q.o[k];
-    return '<button class="o' + (q.oc ? " oc" : "") + '" data-i="' + k + '" onclick="rans(\'' + p + "'," + j + "," + k + ',this)">' + (q.oc ? '<span class="pl">' + hl(dq(o)) + "</span>" : optHtml(o)) + "</button>";
+    return '<button class="o' + (q.oc ? " oc" : "") + '" data-i="' + k + '" onclick="rans(\'' + p + "'," + j + "," + k +
+        ',this)">' + (q.oc ? '<span class="pl">' + hl(dq(o)) + "</span>" : optHtml(o)) + "</button>";
   }).join("");
-  else body = '<input id="in_' + fid(p, j) + '" class="o" placeholder="Írd be a választ"><button class="btn chk" onclick="rin(\'' + p + "'," + j + ')">Ellenőrzés</button>';
-  return '<div style="margin-bottom:20px"><div class="qh"><p><b>' + n + ". " + (q.lp ? '<span class="lpill" title="Lépcsős feladatsor: egyre kevesebb segítséggel">🪜 ' + q.lp + " lépcső</span>" : "") + (q.bug ? "🐞 " : q.pz ? "🧩 " : q.tr ? "🔍 " : "") + q.q + "</b></p>" +
+  else body = '<input id="in_' + fid(p, j) +
+      '" class="o" placeholder="Írd be a választ"><button class="btn chk" onclick="rin(\'' + p + "'," + j + ')">Ellenőrzés</button>';
+  return '<div style="margin-bottom:20px"><div class="qh"><p><b>' + n + ". " +
+      (q.lp ? '<span class="lpill" title="Lépcsős feladatsor: egyre kevesebb segítséggel">🪜 ' + q.lp + " lépcső</span>" : "") +
+      (q.bug ? "🐞 " : q.pz ? "🧩 " : q.tr ? "🔍 " : "") + q.q + "</b></p>" +
     '<button class="fbi" aria-label="Visszajelzés erről a feladatról" title="Visszajelzés erről a feladatról" onclick="fbOpen(\'' + fid(p, j) + '\')">💬</button></div>' +
     (q.g ? '<div class="task-fig">' + fig(q.g) + "</div>" : "") +
     (q.c ? (q.tr && q.tr.at ? trPre(q) : "<pre>" + hl(dq(q.c)) + "</pre>") : "") + (q.k ? "" : flHtml(q.fl)) + body +
@@ -396,20 +418,33 @@ function lesson(i, goto) {
   var J = e.s.map(function (x, k) { return ["sec-" + k, x[0]]; });
   J.push(["gyak", "Gyakorló feladatok"]);
   if (B) J.push(["progr", "💻 Programozz!"]);
-  var jb = function (cls) { return J.map(function (x) { return '<button class="' + cls + '" data-t="' + x[0] + '" onclick="jump(\'' + x[0] + '\')">' + esc(x[1]) + "</button>"; }).join(""); };
+  var jb = function (cls) { return J.map(function (x) { return '<button class="' + cls + '" data-t="' + x[0] +
+      '" onclick="jump(\'' + x[0] + '\')">' + esc(x[1]) + "</button>"; }).join(""); };
   var tocOff = false;
   try { tocOff = localStorage.getItem("pyt-toc") === "0"; } catch (x) {}
   var tt = "Tartalomjegyzék " + (tocOff ? "kinyitása" : "összecsukása");
-  var toc = '<nav class="side toc" aria-label="' + GL[Y] + ' témái"><div class="tochd"><div class="tocrow"><button class="back" onclick="home()" title="Összes téma" aria-label="Összes téma"><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span><span class="bt">Összes téma</span></button>' +
-    '<button class="tocx" id="tocx" aria-expanded="' + !tocOff + '" aria-label="' + tt + '" title="' + tt + '" onclick="tocToggle()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg></button></div><b class="tocgr">' + GL[Y] + '</b></div>' +
+  var toc = '<nav class="side toc" aria-label="' + GL[Y] +
+      ' témái"><div class="tochd"><div class="tocrow"><button class="back" onclick="home()" title="Összes téma" aria-label="Összes téma"><span class="arw" aria-hidden="true">' +
+      ico("chevron-left") + '</span><span class="bt">Összes téma</span></button>' +
+    '<button class="tocx" id="tocx" aria-expanded="' + !tocOff + '" aria-label="' + tt + '" title="' + tt +
+      '" onclick="tocToggle()">' + ico("chevrons-left") + '</button></div><b class="tocgr">' + GL[Y] + '</b></div>' +
     '<div class="tocl" tabindex="0" role="region" aria-label="Témák listája">' + topics(Y).map(function (t, k) {
-      return '<button class="ti' + (k === i ? " on" : "") + (isDone(Y + "-" + k) ? " d" : "") + '"' + (k === i ? ' aria-current="page"' : "") + ' onclick="lesson(' + k + ')"><b aria-hidden="true">' + (isDone(Y + "-" + k) ? "✓" : k + 1) + "</b>" + (isDone(Y + "-" + k) ? '<span class="sr">Kész: </span>' : "") + "<span>" + t.n + "</span></button>" + (k === i ? '<div class="sub" role="group" aria-label="A lecke részei">' + jb("si") + "</div>" : "");
+      return '<button class="ti' + (k === i ? " on" : "") + (isDone(Y + "-" + k) ? " d" : "") + '"' +
+          (k === i ? ' aria-current="page"' : "") + ' onclick="lesson(' + k + ')"><b aria-hidden="true">' + (isDone(Y + "-" +
+          k) ? "✓" : k + 1) + "</b>" + (isDone(Y + "-" + k) ? '<span class="sr">Kész: </span>' : "") + "<span>" + t.n +
+          "</span></button>" + (k === i ? '<div class="sub" role="group" aria-label="A lecke részei">' + jb("si") + "</div>" : "");
     }).join("") + "</div></nav>";
   setV('<div class="layout' + (tocOff ? " tocoff" : "") + '">' + toc + '<div class="mn">' + pgBack("home()", "Összes téma", "jumpback") +
     '<details class="jump"><summary>☰ Ugrás a lecke részeihez</summary><div class="jl">' + jb("ji") + "</div></details>" +
     '<div class="card"><h2 style="margin-top:0">' + e.n + "</h2>" + e.s.map(sec).join("") + "</div>" +
     '<div class="card" id="gyak"><h3 style="margin-top:0">Gyakorló feladatok</h3>' + A + '<div id="fb" aria-live="polite"></div></div>' +
-    (B ? '<div class="card" id="progr"><h3 style="margin-top:0">💻 Programozz!</h3><div class="tx"><p>Írd meg a programot a szerkesztőben, és az <b>Ellenőrzés</b> gomb több tesztadattal is kipróbálja. ' + (e.t.some(function (q) { return q.bug; }) ? 'A 🐞 jelű feladatokban egy hibás programot kell kijavítanod. ' : '') + (e.t.some(function (q) { return q.fl; }) ? 'A fájlt használó feladatoknál a fájl tartalma a feladat leírásában látható, a futtató a program indulásakor létrehozza a fájlt a program mappájában. ' : '') + 'Ezek a feladatok nem kötelezők a téma teljesítéséhez, de mindegyik 15 XP-t ér. Ha elakadsz, a <b>🔍 Lépésenként</b> gomb megmutatja, mit csinál a program. Saját gépen írt <code>.py</code> fájlt is betölthetsz.</p></div>' + B + "</div>" : "") + '<p class="fbp"><button class="fbl" onclick="fbOpen(\'' + p + '\')">💬 Visszajelzés ehhez a leckéhez</button></p>' + nav(i) + "</div></div>");
+    (B ? '<div class="card" id="progr"><h3 style="margin-top:0">💻 Programozz!</h3><div class="tx"><p>Írd meg a programot a ' +
+        'szerkesztőben, és az <b>Ellenőrzés</b> gomb több tesztadattal is kipróbálja. ' +
+        (e.t.some(function (q) { return q.bug; }) ? 'A 🐞 jelű feladatokban egy hibás programot kell kijavítanod. ' : '') +
+        (e.t.some(function (q) { return q.fl; }) ? 'A fájlt használó feladatoknál a fájl tartalma a feladat leírásában látható, a ' +
+            'futtató a program indulásakor létrehozza a fájlt a program mappájában. ' : '') +
+        'Ezek a feladatok nem kötelezők a téma teljesítéséhez, de mindegyik 15 XP-t ér. Ha elakadsz, a <b>🔍 Lépésenként</b> gomb megmutatja, mit csinál a program. Saját gépen írt <code>.py</code> fájlt is betölthetsz.</p></div>' +
+        B + "</div>" : "") + '<p class="fbp"><button class="fbl" onclick="fbOpen(\'' + p + '\')">💬 Visszajelzés ehhez a leckéhez</button></p>' + nav(i) + "</div></div>");
   rnInit();
   lockSolved();
   if (goto != null) requestAnimationFrame(function () { jump("sec-" + goto, true); });
@@ -432,7 +467,8 @@ function review() {
   REV = true;
   scrollTo(0, 0);
   var K = mistakes().slice(0, 8);
-  var h = pgCard("", "🔁 Ismétlő", "home()", "Összes téma") + '<div class="tx"><p>Ezeket a feladatokat korábban elrontottad legalább egyszer. Ha most hibátlanul megoldod, kikerülnek a listából, és 5 XP-t kapsz.</p></div>';
+  var h = pgCard("", "🔁 Ismétlő", "home()", "Összes téma") +
+      '<div class="tx"><p>Ezeket a feladatokat korábban elrontottad legalább egyszer. Ha most hibátlanul megoldod, kikerülnek a listából, és 5 XP-t kapsz.</p></div>';
   if (!K.length) h += '<p>🎉 Nincs több ismételnivaló feladat!</p>';
   else K.forEach(function (k, n) {
     var x = qpos(k), e = R[x[0]];
@@ -454,18 +490,26 @@ function awards() {
     .sort(function (a, b) { return b.v() / bm(b) - a.v() / bm(a); }).slice(0, 3);
   var badge = function (b) {
     var got = S.b[b.id], v = Math.min(b.v(), bm(b)), pc = Math.round(v / bm(b) * 100);
-    return '<div class="bg t' + b.t + (got ? " got" : "") + '"><i aria-hidden="true">' + b.i + "</i><b>" + b.n + "</b><span>" + b.d + (got ? " <em>(" + got + ")</em>" : "") + "</span>" +
-      (!got && bm(b) > 1 ? '<div class="bp" role="img" aria-label="' + v + " a(z) " + bm(b) + '-ból"><i style="width:' + pc + '%"></i></div><small>' + v + " / " + bm(b) + "</small>" : "") + "</div>";
+    return '<div class="bg t' + b.t + (got ? " got" : "") + '"><i aria-hidden="true">' + b.i + "</i><b>" + b.n + "</b><span>" +
+        b.d + (got ? " <em>(" + got + ")</em>" : "") + "</span>" +
+      (!got && bm(b) > 1 ? '<div class="bp" role="img" aria-label="' + v + " a(z) " + bm(b) + '-ból"><i style="width:' + pc +
+          '%"></i></div><small>' + v + " / " + bm(b) + "</small>" : "") + "</div>";
   };
   setV(pgCard("", "🏅 Eredmények", "home()", "Összes téma") +
-    '<div class="lvcard"><div class="lvn" aria-hidden="true">' + li.L + '</div><div class="lvt"><b>' + li.L + ". szint · " + esc(li.name) + '</b><div class="bar"><i style="width:' + li.pct + '%"></i></div>' +
+    '<div class="lvcard"><div class="lvn" aria-hidden="true">' + li.L + '</div><div class="lvt"><b>' + li.L + ". szint · " +
+      esc(li.name) + '</b><div class="bar"><i style="width:' + li.pct + '%"></i></div>' +
     "<span>" + li.cur + " / " + li.need + " XP a(z) " + (li.L + 1) + ". szintig</span></div></div>" +
-    '<div class="goal"><span><b>Napi cél:</b> ' + Math.min(d.n, g) + " / " + g + " feladat" + (d.got ? " ✓" : "") + '</span><span class="gchips" role="group" aria-label="Napi cél beállítása">' +
-    [3, 5, 10].map(function (x) { return '<button class="chip' + (g === x ? " on" : "") + '" aria-pressed="' + (g === x) + '" onclick="setGoal(' + x + ')">' + x + "</button>"; }).join("") + "</span></div>" +
+    '<div class="goal"><span><b>Napi cél:</b> ' + Math.min(d.n, g) + " / " + g + " feladat" + (d.got ? " ✓" : "") +
+      '</span><span class="gchips" role="group" aria-label="Napi cél beállítása">' +
+    [3, 5, 10].map(function (x) { return '<button class="chip' + (g === x ? " on" : "") + '" aria-pressed="' + (g === x) +
+        '" onclick="setGoal(' + x + ')">' + x + "</button>"; }).join("") + "</span></div>" +
     '<div class="stats">' +
-    '<div><b>' + S.xp + '</b><span>XP</span></div><div><b>' + streak() + '</b><span>napos sorozat</span></div><div><b>' + S.best + '</b><span>leghosszabb sorozat</span></div>' +
-    '<div><b>' + solved + "/" + total + '</b><span>megoldott feladat</span></div><div><b>' + Object.keys(S.done).length + '</b><span>kész téma</span></div><div><b>' + Object.keys(S.ft || {}).length + '</b><span>elsőre megoldva</span></div>' +
-    '<div><b>' + (S.cbm || 0) + '</b><span>legjobb kombó</span></div><div><b>' + (S.gc || 0) + '</b><span>teljesített napi cél</span></div><div><b>' + Object.keys(S.pt || {}).length + '</b><span>hibátlan téma</span></div></div>' +
+    '<div><b>' + S.xp + '</b><span>XP</span></div><div><b>' + streak() + '</b><span>napos sorozat</span></div><div><b>' +
+      S.best + '</b><span>leghosszabb sorozat</span></div>' +
+    '<div><b>' + solved + "/" + total + '</b><span>megoldott feladat</span></div><div><b>' + Object.keys(S.done).length +
+      '</b><span>kész téma</span></div><div><b>' + Object.keys(S.ft || {}).length + '</b><span>elsőre megoldva</span></div>' +
+    '<div><b>' + (S.cbm || 0) + '</b><span>legjobb kombó</span></div><div><b>' + (S.gc || 0) +
+      '</b><span>teljesített napi cél</span></div><div><b>' + Object.keys(S.pt || {}).length + '</b><span>hibátlan téma</span></div></div>' +
     (nxt.length ? '<h3>Ezek vannak legközelebb</h3><div class="bdg">' + nxt.map(badge).join("") + "</div>" : "") +
     '<h3>Jelvények (' + n + "/" + BADGES.length + ')</h3><div class="bdg">' + BADGES.map(badge).join("") +
     '</div>' + exSummary() + '</div>', "nar");
@@ -478,7 +522,8 @@ function play(code, sin, shared) {
   S.pl = 1; checkBadges(); save();
   var dflt = code == null;
   setV(pgCard("", "⌨️ Kódszerkesztő", "home()", "Összes téma") +
-    (shared ? '<p class="fb shr">🔗 Ezt a programot linken kaptad. Futtasd, nézd meg lépésenként, és próbálj módosítani rajta. A saját példányod, a küldőét nem írod át.</p>' : "") +
+    (shared ? '<p class="fb shr">🔗 Ezt a programot linken kaptad. Futtasd, nézd meg lépésenként, és próbálj módosítani rajta. A ' +
+        'saját példányod, a küldőét nem írod át.</p>' : "") +
     '<div class="tx"><p>Itt bármilyen Python-programot kipróbálhatsz. Ha az <code>input()</code> kér adatot, írd a <b>Bemenet</b> mezőbe, soronként egy értéket. A <b>🔍 Lépésenként</b> gombbal végigkövetheted, mit csinál a program. A saját gépen írt <code>.py</code> fájlt is betöltheted, a <b>🔗 Megosztás linkkel</b> gombbal pedig elküldheted valakinek a programodat. A <code>turtle</code> modullal rajzolhatsz is. <a href="#" onclick="info(\'sze\');return false">Részletek a szerkesztőről</a></p></div>' +
     rnHtml(dflt ? 'nev = input("Hogy hívnak? ")\nprint("Szia, " + nev + "!")' : code, { file: true, share: true, sin: dflt ? "Bence" : (sin || ""), input: dflt ? true : (/input\(/.test(code) || !!sin) }) + "</div>", "nar");
   rnInit();
@@ -581,7 +626,7 @@ function rok(p, j) {
     fxTask(host, "win");
   }
   lockTask(p, j, true);
-  if (S.done[tk] && $("fb")) $("fb").innerHTML = '🏆 A téma kész! <button class="btn" onclick="home()">Vissza a témákhoz</button>';
+  if (S.done[tk] && $("fb")) $("fb").innerHTML = '🏆 A téma kész! ' + btnHtml("Vissza a témákhoz", "home()");
 }
 
 function rans(p, j, k, b) {
@@ -634,7 +679,8 @@ function menu(open) {
   var show = open == null ? l.hidden : open;
   if (show) {
     l.innerHTML = MENU.map(function (m) {
-      return '<button type="button"' + (m[3] ? ' data-i="' + m[3] + '"' : "") + ' onclick="menu(false);' + m[2] + '"><span aria-hidden="true">' + m[0] + "</span> " + m[1] + "</button>";
+      return '<button type="button"' + (m[3] ? ' data-i="' + m[3] + '"' : "") + ' onclick="menu(false);' + m[2] +
+          '"><span aria-hidden="true">' + m[0] + "</span> " + m[1] + "</button>";
     }).join("");
   }
   l.hidden = !show;
@@ -658,7 +704,8 @@ function offBtn() {
   if (!CANSW) return "";
   var on = false;
   try { on = localStorage.getItem("pyt-off") === "1"; } catch (e) {}
-  return '<button class="btn gh" id="offb" onclick="offlinePrep()"' + (on ? " disabled" : "") + ">" + (on ? "✓ Offline is használható" : "📥 Offline használat") + "</button>";
+  return '<button class="btn gh" id="offb" onclick="offlinePrep()"' + (on ? " disabled" : "") + ">" +
+      (on ? "✓ Offline is használható" : "📥 Offline használat") + "</button>";
 }
 function offlinePrep() {
   var b = $("offb");

@@ -27,10 +27,12 @@ function gloss(tab) {
   var cur = tab || "sz";
   setV(pgCard("info", "📖 Szószedet és hibakártyák", "home()", "Összes téma") +
     '<div class="tabs itabs" role="group" aria-label="A szószedet lapjai">' + REFT.map(function (t) {
-      return '<button id="rt_' + t[0] + '" class="' + (t[0] === cur ? "on" : "") + '" aria-pressed="' + (t[0] === cur) + '" onclick="glTab(\'' + t[0] + '\')">' + t[1] + "</button>";
+      return '<button id="rt_' + t[0] + '" class="' + (t[0] === cur ? "on" : "") + '" aria-pressed="' + (t[0] === cur) +
+          '" onclick="glTab(\'' + t[0] + '\')">' + t[1] + "</button>";
     }).join("") + "</div>" +
     '<div class="rfl"><input id="glq" class="o shin" type="search" aria-label="Keresés" placeholder="Keresés…" oninput="glFilter()" autocomplete="off">' +
-    '<select id="gly" class="o" aria-label="Évfolyam szűrése" onchange="glFilter()"><option value="">Minden évfolyam</option>' + GR.map(function (y) { return '<option value="' + y + '">' + GL[y] + "</option>"; }).join("") + "</select></div>" +
+    '<select id="gly" class="o" aria-label="Évfolyam szűrése" onchange="glFilter()"><option value="">Minden évfolyam</option>' +
+      GR.map(function (y) { return '<option value="' + y + '">' + GL[y] + "</option>"; }).join("") + "</select></div>" +
     '<p class="mut" id="glc" aria-live="polite"></p>' +
     '<div id="rp_sz"' + (cur === "sz" ? "" : " hidden") + '></div><div id="rp_hk"' + (cur === "hk" ? "" : " hidden") + "></div>" +
     '</div>', "nar");
@@ -71,10 +73,11 @@ function cheat(y) {
   REV = false;
   scrollTo(0, 0);
   if (y) CHY = y;
-  var h = pgCard("cheat", "🧾 Puska", "home()", "Összes téma") + '<p class="mut noprint">A leckék kulcsgondolataiból és összefoglalásaiból készül, évfolyamonként. A <b>Nyomtatás</b> gombbal papírra vagy PDF-be mentheted.</p>' +
+  var h = pgCard("cheat", "🧾 Puska", "home()", "Összes téma") +
+      '<p class="mut noprint">A leckék kulcsgondolataiból és összefoglalásaiból készül, évfolyamonként. A <b>Nyomtatás</b> gombbal papírra vagy PDF-be mentheted.</p>' +
     '<div class="tabs itabs noprint" role="group" aria-label="Évfolyam">' + GR.map(function (g) {
       return '<button class="' + (g == CHY ? "on" : "") + '" aria-pressed="' + (g == CHY) + '" onclick="cheat(' + g + ')">' + GN[g] + "</button>";
-    }).join("") + '</div><p class="noprint"><button class="btn" onclick="print()">🖨 Nyomtatás / mentés PDF-ként</button></p><h3 class="chh">' + GL[CHY] + '</h3><div class="chg">';
+    }).join("") + '</div><p class="noprint">' + btnHtml("🖨 Nyomtatás / mentés PDF-ként", "print()") + '</p><h3 class="chh">' + GL[CHY] + '</h3><div class="chg">';
   topics(CHY).forEach(function (e, i) {
     var K = [], S2 = null;
     e.s.forEach(function (s) {

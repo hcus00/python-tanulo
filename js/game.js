@@ -162,7 +162,9 @@ function confetti(n) {
   cv.className = "cnf"; cv.setAttribute("aria-hidden", "true");
   document.body.appendChild(cv);
   var g = cv.getContext("2d"), C = ["#f43f5e", "#f59e0b", "#10b981", "#3b82f6", "#a855f7", "#eab308"], P = [], i;
-  for (i = 0; i < n; i++) P.push({ x: W / 2 + (Math.random() - .5) * W * .3, y: H * .32, vx: (Math.random() - .5) * 11, vy: -Math.random() * 11 - 3, s: 5 + Math.random() * 6, c: C[i % C.length], r: Math.random() * 6, vr: (Math.random() - .5) * .4 });
+  for (i = 0; i < n; i++) P.push({ x: W / 2 +
+      (Math.random() - .5) * W * .3, y: H * .32, vx: (Math.random() - .5) * 11, vy: -Math.random() * 11 - 3, s: 5 +
+      Math.random() * 6, c: C[i % C.length], r: Math.random() * 6, vr: (Math.random() - .5) * .4 });
   var t0 = Date.now();
   (function step() {
     var el = Date.now() - t0;

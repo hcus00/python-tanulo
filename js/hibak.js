@@ -113,5 +113,5 @@ function hibaMagyaraz(err, code) {
   var src = ln && code ? code.split("\n")[ln - 1] : null;
   return '<div class="hint"><b>💡 Mit jelent a hibaüzenet?</b><p>' + r[0] + "</p><p><b>Mit tegyél?</b> " + r[1] + "</p>" +
     (src !== null && src !== undefined ? '<p class="mut"><small>A hiba a(z) ' + ln + ". sorban van: <code>" + esc(src.trim()) + "</code></small></p>" : "") +
-    '<button class="btn gh" onclick="openL(9,12)">📖 Hibaüzenetek és hibakeresés (9. évf.)</button></div>';
+    btnHtml("📖 Hibaüzenetek és hibakeresés (9. évf.)", "openL(9,12)", "gh") + '</div>';
 }

@@ -14,9 +14,13 @@ var hl = function (c) {
   return c.replace(/(#.*$)|(f?"(?:[^"\\\n]|\\.)*"?)|(\b\d+(?:\.\d+)?\b)|(\b(?:if|elif|else|for|while|in|and|or|not|import|True|False|break|del|def|return|with|as|try|except|finally|continue|pass|None|assert|raise|from|is|lambda|global|match|case)\b)|(\b(?:print|input|int|float|str|len|range|abs|round|min|max|sum|type|randint|sorted|list|ord|chr|bool|open|dict|set|tuple|enumerate|zip|reversed|any|all)\b)|([^#"\d\w]+|\w+)/gm,
     function (m, a, b, d, k, f) {
       var e = esc(m);
-      return a ? '<span class="c">' + e + "</span>" : b ? '<span class="s">' + e + "</span>" : d ? '<span class="n">' + e + "</span>" : k ? '<span class="k">' + e + "</span>" : f ? '<span class="f">' + e + "</span>" : e;
+      return a ? '<span class="c">' + e + "</span>" : b ? '<span class="s">' + e + "</span>" : d ? '<span class="n">' + e +
+          "</span>" : k ? '<span class="k">' + e + "</span>" : f ? '<span class="f">' + e + "</span>" : e;
     });
 };
+
+/* Gomb HTML-ként: btnHtml("Felirat", "fv()", "gh") -> <button class="btn gh" onclick="fv()">Felirat</button> */
+var btnHtml = function (label, onclick, cls) { return '<button class="btn' + (cls ? " " + cls : "") + '" onclick="' + onclick + '">' + label + "</button>"; };
 
 /* Szöveg -> HTML: "- " felsorolás, "1. " számozott lista, egyébként bekezdés. */
 var dl = function (p) {

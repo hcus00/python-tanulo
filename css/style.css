@@ -759,3 +759,4 @@ body.lapmode #logo{pointer-events:none;cursor:default}
 :root[data-theme="dark"] .bdg .bg.t1.got i .ic{color:#f59e0b}
 :root[data-theme="dark"] .bdg .bg.t2.got i .ic{color:#cbd5e1}
 :root[data-theme="dark"] .bdg .bg.t3.got i .ic{color:#facc15}
+.pback .arw .ic,.toc .back .ic,.tocx .ic{width:18px;height:18px;stroke-width:2.4}

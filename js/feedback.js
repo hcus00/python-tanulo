@@ -13,7 +13,8 @@ function fbWhere(key) {
   var m;
   if ((m = /^(\d+)-(\d+)-(\d+)$/.exec(key)) && R[m[1] + "-" + m[2]] && R[m[1] + "-" + m[2]].t[m[3]]) {
     var e = R[m[1] + "-" + m[2]], q = e.t[m[3]];
-    return { t: GL[m[1]] + " › " + e.n + " › " + (+m[3] + 1) + ". feladat (azonosító: " + key + ")", q: (q.q || "").replace(/<[^>]*>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").slice(0, 160), code: ".rn textarea" };
+    return { t: GL[m[1]] + " › " + e.n + " › " + (+m[3] + 1) + ". feladat (azonosító: " + key +
+        ")", q: (q.q || "").replace(/<[^>]*>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").slice(0, 160), code: ".rn textarea" };
   }
   if ((m = /^(\d+)-(\d+)$/.exec(key)) && R[key]) return { t: GL[m[1]] + " › " + R[key].n + " (lecke)", q: "", code: null };
   if (key === "ex" && typeof EXS !== "undefined" && EXS && EX[EXS.i]) return { t: "Érettségi mód › " + EX[EXS.i].n, q: "", code: ".exright .rn textarea" };
@@ -41,14 +42,18 @@ function fbOpen(key) {
   d.id = "fbm"; d.className = "fbm";
   d.innerHTML = '<div class="fbc" role="dialog" aria-modal="true" aria-labelledby="fbt"><h2 id="fbt">💬 Visszajelzés</h2>' +
     '<p class="mut"><small>Hol: ' + esc(FB.w.t) + "</small></p>" +
-    '<label class="rl" for="fbk">Miről szól?</label><select id="fbk" class="o">' + FB_CAT.map(function (c, i) { return '<option value="' + i + '"' + (i === (/^\d+-\d+-\d+$/.test(FB.key) ? 0 : /^\d+-\d+$/.test(FB.key) ? 1 : 4) ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("") + "</select>" +
+    '<label class="rl" for="fbk">Miről szól?</label><select id="fbk" class="o">' +
+      FB_CAT.map(function (c, i) { return '<option value="' + i + '"' +
+      (i === (/^\d+-\d+-\d+$/.test(FB.key) ? 0 : /^\d+-\d+$/.test(FB.key) ? 1 : 4) ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("") + "</select>" +
     '<label class="rl" for="fbx">Írd le röviden, mit találtál</label><textarea id="fbx" class="rin" rows="5" placeholder="pl. a 3. válaszlehetőség is jó lehet, mert…"></textarea>' +
     (code ? '<label class="fbck"><input type="checkbox" id="fbc" checked> Csatolom a szerkesztőben lévő kódomat</label>' : "") +
-    '<p class="mut"><small>' + (cfg ? "A gombok előre kitöltött üzenetet nyitnak meg." : "Az oldal nem küld el semmit automatikusan: másold ki a szöveget, és küldd el " + esc(CFG.contact || "a készítőjének") + ".") + "</small></p>" +
+    '<p class="mut"><small>' +
+      (cfg ? "A gombok előre kitöltött üzenetet nyitnak meg." : "Az oldal nem küld el semmit automatikusan: másold ki a szöveget, és küldd el " +
+      esc(CFG.contact || "a készítőjének") + ".") + "</small></p>" +
     '<div class="rb"><button class="btn" id="fbcp" onclick="fbCopy()">📋 Másolás a vágólapra</button>' +
     (CFG.repo ? '<button class="btn gh" onclick="fbGo(\'gh\')">GitHub-hibajegy</button>' : "") +
     (CFG.mail ? '<button class="btn gh" onclick="fbGo(\'mail\')">✉ E-mail</button>' : "") +
-    '<button class="btn gh" onclick="fbClose()">Mégse</button></div><p id="fbs" aria-live="polite" class="mut"></p></div>';
+    btnHtml("Mégse", "fbClose()", "gh") + '</div><p id="fbs" aria-live="polite" class="mut"></p></div>';
   d.addEventListener("mousedown", function (e) { if (e.target === d) fbClose(); });
   d.addEventListener("keydown", fbKey);
   document.body.appendChild(d);
@@ -82,7 +87,8 @@ function fbWith() { return !!($("fbc") && $("fbc").checked); }
 function fbCopy() {
   if (!fbOk()) return;
   var t = fbText(fbWith()), s = $("fbs");
-  var done = function (ok) { s.textContent = ok ? "Kimásoltam a vágólapra. Küldd el " + (CFG.contact || "a készítőnek") + "." : "A másolás nem sikerült: jelöld ki a szöveget és másold ki kézzel."; };
+  var done = function (ok) { s.textContent = ok ? "Kimásoltam a vágólapra. Küldd el " + (CFG.contact || "a készítőnek") +
+      "." : "A másolás nem sikerült: jelöld ki a szöveget és másold ki kézzel."; };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { done(true); }, function () { fbFallback(t, done); });
   else fbFallback(t, done);
 }
@@ -105,6 +111,7 @@ function fbGo(how) {
     ? "https://github.com/" + CFG.repo + "/issues/new?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(t)
     : "mailto:" + CFG.mail + "?subject=" + encodeURIComponent("PyTanuló visszajelzés: " + title) + "&body=" + encodeURIComponent(t);
   if (cut) fbFallback(full, function () {});
-  $("fbs").textContent = cut ? "A kód túl hosszú ahhoz, hogy a hivatkozásba férjen: a teljes szöveget a vágólapra is másoltam, illeszd be az üzenet végére." : "Megnyitottam az előre kitöltött üzenetet.";
+  $("fbs").textContent = cut ? "A kód túl hosszú ahhoz, hogy a hivatkozásba férjen: a teljes szöveget a vágólapra is másoltam, " +
+      "illeszd be az üzenet végére." : "Megnyitottam az előre kitöltött üzenetet.";
   window.open(url, how === "gh" ? "_blank" : "_self", "noopener");
 }

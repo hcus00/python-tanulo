@@ -240,12 +240,15 @@ function rnHtml(code, opt) {
   var inp = opt.input !== false;
   return '<div class="rn" id="' + id + '">' +
     '<div class="ed"><pre class="hlp" aria-hidden="true"></pre>' +
-    '<textarea wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Python-kód" aria-describedby="' + id + 'h" rows="' + Math.max(4, Math.min(16, code.split("\n").length + 1)) + '" oninput="rnSync(\'' + id + '\')" onscroll="rnScroll(\'' + id + '\')" onkeydown="rnKey(event,\'' + id + '\')">' + esc(code) + '</textarea></div>' +
+    '<textarea wrap="off" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Python-kód" aria-describedby="' +
+      id + 'h" rows="' + Math.max(4, Math.min(16, code.split("\n").length + 1)) + '" oninput="rnSync(\'' + id +
+      '\')" onscroll="rnScroll(\'' + id + '\')" onkeydown="rnKey(event,\'' + id + '\')">' + esc(code) + '</textarea></div>' +
     '<p class="kbh" id="' + id + 'h">Billentyűzet: a Tab behúzást ad, a Shift+Tab visszaléptet, az Esc után a Tab kilép a szerkesztőből, a Ctrl+Enter futtat.</p>' +
     '<div class="qk" role="toolbar" aria-label="Gyorsbillentyűk a kódíráshoz">' + QK.map(function (q, n) {
       return '<button type="button" aria-label="' + q[2] + '" onmousedown="event.preventDefault()" onclick="rnQuick(\'' + id + "'," + n + ')">' + esc(q[1]) + "</button>";
     }).join("") + "</div>" +
-    (inp ? '<label class="rl" for="' + id + 'i">Bemenet (soronként egy érték)</label><textarea class="rin" id="' + id + 'i" rows="2" spellcheck="false" placeholder="' + (opt.ph != null ? opt.ph : "pl.\n5\n12") + '">' + esc(opt.sin || "") + '</textarea>' : "") +
+    (inp ? '<label class="rl" for="' + id + 'i">Bemenet (soronként egy érték)</label><textarea class="rin" id="' + id +
+      'i" rows="2" spellcheck="false" placeholder="' + (opt.ph != null ? opt.ph : "pl.\n5\n12") + '">' + esc(opt.sin || "") + '</textarea>' : "") +
     '<div class="rb">' +
     '<button class="btn" onclick="rnRun(\'' + id + '\')">▶ Futtatás</button>' +
     (opt.check ? '<button class="btn ck" onclick="rnCheck(\'' + id + '\')">✔ Ellenőrzés</button>' : "") +
@@ -271,7 +274,8 @@ function anHtml(L) {
   if (!L) return "";
   if (!L.length) return '<p class="an ok">🔎 <b>Kódelemzés:</b> nem találtam megjegyzést, szép, tiszta megoldás!</p>';
   return '<details class="an" open><summary>🔎 Kódelemzés: ' + L.length + " megjegyzés a működő megoldásodhoz</summary><ul>" + L.map(function (x) {
-    return '<li class="' + x.k + '"><span aria-hidden="true">' + (x.k === "w" ? "⚠️" : "💡") + '</span><span class="sr">' + (x.k === "w" ? "Javítandó: " : "Tipp: ") + "</span> " + (x.l ? "<code>" + x.l + ". sor</code> " : "") + esc(x.t) + "</li>";
+    return '<li class="' + x.k + '"><span aria-hidden="true">' + (x.k === "w" ? "⚠️" : "💡") + '</span><span class="sr">' +
+        (x.k === "w" ? "Javítandó: " : "Tipp: ") + "</span> " + (x.l ? "<code>" + x.l + ". sor</code> " : "") + esc(x.t) + "</li>";
   }).join("") + "</ul></details>";
 }
 
@@ -368,7 +372,8 @@ function rnRun(id) {
   r.querySelector(".rres").innerHTML = "";
   r.querySelector(".rtr").innerHTML = "";
   pyRun(code, i ? i.value : "", null, true, false, RN[id].files).then(function (x) {
-    r.querySelector(".rout").textContent = x.out + (x.err ? (x.out && !/\n$/.test(x.out) ? "\n" : "") + x.err : "") || (x.tur ? "(a program nem írt ki szöveget, a rajza alább látható)" : "(a program nem írt ki semmit)");
+    r.querySelector(".rout").textContent = x.out + (x.err ? (x.out && !/\n$/.test(x.out) ? "\n" : "") +
+        x.err : "") || (x.tur ? "(a program nem írt ki szöveget, a rajza alább látható)" : "(a program nem írt ki semmit)");
     r.querySelector(".rout").classList.toggle("er", !!x.err);
     r.querySelector(".rres").innerHTML = (x.err ? hibaMagyaraz(x.err, code) : "") + rnWrote(x.wr);
     if (x.tur) turDraw(r.querySelector(".rres"), x.tur);
@@ -378,7 +383,8 @@ function rnRun(id) {
 function rnWrote(wr) {
   return Object.keys(wr || {}).map(function (n) {
     var L = wr[n].split("\n"), more = L.length > 40;
-    return '<details class="wf"><summary>📄 A program létrehozta a(z) <code>' + esc(n) + "</code> fájlt (" + (wr[n].match(/\n/g) || []).length + " sor)</summary><pre>" + esc(L.slice(0, 40).join("\n")) + (more ? "\n…" : "") + "</pre></details>";
+    return '<details class="wf"><summary>📄 A program létrehozta a(z) <code>' + esc(n) + "</code> fájlt (" +
+        (wr[n].match(/\n/g) || []).length + " sor)</summary><pre>" + esc(L.slice(0, 40).join("\n")) + (more ? "\n…" : "") + "</pre></details>";
   }).join("");
 }
 
@@ -392,7 +398,8 @@ function rnFile(e, id) {
   if (!f) return;
   if (f.size > 100000) { r.querySelector(".rres").innerHTML = '<span class="bd">A fájl túl nagy (legfeljebb 100 KB lehet).</span>'; return; }
   var fr = new FileReader();
-  fr.onload = function () { r.querySelector("textarea").value = String(fr.result).replace(/\r\n?/g, "\n"); rnSync(id); rnMsg(r, "Betöltve: " + f.name + ". Most futtathatod vagy ellenőrizheted."); };
+  fr.onload = function () { r.querySelector("textarea").value = String(fr.result).replace(/\r\n?/g, "\n"); rnSync(id); rnMsg(r, "Betöltve: " +
+      f.name + ". Most futtathatod vagy ellenőrizheted."); };
   fr.readAsText(f);
   e.target.value = "";
 }
@@ -448,7 +455,8 @@ function rnShare(id) {
   var done = function () { toast("A link a vágólapra került. Aki megnyitja, a Kódszerkesztőben látja a programodat."); };
   var fb = function () {
     var box = r.querySelector(".rres");
-    box.innerHTML = '<p class="fb">Másold ki ezt a linket:</p><input class="o shin" readonly value="' + esc(url) + '" aria-label="Megosztható link" onfocus="this.select()">';
+    box.innerHTML = '<p class="fb">Másold ki ezt a linket:</p><input class="o shin" readonly value="' + esc(url) +
+        '" aria-label="Megosztható link" onfocus="this.select()">';
     var inp = box.querySelector("input"); inp.focus(); inp.select();
   };
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, fb); else fb();
@@ -490,8 +498,10 @@ function rnPredict(btn, code) {
   if (open) return;
   var id = "pr" + (++RN_N);
   box.dataset.m = "p";
-  box.innerHTML = '<div class="pred" id="' + id + '"><p><b>Mit ír ki a program?</b> Előbb írd le a tippedet, aztán futtasd, és hasonlítsd össze a kettőt. A sor végi megjegyzéseket most elrejtettük.</p>' +
-    "<pre>" + hl(dq(predCode(code))) + '</pre><label class="rl" for="' + id + 'g">Szerinted mit ír ki? (soronként egy kiírás; ha hibát vársz, írd le a hiba nevét)</label>' +
+  box.innerHTML = '<div class="pred" id="' + id +
+      '"><p><b>Mit ír ki a program?</b> Előbb írd le a tippedet, aztán futtasd, és hasonlítsd össze a kettőt. A sor végi megjegyzéseket most elrejtettük.</p>' +
+    "<pre>" + hl(dq(predCode(code))) + '</pre><label class="rl" for="' + id +
+      'g">Szerinted mit ír ki? (soronként egy kiírás; ha hibát vársz, írd le a hiba nevét)</label>' +
     '<textarea class="rin" id="' + id + 'g" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>' +
     '<div class="rb"><button class="btn" onclick="predGo(\'' + id + '\')">▶ Futtatás és összevetés</button></div>' +
     '<div class="pres" aria-live="polite"></div></div>';
@@ -521,8 +531,11 @@ function predGo(id) {
       if (!S.pk[key]) { S.pk[key] = 1; xp = gain(3); touch(); }
     }
     checkBadges(); save(); hdr();
-    var cmp = '<div class="pcmp"><div><b>A te tipped</b><pre>' + (esc(g) || " ") + "</pre></div><div><b>" + (x.err ? "A program hibával áll le" : "A program kimenete") + "</b><pre" + (x.err ? ' class="er"' : "") + ">" + (esc(want) || "(nem írt ki semmit)") + "</pre></div></div>";
-    res.innerHTML = '<p class="fb ' + (ok ? "pok" : "pno") + '">' + (ok ? "🎯 Eltaláltad!" + (xp ? " +" + xp + " XP" : "") : "Nem egészen. A különbségből tanulsz a legtöbbet.") + "</p>" + cmp +
+    var cmp = '<div class="pcmp"><div><b>A te tipped</b><pre>' + (esc(g) || " ") + "</pre></div><div><b>" +
+        (x.err ? "A program hibával áll le" : "A program kimenete") + "</b><pre" + (x.err ? ' class="er"' : "") + ">" +
+        (esc(want) || "(nem írt ki semmit)") + "</pre></div></div>";
+    res.innerHTML = '<p class="fb ' + (ok ? "pok" : "pno") + '">' + (ok ? "🎯 Eltaláltad!" + (xp ? " +" + xp +
+        " XP" : "") : "Nem egészen. A különbségből tanulsz a legtöbbet.") + "</p>" + cmp +
       (ok ? "" : '<button class="btn gh" onclick="predStep(\'' + id + '\')">🔍 Nézzük lépésenként</button>') + '<div class="pst"></div>';
     if (ok && !reduced()) fxTask(r, "win");
   }).catch(function () { res.textContent = "Nem sikerült betölteni a Python-futtatót. Internetkapcsolat kell hozzá."; });
@@ -609,7 +622,8 @@ function rnTr(id, k) {
   }).join("") + "</div>" : '<span class="mut">(még nincs változó)</span>';
   var out = fin ? t.out : t.out.slice(0, s.n);
   var note = fin ? (t.err ? "A program hibával állt le." : t.trunc ? "A nyomkövetés 400 lépés után megállt." : "A program véget ért.") :
-    "A kiemelt sor <b>végrehajtás előtt</b> áll: a változók az eddigi lépések eredményét mutatják." + (s.f !== "<module>" ? " (függvény: <code>" + esc(s.f) + "</code>)" : "");
+    "A kiemelt sor <b>végrehajtás előtt</b> áll: a változók az eddigi lépések eredményét mutatják." +
+        (s.f !== "<module>" ? " (függvény: <code>" + esc(s.f) + "</code>)" : "");
   var cur = q("trc"), sc = cur.scrollTop;
   cur.innerHTML = lines;
   cur.scrollTop = sc;

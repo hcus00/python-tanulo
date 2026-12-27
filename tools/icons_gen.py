@@ -33,6 +33,9 @@ EMO = {
 }
 
 
+EXTRA = ['chevrons-left']   # emojihoz nem kötött, a kódból ico()-val kért ikonok
+
+
 def inner(path):
     s = open(path, encoding='utf-8').read()
     body = s[s.index('>', s.index('<svg')) + 1:s.rindex('</svg>')]
@@ -42,7 +45,7 @@ def inner(path):
 def main():
     d = sys.argv[1]
     icons = {}
-    for name in sorted(set(EMO.values())):
+    for name in sorted(set(EMO.values()) | set(EXTRA)):
         p = os.path.join(d, name + '.svg')
         if not os.path.exists(p):
             sys.exit('nincs ilyen Lucide ikon: ' + name)
