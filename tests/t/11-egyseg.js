@@ -35,19 +35,22 @@ module.exports = async function (T) {
       project('kocka'); document.querySelector('.pback').click(); o.p = !!document.querySelector('.pjg');
       document.querySelector('.pback').click(); o.h = !!document.querySelector('.tgrid');
       exSetup(0); document.querySelector('.pback').click(); o.e = /Érettségi mód/.test(document.querySelector('h2.pgt').textContent);
-      curGrade = 9; lesson(1); o.l = !!document.querySelector('.jumpback .pback');
+      curGrade = 9; lesson(1); o.l = !!document.querySelector('.fnav .fnb.hm[onclick="home()"]') && !document.querySelector('.mn .pback');
       return o;
     });
     if (!nav.p || !nav.h || !nav.e || !nav.l) bad('egységes felület: a Vissza gombok nem a várt oldalra visznek', JSON.stringify(nav));
     /* a fejléc és a Vissza gomb között telefonon is van hely; a Visszajelzés és a Nyomtatás gomb a cím mellett van */
     const hd = await page.evaluate(() => {
-      info(); const gap = document.querySelector('#v .pgb').getBoundingClientRect().top - document.querySelector('header').getBoundingClientRect().bottom;
+      /* telefonon a Vissza gomb lent lebeg (mint a leckék lapozója), a kártya és a fejléc között van hely */
+      info(); const pb = document.querySelector('#v .pgb'), pbr = pb.getBoundingClientRect();
+      const floating = getComputedStyle(pb).position === 'fixed' && pbr.bottom > innerHeight - 90 && pbr.bottom <= innerHeight;
+      const gap = document.querySelector('#v .card').getBoundingClientRect().top - document.querySelector('header').getBoundingClientRect().bottom;
       curGrade = 9; lesson(2); const fb = document.querySelector('#v .card .pgh h2.lt + .hact');
       const fbRow = fb && Math.abs(fb.getBoundingClientRect().top - document.querySelector('#v .card .pgh h2').getBoundingClientRect().top) < 20;
       cheat(); const pr = document.querySelector('#v .card .pgh .hact');
-      return { gap: Math.round(gap), fb: !!fb, fbRow, fbOld: !!document.querySelector('.fbp'), pr: !!pr && /print/.test(pr.getAttribute('onclick')) };
+      return { floating, gap: Math.round(gap), fb: !!fb, fbRow, fbOld: !!document.querySelector('.fbp'), pr: !!pr && /print/.test(pr.getAttribute('onclick')) };
     });
-    if (hd.gap < 12 || !hd.fb || !hd.fbRow || hd.fbOld || !hd.pr) bad('egységes felület: fejléc-távolság / cím melletti gombok hibásak', JSON.stringify(hd));
+    if (!hd.floating || hd.gap < 12 || !hd.fb || !hd.fbRow || hd.fbOld || !hd.pr) bad('egységes felület: fejléc-távolság / cím melletti gombok hibásak', JSON.stringify(hd));
     /* az emojik helyén színes SVG ikonok vannak; színes gombon az ikon a gomb szövegszínét kapja */
     const ic = await page.evaluate(async () => {
       cheat(); await new Promise(r => setTimeout(r, 50));

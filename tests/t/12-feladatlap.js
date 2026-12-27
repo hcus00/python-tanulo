@@ -7,11 +7,14 @@ module.exports = async function (T) {
     await page.setViewportSize({ width: 1400, height: 900 });
     await page.evaluate(() => { try { localStorage.removeItem('pyt-lap'); } catch (e) {} sheetCfg = null; curGrade = 9; sheet(); });
     /* ábrák magyarázó felirata: a kapcsoló kihagyja a halvány feliratokat, az adatot (számokat, igen/nem) nem */
-    const cp = await page.evaluate(() => {
+    const cp = await page.evaluate(async () => {
       const keys = Object.keys(FLOWCHARTS), o = { n: keys.length, fewer: 0, same: 0, data: true };
       const txt = h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent.length; };
       keys.forEach(k => { let a, b; try { FC_NOCAP = false; a = txt(flowFig(k, "")); FC_NOCAP = true; b = txt(flowFig(k, "")); } catch (e) { o.err = k + ': ' + e.message; } finally { FC_NOCAP = false; } if (b < a) o.fewer++; else o.same++; if (b > a) o.data = false; });
-      sheetCfg = null; curGrade = 9; sheet(); const c = sheetCfg; return Object.assign(o, { has: !!document.getElementById('shfc'), def: c.fcap === true });
+      sheetCfg = null; curGrade = 9; sheet();
+      /* a feladatbank (js/data/lapbank.js) első megnyitáskor töltődik be: megvárjuk */
+      for (let k = 0; k < 100 && !document.getElementById('shfc'); k++) await new Promise(r => setTimeout(r, 100));
+      const c = sheetCfg; return Object.assign(o, { has: !!document.getElementById('shfc'), def: c.fcap === true });
     });
     if (cp.err || !cp.has || !cp.def || !cp.data || cp.fewer < 5) bad('ábrafelirat: a kapcsoló hiányzik / nem csökkenti a feliratokat', JSON.stringify(cp));
     const lk = await page.evaluate(() => { sheetCfg.fcap = false; const l = lapLink(); sheetCfg.fcap = true; return JSON.parse(b64d(l.split('#lap=')[1])).nc; });
