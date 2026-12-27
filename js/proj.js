@@ -72,7 +72,7 @@ function pjReq(p) {
 function projects() {
   REV = false;
   scrollTo(0, 0);
-  setV('<div class="card">' + pgHead("🧩 Mini-projektek", "home()", "Összes téma") + '<p>Kész, működő kis programok: <b>futtasd, értsd meg, írd át, bővítsd</b>, és küldd el a barátaidnak. Mindegyiknél ott van, melyik téma után érdemes elővenni (de bármikor kipróbálhatod).</p>' +
+  setV(pgCard("", "🧩 Mini-projektek", "home()", "Összes téma") + '<p>Kész, működő kis programok: <b>futtasd, értsd meg, írd át, bővítsd</b>, és küldd el a barátaidnak. Mindegyiknél ott van, melyik téma után érdemes elővenni (de bármikor kipróbálhatod).</p>' +
     '<p class="mut">' + pjN() + "/" + PJ.length + ' projektet bővítettél ki.</p>' +
     '<div class="pjg">' + PJ.map(function (p) {
       return '<button class="pjc' + (pjDone(p.id) ? " d" : "") + '" onclick="project(\'' + p.id + '\')"><span class="pji" aria-hidden="true">' + p.ic + '</span><b>' + esc(p.t) + "</b><span class=\"pjk\">" + p.k + (pjDone(p.id) ? " · ✓ kész" : "") + "</span><span class=\"pjd\">" + esc(p.d) + "</span>" + pjReq(p) + "</button>";
@@ -83,7 +83,7 @@ function project(id) {
   if (!p) return projects();
   REV = false;
   scrollTo(0, 0);
-  setV('<div class="card">' + pgHead(p.ic + " " + esc(p.t), "projects()", "Mini-projektek") +
+  setV(pgCard("", p.ic + " " + esc(p.t), "projects()", "Mini-projektek") +
     '<p class="mut">' + p.k + " · " + pjReq(p) + "</p><p>" + esc(p.d) + "</p>" +
     (p.draw ? '<div class="kb"><b>🐢 Hogyan rajzol a teknős?</b><p>A <code>turtle</code> modul egy teknőst ad, amely a vászon közepéről indul, és követi az utasításaidat: <code>t.forward(50)</code> előre megy 50-et, <code>t.left(90)</code> balra fordul 90 fokot, <code>t.penup()</code> és <code>t.pendown()</code> felemeli és leteszi a tollat, <code>t.color("red")</code> színt vált, <code>t.goto(x, y)</code> a megadott helyre megy, a <code>t.begin_fill()</code> és <code>t.end_fill()</code> közötti alakzatot kitölti. A rajzot a futtatás után <b>PNG-ként mentheted</b>.</p></div>' : "") +
     '<h3>A program</h3>' + rnHtml(p.code, { file: true, share: true, input: p.sin !== "" || /input\(/.test(p.code), sin: p.sin }) +

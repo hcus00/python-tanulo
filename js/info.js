@@ -109,7 +109,7 @@ function info(tab) {
   REV = false;
   scrollTo(0, 0);
   var cur = tab || (infoNew() ? "uj" : "rol");
-  setV('<div class="card info">' + pgHead("ℹ️ Információ", "home()", "Összes téma") +
+  setV(pgCard("info", "ℹ️ Információ", "home()", "Összes téma") +
     '<div class="tabs itabs" role="group" aria-label="Az Információ lapjai">' + INFO_TABS.map(function (t) {
       return '<button id="it_' + t[0] + '" class="' + (t[0] === cur ? "on" : "") + (t[0] === "uj" && infoNew() ? " nw" : "") + '" aria-pressed="' + (t[0] === cur) + '" onclick="infoTab(\'' + t[0] + '\')">' + t[1] + "</button>";
     }).join("") + "</div>" +

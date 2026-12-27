@@ -326,7 +326,7 @@ function sheet() {
   REV = false; scrollTo(0, 0);
   if (!SHC) SHC = shLoadCfg();
   if (!SHL) {
-    setV('<div class="card">' + pgHead("📝 Feladatlap generátor", "home()", "Összes téma") + '<p class="mut" id="shld">A feladatbank betöltése…</p></div>', "nar");
+    setV(pgCard("", "📝 Feladatlap generátor", "home()", "Összes téma") + '<p class="mut" id="shld">A feladatbank betöltése…</p></div>', "nar");
     var done = function () { SHL = true; shUi(); };
     if (typeof WB !== "undefined") return done();
     var s = document.createElement("script");
@@ -355,7 +355,7 @@ function shSw(id, v, t, hint) {
   return '<label class="shsw" for="' + id + '"><span>' + t + (hint ? "<small>" + hint + "</small>" : "") + '</span><input type="checkbox" role="switch" id="' + id + '"' + (v ? " checked" : "") + ' onchange="shUpd()"></label>';
 }
 function shUi() {
-  var c = SHC, h = '<div class="card shui">' + pgHead("📝 Feladatlap generátor", "home()", "Összes téma") +
+  var c = SHC, h = pgCard("shui", "📝 Feladatlap generátor", "home()", "Összes téma") +
     '<p class="mut">Válassz témákat és feladattípusokat, add meg a darabszámot: a lap és a megoldókulcs azonnal megjelenik. A <b>Nyomtatás</b> gombbal a böngésző nyomtatási ablakában a <b>Mentés PDF-ként</b> célt is választhatod.</p>' +
     '<p class="shact"><button class="btn" onclick="shPrint()">🖨 Nyomtatás / mentés PDF-ként</button><button class="btn gh" id="shnew" onclick="shNew()"><span class="shdice" aria-hidden="true">🎲</span> <span id="shnewt">Új sorsolás</span></button>' +
     '<button class="btn gh shjump" onclick="shJump()">↓ Az előnézethez</button><span id="shlk" class="shlk"></span></p>' +

@@ -29,6 +29,10 @@ h1{font-size:22px;margin:0}
 pre{background:var(--code);color:var(--cf);padding:14px;border-radius:10px;overflow-x:auto;font:14px/1.5 ui-monospace,Consolas,monospace;margin:12px 0}
 .o{display:block;width:100%;text-align:left;margin-top:8px;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;cursor:pointer}
 .o.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+/* megoldott (lezárt) feladat: nem adható be újra */
+.locked .o:disabled,.locked input:disabled,.locked .btn:disabled{cursor:default}
+.locked .o:not(.ok){opacity:.55}
+.fb.done{color:var(--ok);font-weight:600}
 .o.bad{border-color:var(--bad);opacity:.6}
 .btn{margin-top:14px;padding:11px 18px;border:0;border-radius:10px;background:var(--ac);color:var(--onac);font:inherit;font-weight:600;cursor:pointer}
 .back{background:none;border:0;color:var(--ac);font:inherit;cursor:pointer;padding:0;margin-top:12px}

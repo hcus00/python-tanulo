@@ -799,10 +799,11 @@ const section = (s) => console.log('\n== ' + s);
           const small = [...v.querySelectorAll('.btn:not([hidden])')].filter(b => b.offsetParent && b.getBoundingClientRect().height < 34 && !b.closest('.hint,.trb,.exbar')).map(b => b.textContent.trim().slice(0, 20));
           const chips = [...document.querySelectorAll('.st>span:not([hidden]),.st>button,.st #mnb')].filter(x => x.offsetParent).map(x => Math.round(x.getBoundingClientRect().height));
           const oldBack = [...v.querySelectorAll('button,a')].filter(b => /^(←\s*)?Vissza/.test(b.textContent.trim())).length;
-          return { nb: bk.length, nt: t.length, small, chips, over: document.documentElement.scrollWidth - document.documentElement.clientWidth, bt: bk[0] ? bk[0].textContent.trim() : '', onclick: bk[0] ? bk[0].getAttribute('onclick') : '', oldBack, bh: bk[0] ? Math.round(bk[0].getBoundingClientRect().height) : 0 };
+          return { inCard: !!v.querySelector('.card .pgb'), nb: bk.length, nt: t.length, small, chips, over: document.documentElement.scrollWidth - document.documentElement.clientWidth, bt: bk[0] ? bk[0].textContent.trim() : '', onclick: bk[0] ? bk[0].getAttribute('onclick') : '', oldBack, bh: bk[0] ? Math.round(bk[0].getBoundingClientRect().height) : 0 };
         }, js);
         const id = js + ' @' + w;
         if (r.nb !== 1 || r.nt !== 1) bad('egységes felület (' + id + '): oldalfej hiányzik vagy kétszeres', JSON.stringify(r));
+        if (r.inCard) bad('egységes felület (' + id + '): a Vissza gomb a tartalom kártyáján belül van, nem fölötte');
         if (r.onclick !== back) bad('egységes felület (' + id + '): a Vissza gomb rossz helyre visz: ' + r.onclick);
         if (r.small.length) bad('egységes felület (' + id + '): túl kicsi gomb(ok): ' + r.small.join(', '));
         if (new Set(r.chips).size > 1) bad('egységes felület (' + id + '): a fejléc elemei nem egyforma magasak: ' + r.chips.join(','));
@@ -1157,6 +1158,24 @@ const section = (s) => console.log('\n== ' + s);
   await page.evaluate(() => { Y = 9; lesson(2); });
   await page.evaluate(() => { const q = R['9-2'].t, j = q.findIndex(t => t.o && !t.oc); document.getElementById('f_9-2-' + j).parentNode.querySelector('.o[data-i="' + q[j].a + '"]').click(); });
   if ((await page.evaluate(() => S.xp)) < 40 + 10) bad('játék: a régi mentéssel nem működik az XP-szerzés');
+  /* egy feladat csak egyszer adható be: újra beadva nem jár XP, az Ismétlőben egyszer +5, utána ott is lezárul */
+  const spam = await page.evaluate(() => {
+    const out = {}; Y = 9; lesson(3);
+    const P = '9-3', T = R[P].t, jt = T.findIndex(t => t.o && !t.oc && t.o.length >= 3);
+    const w = () => document.getElementById('f_' + P + '-' + jt).parentNode;
+    const good = () => w().querySelector('.o[data-i="' + T[jt].a + '"]').click();
+    const wrong = () => { const b = [...w().querySelectorAll('.o')].find(x => +x.dataset.i !== T[jt].a && !x.disabled); if (b) b.click(); return !!b; };
+    let x0 = S.xp; wrong(); good(); out.first = S.xp - x0;
+    x0 = S.xp; out.wrongAfter = wrong(); good(); good(); out.again = S.xp - x0;
+    review(); out.inReview = !!document.getElementById('f_' + P + '-' + jt);
+    x0 = S.xp; wrong(); good(); out.rev = S.xp - x0;
+    x0 = S.xp; out.wrongAfterRev = wrong(); good(); out.rev2 = S.xp - x0;
+    review(); out.inReview2 = !!document.getElementById('f_' + P + '-' + jt);
+    lesson(3); out.locked = w().classList.contains('locked') && /már megoldottad/.test(document.getElementById('f_' + P + '-' + jt).textContent);
+    return out;
+  });
+  if (!(spam.first > 0) || spam.wrongAfter || spam.again !== 0 || !spam.inReview || spam.rev !== 5 || spam.wrongAfterRev || spam.rev2 !== 0 || spam.inReview2 || !spam.locked)
+    bad('játék: egy feladattal többször is lehet XP-t szerezni, vagy nem zárul le', JSON.stringify(spam));
   await page.setViewportSize({ width: 390, height: 844 });
   }
 
