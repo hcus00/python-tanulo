@@ -61,6 +61,21 @@ module.exports = async function (T) {
         emoLeft: /[\u{1F300}-\u{1FAFF}]/u.test(document.getElementById('v').textContent), go: go ? getComputedStyle(go).color === getComputedStyle(gb).color : null };
     });
     if (!ic.title || !ic.bulb || ic.bulb === ic.text || ic.emoLeft || ic.go === false) bad('egységes felület: az ikonok nem színesek / maradt emoji', JSON.stringify(ic));
+    /* a Vissza gomb minden aloldalon, minden szélességen teljesen a képernyőn van (a széles oldalakon is, pl. Feladatlap generátor) */
+    const outs = [];
+    for (const w of [390, 768, 1024, 1440, 1920]) {
+      await page.setViewportSize({ width: w, height: 900 });
+      outs.push(...await page.evaluate(async (w) => {
+        const o = [];
+        for (const [n, f] of [['generátor', () => sheet()], ['információ', () => info()], ['szerkesztő', () => play()], ['érettségi', () => exSetup(0)], ['projekt', () => project('kocka')], ['eredmények', () => awards()]]) {
+          f(); await new Promise(r => setTimeout(r, 150));
+          const b = document.querySelector('#v .pgb .pback'), r = b && b.getBoundingClientRect();
+          if (!r || r.left < 0 || r.right > innerWidth || r.top < 0 || r.bottom > innerHeight) o.push(w + ' ' + n + ': ' + (r ? [r.left, r.right, r.top, r.bottom].map(Math.round).join(',') : 'nincs'));
+        }
+        return o;
+      }, w));
+    }
+    if (outs.length) bad('egységes felület: a Vissza gomb kilóg a képernyőről', outs.join(' | '));
     /* a lábléc rövid oldalon is alul van */
     await page.setViewportSize({ width: 1280, height: 900 });
     const ft = await page.evaluate(() => { review(); const f = document.querySelector('footer.site').getBoundingClientRect(); return innerHeight - f.bottom; });
