@@ -30,6 +30,9 @@ EMO = {
     # mini-projektek
     '✂': 'scissors', '🛒': 'shopping-cart', '🔢': 'binary', '📊': 'chart-column', '🔐': 'lock-keyhole', '🗺': 'map',
     '🌀': 'orbit', '🌸': 'flower-2', '♟': 'chess-pawn', '🌲': 'tree-pine',
+    # főfeladat, robot, napi rejtvény, kvíz, térkép, hangok
+    '⚔': 'swords', '🛡': 'shield', '🐉': 'castle', '📽': 'presentation', '🔊': 'volume-2', '🔇': 'volume-x', '🤖': 'bot',
+    '🏁': 'flag', '🎨': 'palette', '🖌': 'brush', '🦄': 'brain-circuit', '⛳': 'flag-triangle-right', '⛶': 'maximize', '🔒': 'lock',
 }
 
 
@@ -38,12 +41,12 @@ COLOR = {
     'blue': 'info search link link-2 paperclip file-text book-open library-big download send mail smartphone image map compass '
             'save clipboard-copy scroll-text calendar-check calendar-days users bird moon-star moon',
     'green': 'check circle-check badge-check sprout tree-pine play list-checks repeat activity footprints turtle chart-line',
-    'amber': 'lightbulb star sparkle sparkles trophy medal award crown zap key-round sun-moon sun',
-    'red': 'bug bug-off circle-x target crosshair lock-keyhole',
+    'amber': 'lightbulb star sparkle sparkles trophy medal award crown zap key-round sun-moon sun flag-triangle-right',
+    'red': 'bug bug-off circle-x target crosshair lock-keyhole swords flag',
     'orange': 'flame triangle-alert rocket volcano timer shopping-cart stairs-arrow-up-right',
     'purple': 'graduation-cap brain gem notebook-pen wand-sparkles puzzle scan-eye flask-conical orbit tornado dice-5 shuffle '
-              'chess-pawn landmark',
-    'teal': 'laptop keyboard square-terminal binary pencil wrench sliders-horizontal chart-column message-circle mountain '
+              'chess-pawn landmark brain-circuit castle palette',
+    'teal': 'bot presentation shield brush volume-2 laptop keyboard square-terminal binary pencil wrench sliders-horizontal chart-column message-circle mountain '
             'mountain-snow plane-takeoff arrow-big-up badge-plus printer scissors move-horizontal',
     'pink': 'party-popper flower-2',
 }

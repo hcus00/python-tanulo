@@ -512,3 +512,48 @@ tesztek:
 - alma körte alma
 - x
 segitseg: A {} üres szótár, annak nincs add metódusa. Üres halmazhoz a set() kell.
+
+### fofeladat
+id: 22
+kerdes: <b>Két szakkör.</b> Az <code>a</code> és a <code>b</code> lista két szakkör tagjainak nevét tartalmazza <b>ábécérendben</b>, ismétlődés nélkül. Halmazok (<code>set</code>) és rendezés nélkül írd ki: a mindkettőbe járókat (metszet, az <code>a</code> sorrendjében: <code>Mindkettő: Cili, Ede</code>), a csak az első szakkörbe járókat (<code>Csak az első: Anna, Béla</code>), végül <b>összefuttatással</b> az összes tagot ábécérendben, mindenkit egyszer (<code>Összes (7): Anna, Béla, ...</code>). Ha egy lista üres, a sor végére <code>nincs</code> kerüljön.
+kezdokod: |
+  a = ["Anna", "Béla", "Cili", "Ede"]
+  b = ["Cili", "Dani", "Ede", "Feri", "Gizi"]
+megoldas: |
+  a = ["Anna", "Béla", "Cili", "Ede"]
+  b = ["Cili", "Dani", "Ede", "Feri", "Gizi"]
+  def kiir(cim, lista):
+      if lista:
+          print(cim + ", ".join(lista))
+      else:
+          print(cim + "nincs")
+  metszet = []
+  csak = []
+  for x in a:
+      if x in b:
+          metszet.append(x)
+      else:
+          csak.append(x)
+  kiir("Mindkettő: ", metszet)
+  kiir("Csak az első: ", csak)
+  i = 0
+  j = 0
+  ossz = []
+  while i < len(a) and j < len(b):
+      if a[i] < b[j]:
+          ossz.append(a[i])
+          i += 1
+      elif a[i] > b[j]:
+          ossz.append(b[j])
+          j += 1
+      else:
+          ossz.append(a[i])
+          i += 1
+          j += 1
+  ossz = ossz + a[i:] + b[j:]
+  kiir("Összes (" + str(len(ossz)) + "): ", ossz)
+tesztek:
+-
+- || pre: a = ["Anna"]\nb = ["Béla"]
+- || pre: a = ["Kata", "Lili"]\nb = ["Kata", "Lili"]
+segitseg: Az összefuttatás két mutatóval (<code>i</code>, <code>j</code>) halad: mindig a kisebbik elemet teszi az eredménybe, egyenlőségnél mindkét mutató lép. A végén a maradékot hozzá kell fűzni.

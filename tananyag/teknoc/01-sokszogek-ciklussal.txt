@@ -1,0 +1,134 @@
+# Sokszögek ciklussal
+
+## Ismétlés ciklussal
+A négyzetnél ugyanaz a két utasítás ismétlődött négyszer. A <code>for</code> ciklus ezt elvégzi helyettünk: a ciklusmag (a beljebb kezdett sorok) annyiszor fut le, ahányszor a <code>range()</code> mondja.
+```python
+import turtle
+
+t = turtle.Turtle()
+for i in range(4):
+    t.forward(80)
+    t.left(90)
+```
+
+## A külső szög: 360 osztva az oldalak számával
+Amíg a teknős körbejár egy szabályos sokszögön, összesen 360 fokot fordul. Ha a sokszögnek <code>n</code> oldala van, minden sarokban <code>360 / n</code> fokot kell fordulnia.
+- háromszög: 360 / 3 = 120 fok,
+- négyzet: 360 / 4 = 90 fok,
+- ötszög: 360 / 5 = 72 fok,
+- hatszög: 360 / 6 = 60 fok.
+```python
+import turtle
+
+t = turtle.Turtle()
+n = 6
+for i in range(n):
+    t.forward(60)
+    t.left(360 / n)
+```
+Írd át az <code>n</code> értékét 3-ra, 5-re, 12-re! Minél több az oldal, annál inkább körre hasonlít.
+
+## Csillag
+Ha a teknős minden sarokban nagyobbat fordul, mint a sokszögnél, a vonalak keresztezik egymást: így lesz belőle csillag. Az ötágú csillagnál minden csúcsban 144 fokot fordul (kétszer megy körbe, 2 · 360 / 5 = 144).
+```python
+import turtle
+
+t = turtle.Turtle()
+for i in range(5):
+    t.forward(120)
+    t.right(144)
+```
+
+## Gyakori hibák
+- A ciklusmagot be kell húzni; ami nincs beljebb, az csak egyszer fut le, a ciklus után.
+- A fordulás nem a belső szög: a háromszögnél 120 fok kell, nem 60!
+
+## Összefoglalás
+- <code>for i in range(n):</code> és a behúzott sorok ismétlése.
+- Szabályos <code>n</code>-szög: <code>n</code>-szer előre, és minden sarokban <code>360 / n</code> fok fordulás.
+- Ötágú csillag: 5-ször előre, 144 fokos fordulásokkal.
+
+### teszt
+id: 1
+kerdes: Hány fokot kell fordulni minden csúcsban egy szabályos nyolcszögnél?
+valaszok:
+- 8
+- 45
+- 135
+- 60
+jo: 1
+magyarazat: 360 / 8 = 45.
+
+### beiros
+id: 2
+kerdes: Egy szabályos sokszögnél minden csúcsban 40 fokot fordul a teknős. Hány oldala van a sokszögnek?
+elfogad:
+- 9
+segitseg: 360 / 40 = ?
+
+### teszt
+id: 3
+kerdes: Mit rajzol ez a program?
+kod: |
+  import turtle
+  t = turtle.Turtle()
+  for i in range(3):
+      t.forward(100)
+      t.left(120)
+valaszok:
+- egyenlő oldalú háromszöget
+- négyzetet
+- egyetlen egyenes vonalat
+- hatszöget
+jo: 0
+magyarazat: Három oldal, és minden csúcsban 360 / 3 = 120 fok fordulás.
+
+### rajz
+id: 4
+kerdes: Rajzolj ciklussal egy szabályos <b>ötszöget</b>, 80 hosszú oldalakkal (balra fordulva).
+kezdokod: |
+  import turtle
+
+  t = turtle.Turtle()
+megoldas: |
+  import turtle
+
+  t = turtle.Turtle()
+  for i in range(5):
+      t.forward(80)
+      t.left(72)
+segitseg: 360 / 5 = 72.
+
+### rajz
+id: 5
+kerdes: Rajzolj ciklussal egy szabályos <b>tizenkétszöget</b> 30 hosszú oldalakkal (balra fordulva). Nagyon hasonlít a körre!
+kezdokod: |
+  import turtle
+
+  t = turtle.Turtle()
+megoldas: |
+  import turtle
+
+  t = turtle.Turtle()
+  for i in range(12):
+      t.forward(30)
+      t.left(30)
+segitseg: 12 oldal, minden sarokban 360 / 12 fok.
+
+### rajz
+id: 6
+fofeladat: igen
+kerdes: <b>Sokszögtorony.</b> Rajzolj egymás után, ugyanabból a kezdőpontból indulva, egy háromszöget, egy négyzetet, egy ötszöget és egy hatszöget, mindegyiket 60 hosszú oldalakkal, balra fordulva. Egy ciklus menjen az oldalak számán (3-tól 6-ig), és egy belső ciklus rajzolja meg az aktuális sokszöget.
+kezdokod: |
+  import turtle
+
+  t = turtle.Turtle()
+megoldas: |
+  import turtle
+
+  t = turtle.Turtle()
+  for n in range(3, 7):
+      for i in range(n):
+          t.forward(60)
+          t.left(360 / n)
+segitseg: A külső ciklus: <code>for n in range(3, 7)</code>. A belső ciklus <code>n</code>-szer megy előre 60-at, és <code>360 / n</code> fokot fordul.

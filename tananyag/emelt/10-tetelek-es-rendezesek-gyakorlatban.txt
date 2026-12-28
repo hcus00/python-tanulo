@@ -430,3 +430,36 @@ tesztek:
 - 5 3 8 1
 - 1 2 3
 segitseg: Az értékadás nem másol, csak egy másik nevet ad ugyanannak a listának. Melyik függvény hoz létre új listát?
+
+### fofeladat
+id: 17
+kerdes: <b>Medián és kiugró értékek.</b> Olvass be egész számokat egy sorban, szóközzel elválasztva (mérési eredmények). Írd ki: a rendezett listát, a mediánt (páratlan darabnál a középső elem, párosnál a két középső átlaga, egy tizedesre: <code>Medián: 6.5</code>), a terjedelmet (legnagyobb − legkisebb), és a kiugró értékeket, vagyis amelyek a mediántól legalább 10-zel eltérnek, az eredeti sorrendben (<code>Kiugró: 25 -8</code>; ha nincs: <code>Kiugró: nincs</code>).
+kezdokod: |
+  adat = input().split()
+megoldas: |
+  adat = input().split()
+  szamok = []
+  for x in adat:
+      szamok.append(int(x))
+  rend = sorted(szamok)
+  print(rend)
+  n = len(rend)
+  if n % 2 == 1:
+      med = rend[n // 2]
+  else:
+      med = (rend[n // 2 - 1] + rend[n // 2]) / 2
+  print("Medián:", round(med, 1))
+  print("Terjedelem:", rend[-1] - rend[0])
+  ki = []
+  for x in szamok:
+      if abs(x - med) >= 10:
+          ki.append(str(x))
+  if ki:
+      print("Kiugró: " + " ".join(ki))
+  else:
+      print("Kiugró: nincs")
+tesztek:
+- 7 5 25 6 8 -8
+- 3 1 2
+- 10 10
+segitseg: A <code>sorted()</code> új, rendezett listát ad, az eredeti sorrend megmarad a kiugró értékekhez. A medián helye a rendezett listában <code>n // 2</code>.

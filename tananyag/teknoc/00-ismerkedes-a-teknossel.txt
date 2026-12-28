@@ -1,0 +1,163 @@
+# Ismerkedés a teknőssel
+
+## Mi az a teknőcgrafika?
+A <code>turtle</code> (teknős) modul egy kis rajzoló teknőst ad: a vászon közepén áll, és pontosan azt csinálja, amit mondasz neki. Ahol végigmegy, ott vonalat húz maga után. A rajzon azonnal <b>látod</b>, mit csinál a programod, ezért a ciklusokat, a függvényeket és a döntéseket is jól ki lehet vele próbálni.
+- A program első sora: <code>import turtle</code>, ez betölti a modult.
+- A <code>t = turtle.Turtle()</code> létrehoz egy teknőst, és a <code>t</code> nevű változóba teszi.
+- A teknős a vászon közepéről, a (0, 0) pontból indul, és <b>jobbra néz</b>.
+```python
+import turtle
+
+t = turtle.Turtle()
+t.forward(100)
+```
+
+## Előre, hátra, fordulás
+A teknős négy alaputasítása:
+- <code>t.forward(100)</code>: előre megy 100 egységet (képpontot),
+- <code>t.backward(50)</code>: hátrál 50-et (nem fordul meg),
+- <code>t.left(90)</code>: balra fordul 90 fokot (helyben, nem megy közben),
+- <code>t.right(45)</code>: jobbra fordul 45 fokot.
+A fordulás mindig a teknős <b>saját</b> irányához képest történik: ha felfelé néz, és balra fordul 90 fokot, akkor balra fog nézni.
+```python
+import turtle
+
+t = turtle.Turtle()
+t.forward(100)
+t.left(90)
+t.forward(60)
+t.right(90)
+t.forward(40)
+```
+
+## Az első alakzat: négyzet
+A négyzet négy egyforma oldalból áll, és minden sarokban 90 fokot kell fordulni. Ha a teknős négyszer megy előre és négyszer fordul, visszaér a kiindulási pontba, és megint jobbra néz.
+```python
+import turtle
+
+t = turtle.Turtle()
+t.forward(80)
+t.left(90)
+t.forward(80)
+t.left(90)
+t.forward(80)
+t.left(90)
+t.forward(80)
+t.left(90)
+```
+Látod, hogy ugyanaz a két sor ismétlődik négyszer? A következő témában ciklussal sokkal rövidebb lesz.
+
+## Gyakori hibák
+- A <code>t.forward</code> zárójel nélkül (<code>t.forward 100</code>) szintaktikai hiba.
+- A nagy kezdőbetű számít: <code>turtle.Turtle()</code>, de <code>t.forward()</code>.
+- A <code>left</code> és a <code>right</code> fokban kéri a szöget, nem a fordulások számát.
+
+## Összefoglalás
+- <code>import turtle</code>, utána <code>t = turtle.Turtle()</code>.
+- A teknős a (0, 0) pontból, jobbra nézve indul.
+- <code>forward</code>, <code>backward</code>: mozgás; <code>left</code>, <code>right</code>: fordulás fokban, a teknős saját irányához képest.
+- Négyzet: 4 oldal, minden sarokban 90 fok.
+
+### teszt
+id: 1
+kerdes: Merre néz a teknős a program indulásakor?
+valaszok:
+- felfelé
+- jobbra
+- balra
+- lefelé
+jo: 1
+magyarazat: A teknős mindig a vászon közepéről, jobbra (kelet felé) nézve indul.
+
+### teszt
+id: 2
+kerdes: Merre néz a teknős a program végén?
+kod: |
+  import turtle
+  t = turtle.Turtle()
+  t.left(90)
+  t.left(90)
+  t.right(90)
+valaszok:
+- jobbra
+- balra
+- felfelé
+- lefelé
+jo: 2
+magyarazat: Kétszer balra 90 fok (balra néz), majd jobbra 90 fok: felfelé néz.
+
+### beiros
+id: 3
+kerdes: Hány fokot kell fordulnia a teknősnek összesen, amíg körbeér egy négyzeten (és megint jobbra néz)?
+elfogad:
+- 360
+segitseg: Négy sarok, mindegyikben 90 fok.
+
+### rajz
+id: 4
+kerdes: Rajzolj egy 100 oldalú négyzetet úgy, hogy a teknős az óramutató járásával megegyező irányban, <b>jobbra</b> fordulva menjen körbe (először előre megy, aztán jobbra fordul).
+kezdokod: |
+  import turtle
+
+  t = turtle.Turtle()
+megoldas: |
+  import turtle
+
+  t = turtle.Turtle()
+  t.forward(100)
+  t.right(90)
+  t.forward(100)
+  t.right(90)
+  t.forward(100)
+  t.right(90)
+  t.forward(100)
+  t.right(90)
+segitseg: Négyszer: előre 100, jobbra 90.
+
+### rajz
+id: 5
+kerdes: Rajzolj egy „L” betűt: a teknős menjen előre 120-at, forduljon balra 90 fokot, és menjen előre 60-at. Utána egy lépcsőfokot: jobbra fordul, előre 40.
+kezdokod: |
+  import turtle
+
+  t = turtle.Turtle()
+megoldas: |
+  import turtle
+
+  t = turtle.Turtle()
+  t.forward(120)
+  t.left(90)
+  t.forward(60)
+  t.right(90)
+  t.forward(40)
+segitseg: Öt utasítás kell: előre, balra, előre, jobbra, előre.
+
+### rajz
+id: 6
+fofeladat: igen
+kerdes: <b>Lépcső.</b> Rajzolj egy négyfokú lépcsőt: minden fok 30 magas és 40 széles. A teknős előbb felfelé lép (balra fordul, előre 30), aztán jobbra (jobbra fordul, előre 40), és ezt négyszer megismétli. Rajzold meg kézzel, ciklus nélkül (a következő témában majd lerövidítjük).
+kezdokod: |
+  import turtle
+
+  t = turtle.Turtle()
+megoldas: |
+  import turtle
+
+  t = turtle.Turtle()
+  t.left(90)
+  t.forward(30)
+  t.right(90)
+  t.forward(40)
+  t.left(90)
+  t.forward(30)
+  t.right(90)
+  t.forward(40)
+  t.left(90)
+  t.forward(30)
+  t.right(90)
+  t.forward(40)
+  t.left(90)
+  t.forward(30)
+  t.right(90)
+  t.forward(40)
+segitseg: Egy fok négy utasítás: balra 90, előre 30, jobbra 90, előre 40. Ez négyszer ismétlődik.

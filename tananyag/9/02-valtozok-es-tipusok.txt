@@ -157,3 +157,25 @@ kod: |
   x = x + x
   x = x + 1
   print(x)
+
+### fofeladat
+id: 11
+kerdes: <b>Mozijegy-pénztár.</b> A változók: <code>jegy_ar = 1800</code> (egy jegy ára), <code>db = 3</code> (a jegyek száma), <code>fizetett = 10000</code>. Számold ki és írd ki változók segítségével a három sort: a jegyek számát, a fizetendő összeget és a visszajárót. A program akkor is helyes legyen, ha a változók értékét átírod!
+kezdokod: |
+  jegy_ar = 1800
+  db = 3
+  fizetett = 10000
+megoldas: |
+  jegy_ar = 1800
+  db = 3
+  fizetett = 10000
+  osszeg = jegy_ar * db
+  vissza = fizetett - osszeg
+  print("Jegyek:", db, "db")
+  print("Fizetendő:", osszeg, "Ft")
+  print("Visszajáró:", vissza, "Ft")
+tesztek:
+-
+- || pre: jegy_ar = 2200\ndb = 4\nfizetett = 10000
+- || pre: jegy_ar = 1500\ndb = 1\nfizetett = 2000
+segitseg: Előbb egy új változóban számold ki az összeget (<code>jegy_ar * db</code>), utána a visszajárót.

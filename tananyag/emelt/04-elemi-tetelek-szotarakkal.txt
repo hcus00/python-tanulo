@@ -305,3 +305,43 @@ tesztek:
 - 3\nPest 10\nBuda 5\nPest 7
 - 2\nA 1\nB 2
 segitseg: Az értékadás felülírja a korábbi értéket. Mit kellene hozzáadni a meglévő összeghez?
+
+### fofeladat
+id: 14
+kerdes: <b>Raktárkészlet.</b> A <code>keszlet</code> szótár a termékek nevét és darabszámát, az <code>ar</code> szótár az egységárakat tartalmazza. Írd ki: az összes darabszámot (<code>Összes darab: 52</code>), a raktár teljes értékét (<code>Raktárérték: 34900 Ft</code>), a kifogyóban lévő termékeket (5-nél kevesebb, a szótár sorrendjében, vesszővel: <code>Rendelni kell: radír, vonalzó</code>), van-e teljesen elfogyott termék (<code>Elfogyott: vonalzó</code> / <code>Nincs elfogyott termék</code>), és a legnagyobb értékű (darab × ár) terméket (<code>Legértékesebb: füzet</code>).
+kezdokod: |
+  keszlet = {"füzet": 30, "toll": 18, "radír": 4, "vonalzó": 0}
+  ar = {"füzet": 650, "toll": 350, "radír": 200, "vonalzó": 450}
+megoldas: |
+  keszlet = {"füzet": 30, "toll": 18, "radír": 4, "vonalzó": 0}
+  ar = {"füzet": 650, "toll": 350, "radír": 200, "vonalzó": 450}
+  db = 0
+  ertek = 0
+  kell = []
+  elfogyott = ""
+  leg = ""
+  for t in keszlet:
+      db += keszlet[t]
+      ertek += keszlet[t] * ar[t]
+      if keszlet[t] < 5:
+          kell.append(t)
+      if keszlet[t] == 0 and elfogyott == "":
+          elfogyott = t
+      if leg == "" or keszlet[t] * ar[t] > keszlet[leg] * ar[leg]:
+          leg = t
+  print("Összes darab:", db)
+  print("Raktárérték:", ertek, "Ft")
+  if kell:
+      print("Rendelni kell: " + ", ".join(kell))
+  else:
+      print("Nem kell rendelni")
+  if elfogyott:
+      print("Elfogyott:", elfogyott)
+  else:
+      print("Nincs elfogyott termék")
+  print("Legértékesebb:", leg)
+tesztek:
+-
+- || pre: keszlet = {"alma": 10}\nar = {"alma": 100}
+- || pre: keszlet = {"a": 0, "b": 2, "c": 0}\nar = {"a": 5, "b": 1, "c": 9}
+segitseg: A szótár bejárása a kulcsokon megy végig: <code>for t in keszlet</code>, az érték <code>keszlet[t]</code>, az ár <code>ar[t]</code>.

@@ -8,7 +8,10 @@ module.exports = async function (T) {
     const views = [
       ['témalista', () => home()], ['lecke', () => { curGrade = 9; lesson(9); }], ['kódszerkesztő', () => play()],
       ['10. évfolyam lecke', () => { curGrade = 10; lesson(6); }], ['11. évfolyam lecke', () => { curGrade = 11; lesson(2); }],
-      ['eredmények', () => awards()], ['információ', () => info('sze')], ['feladatlap generátor', () => sheet()], ['információ – újdonságok', () => info('uj')], ['visszajelzés ablak', () => fbOpen('9-2-0')], ['érettségi lista', () => exams()], ['érettségi indítás', () => exSetup(0)], ['érettségi feladat', () => exRun(0)]
+      ['eredmények', () => awards()], ['információ', () => info('sze')], ['feladatlap generátor', () => sheet()], ['információ – újdonságok', () => info('uj')], ['visszajelzés ablak', () => fbOpen('9-2-0')], ['érettségi lista', () => exams()], ['érettségi indítás', () => exSetup(0)], ['érettségi feladat', () => exRun(0)],
+      ['térkép', () => { curGrade = 9; State.done[tkey('9-0')] = 1; setHomeView('map'); }], ['robot-pályák', () => robots()], ['robot-pálya', () => robotLevel('r1')],
+      ['napi rejtvény', () => daily(9)], ['kvíz beállítás', () => quiz()], ['kvíz kérdés', () => { quiz(); qzStart(); }], ['kvíz megoldás', () => { quiz(); qzStart(); qzReveal(); }],
+      ['teknőc lecke', () => { curGrade = 13; lesson(1); }], ['főfeladat', () => { localStorage.removeItem('pyt-view'); curGrade = 9; lesson(9); }]
     ];
     for (const th of ['light', 'dark']) {
       for (const [name, fn] of views) {

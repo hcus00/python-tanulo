@@ -356,3 +356,44 @@ megoldas: |
 tesztek:
 -
 segitseg: A while feltételében szereplő változónak a ciklustörzsben változnia kell, különben a feltétel mindig igaz marad.
+
+### fofeladat
+id: 22
+kerdes: <b>Hibavadászat: átlagszámoló.</b> A program számokat olvas be 0-ig, és kiírja a darabszámot, az átlagot (két tizedesre kerekítve) és a legnagyobb számot. Ha rögtön 0 jön, ezt írja: <code>Nincs adat</code>. A kezdőkódban <b>négy hiba</b> van (szintaktikai, futási és logikai is). Találd meg és javítsd mindet!
+kezdokod: |
+  db = 0
+  osszeg = 0
+  legn = 0
+  x = input()
+  while x != 0
+      db += 1
+      osszeg += x
+      if x > legn:
+          legn = x
+      x = int(input())
+  print("Darab:", db)
+  print("Átlag:", round(osszeg / db, 2))
+  print("Legnagyobb:", legn)
+megoldas: |
+  db = 0
+  osszeg = 0
+  legn = 0
+  x = int(input())
+  while x != 0:
+      db += 1
+      osszeg += x
+      if db == 1 or x > legn:
+          legn = x
+      x = int(input())
+  if db == 0:
+      print("Nincs adat")
+  else:
+      print("Darab:", db)
+      print("Átlag:", round(osszeg / db, 2))
+      print("Legnagyobb:", legn)
+tesztek:
+- 4\n10\n7\n0
+- 0
+- -5\n-2\n-9\n0
+- 3\n0
+segitseg: Keresd: a hiányzó kettőspontot, a szövegként maradt első számot, az üres esetet (osztás nullával) és a csupa negatív számot (mi legyen a <code>legn</code> kezdőértéke?).

@@ -178,3 +178,39 @@ tesztek:
 - 7\n5
 - 100\n75
 - 9\n9
+
+### fofeladat
+id: 9
+kerdes: <b>Hőmérsékleti napló.</b> Olvasd be egy hét napjainak déli hőmérsékletét (7 egész szám, soronként egy). Írd ki: az átlagot egy tizedesre (<code>Átlag: 12.3</code>), a leghidegebb napot sorszámmal (<code>Leghidegebb: 3. nap (-2 fok)</code>; ha több is van, az elsőt), hány fagyos nap volt (0 fok alatt: <code>Fagyos napok: 2</code>), és hogy volt-e kétnapos melegedés, vagyis három egymást követő nap, amikor egyre melegebb lett (<code>Volt kétnapos melegedés</code> / <code>Nem volt kétnapos melegedés</code>). Egyetlen ciklusban, listák nélkül dolgozz: tárold az előző két napot két változóban.
+kezdokod: |
+  # 7 számot olvass be egy ciklusban
+megoldas: |
+  osszeg = 0
+  fagy = 0
+  volt = False
+  elozo2 = None
+  elozo = None
+  for nap in range(1, 8):
+      h = int(input())
+      osszeg += h
+      if nap == 1 or h < mini:
+          mini = h
+          minnap = nap
+      if h < 0:
+          fagy += 1
+      if nap >= 3 and elozo2 < elozo < h:
+          volt = True
+      elozo2 = elozo
+      elozo = h
+  print("Átlag:", round(osszeg / 7, 1))
+  print("Leghidegebb: " + str(minnap) + ". nap (" + str(mini) + " fok)")
+  print("Fagyos napok:", fagy)
+  if volt:
+      print("Volt kétnapos melegedés")
+  else:
+      print("Nem volt kétnapos melegedés")
+tesztek:
+- 5\n3\n-2\n0\n4\n8\n1
+- 10\n9\n8\n7\n6\n5\n4
+- -3\n-1\n-3\n2\n2\n2\n-1
+segitseg: A ciklus minden napon négy dolgot csinál: összegez, minimumot keres, fagyos napot számol, és összeveti a mai napot az előző kettővel. Utána tolja tovább az <code>elozo2</code> és az <code>elozo</code> változót.

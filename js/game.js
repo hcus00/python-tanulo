@@ -73,6 +73,15 @@ var BADGES = [
   { id: "abra", i: "🔀", n: "Ábraolvasó", d: "5 folyamatábrás vagy ábrás feladat.", t: 1, m: 5, v: function () { return countSolved(function (q) { return q.g; }); } },
   { id: "nyom", i: "🔍", n: "Nyomkövető", d: "3 nyomkövetési táblázat kitöltése.", t: 1, m: 3, v: function () { return countSolved(function (q) { return q.tr; }); } },
   { id: "sor", i: "🧩", n: "Sorrendmester", d: "3 sorbarendezős feladat.", t: 1, m: 3, v: function () { return countSolved(function (q) { return q.pz; }); } },
+  { id: "fo1", i: "⚔️", n: "Bajnok", d: "Teljesíts egy témazáró főfeladatot.", t: 1, m: 1, v: function () { return countSolved(function (q) { return q.fo; }); } },
+  { id: "fo5", i: "🛡️", n: "Hős", d: "Teljesíts 5 témazáró főfeladatot.", t: 2, m: 5, v: function () { return countSolved(function (q) { return q.fo; }); } },
+  { id: "fo15", i: "🐉", n: "Legendás hős", d: "Teljesíts 15 témazáró főfeladatot.", t: 3, m: 15, v: function () { return countSolved(function (q) { return q.fo; }); } },
+  { id: "rb1", i: "🤖", n: "Robotpilóta", d: "Teljesíts egy pályát a Robot-labirintusban.", t: 1, m: 1, v: function () { return rbDoneN(); } },
+  { id: "rbx", i: "🏁", n: "Labirintusmester", d: "Teljesítsd a Robot-labirintus összes pályáját.", t: 2, m: function () { return ROBOT_LEVELS.length; }, v: function () { return rbDoneN(); } },
+  { id: "rb3", i: "🌟", n: "Tökéletes robot", d: "Szerezz meg minden csillagot a Robot-labirintusban.", t: 3, m: function () { return ROBOT_LEVELS.length * 3; }, v: function () { return rbTotal(); } },
+  { id: "dz1", i: "🧠", n: "Fejtörő", d: "Oldd meg az első napi rejtvényt.", t: 1, m: 1, v: function () { return dzState().n || 0; } },
+  { id: "dz7", i: "🧩", n: "Rejtvényfejtő", d: "Oldd meg a napi rejtvényt 7 egymást követő napon.", t: 2, m: 7, v: function () { return dzState().best || 0; } },
+  { id: "dz30", i: "🦄", n: "Rejtvénymester", d: "Oldj meg 30 napi rejtvényt.", t: 3, m: 30, v: function () { return dzState().n || 0; } },
   { id: "ism", i: "🔁", n: "Kitartó", d: "Javíts ki 5 korábban elrontott feladatot az Ismétlőben.", t: 2, m: 5, v: function () { return State.rc || 0; } },
   { id: "pl", i: "🧪", n: "Kísérletező", d: "Próbáld ki a Kódszerkesztőt.", t: 1, m: 1, v: function () { return State.pl || 0; } },
   { id: "sv", i: "💾", n: "Mentő", d: "Mentsd el egy programodat .py fájlba.", t: 1, m: 1, v: function () { return State.sv || 0; } },
@@ -109,6 +118,9 @@ var BADGES = [
   { id: "g11", i: "🏆", n: "11. évfolyam kész", d: "Teljesítsd az összes 11. évfolyamos témát.", t: 3, m: gTot(11), v: gDone(11) },
   { id: "e1", i: "🧭", n: "Emelt belépő", d: "Oldj meg egy feladatot az emelt szintű fakultáción.", t: 1, m: 1, v: function () { return Object.keys(State.t).filter(function (k) { return /^12\//.test(k); }).length; } },
   { id: "g12", i: "🚀", n: "Emelt szint kész", d: "Teljesítsd az emelt szintű fakultáció összes témáját.", t: 3, m: gTot(12), v: gDone(12) },
+  { id: "dr1", i: "🐢", n: "Teknőstanító", d: "Oldj meg egy teknőcös rajzfeladatot.", t: 1, m: 1, v: function () { return countSolved(function (q) { return q.dr; }); } },
+  { id: "dr10", i: "🎨", n: "Teknősművész", d: "Oldj meg 10 teknőcös rajzfeladatot.", t: 2, m: 10, v: function () { return countSolved(function (q) { return q.dr; }); } },
+  { id: "g13", i: "🖌️", n: "Teknőcgrafika kész", d: "Teljesítsd a Teknőcgrafika fejezet összes témáját.", t: 3, m: gTot(13), v: gDone(13) },
   { id: "ex1", i: "📝", n: "Érettségiző", d: "Adj be egy érettségi feladatsort.", t: 1, m: 1, v: function () { return exCount(); } },
   { id: "ex80", i: "📈", n: "Jeles érettségi", d: "Érj el legalább 80%-ot egy érettségi feladatsoron.", t: 2, m: 1, v: function () { return exBest(0.8) ? 1 : 0; } },
   { id: "ex100", i: "💎", n: "Hibátlan érettségi", d: "Szerezd meg a teljes pontszámot egy érettségi feladatsoron.", t: 3, m: 1, v: function () { return exBest(1) ? 1 : 0; } },
@@ -141,6 +153,7 @@ function celNext() {
   el.innerHTML = '<i aria-hidden="true">' + c.i + "</i><div><b>" + esc(c.t) + "</b><span>" + esc(c.s || "") + "</span></div>";
   box.appendChild(el);
   if (c.big) confetti(c.big === 2 ? 160 : 90);
+  sfx(/^Új jelvény/.test(c.t) ? "badge" : c.big ? "win" : "ok");
   setTimeout(function () { el.classList.add("out"); setTimeout(function () { el.remove(); }, 450); }, 3800);
   setTimeout(celNext, 900);
 }

@@ -167,3 +167,18 @@ valaszok:
 - 10 szóköz
 jo: 1
 magyarazat: A szokásos behúzás 4 szóköz (vagy 1 tabulátor). Egy programban ne keverd a kettőt.
+
+### fofeladat
+id: 11
+kerdes: <b>Névjegykártya.</b> Írj programot, amely pontosan ezt a keretes névjegyet rajzolja ki karakterekből (figyelj a szóközökre is: a keret belseje 20 karakter széles):<br><code>+--------------------+</code><br><code>| PyTanuló           |</code><br><code>| Python 3 tanuló    |</code><br><code>| Kedvenc szám: 7    |</code><br><code>+--------------------+</code>
+kezdokod: |
+  # Írd ide a programot
+megoldas: |
+  print("+--------------------+")
+  print("| PyTanuló           |")
+  print("| Python 3 tanuló    |")
+  print("| Kedvenc szám: 7    |")
+  print("+--------------------+")
+tesztek:
+-
+segitseg: Öt <code>print()</code> kell, soronként egy. A keret sorai 22 karakter hosszúak: | jel, 20 karakter, | jel.

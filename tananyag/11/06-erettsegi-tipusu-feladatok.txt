@@ -464,3 +464,40 @@ tesztek:
 - 18 || seed: 7
 - 10 || seed: 1
 segitseg: A húzás <code>while bank &lt; 17</code> ciklus. A döntésnél a bukást vizsgáld elsőként.
+
+### fofeladat
+id: 13
+kerdes: <b>Buszjárat.</b> Olvasd be a megállók számát, majd megállónként egy sort <code>név;fel;le</code> alakban (felszálló és leszálló utasok). A busz üresen indul. Írd ki minden megálló után: <code>Kossuth tér: 12 utas</code>. Utána: az összes felszálló utas számát (<code>Felszállt összesen: 30</code>), melyik megálló után volt a legtöbb utas (<code>Legtöbben: Piac után (18 utas)</code>), és volt-e megálló, ahol senki sem szállt fel (<code>Volt üres megálló: Tó utca</code>, az elsőt; ha nincs: <code>Minden megállóban szállt fel valaki</code>).
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  utas = 0
+  fel_ossz = 0
+  max_utas = -1
+  max_nev = ""
+  ures = ""
+  for i in range(n):
+      adat = input().split(";")
+      nev = adat[0]
+      fel = int(adat[1])
+      le = int(adat[2])
+      utas = utas + fel - le
+      fel_ossz += fel
+      print(nev + ":", utas, "utas")
+      if utas > max_utas:
+          max_utas = utas
+          max_nev = nev
+      if fel == 0 and ures == "":
+          ures = nev
+  print("Felszállt összesen:", fel_ossz)
+  print("Legtöbben: " + max_nev + " után (" + str(max_utas) + " utas)")
+  if ures != "":
+      print("Volt üres megálló:", ures)
+  else:
+      print("Minden megállóban szállt fel valaki")
+tesztek:
+- 4\nKossuth tér;12;0\nPiac;10;4\nTó utca;0;6\nVégállomás;8;20
+- 2\nA;5;0\nB;3;8
+- 3\nX;0;0\nY;4;0\nZ;0;4
+segitseg: A <code>split(";")</code> három részre bontja a sort; a fel és le értéket <code>int()</code>-tel alakítsd számmá.

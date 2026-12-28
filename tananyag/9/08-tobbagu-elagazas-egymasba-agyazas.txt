@@ -442,3 +442,35 @@ tesztek:
 - 64
 - 65
 - 80
+
+### fofeladat
+id: 18
+kerdes: <b>Dolgozatértékelő.</b> Olvasd be az elért és a maximális pontszámot (két sorban). Számold ki a százalékot (egész osztással: <code>pont * 100 // max</code>), és írd ki: <code>Eredmény: 78%</code>. Utána a jegyet: 90%-tól jeles (5), 75-től jó (4), 60-tól közepes (3), 40-től elégséges (2), alatta elégtelen (1), így: <code>Jegy: 4 (jó)</code>. Ha a pontszám nagyobb a maximumnál, csak ennyit írj ki: <code>Hibás adat</code>.
+kezdokod: |
+  pont = int(input())
+  maximum = int(input())
+megoldas: |
+  pont = int(input())
+  maximum = int(input())
+  if pont > maximum:
+      print("Hibás adat")
+  else:
+      sz = pont * 100 // maximum
+      print("Eredmény: " + str(sz) + "%")
+      if sz >= 90:
+          print("Jegy: 5 (jeles)")
+      elif sz >= 75:
+          print("Jegy: 4 (jó)")
+      elif sz >= 60:
+          print("Jegy: 3 (közepes)")
+      elif sz >= 40:
+          print("Jegy: 2 (elégséges)")
+      else:
+          print("Jegy: 1 (elégtelen)")
+tesztek:
+- 39\n50
+- 50\n50
+- 12\n40
+- 55\n50
+- 30\n50
+segitseg: Az egész feladat egy nagy <code>if–else</code>: a hibás adat ágában semmi más nincs, a másik ágban jön a százalék és a többágú elágazás.

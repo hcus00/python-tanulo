@@ -273,3 +273,41 @@ kod: |
   while index < len(l) and l[index] % 2 == 1:
       index += 1
   print(index)
+
+### fofeladat
+id: 14
+kerdes: <b>Jelszó-ellenőrző.</b> Olvass be egy jelszót. Három szabály: legalább 8 karakter, van benne számjegy, van benne nagybetű. Minden szabályra írd ki: <code>Hossz: rendben</code> / <code>Hossz: rövid</code>, <code>Számjegy: van</code> / <code>Számjegy: nincs</code>, <code>Nagybetű: van</code> / <code>Nagybetű: nincs</code>. Az utolsó sor: <code>Erős jelszó</code>, ha mindhárom teljesül, különben <code>Gyenge jelszó</code>. A számjegyet és a nagybetűt <b>while ciklussal</b> keresd (eldöntés), amely megáll, amint talált egyet.
+kezdokod: |
+  jelszo = input()
+megoldas: |
+  jelszo = input()
+  if len(jelszo) >= 8:
+      print("Hossz: rendben")
+  else:
+      print("Hossz: rövid")
+  i = 0
+  while i < len(jelszo) and not ("0" <= jelszo[i] <= "9"):
+      i += 1
+  szam = i < len(jelszo)
+  if szam:
+      print("Számjegy: van")
+  else:
+      print("Számjegy: nincs")
+  i = 0
+  while i < len(jelszo) and not ("A" <= jelszo[i] <= "Z"):
+      i += 1
+  nagy = i < len(jelszo)
+  if nagy:
+      print("Nagybetű: van")
+  else:
+      print("Nagybetű: nincs")
+  if len(jelszo) >= 8 and szam and nagy:
+      print("Erős jelszó")
+  else:
+      print("Gyenge jelszó")
+tesztek:
+- Titok2024
+- alma
+- hosszujelszo1
+- NAGYBETUS
+segitseg: Az eldöntés mintája: <code>while i &lt; len(jelszo) and not (feltétel): i += 1</code>, utána a válasz <code>i &lt; len(jelszo)</code>.

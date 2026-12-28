@@ -251,3 +251,65 @@ function turSave(id) {
   State.sv = (State.sv || 0) + 1; checkBadges(); save();
   toast("A rajz képként mentve (rajz.png).");
 }
+
+/* ---- rajzfeladatok: a minta rajza és a diák rajzának összehasonlítása ---- */
+/* A feladat mintarajza (q.dr, a build számolja ki) a .tdr helyőrzőkbe kerül (rnInit hívja). */
+function turTargets(root) {
+  (root || document).querySelectorAll(".tdr[data-p]:not(.on)").forEach(function (h) {
+    var q = TOPICS[h.dataset.p] && TOPICS[h.dataset.p].t[+h.dataset.j];
+    if (!q || !q.dr) return;
+    h.classList.add("on");
+    turDraw(h, q.dr);
+    var c = h.querySelector("canvas"); if (c) c.setAttribute("aria-label", "A minta rajza, ezt kell elkészítened");
+  });
+}
+/* Egy rajz kirajzolása egy kis, átlátszó vászonra közös léptékkel (az összehasonlításhoz). */
+function turRaster(d, k, W, H) {
+  var cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  var c = cv.getContext("2d");
+  c.setTransform(k, 0, 0, -k, W / 2, H / 2);
+  c.lineCap = "round"; c.lineJoin = "round";
+  d.ops.forEach(function (o) {
+    if (o[0] === "s") { c.strokeStyle = o[5]; c.lineWidth = 3 / k; c.beginPath(); c.moveTo(o[1], o[2]); c.lineTo(o[3], o[4]); c.stroke(); }
+    else if (o[0] === "f") { c.fillStyle = o[2]; c.beginPath(); o[1].forEach(function (p, j) { if (j) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); c.closePath(); c.fill(); }
+    else if (o[0] === "d") { c.fillStyle = o[4]; c.beginPath(); c.arc(o[1], o[2], Math.max(o[3] / 2, 1.5 / k), 0, 6.2832); c.fill(); }
+    else if (o[0] === "t") { c.save(); c.scale(1, -1); c.fillStyle = o[4]; c.font = (o[5] * 1.3) + "px sans-serif"; c.fillText(o[3], o[1], -o[2]); c.restore(); }
+  });
+  return c.getImageData(0, 0, W, H).data;
+}
+function turBounds(d) {
+  var m = 1;
+  d.ops.forEach(function (o) {
+    var P = o[0] === "s" ? [o[1], o[2], o[3], o[4]] : o[0] === "f" ? [].concat.apply([], o[1]) : [o[1] + (o[0] === "d" ? o[3] / 2 : 0), o[2]];
+    P.forEach(function (v) { m = Math.max(m, Math.abs(v)); });
+  });
+  return m;
+}
+/* Mennyire egyezik a két rajz: {ok, shape (az alak egyezése), color (az alak és a szín egyezése), bg (a háttér egyezik)}.
+   Mindkét rajzot ugyanabban a léptékben, 200×150-es vásznon raszterizáljuk; egy képpont akkor „fedett”, ha 2 képponton
+   belül van a másik rajznak is festett képpontja (színes összehasonlításnál hasonló színnel). */
+function turCompare(a, b) {
+  var W = 200, H = 150, k = Math.min((W / 2 - 6) / Math.max(turBounds(a), turBounds(b)), (H / 2 - 6) / Math.max(turBounds(a), turBounds(b)));
+  var A = turRaster(a, k, W, H), B = turRaster(b, k, W, H), R = 2;
+  function cover(X, Y, col) {
+    var n = 0, hit = 0;
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+      var i = (y * W + x) * 4;
+      if (X[i + 3] < 100) continue;
+      n++;
+      search: for (var dy = -R; dy <= R; dy++) for (var dx = -R; dx <= R; dx++) {
+        var xx = x + dx, yy = y + dy;
+        if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue;
+        var q = (yy * W + xx) * 4;
+        if (Y[q + 3] < 100) continue;
+        if (col && Math.abs(X[i] - Y[q]) + Math.abs(X[i + 1] - Y[q + 1]) + Math.abs(X[i + 2] - Y[q + 2]) > 120) continue;
+        hit++; break search;
+      }
+    }
+    return n ? hit / n : 1;
+  }
+  var norm = function (c) { var x = document.createElement("canvas").getContext("2d"); x.fillStyle = "#fff"; x.fillStyle = c; return x.fillStyle; };
+  var shape = Math.min(cover(A, B, false), cover(B, A, false)), color = Math.min(cover(A, B, true), cover(B, A, true));
+  var bg = norm(a.bg || "#ffffff") === norm(b.bg || "#ffffff");
+  return { ok: color >= 0.96 && bg, shape: shape, color: color, bg: bg };
+}

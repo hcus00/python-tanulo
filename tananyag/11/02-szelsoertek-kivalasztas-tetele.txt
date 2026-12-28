@@ -394,3 +394,40 @@ kod: |
       if l[i] > l[h]:
           h = i
   print(h)
+
+### fofeladat
+id: 18
+kerdes: <b>Holtverseny.</b> A <code>nevek</code> és a <code>pontok</code> lista egy verseny eredményét adja. Írd ki a legjobb és a legrosszabb versenyzőt (<code>Legjobb: Béla (95)</code>, <code>Legrosszabb: Dani (40)</code>; egyenlőségnél az elsőt), majd az összes legjobb pontszámot elérő nevet egy sorban (<code>Holtversenyben: Béla, Ede</code>; ha csak egy ilyen van: <code>Nincs holtverseny</code>). Végül a második legjobb pontszámot (<code>Második legjobb pont: 80</code>; a legjobbnál kisebbek közül a legnagyobb).
+kezdokod: |
+  nevek = ["Anna", "Béla", "Cili", "Dani", "Ede"]
+  pontok = [80, 95, 70, 40, 95]
+megoldas: |
+  nevek = ["Anna", "Béla", "Cili", "Dani", "Ede"]
+  pontok = [80, 95, 70, 40, 95]
+  mx = 0
+  mn = 0
+  for i in range(1, len(pontok)):
+      if pontok[i] > pontok[mx]:
+          mx = i
+      if pontok[i] < pontok[mn]:
+          mn = i
+  print("Legjobb: " + nevek[mx] + " (" + str(pontok[mx]) + ")")
+  print("Legrosszabb: " + nevek[mn] + " (" + str(pontok[mn]) + ")")
+  legjobbak = []
+  for i in range(len(pontok)):
+      if pontok[i] == pontok[mx]:
+          legjobbak.append(nevek[i])
+  if len(legjobbak) > 1:
+      print("Holtversenyben: " + ", ".join(legjobbak))
+  else:
+      print("Nincs holtverseny")
+  masodik = -1
+  for p in pontok:
+      if p < pontok[mx] and p > masodik:
+          masodik = p
+  print("Második legjobb pont:", masodik)
+tesztek:
+-
+- || pre: nevek = ["Kata", "Lili", "Misi"]\npontok = [10, 30, 20]
+- || pre: nevek = ["Rita", "Sanyi"]\npontok = [50, 49]
+segitseg: Előbb keresd meg a legjobb és a legrosszabb helyét, aztán még két bejárás jön: a holtversenyesek kigyűjtése és a második legjobb érték.

@@ -46,13 +46,14 @@ function shKind(q) {
   return q.c ? "kimenet" : "rovid";
 }
 function shKeyOrd(k) { var m = k.split("-"); return +m[0] * 100 + +m[1]; }
-function shTopicName(k) { var m = k.split("-"), g = m[0] === "12" ? "E" : m[0]; return g + "." + (+m[1] + 1) + " " + TOPICS[k].n; }
+function shTopicName(k) { var m = k.split("-"), g = (GRADE_TAG[m[0]] || m[0]).replace(/\.$/, ""); return g + "." + (+m[1] + 1) + " " + TOPICS[k].n; }
 /* papíron nem értelmezhető vagy véletlentől függő feladatok kimaradnak */
 function shOk(q) {
   /* a lecke korábbi példaprogramjára hivatkozó, önmagában nem értelmezhető kérdések */
   if (!q.c && !q.g && /(szökőéves|összegző|osztós|átlagos) program|A feladat szerint/i.test(q.q)) return false;
   if (/Játszótér|Lépésenként|kattints|Kódszerkesztő|szerkesztőben|gombra/.test(q.q + " " + (q.h || ""))) return false;
   if (q.ts && q.ts.some(function (t) { return t[3] !== undefined && t[3] !== null && t[3] !== ""; })) return false;
+  if (q.dr) return false;   /* teknőcös rajzfeladat: csak a képernyőn ellenőrizhető */
   return true;
 }
 function shClean(t) {

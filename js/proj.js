@@ -67,7 +67,7 @@ function pjReq(p) {
   var lp = tpos(p.lv), g = p.lv.split("/")[0];   /* a projekt a téma stabil azonosítójára hivatkozik */
   if (!lp) return "";
   var ok = isDone(lp);
-  return '<span class="pjr' + (ok ? " ok" : "") + '">' + (ok ? "✓ " : "") + "Ajánlott előtte: " + esc(refTitle(lp)) + " (" + (g === "12" ? "emelt" : g + ". évf.") + ")</span>";
+  return '<span class="pjr' + (ok ? " ok" : "") + '">' + (ok ? "✓ " : "") + "Ajánlott előtte: " + esc(refTitle(lp)) + " (" + (g === "12" ? "emelt" : g === "13" ? "Teknőcgrafika" : g + ". évf.") + ")</span>";
 }
 function projects() {
   reviewMode = false;

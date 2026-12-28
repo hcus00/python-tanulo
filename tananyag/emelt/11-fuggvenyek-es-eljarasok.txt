@@ -377,3 +377,45 @@ tesztek:
 - 2
 - 5
 segitseg: Ha egyik case sem illeszkedik, a függvény None-t ad. Kell egy alapértelmezett ág.
+
+### fofeladat
+id: 16
+kerdes: <b>Saját függvénytár.</b> Írd meg a következő függvényeket, és használd őket a beolvasott számokra (egy sorban, szóközzel elválasztva): <code>atlag(lista)</code> visszaadja az átlagot; <code>legnagyobb(lista)</code> a legnagyobb elemet (a <code>max</code> nélkül); <code>hanyszor(lista, x)</code> az <code>x</code> előfordulásainak számát; <code>vonal(n)</code> eljárás, amely <code>n</code> darab <code>=</code> jelet ír ki. A kimenet: egy 20 hosszú vonal, <code>Átlag: 4.17</code> (két tizedes), <code>Legnagyobb: 9</code>, <code>A legnagyobb ennyiszer: 2</code>, végül megint egy 20 hosszú vonal.
+kezdokod: |
+  szamok = []
+  for x in input().split():
+      szamok.append(int(x))
+megoldas: |
+  szamok = []
+  for x in input().split():
+      szamok.append(int(x))
+  def atlag(lista):
+      s = 0
+      for e in lista:
+          s += e
+      return s / len(lista)
+  def legnagyobb(lista):
+      m = lista[0]
+      for e in lista:
+          if e > m:
+              m = e
+      return m
+  def hanyszor(lista, x):
+      db = 0
+      for e in lista:
+          if e == x:
+              db += 1
+      return db
+  def vonal(n):
+      print("=" * n)
+  vonal(20)
+  print("Átlag:", round(atlag(szamok), 2))
+  m = legnagyobb(szamok)
+  print("Legnagyobb:", m)
+  print("A legnagyobb ennyiszer:", hanyszor(szamok, m))
+  vonal(20)
+tesztek:
+- 3 9 1 9 2 1
+- 5
+- -4 -2 -9
+segitseg: A függvény a <code>return</code>-nel adja vissza az eredményt, az eljárás (a <code>vonal</code>) csak kiír. A függvényt használat előtt kell definiálni.

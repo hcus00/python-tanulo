@@ -287,3 +287,42 @@ tesztek:
 - 5 3 8 1
 - 2 1
 segitseg: A j + 1 index nem lehet a lista hosszával egyenlő. Mekkora lehet a j legnagyobb értéke?
+
+### fofeladat
+id: 13
+kerdes: <b>Buborékrendezés számlálóval.</b> Olvass be számokat egy sorban, szóközzel elválasztva. Rendezd őket növekvő sorrendbe <b>buborékrendezéssel</b> (a <code>sort()</code> és a <code>sorted()</code> nélkül), és számold meg az összehasonlításokat és a cseréket. Ha egy menetben nem volt csere, a rendezés álljon le. Írd ki a rendezett számokat egy sorban, majd <code>Összehasonlítás: 10</code> és <code>Csere: 6</code>, végül a menetek számát (<code>Menetek: 4</code>).
+kezdokod: |
+  szamok = input().split()
+  for i in range(len(szamok)):
+      szamok[i] = int(szamok[i])
+megoldas: |
+  szamok = input().split()
+  for i in range(len(szamok)):
+      szamok[i] = int(szamok[i])
+  has = 0
+  csere = 0
+  menet = 0
+  n = len(szamok)
+  volt = True
+  while volt and menet < n - 1:
+      volt = False
+      menet += 1
+      for j in range(n - menet):
+          has += 1
+          if szamok[j] > szamok[j + 1]:
+              szamok[j], szamok[j + 1] = szamok[j + 1], szamok[j]
+              csere += 1
+              volt = True
+  k = ""
+  for x in szamok:
+      k += str(x) + " "
+  print(k.strip())
+  print("Összehasonlítás:", has)
+  print("Csere:", csere)
+  print("Menetek:", menet)
+tesztek:
+- 5 3 8 1 4
+- 1 2 3 4
+- 9 7 5 3 1
+- 42
+segitseg: Minden menet után a legnagyobb elem a helyére kerül, ezért a belső ciklus egyre rövidebb (<code>n - menet</code>). A <code>volt</code> logikai változó jelzi, volt-e csere.

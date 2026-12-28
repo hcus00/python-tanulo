@@ -236,7 +236,7 @@ var QUICK_KEYS = [
 function rnHtml(code, opt) {
   opt = opt || {};
   var id = "rn" + (++RN_N);
-  editors[id] = { orig: code, task: opt.task || null, tests: opt.tests || null, files: opt.files || null, model: opt.model || null };
+  editors[id] = { orig: code, task: opt.task || null, tests: opt.tests || null, files: opt.files || null, model: opt.model || null, draw: opt.draw || null, robot: opt.robot || null };
   var inp = opt.input !== false;
   return '<div class="rn" id="' + id + '">' +
     '<div class="ed"><pre class="hlp" aria-hidden="true"></pre>' +
@@ -252,7 +252,7 @@ function rnHtml(code, opt) {
     '<div class="rb">' +
     '<button class="btn" onclick="rnRun(\'' + id + '\')">▶ Futtatás</button>' +
     (opt.check ? '<button class="btn ck" onclick="rnCheck(\'' + id + '\')">✔ Ellenőrzés</button>' : "") +
-    '<button class="btn gh" onclick="rnTrace(\'' + id + '\')">🔍 Lépésenként</button>' +
+    (opt.notrace ? "" : '<button class="btn gh" onclick="rnTrace(\'' + id + '\')">🔍 Lépésenként</button>') +
     '<button class="btn gh" onclick="rnReset(\'' + id + '\')">↺ Eredeti kód</button>' +
     '<button class="btn gh" onclick="rnSave(\'' + id + '\')">💾 Mentés .py fájlba</button>' +
     (opt.share ? '<button class="btn gh" onclick="rnShare(\'' + id + '\')">🔗 Megosztás linkkel</button>' : "") +
@@ -357,6 +357,7 @@ function rnKey(e, id) {
 
 function rnInit(root) {
   (root || document).querySelectorAll(".rn").forEach(function (r) { if (r.id) rnSync(r.id); });
+  turTargets(root);
 }
 
 function rnMsg(r, s) { r.querySelector(".rout").textContent = s; }
@@ -366,6 +367,7 @@ function rnLoadErr(r) {
 }
 
 function rnRun(id) {
+  if (editors[id] && editors[id].robot) return robotRun(id);
   var r = $(id), code = r.querySelector("textarea").value, i = r.querySelector(".rin");
   var first = !pyState.fn;
   rnMsg(r, first ? "A Python betöltődik… (az első alkalommal pár másodpercig tart)" : "Fut…");
@@ -409,6 +411,7 @@ function rnCheck(id) {
   if (editors[id] && editors[id].task && editors[id].task[0] === "0-0" && LAP && LAP.nf) return;
   if (editors[id] && editors[id].task && locked(editors[id].task[0], editors[id].task[1])) return;   /* megoldott feladat: nem adható be újra */
   var r = $(id), st = editors[id], code = r.querySelector("textarea").value, res = r.querySelector(".rres");
+  if (st.draw) return rnCheckDraw(id, r, st, code, res);
   var T = st.tests, k = 0;
   rnMsg(r, !pyState.fn ? "A Python betöltődik…" : "Tesztelés…");
   res.innerHTML = "";
@@ -434,6 +437,34 @@ function rnCheck(id) {
         (x.err ? hibaMagyaraz(x.err, c2) : "");
     }).catch(function () { rnLoadErr(r); });
   })();
+}
+
+/* Rajzfeladat ellenőrzése: a diák rajza egyezik-e a minta rajzával (turCompare, js/turtle.js). */
+function rnCheckDraw(id, r, st, code, res) {
+  rnMsg(r, !pyState.fn ? "A Python betöltődik…" : "A rajz ellenőrzése…");
+  res.innerHTML = "";
+  pyRun(code, "", null, false, false, null).then(function (x) {
+    rnMsg(r, x.err ? x.err : "");
+    r.querySelector(".rout").classList.toggle("er", !!x.err);
+    if (x.err) { res.innerHTML = hibaMagyaraz(x.err, code); if (st.task) bad(st.task[0], st.task[1]); return; }
+    if (!x.tur) { res.innerHTML = '<span class="bd">A program nem rajzolt semmit. Nem maradt le az <code>import turtle</code> vagy a rajzoló utasítás?</span>'; if (st.task) bad(st.task[0], st.task[1]); return; }
+    var c = turCompare(st.draw, x.tur);
+    if (c.ok) {
+      res.innerHTML = '<span class="gd">A rajzod megegyezik a mintával!</span><div class="ana"></div>';
+      turDraw(res, x.tur);
+      if (st.task) onCorrect(st.task[0], st.task[1]);
+      pyAnalyze(code, st.model).then(function (L) { var a = res.querySelector(".ana"); if (a) a.innerHTML = anHtml(L); });
+      return;
+    }
+    if (st.task) bad(st.task[0], st.task[1]);
+    var pc = Math.round(c.shape * 100);
+    res.innerHTML = '<span class="bd">' + (!c.bg ? "A háttér színe nem olyan, mint a mintán." : c.shape >= 0.96 ?
+        "Az alakzat jó, de valamelyik vonal vagy kitöltés színe más, mint a mintán." :
+        "A rajzod még eltér a mintától (kb. " + pc + "%-ban egyezik). Nézd meg, hol más: a méret, a fordulás szöge, a kezdőpont vagy a vonalak száma?") + "</span>" +
+      '<div class="tcmp"><div><b>A minta</b><div class="tcm"></div></div><div><b>A te rajzod</b><div class="tcy"></div></div></div>';
+    turDraw(res.querySelector(".tcm"), st.draw);
+    turDraw(res.querySelector(".tcy"), x.tur);
+  }).catch(function () { rnLoadErr(r); });
 }
 
 /* A leckék kódpéldái alatti „Kipróbálom” gomb: megnyitja / bezárja a szerkesztőt. */

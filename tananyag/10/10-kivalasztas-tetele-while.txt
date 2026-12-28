@@ -156,3 +156,30 @@ tesztek:
      || pre: szavak = ["hosszúszó"]
 - |
      || pre: szavak = ["a", "b", "banán", "citrom!"]
+
+### fofeladat
+id: 9
+kerdes: <b>Ki ül mellettem?</b> A <code>sor</code> lista a moziban egy sorban ülők neveit tartalmazza balról jobbra. Olvass be egy nevet (biztosan a listában van). Keresd meg a helyét <b>kiválasztással</b> (while ciklussal, az <code>index()</code> nélkül), és írd ki: <code>Hely: 3.</code>, majd a szomszédait: <code>Bal oldalon: Béla</code> és <code>Jobb oldalon: Dóra</code> (a sor szélén <code>Bal oldalon: senki</code> / <code>Jobb oldalon: senki</code>).
+kezdokod: |
+  sor = ["Anna", "Béla", "Cili", "Dóra", "Ede"]
+  nev = input()
+megoldas: |
+  sor = ["Anna", "Béla", "Cili", "Dóra", "Ede"]
+  nev = input()
+  i = 0
+  while sor[i] != nev:
+      i += 1
+  print("Hely: " + str(i + 1) + ".")
+  if i > 0:
+      print("Bal oldalon:", sor[i - 1])
+  else:
+      print("Bal oldalon: senki")
+  if i < len(sor) - 1:
+      print("Jobb oldalon:", sor[i + 1])
+  else:
+      print("Jobb oldalon: senki")
+tesztek:
+- Cili
+- Anna
+- Ede
+segitseg: Kiválasztásnál nem kell figyelni a lista végére, mert az elem biztosan benne van: <code>while sor[i] != nev: i += 1</code>.

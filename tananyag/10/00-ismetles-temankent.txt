@@ -138,3 +138,35 @@ tesztek:
 - 1
 - 10
 - 2
+
+### fofeladat
+id: 7
+kerdes: <b>Pontgyűjtő verseny.</b> Olvasd be a fordulók számát (<code>n</code>), majd az <code>n</code> forduló pontszámát (soronként egy). Írd ki az összpontszámot (<code>Összesen: 230</code>), a legjobb forduló sorszámát és pontját (<code>Legjobb: 2. forduló (90 pont)</code>, egyenlőségnél az elsőt), hány fordulóban volt legalább 50 pont (<code>Legalább 50: 3</code>), végül <code>Továbbjutott</code>, ha az összpontszám legalább 200, különben <code>Kiesett</code>.
+kezdokod: |
+  n = int(input())
+megoldas: |
+  n = int(input())
+  ossz = 0
+  legjobb = -1
+  hol = 0
+  db = 0
+  for i in range(1, n + 1):
+      p = int(input())
+      ossz += p
+      if p > legjobb:
+          legjobb = p
+          hol = i
+      if p >= 50:
+          db += 1
+  print("Összesen:", ossz)
+  print("Legjobb: " + str(hol) + ". forduló (" + str(legjobb) + " pont)")
+  print("Legalább 50:", db)
+  if ossz >= 200:
+      print("Továbbjutott")
+  else:
+      print("Kiesett")
+tesztek:
+- 4\n60\n90\n30\n50
+- 1\n10
+- 3\n70\n70\n70
+segitseg: Egy számlálós ciklusban olvasd be a pontokat, és közben végezd el az összegzést, a maximumkeresést és a megszámlálást.

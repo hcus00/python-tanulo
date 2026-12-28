@@ -1,0 +1,151 @@
+# Rekurzió: fraktálok rajzolása
+
+## Ha a függvény önmagát hívja
+A <b>rekurzív</b> függvény önmagát hívja meg, mindig egy kisebb feladattal. Kell egy <b>megálló feltétel</b> is, különben sosem érne véget. A fraktál olyan alakzat, amelynek a részei hasonlítanak az egészre: ezeket a rekurzió nagyon röviden le tudja írni.
+```python
+import turtle
+
+t = turtle.Turtle()
+
+def spiral(hossz):
+    if hossz < 5:
+        return
+    t.forward(hossz)
+    t.left(90)
+    spiral(hossz * 0.85)
+
+spiral(150)
+```
+
+## Fraktálfa
+A fa törzse után a teknős két kisebb fát rajzol: egyet balra, egyet jobbra, aztán visszamegy a törzs aljára. A kisebb fák ugyanígy készülnek, csak kisebbek.
+```python
+import turtle
+
+t = turtle.Turtle()
+
+def fa(hossz, szint):
+    if szint == 0:
+        return
+    t.forward(hossz)
+    t.left(30)
+    fa(hossz * 0.7, szint - 1)
+    t.right(60)
+    fa(hossz * 0.7, szint - 1)
+    t.left(30)
+    t.backward(hossz)
+
+t.left(90)
+t.color("green")
+fa(80, 6)
+```
+
+## Koch-görbe
+A Koch-görbénél egy szakasz helyére négy, harmadakkora szakasz kerül, középen egy „csúccsal”. Ezt ismételjük minden kisebb szakaszra is.
+```python
+import turtle
+
+t = turtle.Turtle()
+
+def koch(hossz, szint):
+    if szint == 0:
+        t.forward(hossz)
+        return
+    koch(hossz / 3, szint - 1)
+    t.left(60)
+    koch(hossz / 3, szint - 1)
+    t.right(120)
+    koch(hossz / 3, szint - 1)
+    t.left(60)
+    koch(hossz / 3, szint - 1)
+
+t.penup()
+t.goto(-150, 0)
+t.pendown()
+koch(300, 3)
+```
+
+## Összefoglalás
+- A rekurzív függvény önmagát hívja egy kisebb feladattal, és van megálló feltétele.
+- A fraktálfa: törzs, két kisebb fa, vissza a törzs aljára.
+- Koch-görbe: a szakasz helyén 4 harmadakkora szakasz, 60, −120, 60 fokos fordulásokkal.
+
+### teszt
+id: 1
+kerdes: Mi történne, ha a <code>fa</code> függvényből kimaradna az <code>if szint == 0: return</code> sor?
+valaszok:
+- a függvény sosem állna le (túl mély rekurzió miatt hiba lenne)
+- csak a törzset rajzolná meg
+- ugyanazt rajzolná
+- egyetlen ágat rajzolna
+jo: 0
+
+### beiros
+id: 2
+kerdes: Hány egyenes szakaszból áll a <code>koch(300, 2)</code> görbe?
+elfogad:
+- 16
+segitseg: Minden szinten négyszer annyi szakasz lesz: 4 · 4.
+
+### rajz
+id: 3
+kerdes: Írj rekurzív <code>negyzetek(meret)</code> függvényt: rajzoljon egy <code>meret</code> oldalú négyzetet (balra fordulva), majd hívja meg önmagát a méret felével, amíg a méret legalább 10. Hívd meg 160-nal. (Minden négyzet a közös bal alsó sarokból indul.)
+kezdokod: |
+  import turtle
+
+  t = turtle.Turtle()
+
+  def negyzetek(meret):
+      pass
+megoldas: |
+  import turtle
+
+  t = turtle.Turtle()
+
+  def negyzetek(meret):
+      if meret < 10:
+          return
+      for i in range(4):
+          t.forward(meret)
+          t.left(90)
+      negyzetek(meret / 2)
+
+  negyzetek(160)
+segitseg: A megálló feltétel: <code>if meret &lt; 10: return</code>. Utána jön a négyzet, és a hívás <code>meret / 2</code>-vel.
+
+### rajz
+id: 4
+fofeladat: igen
+kerdes: <b>Koch-hópehely.</b> A Koch-görbéből (lásd a leckét) hópelyhet rajzolhatsz: egy háromszög mindhárom oldala helyére Koch-görbét rajzolsz. Írd meg a <code>koch(hossz, szint)</code> függvényt, és rajzold meg a 3. szintű, 240 oldalú hópelyhet: a teknős a (-120, 70) pontból indul jobbra nézve, és minden görbe után 120 fokot fordul <b>jobbra</b>. A színe legyen <code>"blue"</code>.
+kezdokod: |
+  import turtle
+
+  t = turtle.Turtle()
+
+  def koch(hossz, szint):
+      pass
+megoldas: |
+  import turtle
+
+  t = turtle.Turtle()
+
+  def koch(hossz, szint):
+      if szint == 0:
+          t.forward(hossz)
+          return
+      koch(hossz / 3, szint - 1)
+      t.left(60)
+      koch(hossz / 3, szint - 1)
+      t.right(120)
+      koch(hossz / 3, szint - 1)
+      t.left(60)
+      koch(hossz / 3, szint - 1)
+
+  t.color("blue")
+  t.penup()
+  t.goto(-120, 70)
+  t.pendown()
+  for i in range(3):
+      koch(240, 3)
+      t.right(120)
+segitseg: A <code>koch</code> függvény ugyanaz, mint a leckében. A hópehelyhez háromszor kell meghívni, mindegyik után 120 fokot jobbra fordulva.

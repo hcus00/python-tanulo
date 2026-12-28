@@ -11,7 +11,8 @@ module.exports = async function (T) {
   await page.evaluate(() => { curGrade = 12; lesson(2); });
   const nj = await page.evaluate(() => document.querySelectorAll('.ji').length);
   const ns = await page.evaluate(() => TOPICS['12-2'].s.length);
-  if (nj !== ns + 2) bad('ugrás: a lenyíló lista elemeinek száma ' + nj + ', várt ' + (ns + 2));
+  const fo = await page.evaluate(() => TOPICS['12-2'].t.some(q => q.fo) ? 1 : 0);
+  if (nj !== ns + 2 + fo) bad('ugrás: a lenyíló lista elemeinek száma ' + nj + ', várt ' + (ns + 2 + fo));
   await page.click('details.jump summary');
   await page.click('.ji >> text=Gyakorló feladatok');
   await page.waitForTimeout(900);
@@ -25,7 +26,8 @@ module.exports = async function (T) {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.evaluate(() => { curGrade = 12; lesson(2); });
   const nsi = await page.evaluate(() => document.querySelectorAll('.toc .si').length);
-  if (nsi !== ns + 2) bad('ugrás: az oldalsáv ugrópontjainak száma ' + nsi + ', várt ' + (ns + 2));
+  const fo2 = await page.evaluate(() => TOPICS['12-2'].t.some(q => q.fo) ? 1 : 0);
+  if (nsi !== ns + 2 + fo2) bad('ugrás: az oldalsáv ugrópontjainak száma ' + nsi + ', várt ' + (ns + 2 + fo2));
   await page.click('.toc .si >> nth=4');
   await page.waitForTimeout(900);
   if (!(await inView('#sec-4'))) bad('ugrás: az oldalsáv alcímére nem görgetett');

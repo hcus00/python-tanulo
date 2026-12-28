@@ -107,3 +107,22 @@ tesztek:
      || seed: 4
 - |
      || seed: 5
+
+### fofeladat
+id: 7
+kerdes: <b>Dobókocka-párbaj.</b> Két játékos dob egy-egy kockával (<code>randint(1, 6)</code>), előbb az első, aztán a második. Írd ki a két dobást (<code>Anna: 4</code>, <code>Béla: 2</code>), az összeget (<code>Összeg: 6</code>) és a különbség abszolút értékét (<code>Különbség: 2</code>, használd az <code>abs()</code> függvényt). Pontosan kétszer hívd a <code>randint</code>-et.
+kezdokod: |
+  import random
+megoldas: |
+  import random
+  anna = random.randint(1, 6)
+  bela = random.randint(1, 6)
+  print("Anna:", anna)
+  print("Béla:", bela)
+  print("Összeg:", anna + bela)
+  print("Különbség:", abs(anna - bela))
+tesztek:
+- || seed: 1
+- || seed: 5
+- || seed: 9
+segitseg: Előbb tárold el a két dobást két változóban, és csak utána írd ki őket.

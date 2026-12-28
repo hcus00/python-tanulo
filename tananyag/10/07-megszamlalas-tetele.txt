@@ -373,3 +373,32 @@ tesztek:
      || pre: lista = [10]
 - |
      || pre: lista = [100, 1000]
+
+### fofeladat
+id: 17
+kerdes: <b>Kockadobás-statisztika.</b> A <code>dobasok</code> lista kockadobások eredménye. Írd ki minden számra 1-től 6-ig, hányszor dobták (<code>1: 2 db</code>), hány páros dobás volt (<code>Páros: 5</code>), és hányszor fordult elő, hogy két egymást követő dobás egyforma volt (<code>Ismétlődés: 1</code>). A <code>count()</code> metódust most ne használd!
+kezdokod: |
+  dobasok = [3, 6, 1, 6, 6, 2, 4, 1, 5, 2]
+megoldas: |
+  dobasok = [3, 6, 1, 6, 6, 2, 4, 1, 5, 2]
+  for szam in range(1, 7):
+      db = 0
+      for d in dobasok:
+          if d == szam:
+              db += 1
+      print(str(szam) + ":", db, "db")
+  paros = 0
+  for d in dobasok:
+      if d % 2 == 0:
+          paros += 1
+  print("Páros:", paros)
+  ism = 0
+  for i in range(1, len(dobasok)):
+      if dobasok[i] == dobasok[i - 1]:
+          ism += 1
+  print("Ismétlődés:", ism)
+tesztek:
+-
+- || pre: dobasok = [1, 1, 1]
+- || pre: dobasok = [2, 4, 6, 5]
+segitseg: Az első részben egymásba ágyazott ciklus kell: a külső a lehetséges számokon megy végig, a belső megszámolja az előfordulásait.

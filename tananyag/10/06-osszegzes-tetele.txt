@@ -396,3 +396,32 @@ tesztek:
      || pre: lista = [6]
 - |
      || pre: lista = [-3, 3, 7]
+
+### fofeladat
+id: 19
+kerdes: <b>Kosárérték.</b> Az <code>arak</code> és a <code>db</code> lista azonos indexű elemei egy termék egységárát és darabszámát adják. Írd ki az összes darabszámot (<code>Termékek: 7 db</code>), a végösszeget (<code>Végösszeg: 9200 Ft</code>), és ha a végösszeg legalább 8000 Ft, a 10% kedvezménnyel csökkentett összeget egészre kerekítve (<code>Kedvezménnyel: 8280 Ft</code>). Végül a legdrágább tétel (ár × darab) értékét.
+kezdokod: |
+  arak = [1200, 800, 2000, 350]
+  db = [2, 3, 1, 4]
+megoldas: |
+  arak = [1200, 800, 2000, 350]
+  db = [2, 3, 1, 4]
+  osszdb = 0
+  osszeg = 0
+  legn = 0
+  for i in range(len(arak)):
+      osszdb += db[i]
+      t = arak[i] * db[i]
+      osszeg += t
+      if t > legn:
+          legn = t
+  print("Termékek:", osszdb, "db")
+  print("Végösszeg:", osszeg, "Ft")
+  if osszeg >= 8000:
+      print("Kedvezménnyel:", round(osszeg * 0.9), "Ft")
+  print("Legdrágább tétel:", legn, "Ft")
+tesztek:
+-
+- || pre: arak = [500]\ndb = [3]
+- || pre: arak = [4000, 100]\ndb = [2, 1]
+segitseg: Két összegzés fut egyszerre: a darabszámoké és a tételértékeké (<code>arak[i] * db[i]</code>).

@@ -255,3 +255,25 @@ kod: |
       if c == "a":
           db += 1
   print(db)
+
+### fofeladat
+id: 15
+kerdes: <b>Lépésszámláló.</b> A <code>lepesek</code> lista egy hét napi lépésszámait tartalmazza. Írd ki minden napra a lépésszámot és utána egy csillagsort: minden teljes 2000 lépés egy <code>*</code> (például <code>8500 ****</code>). Utána írd ki az átlagot egész számra kerekítve (<code>Átlag: 7214</code>) és hogy hány napon érte el a 10000 lépést (<code>Célnapok: 2</code>).
+kezdokod: |
+  lepesek = [8500, 12000, 4300, 10000, 6100, 3500, 6100]
+megoldas: |
+  lepesek = [8500, 12000, 4300, 10000, 6100, 3500, 6100]
+  osszeg = 0
+  cel = 0
+  for x in lepesek:
+      print(x, "*" * (x // 2000))
+      osszeg += x
+      if x >= 10000:
+          cel += 1
+  print("Átlag:", round(osszeg / len(lepesek)))
+  print("Célnapok:", cel)
+tesztek:
+-
+- || pre: lepesek = [15000, 2000, 1999]
+- || pre: lepesek = [10000]
+segitseg: A <code>for x in lepesek</code> ciklusban a csillagok száma <code>x // 2000</code>, a szöveg ismétlése pedig a <code>*</code> művelet.

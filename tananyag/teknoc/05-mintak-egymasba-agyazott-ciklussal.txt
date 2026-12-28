@@ -1,0 +1,127 @@
+# Minták egymásba ágyazott ciklussal
+
+## Forgatott alakzatok: rozetta
+Ha egy alakzatot többször megrajzolsz, és közben a teknőst mindig egy kicsit elforgatod, szép, virágszerű minta lesz belőle. A belső ciklus rajzolja az alakzatot, a külső ismétli és forgat. Ha a forgatások összege 360 fok, a minta körbeér.
+```python
+import turtle
+
+t = turtle.Turtle()
+for k in range(12):
+    for i in range(4):
+        t.forward(60)
+        t.left(90)
+    t.left(30)
+```
+
+## Sorok és oszlopok: rács
+A rácsnál a külső ciklus a sorokon, a belső az oszlopokon megy végig; a <code>goto</code> a sor és az oszlop sorszámából számolja ki, hová kell menni.
+```python
+import turtle
+
+t = turtle.Turtle()
+t.penup()
+for sor in range(3):
+    for oszlop in range(5):
+        t.goto(-100 + oszlop * 50, 60 - sor * 50)
+        t.dot(20, "teal")
+```
+
+## Spirál: növekvő oldal
+Ha minden lépésben kicsit hosszabbat megy a teknős, spirál lesz belőle. A ciklusváltozó (<code>i</code>) maga is használható a hossz kiszámolásához.
+```python
+import turtle
+
+t = turtle.Turtle()
+for i in range(40):
+    t.forward(i * 4)
+    t.left(90)
+```
+
+## Összefoglalás
+- Rozetta: belső ciklus rajzol, külső ismétel és forgat; a forgatások összege 360 fok legyen.
+- Rács: két ciklus a sorokra és az oszlopokra, a hely <code>kezdő + sorszám * távolság</code>.
+- Spirál: a ciklusváltozóból számolt, egyre hosszabb lépések.
+
+### teszt
+id: 1
+kerdes: Egy rozettában 10 négyzet van. Hány fokot kell elforgatni a teknőst két négyzet között, hogy körbeérjen?
+valaszok:
+- 10
+- 36
+- 90
+- 45
+jo: 1
+magyarazat: 360 / 10 = 36.
+
+### beiros
+id: 2
+kerdes: Hány pöttyöt rajzol a rácsos példaprogram (3 sor, 5 oszlop)?
+elfogad:
+- 15
+segitseg: A belső ciklus minden sorban 5-ször fut le.
+
+### rajz
+id: 3
+kerdes: Rajzolj rozettát 8 darab hatszögből (oldaluk 40, balra fordulva); két hatszög között 45 fokot fordulj balra.
+kezdokod: |
+  import turtle
+
+  t = turtle.Turtle()
+megoldas: |
+  import turtle
+
+  t = turtle.Turtle()
+  for k in range(8):
+      for i in range(6):
+          t.forward(40)
+          t.left(60)
+      t.left(45)
+segitseg: A belső ciklus egy hatszög (6 oldal, 60 fok), a külső 8-szor ismétli 45 fokos forgatással.
+
+### rajz
+id: 4
+kerdes: Rajzolj 4 × 4-es pöttyrácsot: a pöttyök 12 átmérőjűek, <code>"orange"</code> színűek, a bal felső a (-60, 60) pontban van, és a pöttyök 40 egységre vannak egymástól (jobbra és lefelé). A pöttyök között toll nélkül menj.
+kezdokod: |
+  import turtle
+
+  t = turtle.Turtle()
+  t.penup()
+megoldas: |
+  import turtle
+
+  t = turtle.Turtle()
+  t.penup()
+  for sor in range(4):
+      for oszlop in range(4):
+          t.goto(-60 + oszlop * 40, 60 - sor * 40)
+          t.dot(12, "orange")
+segitseg: A hely: <code>t.goto(-60 + oszlop * 40, 60 - sor * 40)</code>.
+
+### rajz
+id: 5
+fofeladat: igen
+kerdes: <b>Sakktábla.</b> Rajzolj 6 × 6-os sakktáblát 30 × 30-as kitöltött négyzetekből. A bal alsó mező bal alsó sarka a (-90, -90) pont. Egy mező színe <code>"black"</code>, ha a sor és az oszlop sorszámának összege páros, különben <code>"white"</code>; a keret mindenhol fekete. Minden mezőt a bal alsó sarkából indulva, jobbra nézve, balra fordulva rajzolj meg.
+kezdokod: |
+  import turtle
+
+  t = turtle.Turtle()
+megoldas: |
+  import turtle
+
+  t = turtle.Turtle()
+  t.color("black")
+  for sor in range(6):
+      for oszlop in range(6):
+          t.penup()
+          t.goto(-90 + oszlop * 30, -90 + sor * 30)
+          t.pendown()
+          if (sor + oszlop) % 2 == 0:
+              t.fillcolor("black")
+          else:
+              t.fillcolor("white")
+          t.begin_fill()
+          for i in range(4):
+              t.forward(30)
+              t.left(90)
+          t.end_fill()
+segitseg: Három ciklus kell egymásban: a sorok, az oszlopok és a négyzet négy oldala. A szín a <code>(sor + oszlop) % 2</code> értékétől függ.

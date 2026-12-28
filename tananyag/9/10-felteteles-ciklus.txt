@@ -373,3 +373,29 @@ tesztek:
 - 16
 - 17
 - 1000
+
+### fofeladat
+id: 20
+kerdes: <b>Számkitaláló értékelése.</b> A gép a 42-re gondolt. A program olvasson be tippeket addig, amíg a felhasználó el nem találja. Minden rossz tipp után írja ki: <code>Nagyobb</code> vagy <code>Kisebb</code> (a gondolt szám a tipphez képest). A végén: <code>Eltaláltad 4 tippből!</code>, és ha legfeljebb 3 tippből sikerült, egy új sorban: <code>Ügyes vagy!</code>
+kezdokod: |
+  gondolt = 42
+megoldas: |
+  gondolt = 42
+  db = 1
+  tipp = int(input())
+  while tipp != gondolt:
+      if gondolt > tipp:
+          print("Nagyobb")
+      else:
+          print("Kisebb")
+      db += 1
+      tipp = int(input())
+  print("Eltaláltad", db, "tippből!")
+  if db <= 3:
+      print("Ügyes vagy!")
+tesztek:
+- 50\n25\n40\n42
+- 42
+- 10\n90\n42
+- 1\n2\n3\n4\n43\n42
+segitseg: Az első tippet még a ciklus előtt olvasd be, a ciklusban pedig az utolsó lépés legyen az új tipp beolvasása.

@@ -291,3 +291,29 @@ kod: |
   b = a
   b.append(3)
   print(a)
+
+### fofeladat
+id: 14
+kerdes: <b>Ranglista-frissítés.</b> A <code>pontok</code> lista a játékosok eddigi pontjait tartalmazza. Olvass be egy új pontszámot, és add a listához. Ezután töröld a lista legkisebb elemét (<code>remove</code>, a <code>min</code> függvénnyel), rendezd a listát csökkenő sorrendbe (<code>sort</code>), és írd ki. Utána írd ki a dobogós három pontot (<code>Dobogó: 98 90 85</code>), az új pontszám helyezését (<code>Az új pont helyezése: 2.</code>, az <code>index()</code>-szel; ha az új pont volt a legkisebb és törlődött: <code>Az új pont kiesett</code>) és a pontok összegét.
+kezdokod: |
+  pontok = [85, 72, 98, 60, 90]
+  uj = int(input())
+megoldas: |
+  pontok = [85, 72, 98, 60, 90]
+  uj = int(input())
+  pontok.append(uj)
+  pontok.remove(min(pontok))
+  pontok.sort(reverse=True)
+  print(pontok)
+  print("Dobogó:", pontok[0], pontok[1], pontok[2])
+  if uj in pontok:
+      print("Az új pont helyezése: " + str(pontok.index(uj) + 1) + ".")
+  else:
+      print("Az új pont kiesett")
+  print("Összesen:", sum(pontok))
+tesztek:
+- 93
+- 10
+- 100
+- 72
+segitseg: Az új pontot a törlés <b>előtt</b> add hozzá. A <code>sort(reverse=True)</code> csökkenő sorrendet ad.

@@ -4,6 +4,15 @@
  * és ettől látják a diákok a „új” jelzést az Információ gombon, amíg meg nem nyitják az Újdonságok lapot).
  */
 var NEWS = [
+  { v: "2026.12.28", d: "2026. december 28.", t: "Kalandok: robot, napi rejtvény, teknőc, térkép", i: [
+    "🤖 <b>Robot-labirintus</b>: vezesd a robotot Python-kóddal a zászlóig! 10 pálya ciklusokkal, feltételekkel, függvényekkel; a rövidebb programért több csillag jár.",
+    "🐢 Új fejezet: <b>Teknőcgrafika</b> 9 leckével és rajzfeladatokkal. A rajzodat az oldal összeveti a mintával.",
+    "⚔️ Minden téma végén <b>témazáró főfeladat</b>: nehezebb, többrészes program, 40 XP és új jelvények.",
+    "🧠 <b>Napi rejtvény</b> a kezdőlapon: minden nap új feladat, ugyanaz az egész osztálynak; sorozatot építhetsz.",
+    "🗺️ <b>Tanulási térkép</b>: a témalista helyett ösvényként is láthatod, hol tartasz.",
+    "📽️ <b>Kivetítős kvíz</b> tanároknak (☰ menü): nagy betűs kérdések kivetítőre, időzítővel.",
+    "🔊 Bekapcsolható <b>hangeffektek</b> (☰ menü)."
+  ] },
   { v: "2026.12.27", d: "2026. december 27.", t: "Egyszer beadható feladatok, egységes ikonok", i: [
     "✅ Egy feladatot <b>csak egyszer lehet sikeresen beadni</b>: a megoldott feladat lezárul, és a helyes válasz látszik rajta. Az <b>🔁 Ismétlőben</b> a korábban elrontott feladat egyszer még megoldható (+5 XP), utána ott is lezárul.",
     "🖼️ Az emojik helyett <b>egységes, színes ikonok</b> jelennek meg, így az oldal minden telefonon és gépen ugyanúgy néz ki.",
