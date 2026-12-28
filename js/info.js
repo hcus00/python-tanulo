@@ -7,7 +7,8 @@ var NEWS = [
   { v: "2026.12.27", d: "2026. december 27.", t: "Egyszer beadható feladatok, egységes ikonok", i: [
     "✅ Egy feladatot <b>csak egyszer lehet sikeresen beadni</b>: a megoldott feladat lezárul, és a helyes válasz látszik rajta. Az <b>🔁 Ismétlőben</b> a korábban elrontott feladat egyszer még megoldható (+5 XP), utána ott is lezárul.",
     "🖼️ Az emojik helyett <b>egységes, színes ikonok</b> jelennek meg, így az oldal minden telefonon és gépen ugyanúgy néz ki.",
-    "↩️ Az aloldalakon a <b>Vissza</b> gomb a tartalmon kívülre került: számítógépen a bal margóba, telefonon lent lebeg, mint a leckék lapozója. A leckéknél telefonon az <b>Összes téma</b> gomb (dupla nyíl) a lapozón van.",
+    "↩️ Az aloldalakon a <b>Vissza</b> gomb lent lebeg, mint a leckék lapozója. A leckéknél az <b>Összes téma</b> gomb (dupla nyíl) a lapozón van, a tartalomjegyzéket a ☰ gombbal csukhatod össze.",
+    "🖨️ A <b>Puska</b> nyomtatásakor a blokkok nem törnek ketté két lapra.",
     "💬 A leckéknél a <b>Visszajelzés</b>, a Puskán a <b>Nyomtatás</b> gomb a cím mellé került.",
     "🛠 A háttérben: a haladásod a tananyag átrendezése után is megmarad, a fejezetek sorrendje szabadon változhat."
   ] },

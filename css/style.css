@@ -214,17 +214,13 @@ ul.exl pre{margin:4px 0 8px;white-space:pre-wrap}
 .toc .ti b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--bd);display:grid;place-items:center;font-size:13px}
 .toc .ti.d b{background:var(--ok);color:var(--onac)}
 .toc .ti.on{border-left-color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,var(--card));font-weight:600}
-.toc .tochd{display:flex;flex-direction:column;gap:12px;margin:0 0 10px}
-.toc .tocrow{display:flex;gap:6px;align-items:center}
-.toc .tocrow .back{flex:1;min-width:0}
-.toc .tochd .tocgr{font-size:16px;padding:0 4px}
-.toc .back,.toc .tocx{min-height:44px;border:1px solid var(--bd);border-radius:999px;background:transparent;color:var(--tx);font:inherit;font-weight:600;cursor:pointer;transition:transform .15s,background .15s,border-color .15s,color .15s}
-.toc .back{display:flex;align-items:center;gap:6px;width:100%;margin:0;padding:0 16px 0 10px;font-size:15px;text-align:left}
-.toc .back .arw{display:grid;place-items:center;flex:none;width:24px;height:24px;color:var(--ac);transition:transform .15s}
-.toc .back:hover,.toc .tocx:hover{background:color-mix(in srgb,var(--ac) 10%,var(--card));border-color:var(--ac)}
-.toc .back:hover .arw{transform:translateX(-3px)}
-.toc .back:active,.toc .tocx:active{transform:scale(.96)}
-.toc .back:focus-visible,.toc .tocx:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.toc .tochd{margin:0 0 10px}
+.toc .tocrow{display:flex;gap:10px;align-items:center}
+.toc .tochd .tocgr{font-size:16px;padding:0 4px;min-width:0}
+.toc .tocx{min-height:44px;border:1px solid var(--bd);border-radius:999px;background:transparent;color:var(--tx);font:inherit;font-weight:600;cursor:pointer;transition:transform .15s,background .15s,border-color .15s,color .15s}
+.toc .tocx:hover{background:color-mix(in srgb,var(--ac) 10%,var(--card));border-color:var(--ac)}
+.toc .tocx:active{transform:scale(.96)}
+.toc .tocx:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .toc .tocl{max-height:calc(100vh - 150px);overflow:auto;margin:0 -6px;padding:0 6px}
 /* ugrás a lecke részeihez */
 [id^="sec-"],#gyak,#progr{scroll-margin-top:12px}
@@ -256,18 +252,13 @@ ul.exl pre{margin:4px 0 8px;white-space:pre-wrap}
   .jump{display:none}
   .layout>.mn>.card:first-child,.layout>.mn>.jump+.card{margin-top:0}   /* a tartalom teteje egy vonalban az oldalsó panellel */
   /* összecsukható tartalomjegyzék a leckéknél: összecsukva a lebegő lapozóhoz hasonló, kerek sáv */
-  .toc .tocx{flex:none;display:grid;place-items:center;width:44px;padding:0;color:var(--mut)}
+  .toc .tocx{flex:none;display:grid;place-items:center;width:44px;padding:0;color:var(--tx)}
   .toc .tocx:hover{color:var(--ac)}
   .layout.tocoff{grid-template-columns:56px minmax(0,1fr);gap:16px}
   .layout.tocoff .toc{padding:5px;border-radius:999px;box-shadow:0 6px 22px rgba(20,25,45,.14)}
-  .layout.tocoff .toc>:not(.tochd),.layout.tocoff .toc .tocgr,.layout.tocoff .toc .back .bt{display:none}
+  .layout.tocoff .toc>:not(.tochd),.layout.tocoff .toc .tocgr{display:none}
   .layout.tocoff .toc .tochd{margin:0;gap:0}
-  .layout.tocoff .toc .tocrow{flex-direction:column-reverse;gap:6px}
-  .layout.tocoff .toc .back{width:44px;height:44px;padding:0;justify-content:center;flex:none;background:var(--ac);border-color:var(--ac)}
-  .layout.tocoff .toc .back .arw{color:var(--onac)}
-  .layout.tocoff .toc .back:hover{background:var(--ac);filter:brightness(1.08)}
   .layout.tocoff .toc .tocx{width:44px;height:44px}
-  .layout.tocoff .toc .tocx svg{transform:rotate(180deg)}
 }
 /* érettségi: leírás | szerkesztő egymás mellett */
 .exsplit{display:block}
@@ -546,7 +537,9 @@ input.shnum{width:100%;padding:8px;text-align:center}
   .noprint{display:none!important}
   .cheat{--bg:#fff;--card:#fff;--tx:#000;--mut:#333;--bd:#999;--ac:#000;border:0;padding:0;margin:0;box-shadow:none;font-size:9.5pt}
   .cheat .chg{column-count:2;column-width:auto}
-  .cheat .chs{border-radius:6px;background:#fff;margin-bottom:8px;padding:6px 8px;page-break-inside:avoid}
+  /* a blokkok ne törjenek két lapra: a hasábokban a break-inside-ot nem minden böngésző tartja be nyomtatáskor (Firefox,
+     egyes Chrome-változatok), az inline-block elemet viszont egyik sem vágja ketté */
+  .cheat .chs{display:inline-block;width:100%;vertical-align:top;box-sizing:border-box;border-radius:6px;background:#fff;margin-bottom:8px;padding:6px 8px;break-inside:avoid;page-break-inside:avoid}
   .cheat code{background:#eee!important;color:#000}
 }
 
@@ -635,34 +628,13 @@ header{display:flex;justify-content:space-between;align-items:center;flex-wrap:w
 .rb,.trys{margin-top:12px}
 .shui .shact{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;align-items:stretch}
 
-/* oldalfej: Vissza gomb + cím, minden aloldalon ugyanott. Keskeny képernyőn a gomb a tartalom fölött van (a fejléctől
-   jól elválasztva). Asztali gépen a tartalom középen marad, a gomb a bal oldali margóba, a kártya tetejével egy vonalba kerül,
-   és görgetéskor is látszik; ha a margó keskeny, csak a kerek nyíl látszik (a felirat a title / aria-label). */
-.pgb{margin:16px 0 12px}
-/* telefonon és tableten a Vissza gomb lent lebeg, mint a leckék lapozója (gépelés közben elbújik) */
-@media screen and (max-width:959px){
-  #v.sub{padding-bottom:76px}
-  #v.sub>.pgb{position:fixed;left:50%;bottom:calc(14px + var(--fb,0px) + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:8;margin:0;padding:5px;background:var(--card);border:1px solid var(--bd);border-radius:999px;box-shadow:0 6px 22px rgba(20,25,45,.22);transition:transform .25s,opacity .25s}
-  #v.sub>.pgb .pback{border-color:transparent}
-  #v.sub>.pgb+.card{margin-top:16px}
-  .typing #v.sub>.pgb{transform:translate(-50%,160%);opacity:0;pointer-events:none}
-}
-@media screen and (min-width:960px){
-  #v.sub{display:grid;grid-template-columns:minmax(44px,1fr) minmax(0,980px) minmax(44px,1fr);gap:0 16px;align-items:start;margin-top:16px}
-  #v.sub.nar{max-width:none}
-  #v.sub:not(.nar){grid-template-columns:44px minmax(0,1fr)}
-  #v.sub>*{grid-column:2}
-  #v.sub>.pgb{grid-column:1;grid-row:1/span 9;justify-self:end;position:sticky;top:16px;margin:0}
-  #v.sub>.pgb+.card{margin-top:0}
-  #v.sub>.pgb .pback{width:44px;padding:0;justify-content:center}
-  #v.sub>.pgb .pback .bt{display:none}
-}
-/* felirattal csak a keskeny (középre rendezett) aloldalakon, ahol a bal margóban elfér; a széles oldalakon
-   (például a Feladatlap generátor) a 44 px-es oszlopban csak a kerek nyíl van */
-@media screen and (min-width:1440px){
-  #v.sub.nar>.pgb .pback{width:auto;padding:0 16px 0 10px}
-  #v.sub.nar>.pgb .pback .bt{display:inline}
-}
+/* oldalfej: a Vissza gomb minden aloldalon, minden képernyőn lent, középen lebeg, mint a leckék lapozója (gépelés közben
+   elbújik); a tartalom alján hely marad neki. A cím a kártya első sora. */
+#v.sub{padding-bottom:76px}
+.pgb{position:fixed;left:50%;bottom:calc(14px + var(--fb,0px) + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:8;margin:0;padding:5px;background:var(--card);border:1px solid var(--bd);border-radius:999px;box-shadow:0 6px 22px rgba(20,25,45,.22);transition:transform .25s,opacity .25s}
+.pgb .pback{border-color:transparent}
+#v.sub>.pgb+.card{margin-top:16px}
+.typing .pgb{transform:translate(-50%,160%);opacity:0;pointer-events:none}
 .pback{display:inline-flex;align-items:center;gap:6px;min-height:var(--h);margin:0;padding:0 16px 0 10px;border:1px solid var(--bd);border-radius:999px;background:transparent;color:var(--tx);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
 .pback .arw{display:grid;place-items:center;flex:none;width:24px;height:24px;color:var(--ac);transition:transform .15s}
 .pback:hover{background:color-mix(in srgb,var(--ac) 10%,var(--card));border-color:var(--ac)}
@@ -701,12 +673,11 @@ select.o,input.o{min-height:var(--h)}
   .rb .btn,.trys .btn,.acts .btn,.shui .shact .btn{flex:1 1 calc(50% - 4px);padding:0 10px;font-size:14px}
   .pgt{font-size:22px}
 }
-/* a lebegő lapozó „Összes téma” gombja: csak keskeny képernyőn (asztali gépen az oldalsávban van), a lapozótól elválasztva */
+/* a lebegő lapozó „Összes téma” gombja (dupla nyíl), a lapozótól elválasztva */
 .fnb.hm{padding:0;width:44px;justify-content:center;color:var(--ac);margin-right:4px;position:relative}
 .fnb.hm::after{content:"";position:absolute;right:-6px;top:10px;bottom:10px;border-right:1px solid var(--bd)}
 .fnb.hm .ic{width:20px;height:20px;stroke-width:2.4}
 .fnb.hm:hover{background:var(--bd)}
-@media(min-width:960px){.fnb.hm{display:none}}
 @media(max-width:959px){.layout>.mn>.jump:first-child{margin-top:16px}}
 @media(max-width:560px){.itabs{display:grid;grid-template-columns:1fr 1fr}.itabs button:last-child:nth-child(odd){grid-column:1/-1}}
 @media(min-width:960px){.side .tools{margin:14px 0 0;grid-template-columns:1fr}.side .tools .btn{justify-content:flex-start;padding:0 14px;font-size:15px;text-align:left}}
@@ -780,4 +751,4 @@ body.lapmode #logo{pointer-events:none;cursor:default}
 :root[data-theme="dark"] .bdg .bg.t1.got i .ic{color:#f59e0b}
 :root[data-theme="dark"] .bdg .bg.t2.got i .ic{color:#cbd5e1}
 :root[data-theme="dark"] .bdg .bg.t3.got i .ic{color:#facc15}
-.pback .arw .ic,.toc .back .ic,.tocx .ic{width:18px;height:18px;stroke-width:2.4}
+.pback .arw .ic,.tocx .ic{width:18px;height:18px;stroke-width:2.4}

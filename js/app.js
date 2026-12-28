@@ -116,7 +116,7 @@ function nav(i) {
     return '<button class="fnb ' + cls + '" onclick="lesson(' + j + ')" aria-label="' + lab + ': ' + esc(L[j].n) + '" title="' +
         esc(L[j].n) + '"><span class="ar" aria-hidden="true">' + ar + '</span><span class="fl">' + txt + "</span></button>";
   };
-  /* telefonon és tableten itt van az „Összes téma” gomb is (asztali gépen az oldalsáv tetején) */
+  /* az „Összes téma” gomb is itt van, minden képernyőméreten */
   return '<div class="fnav" role="navigation" aria-label="Lépés a leckék között">' +
     '<button class="fnb hm" onclick="home()" aria-label="Összes téma" title="Összes téma">' + ico("chevrons-left") + "</button>" +
     (i > 0 ? btn("pv", i - 1, "←", "Előző", "Előző lecke") : '<span class="fnb sp"></span>') +
@@ -441,10 +441,8 @@ function lesson(i, goto) {
   try { tocOff = localStorage.getItem("pyt-toc") === "0"; } catch (x) {}
   var tt = "Tartalomjegyzék " + (tocOff ? "kinyitása" : "összecsukása");
   var toc = '<nav class="side toc" aria-label="' + GRADE_NAME[curGrade] +
-      ' témái"><div class="tochd"><div class="tocrow"><button class="back" onclick="home()" title="Összes téma" aria-label="Összes téma"><span class="arw" aria-hidden="true">' +
-      ico("chevron-left") + '</span><span class="bt">Összes téma</span></button>' +
-    '<button class="tocx" id="tocx" aria-expanded="' + !tocOff + '" aria-label="' + tt + '" title="' + tt +
-      '" onclick="tocToggle()">' + ico("chevrons-left") + '</button></div><b class="tocgr">' + GRADE_NAME[curGrade] + '</b></div>' +
+      ' témái"><div class="tochd"><div class="tocrow"><button class="tocx" id="tocx" aria-expanded="' + !tocOff + '" aria-label="' + tt +
+      '" title="' + tt + '" onclick="tocToggle()">' + ico("menu") + '</button><b class="tocgr">' + GRADE_NAME[curGrade] + "</b></div></div>" +
     '<div class="tocl" tabindex="0" role="region" aria-label="Témák listája">' + topics(curGrade).map(function (t, k) {
       return '<button class="ti' + (k === i ? " on" : "") + (isDone(curGrade + "-" + k) ? " d" : "") + '"' +
           (k === i ? ' aria-current="page"' : "") + ' onclick="lesson(' + k + ')"><b aria-hidden="true">' + (isDone(curGrade + "-" +
