@@ -13,6 +13,7 @@ footer.site b{color:var(--tx);font-weight:600}
 h1{font-size:22px;margin:0}
 .st>span,.st button{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:4px 12px;color:var(--tx);font:inherit}
 .st button{cursor:pointer}
+.st>.hph{display:none}
 .tabs button{flex:1;padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}
 .tabs button.on{background:var(--ac);color:var(--onac);border-color:var(--ac)}
 .bar{height:8px;background:var(--bd);border-radius:8px;overflow:hidden;margin-bottom:12px}
@@ -687,6 +688,12 @@ select.o,input.o{min-height:var(--h)}
   .st{justify-content:flex-start;flex-wrap:wrap;row-gap:8px}
   .st>#lv{flex:1 1 100%;order:-1;min-width:0}
   .st>.mw{margin-left:auto}
+  /* telefonon a napi rejtvény és a Puska a fejlécbe kerül, az oldalsávból eltűnik */
+  .st>.hph{display:inline-flex;position:relative;min-width:var(--hc);padding:0 12px;font-size:16px}
+  .st>.hph.nw::after{top:4px;right:4px}
+  .side .dzb,.side .tools .pk{display:none}
+  .side .tools .btn:last-child:nth-child(odd){grid-column:auto}
+  .side .tools .rv:nth-child(6){grid-column:1/-1}
   .rb,.trys,.acts,.shui .shact{gap:8px}
   .rb .btn,.trys .btn,.acts .btn,.shui .shact .btn{flex:1 1 calc(50% - 4px);padding:0 10px;font-size:14px}
   .pgt{font-size:22px}
