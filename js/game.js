@@ -189,7 +189,10 @@ function fxTask(host, cls) {
 var lastGoal = null;
 function updateHeader() {
   var li = lvInfo(), ge = $("xp"), d = dayState(), g = goalN(), n = Math.min(d.n, g);
-  $("lv").innerHTML = "Szint " + li.L + '<span class="lvbar" aria-hidden="true"><i style="width:' + li.pct + '%"></i></span>';
+  /* szint: kör a szint számával, a sáv kitölti a gomb maradék szélességét, mellette a hátralévő XP */
+  $("lv").innerHTML = '<b class="lvc" aria-hidden="true">' + li.L + '</b><span class="lvw"><span class="lvl">Szint ' + li.L +
+      '</span><span class="lvbar" aria-hidden="true"><i style="width:' + li.pct + '%"></i></span></span><span class="lvx">' +
+      li.cur + "/" + li.need + " XP</span>";
   $("lv").title = lvName(li.L) + ": " + State.xp + " XP, " + li.cur + "/" + li.need + " a következő szintig";
   ge.innerHTML = '<b class="sr">Napi cél: </b>' + (d.got ? "✅" : "🎯") + " " + n + "/" + g;
   ge.title = d.got ? "Napi cél teljesítve: ma " + d.n + " feladat" : "Napi cél: ma még " + (g - n) + " feladat hiányzik";

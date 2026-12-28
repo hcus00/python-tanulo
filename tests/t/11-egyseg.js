@@ -76,6 +76,19 @@ module.exports = async function (T) {
       }, w));
     }
     if (outs.length) bad('egységes felület: a Vissza gomb kilóg a képernyőről', outs.join(' | '));
+    /* fejléc: a szintsáv elég hosszú, semmi nem lóg ki; a téma gomb a témának megfelelő ikont mutatja */
+    for (const w of [320, 390, 768, 1280]) {
+      await page.setViewportSize({ width: w, height: 800 });
+      const h = await page.evaluate(async () => { State.xp = 1370; updateHeader(); home(); await new Promise(r => setTimeout(r, 600));
+        const vis = c => { const e = document.querySelector('#th .' + c); return e && getComputedStyle(e).opacity === '1'; };
+        const r0 = { sw: document.documentElement.scrollWidth, bar: document.querySelector('#lv .lvbar').getBoundingClientRect().width, light: [vis('ths'), vis('thm')] };
+        toggleTheme(); return new Promise(res => setTimeout(() => { r0.dark = [vis('ths'), vis('thm')]; r0.lbl = document.getElementById('th').getAttribute('aria-label'); toggleTheme(); setTimeout(() => res(r0), 600); }, 600)); });
+      if (h.sw > w) bad('fejléc: vízszintesen kilóg', w + ' px: ' + h.sw);
+      if (h.bar < 100) bad('fejléc: túl rövid a szintsáv', w + ' px: ' + Math.round(h.bar));
+      const dk = await page.evaluate(() => document.documentElement.dataset.theme);
+      if (!(h.light[0] !== h.light[1] && h.dark[0] !== h.dark[1] && h.light[0] !== h.dark[0])) bad('fejléc: a téma gomb ikonja nem követi a témát', JSON.stringify(h) + ' ' + dk);
+      if (!/Váltás (világos|sötét) témára/.test(h.lbl)) bad('fejléc: a téma gomb felirata', h.lbl);
+    }
     /* a lábléc rövid oldalon is alul van */
     await page.setViewportSize({ width: 1280, height: 900 });
     const ft = await page.evaluate(() => { review(); const f = document.querySelector('footer.site').getBoundingClientRect(); return innerHeight - f.bottom; });

@@ -36,9 +36,9 @@ EMO = {
 # színcsoportok (a CSS-ben: .ic.k-<csoport>); ami egyikben sincs (nyilak, menü, vissza), a szöveg színét kapja
 COLOR = {
     'blue': 'info search link link-2 paperclip file-text book-open library-big download send mail smartphone image map compass '
-            'save clipboard-copy scroll-text calendar-check calendar-days users bird moon-star',
+            'save clipboard-copy scroll-text calendar-check calendar-days users bird moon-star moon',
     'green': 'check circle-check badge-check sprout tree-pine play list-checks repeat activity footprints turtle chart-line',
-    'amber': 'lightbulb star sparkle sparkles trophy medal award crown zap key-round sun-moon',
+    'amber': 'lightbulb star sparkle sparkles trophy medal award crown zap key-round sun-moon sun',
     'red': 'bug bug-off circle-x target crosshair lock-keyhole',
     'orange': 'flame triangle-alert rocket volcano timer shopping-cart stairs-arrow-up-right',
     'purple': 'graduation-cap brain gem notebook-pen wand-sparkles puzzle scan-eye flask-conical orbit tornado dice-5 shuffle '
@@ -48,7 +48,7 @@ COLOR = {
     'pink': 'party-popper flower-2',
 }
 
-EXTRA = ['chevrons-left']   # emojihoz nem kötött, a kódból ico()-val kért ikonok
+EXTRA = ['chevrons-left', 'sun', 'moon']   # emojihoz nem kötött, a kódból ico()-val kért ikonok
 
 
 def inner(path):

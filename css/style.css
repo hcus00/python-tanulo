@@ -11,7 +11,7 @@ footer.site .fbl{margin:0;padding:0;border:0;background:none;border-radius:0;fon
 footer.site .fbl:hover{text-decoration:underline}
 footer.site b{color:var(--tx);font-weight:600}
 h1{font-size:22px;margin:0}
-.st span,.st button{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:4px 12px;color:var(--tx);font:inherit}
+.st>span,.st button{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:4px 12px;color:var(--tx);font:inherit}
 .st button{cursor:pointer}
 .tabs button{flex:1;padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}
 .tabs button.on{background:var(--ac);color:var(--onac);border-color:var(--ac)}
@@ -286,8 +286,24 @@ pre code{background:none;padding:0;border-radius:0;font:inherit}
 @media(min-width:640px){.tgrid.col{grid-auto-flow:column;grid-template-rows:repeat(var(--rows),auto)}}
 
 /* ---- játékosítás (js/game.js) ---- */
-#lv{display:inline-flex;align-items:center;gap:8px}
-#lv .lvbar{display:inline-block;width:30px;height:6px;padding:0;border:0;border-radius:6px;background:var(--bd);overflow:hidden}
+/* szint a fejlécben: [kör a szinttel] [Szint N + sáv] [x/y XP]; a sáv kitölti a gomb szélességét (telefonon a teljes sort) */
+#lv{display:inline-flex;align-items:center;gap:8px;min-width:250px;padding:0 12px 0 5px;text-align:left}
+#lv .lvc{flex:none;display:grid;place-items:center;min-width:26px;height:26px;padding:0 4px;border-radius:999px;background:var(--ac);color:var(--onac);font-size:13px;line-height:1}
+#lv .lvw{flex:1 1 auto;display:flex;flex-direction:column;gap:3px;min-width:0}
+#lv .lvl{font-size:12px;line-height:1;color:var(--mut);font-weight:600}
+#lv .lvbar{display:block;width:100%;height:7px;border-radius:6px;background:var(--bd);overflow:hidden}
+#lv .lvx{flex:none;font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums;font-weight:600}
+/* téma váltó: nap világos, hold sötét témában; váltáskor elfordulva áttűnnek */
+#th .thi{display:grid;place-items:center}
+#th .thi .ic{grid-area:1/1;width:20px;height:20px;transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .3s}
+#th .thm{opacity:0;transform:rotate(-90deg) scale(.4)}
+:root[data-theme="dark"] #th .ths{opacity:0;transform:rotate(90deg) scale(.4)}
+:root[data-theme="dark"] #th .thm{opacity:1;transform:none}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) #th .ths{opacity:0;transform:rotate(90deg) scale(.4)}
+  :root:not([data-theme="light"]) #th .thm{opacity:1;transform:none}
+}
+@media(prefers-reduced-motion:reduce){#th .thi .ic{transition:none}}
 .lvbar i{display:block;height:100%;background:var(--ac);transition:width .6s}
 @keyframes bump{0%,100%{transform:scale(1)}40%{transform:scale(1.16)}}
 #xp.bump{animation:bump .6s}
@@ -667,8 +683,10 @@ select.o,input.o{min-height:var(--h)}
 /* telefon */
 @media(max-width:560px){
   header{flex-direction:column;align-items:stretch;gap:8px}
-  .st{justify-content:space-between}
-  .st>#lv{flex:1 1 auto}
+  /* telefonon a szint saját, teljes szélességű sort kap (hosszú sáv), alatta a sorozat, a napi cél, a menü és a téma */
+  .st{justify-content:flex-start;flex-wrap:wrap;row-gap:8px}
+  .st>#lv{flex:1 1 100%;order:-1;min-width:0}
+  .st>.mw{margin-left:auto}
   .rb,.trys,.acts,.shui .shact{gap:8px}
   .rb .btn,.trys .btn,.acts .btn,.shui .shact .btn{flex:1 1 calc(50% - 4px);padding:0 10px;font-size:14px}
   .pgt{font-size:22px}

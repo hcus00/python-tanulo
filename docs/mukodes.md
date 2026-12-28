@@ -131,3 +131,7 @@ A `.github/workflows/test.yml` minden feltöltésnél (push) és pull requestné
 ## Mentett haladás
 
 A böngésző `localStorage`-ában a `pyt` (XP, megoldott és elrontott feladatok, sorozat, jelvények, érettségi eredmények; a témák és feladatok stabil azonosítóval, például `9/szamlalos-ciklus` és `9/szamlalos-ciklus/6`, lásd [tananyag.md](tananyag.md); a felület a `tkey()`, `qkey()`, `tpos()`, `qpos()` függvényekkel vált a sorszámos hely és a stabil kulcs között, `js/app.js`), a `pyt-th` (téma), a `pyt-off` (offline előtöltés) és a `pyt-exc-<azonosító>` (az érettségi mód mentett kódja) kulcs alatt tárolódik. Törléséhez a böngésző fejlesztői eszközeiben töröld ezeket a kulcsokat.
+
+### Fejléc
+
+A szintjelző (`#lv`, a `updateHeader` tölti) három részből áll: kör a szint számával, a „Szint N” felirat a sávval (a gomb maradék szélességét tölti ki) és a hátralévő XP (`x/y XP`). Telefonon (≤ 560 px) saját, teljes szélességű sort kap, alatta a sorozat, a napi cél, a menü és a téma gomb. A téma gomb (`#th`, `themeBtn`) egy nap és egy hold ikont tartalmaz; hogy melyik látszik, azt a CSS dönti el a `data-theme` és a `prefers-color-scheme` alapján, a felirat pedig azt mondja, mire vált.

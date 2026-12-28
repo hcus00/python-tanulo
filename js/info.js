@@ -9,6 +9,8 @@ var NEWS = [
     "🖼️ Az emojik helyett <b>egységes, színes ikonok</b> jelennek meg, így az oldal minden telefonon és gépen ugyanúgy néz ki.",
     "↩️ Az aloldalakon a <b>Vissza</b> gomb lent lebeg, mint a leckék lapozója. A leckéknél az <b>Összes téma</b> gomb (dupla nyíl) a lapozón van, a tartalomjegyzéket a ☰ gombbal csukhatod össze.",
     "🖨️ A <b>Puska</b> nyomtatásakor a blokkok nem törnek ketté két lapra.",
+    "⭐ Új <b>szintjelző</b> a fejlécben: kör a szinttel, hosszabb sáv és a hátralévő XP; telefonon saját, teljes szélességű sort kap.",
+    "🌓 A téma váltó gomb a témát mutatja: világosban nap, sötétben hold.",
     "💬 A leckéknél a <b>Visszajelzés</b>, a Puskán a <b>Nyomtatás</b> gomb a cím mellé került.",
     "🛠 A háttérben: a haladásod a tananyag átrendezése után is megmarad, a fejezetek sorrendje szabadon változhat."
   ] },

@@ -45,13 +45,27 @@ function posIdx() {
 function tpos(k) { var x = posIdx()[k]; return typeof x === "string" ? x : null; }
 function qpos(k) { var x = posIdx()[k]; return x && typeof x !== "string" ? x : null; }
 
-function toggleTheme() {
+function curTheme() {
   var r = document.documentElement;
-  var cur = r.dataset.theme || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
-  var d = cur === "dark" ? "light" : "dark";
-  r.dataset.theme = d;
-  try { localStorage.setItem("pyt-th", d); } catch (e) {}
+  return r.dataset.theme || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
 }
+function toggleTheme() {
+  var d = curTheme() === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = d;
+  try { localStorage.setItem("pyt-th", d); } catch (e) {}
+  themeBtn();
+}
+/* a téma váltó gomb az aktuális témát mutatja (nap / hold, áttűnéssel; a CSS dönti el, melyik látszik), a felirata
+   pedig azt, mire vált */
+function themeBtn() {
+  var b = $("th");
+  if (!b) return;
+  if (!b.querySelector(".ic")) b.innerHTML = '<span class="thi" aria-hidden="true">' + ico("sun", "ths") + ico("moon", "thm") + "</span>";
+  var t = curTheme() === "dark" ? "Váltás világos témára" : "Váltás sötét témára";
+  b.setAttribute("aria-label", t); b.title = t;
+}
+themeBtn();
+if (window.matchMedia) { var mq = matchMedia("(prefers-color-scheme:dark)"); if (mq.addEventListener) mq.addEventListener("change", themeBtn); }
 
 /* A tartalom kirakása: cls = "nar" (keskeny, egyoszlopos oldal) vagy üres (széles, oldalsávos elrendezés). */
 /* közös oldalfej: Vissza gomb (pirula) és cím; minden aloldal ezt használja */
