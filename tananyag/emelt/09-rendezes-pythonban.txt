@@ -210,3 +210,26 @@ tesztek:
 - c a b
 - x
 segitseg: A random.shuffle a listát helyben módosítja, és None-t ad vissza. Mi történik, ha ezt a listának adod értékül?
+
+### fofeladat
+id: 11
+kerdes: <b>Ranglista két szempont szerint.</b> Az <code>eredmenyek</code> lista elemei <code>[név, pont, idő]</code> hármasok (az idő másodpercben). Rendezd a listát pont szerint csökkenő, azonos pontnál idő szerint növekvő sorrendbe (írj saját kulcsfüggvényt, amely <code>[-pont, idő]</code> listát ad vissza). Írd ki a helyezéseket <code>1. Béla 95 pont (310 mp)</code> alakban, majd a nevek ábécérendjét egy sorban (<code>Ábécében: Anna, Béla, ...</code>, a <code>sorted()</code>-del).
+kezdokod: |
+  eredmenyek = [["Anna", 80, 300], ["Béla", 95, 310], ["Cili", 95, 290], ["Dani", 60, 250], ["Ede", 80, 280]]
+megoldas: |
+  eredmenyek = [["Anna", 80, 300], ["Béla", 95, 310], ["Cili", 95, 290], ["Dani", 60, 250], ["Ede", 80, 280]]
+  def kulcs(e):
+      return [-e[1], e[2]]
+  eredmenyek.sort(key=kulcs)
+  for i in range(len(eredmenyek)):
+      e = eredmenyek[i]
+      print(str(i + 1) + ". " + e[0] + " " + str(e[1]) + " pont (" + str(e[2]) + " mp)")
+  nevek = []
+  for e in eredmenyek:
+      nevek.append(e[0])
+  print("Ábécében: " + ", ".join(sorted(nevek)))
+tesztek:
+-
+- || pre: eredmenyek = [["Zoli", 10, 5], ["Vera", 10, 3]]
+- || pre: eredmenyek = [["Kata", 1, 1]]
+segitseg: A <code>sort(key=kulcs)</code> minden elemre meghívja a függvényt, és a visszaadott listák szerint rendez: előbb a <code>-pont</code>, egyenlőségnél az idő dönt.

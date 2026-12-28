@@ -381,3 +381,39 @@ tesztek:
 - 3 -4 0 7 -1
 - 0 0
 segitseg: Szétválogatásnál minden elemnek valahová kerülnie kell. Melyik szerkezet garantálja ezt?
+
+### fofeladat
+id: 17
+kerdes: <b>Felvételi.</b> A <code>nevek</code> és a <code>pontok</code> lista a felvételizők nevét és pontszámát adja. <b>Másolással</b> készíts listát a nevekről csupa nagybetűvel, és írd ki. <b>Kiválogatással</b> gyűjtsd ki a legalább 90 pontot elérők nevét (<code>Kitűnők: BÉLA, EDE</code>, a nagybetűs nevekből; ha nincs ilyen: <code>Kitűnők: nincs</code>). <b>Szétválogatással</b> készíts két listát a felvettekről (legalább 60 pont) és az elutasítottakról (az eredeti nevekkel), és írd ki őket: <code>Felvett (3): Anna, Béla, Ede</code>, <code>Elutasított (2): Cili, Dani</code>.
+kezdokod: |
+  nevek = ["Anna", "Béla", "Cili", "Dani", "Ede"]
+  pontok = [72, 95, 41, 58, 90]
+megoldas: |
+  nevek = ["Anna", "Béla", "Cili", "Dani", "Ede"]
+  pontok = [72, 95, 41, 58, 90]
+  nagy = []
+  for n in nevek:
+      nagy.append(n.upper())
+  print(nagy)
+  kitunok = []
+  for i in range(len(nevek)):
+      if pontok[i] >= 90:
+          kitunok.append(nagy[i])
+  if kitunok:
+      print("Kitűnők: " + ", ".join(kitunok))
+  else:
+      print("Kitűnők: nincs")
+  fel = []
+  el = []
+  for i in range(len(nevek)):
+      if pontok[i] >= 60:
+          fel.append(nevek[i])
+      else:
+          el.append(nevek[i])
+  print("Felvett (" + str(len(fel)) + "): " + ", ".join(fel))
+  print("Elutasított (" + str(len(el)) + "): " + ", ".join(el))
+tesztek:
+-
+- || pre: nevek = ["Zoli", "Vera"]\npontok = [59, 60]
+- || pre: nevek = ["Kata"]\npontok = [100]
+segitseg: Három tétel, három ciklus. A <code>", ".join(lista)</code> összefűzi a neveket; üres listánál üres szöveget ad.

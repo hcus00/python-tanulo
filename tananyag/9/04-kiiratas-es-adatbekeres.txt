@@ -163,3 +163,23 @@ id: 10
 kod: |
   print("x", end="-")
   print("y")
+
+### fofeladat
+id: 11
+kerdes: <b>Bevásárlólista-nyugta.</b> Olvasd be egy termék nevét, egységárát és a darabszámát (három sorban). Írd ki a nyugtát pontosan így (a <code>sep</code> és az <code>end</code> paraméterrel dolgozz, ahol kell):<br><code>Termék: alma</code><br><code>3 db x 120 Ft = 360 Ft</code><br><code>Köszönjük a vásárlást!</code>
+kezdokod: |
+  nev = input()
+  ar = int(input())
+  db = int(input())
+megoldas: |
+  nev = input()
+  ar = int(input())
+  db = int(input())
+  print("Termék:", nev)
+  print(db, " db x ", ar, " Ft = ", ar * db, " Ft", sep="")
+  print("Köszönjük a vásárlást!")
+tesztek:
+- alma\n120\n3
+- kenyér\n650\n1
+- tej\n399\n4
+segitseg: A második sorban a számok és a szöveg közé nem kell külön szóköz, ha a szövegekben ott van: <code>sep=""</code>.

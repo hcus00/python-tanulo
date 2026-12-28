@@ -135,3 +135,27 @@ kod: |
   l.append(3)
   l.append(5)
   print(l)
+
+### fofeladat
+id: 8
+kerdes: <b>Osztálynévsor.</b> Olvass be neveket addig, amíg a <code>vége</code> szó nem jön, és gyűjtsd őket egy listába. Írd ki: a létszámot (<code>Létszám: 4</code>), az első és az utolsó nevet (<code>Első: Anna</code>, <code>Utolsó: Dóra</code>), majd a teljes listát. Ha egyetlen név sem jött, csak ennyit: <code>Üres a névsor</code>.
+kezdokod: |
+  nevek = []
+megoldas: |
+  nevek = []
+  nev = input()
+  while nev != "vége":
+      nevek.append(nev)
+      nev = input()
+  if len(nevek) == 0:
+      print("Üres a névsor")
+  else:
+      print("Létszám:", len(nevek))
+      print("Első:", nevek[0])
+      print("Utolsó:", nevek[-1])
+      print(nevek)
+tesztek:
+- Anna\nBéla\nCili\nDóra\nvége
+- vége
+- Zoli\nvége
+segitseg: A lista végére az <code>append()</code> tesz új elemet, az utolsó elem indexe <code>-1</code>.

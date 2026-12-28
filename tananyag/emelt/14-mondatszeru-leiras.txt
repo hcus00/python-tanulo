@@ -494,3 +494,36 @@ tesztek:
 - 9
 - 4050
 segitseg: A div egész osztást jelent. Melyik Python művelet ad egész hányadost?
+
+### fofeladat
+id: 16
+kerdes: <b>Algoritmus a leírásból.</b> Kódold le Pythonban a mondatszerű leírást, és futtasd a beolvasott számokra (egy sorban, szóközzel elválasztva):<pre>Be: X[1..N]<br>Db := 0; Max := X[1]; MaxHely := 1<br>Ciklus i := 1-től N-ig<br>  Ha X[i] mod 3 = 0 akkor Db := Db + 1<br>  Ha X[i] > Max akkor Max := X[i]; MaxHely := i<br>Ciklus vége<br>Ki: "Hárommal osztható: ", Db<br>Ki: "Maximum: ", Max, " (", MaxHely, ". elem)"<br>Ha Db > 0 akkor Ki: "Van hárommal osztható"<br>különben Ki: "Nincs hárommal osztható"</pre>Vigyázz: a leírásban 1-től számozunk, a Python listájában 0-tól!
+kezdokod: |
+  X = []
+  for x in input().split():
+      X.append(int(x))
+megoldas: |
+  X = []
+  for x in input().split():
+      X.append(int(x))
+  N = len(X)
+  db = 0
+  mx = X[0]
+  hely = 1
+  for i in range(N):
+      if X[i] % 3 == 0:
+          db += 1
+      if X[i] > mx:
+          mx = X[i]
+          hely = i + 1
+  print("Hárommal osztható:", db)
+  print("Maximum: " + str(mx) + " (" + str(hely) + ". elem)")
+  if db > 0:
+      print("Van hárommal osztható")
+  else:
+      print("Nincs hárommal osztható")
+tesztek:
+- 4 9 2 12 7
+- 5
+- 1 2 4 5
+segitseg: A <code>Ciklus i := 1-től N-ig</code> Pythonban <code>for i in range(N)</code>, az <code>X[i]</code> az <code>X[i]</code>, de a kiírt hely <code>i + 1</code>.

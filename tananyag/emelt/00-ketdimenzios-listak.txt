@@ -404,3 +404,47 @@ tesztek:
 - alma körte
 - x
 segitseg: Az enumerate először az indexet, utána az elemet adja. A ciklusfejben is ebben a sorrendben kell a két változó.
+
+### fofeladat
+id: 21
+kerdes: <b>Mozi ülésrend.</b> A <code>terem</code> kétdimenziós lista soronként adja a széksorokat: <code>0</code> szabad, <code>1</code> foglalt hely. Írd ki: a szabad helyek számát (<code>Szabad: 14</code>), azt a sort, ahol a legtöbb szabad hely van (<code>Legtöbb szabad: 3. sor</code>, egyenlőségnél az elsőt), és az első olyan sort és helyet, ahol <b>három egymás melletti</b> szabad szék van (<code>Három hely: 2. sor 4-6. szék</code>; ha nincs: <code>Nincs három szabad hely egymás mellett</code>). Végül rajzold ki a termet: szabad hely <code>.</code>, foglalt <code>X</code>.
+kezdokod: |
+  terem = [[1, 1, 0, 1, 1, 0], [1, 0, 1, 0, 0, 0], [0, 0, 1, 0, 1, 0], [1, 1, 1, 1, 0, 1]]
+megoldas: |
+  terem = [[1, 1, 0, 1, 1, 0], [1, 0, 1, 0, 0, 0], [0, 0, 1, 0, 1, 0], [1, 1, 1, 1, 0, 1]]
+  szabad = 0
+  legsor = 0
+  legdb = -1
+  for s in range(len(terem)):
+      db = 0
+      for h in terem[s]:
+          if h == 0:
+              db += 1
+      szabad += db
+      if db > legdb:
+          legdb = db
+          legsor = s
+  print("Szabad:", szabad)
+  print("Legtöbb szabad: " + str(legsor + 1) + ". sor")
+  hol = None
+  for s in range(len(terem)):
+      for h in range(len(terem[s]) - 2):
+          if hol is None and terem[s][h] == 0 and terem[s][h + 1] == 0 and terem[s][h + 2] == 0:
+              hol = (s, h)
+  if hol is None:
+      print("Nincs három szabad hely egymás mellett")
+  else:
+      print("Három hely: " + str(hol[0] + 1) + ". sor " + str(hol[1] + 1) + "-" + str(hol[1] + 3) + ". szék")
+  for sor in terem:
+      k = ""
+      for h in sor:
+          if h == 0:
+              k += "."
+          else:
+              k += "X"
+      print(k)
+tesztek:
+-
+- || pre: terem = [[0, 0, 0], [1, 1, 1]]
+- || pre: terem = [[1, 0, 1, 0], [0, 1, 0, 1]]
+segitseg: Három külön rész: soronkénti megszámlálás maximummal, a hármas szabad hely keresése (a belső ciklus a sor hossza − 2-ig megy), és a kirajzolás.

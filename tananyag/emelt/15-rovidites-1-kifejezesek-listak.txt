@@ -238,3 +238,20 @@ tesztek:
 - 0
 - 8
 segitseg: Az else ágba újabb feltételes kifejezést zárójelezhetsz.
+
+### fofeladat
+id: 13
+kerdes: <b>Listaértelmezések.</b> Olvass be egész számokat egy sorban. Minden részt egyetlen sorban, listaértelmezéssel (vagy beépített függvénnyel) oldj meg: a páros számok négyzetei (<code>[16, 4, 64]</code>), a pozitív számok száma (<code>Pozitív: 4</code>, a <code>sum()</code> és egy generátor-kifejezés), a számok abszolút értékének legnagyobbika, és egy 3 × 3-as szorzótábla kétdimenziós listaként, amelynek <code>[i][j]</code> eleme <code>(i + 1) * (j + 1) * </code> a lista első eleme.
+kezdokod: |
+  szamok = [int(x) for x in input().split()]
+megoldas: |
+  szamok = [int(x) for x in input().split()]
+  print([x * x for x in szamok if x % 2 == 0])
+  print("Pozitív:", sum(1 for x in szamok if x > 0))
+  print("Legnagyobb abszolút érték:", max([abs(x) for x in szamok]))
+  print([[(i + 1) * (j + 1) * szamok[0] for j in range(3)] for i in range(3)])
+tesztek:
+- 4 -3 2 5 8 1
+- 1
+- -2 -4 -6
+segitseg: A szűrés a listaértelmezés végére kerül: <code>[x * x for x in szamok if x % 2 == 0]</code>. A kétdimenziós listához egymásba ágyazott listaértelmezés kell.

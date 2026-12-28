@@ -278,3 +278,26 @@ kod: print("Alma Fa".lower().count("a"))
 ### mikiir
 id: 14
 kod: print(ord("c") - ord("a"))
+
+### fofeladat
+id: 15
+kerdes: <b>Névkártya-formázó.</b> Olvass be egy nevet, ahogy a diák begépelte (lehet benne felesleges szóköz az elején és a végén, és vegyesen kis- és nagybetű; a vezeték- és a keresztnevet egy szóköz választja el). Írd ki: a rendbe tett nevet nagy kezdőbetűkkel (<code>Kovács Anna</code>), a monogramot (<code>Monogram: K. A.</code>), a felhasználónevet: kisbetűs keresztnév, pont, vezetéknév kisbetűvel, ékezetek nélkül nem kell foglalkozni vele (<code>anna.kovács</code>), és hány magánhangzó van a névben (a, e, i, o, u, á, é, í, ó, ö, ő, ú, ü, ű).
+kezdokod: |
+  nev = input()
+megoldas: |
+  nev = input()
+  nev = nev.strip().title()
+  print(nev)
+  resz = nev.split(" ")
+  print("Monogram: " + resz[0][0] + ". " + resz[1][0] + ".")
+  print(resz[1].lower() + "." + resz[0].lower())
+  db = 0
+  for b in nev.lower():
+      if b in "aeiouáéíóöőúüű":
+          db += 1
+  print("Magánhangzók:", db)
+tesztek:
+-   kovács ANNA  
+- SZABÓ zoltán
+- nagy éva   
+segitseg: A <code>strip()</code> levágja a szóközöket, a <code>title()</code> nagy kezdőbetűket ad, a <code>split()</code> két részre bontja a nevet.

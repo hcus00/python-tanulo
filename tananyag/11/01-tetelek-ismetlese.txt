@@ -226,3 +226,39 @@ tesztek:
      || pre: lista = [1, 2, 4]
 - |
      || pre: lista = [3]
+
+### fofeladat
+id: 10
+kerdes: <b>Edzésnapló.</b> A <code>km</code> lista egy futó napi edzéstávjait tartalmazza (0: pihenőnap). Írd ki: az összes távot (<code>Összesen: 52 km</code>), az edzésnapok (nem 0) átlagát egy tizedesre (<code>Edzésnapok átlaga: 8.7 km</code>), hány napon futott legalább 10 km-t, volt-e pihenőnap (<code>Volt pihenőnap</code> / <code>Nem volt pihenőnap</code>), és az első nap sorszámát, amikor 15 km-nél többet futott (<code>Első 15 felett: 6. nap</code> / <code>Nem futott 15 km felett</code>).
+kezdokod: |
+  km = [8, 0, 12, 5, 0, 16, 11]
+megoldas: |
+  km = [8, 0, 12, 5, 0, 16, 11]
+  ossz = 0
+  napok = 0
+  tiz = 0
+  for x in km:
+      ossz += x
+      if x > 0:
+          napok += 1
+      if x >= 10:
+          tiz += 1
+  print("Összesen:", ossz, "km")
+  print("Edzésnapok átlaga:", round(ossz / napok, 1), "km")
+  print("Legalább 10 km:", tiz)
+  if 0 in km:
+      print("Volt pihenőnap")
+  else:
+      print("Nem volt pihenőnap")
+  i = 0
+  while i < len(km) and km[i] <= 15:
+      i += 1
+  if i < len(km):
+      print("Első 15 felett: " + str(i + 1) + ". nap")
+  else:
+      print("Nem futott 15 km felett")
+tesztek:
+-
+- || pre: km = [5, 5, 5]
+- || pre: km = [20, 0, 3]
+segitseg: Az edzésnapok átlagánál csak a nem nulla napokat oszd: két összegzésre / megszámlálásra van szükség.

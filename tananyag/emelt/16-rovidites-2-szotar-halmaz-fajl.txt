@@ -187,3 +187,25 @@ tesztek:
 - 1
 - 2 1
 segitseg: A sort() metódus helyben rendez, és None-t ad vissza. Melyik függvény ad új, rendezett listát?
+
+### fofeladat
+id: 8
+kerdes: <b>Betűstatisztika.</b> Olvass be egy szöveget. Rövidítésekkel dolgozz: <b>halmazzal</b> határozd meg, hány különböző betű van benne (csak a betűk számítanak, kisbetűsítve: <code>Különböző betűk: 8</code>), <b>szótárértelmezéssel</b> készíts szótárt a betűk gyakoriságáról, és írd ki a betűket gyakoriság szerint csökkenő, egyenlőségnél ábécérendben, <code>a:3 l:2 ...</code> alakban egy sorban (a rendezéshez írj saját kulcsfüggvényt). Végül a <b>halmazműveletekkel</b> írd ki ábécérendben azokat a magánhangzókat (a, e, i, o, u), amelyek <b>nem</b> szerepelnek a szövegben (<code>Hiányzó magánhangzók: e i u</code>).
+kezdokod: |
+  szoveg = input().lower()
+megoldas: |
+  szoveg = input().lower()
+  betuk = [b for b in szoveg if b.isalpha()]
+  kul = set(betuk)
+  print("Különböző betűk:", len(kul))
+  gyak = {b: betuk.count(b) for b in kul}
+  def kulcs(b):
+      return (-gyak[b], b)
+  print(" ".join([b + ":" + str(gyak[b]) for b in sorted(gyak, key=kulcs)]))
+  hiany = set("aeiou") - kul
+  print("Hiányzó magánhangzók: " + " ".join(sorted(hiany)))
+tesztek:
+- Alma a fa alatt
+- Python program
+- aeiou
+segitseg: A <code>set()</code> kiszűri az ismétlődést, a <code>{b: betuk.count(b) for b in kul}</code> szótárt épít, a <code>set("aeiou") - kul</code> a különbség.

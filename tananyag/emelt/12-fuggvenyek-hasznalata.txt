@@ -238,3 +238,35 @@ tesztek:
 - 5
 - 1
 segitseg: A rekurziónak kell egy alapesete, ahol már nincs további hívás.
+
+### fofeladat
+id: 9
+kerdes: <b>Rekurzió háromszor.</b> Írj három <b>rekurzív</b> függvényt (ciklus nélkül!): <code>szjosszeg(n)</code> a nemnegatív egész szám számjegyeinek összege, <code>hatvany(a, n)</code> az <code>a</code> az <code>n</code>-ediken (nemnegatív <code>n</code>-re, a <code>**</code> nélkül), és <code>fordit(s)</code> a szöveg megfordítva. Olvass be egy számot, egy kitevőt és egy szót (három sorban), és írd ki: <code>Számjegyösszeg: 15</code>, <code>2^10 = 1024</code> (a beolvasott számmal), <code>Fordítva: amla</code>.
+kezdokod: |
+  n = int(input())
+  k = int(input())
+  szo = input()
+megoldas: |
+  n = int(input())
+  k = int(input())
+  szo = input()
+  def szjosszeg(n):
+      if n < 10:
+          return n
+      return n % 10 + szjosszeg(n // 10)
+  def hatvany(a, n):
+      if n == 0:
+          return 1
+      return a * hatvany(a, n - 1)
+  def fordit(s):
+      if len(s) <= 1:
+          return s
+      return fordit(s[1:]) + s[0]
+  print("Számjegyösszeg:", szjosszeg(n))
+  print(str(n) + "^" + str(k) + " = " + str(hatvany(n, k)))
+  print("Fordítva:", fordit(szo))
+tesztek:
+- 12345\n2\nalma
+- 2\n10\nPython
+- 7\n0\nx
+segitseg: Minden rekurzív függvénynek kell egy megálló eset (például <code>n &lt; 10</code>), és egy hívás egy kisebb feladattal.

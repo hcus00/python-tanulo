@@ -1,0 +1,120 @@
+# Koordináták: a vászon és a goto
+
+## A vászon koordináta-rendszere
+A vászon olyan, mint a matekórán a koordináta-rendszer: a közepe a (0, 0) pont, az <b>x</b> jobbra nő, az <b>y</b> felfelé. A (100, 50) pont tehát 100 egységgel jobbra és 50-nel feljebb van a középponttól, a (-80, -40) pedig balra lent.
+- <code>t.goto(x, y)</code>: a teknős egyenesen odamegy (ha a toll lent van, vonalat húz), az iránya nem változik.
+- <code>t.setheading(90)</code>: a teknős felfelé néz (0: jobbra, 90: fel, 180: balra, 270: le).
+- <code>t.home()</code>: vissza a (0, 0) pontba, jobbra nézve.
+```python
+import turtle
+
+t = turtle.Turtle()
+t.goto(100, 0)
+t.goto(100, 80)
+t.goto(0, 0)
+```
+
+## Ugrás toll nélkül
+Ha nem a középről akarsz kezdeni, emeld fel a tollat, ugorj oda, és tedd le újra:
+```python
+import turtle
+
+t = turtle.Turtle()
+t.penup()
+t.goto(-100, 50)
+t.pendown()
+t.goto(100, 50)
+t.goto(100, -50)
+t.goto(-100, -50)
+t.goto(-100, 50)
+```
+
+## Pontok listából
+Egy alakzat csúcsait listába is írhatod, és a ciklus sorban végigmegy rajtuk. A <code>[x, y]</code> párokat két változóba lehet szétszedni: <code>for x, y in pontok:</code>.
+```python
+import turtle
+
+t = turtle.Turtle()
+pontok = [[0, 80], [60, -60], [-80, 30], [80, 30], [-60, -60], [0, 80]]
+t.penup()
+t.goto(0, 80)
+t.pendown()
+for x, y in pontok:
+    t.goto(x, y)
+```
+
+## Összefoglalás
+- A (0, 0) a vászon közepe; x jobbra, y felfelé nő.
+- <code>t.goto(x, y)</code>: odamegy (vonallal, ha a toll lent van); az irány nem változik.
+- <code>t.setheading(szög)</code>: 0 jobbra, 90 fel, 180 balra, 270 le; <code>t.home()</code>: vissza a kezdőpontba.
+
+### teszt
+id: 1
+kerdes: Hol van a (-50, 100) pont a vászon közepéhez képest?
+valaszok:
+- balra fent
+- jobbra fent
+- balra lent
+- jobbra lent
+jo: 0
+
+### teszt
+id: 2
+kerdes: Merre néz a teknős a <code>t.setheading(180)</code> után?
+valaszok:
+- balra
+- jobbra
+- felfelé
+- lefelé
+jo: 0
+
+### rajz
+id: 3
+kerdes: Rajzolj <code>goto</code> utasításokkal egy háromszöget a (0, 0), (120, 0) és (60, 90) csúcsokkal (a teknős a (0, 0) pontból indul, és oda is érjen vissza).
+kezdokod: |
+  import turtle
+
+  t = turtle.Turtle()
+megoldas: |
+  import turtle
+
+  t = turtle.Turtle()
+  t.goto(120, 0)
+  t.goto(60, 90)
+  t.goto(0, 0)
+segitseg: Három <code>goto</code> elég, mert a teknős már a (0, 0) pontban áll.
+
+### rajz
+id: 4
+fofeladat: igen
+kerdes: <b>Házikó.</b> Rajzolj házat <code>goto</code> utasításokkal: a fal egy 100 × 80-as téglalap, amelynek bal alsó sarka a (-50, -60) pont; rá egy tető: a fal két felső sarkát kösd össze a (0, 70) ponttal. A fal elé rajzolj ajtót: egy 24 × 40-es téglalapot, amelynek bal alsó sarka a (-12, -60) pont. Mindent fekete vonallal, a tetőt <code>"red"</code> színnel rajzold; a téglalapok között toll nélkül ugorj.
+kezdokod: |
+  import turtle
+
+  t = turtle.Turtle()
+megoldas: |
+  import turtle
+
+  t = turtle.Turtle()
+  t.penup()
+  t.goto(-50, -60)
+  t.pendown()
+  t.goto(50, -60)
+  t.goto(50, 20)
+  t.goto(-50, 20)
+  t.goto(-50, -60)
+  t.penup()
+  t.goto(-50, 20)
+  t.pendown()
+  t.color("red")
+  t.goto(0, 70)
+  t.goto(50, 20)
+  t.color("black")
+  t.penup()
+  t.goto(-12, -60)
+  t.pendown()
+  t.goto(12, -60)
+  t.goto(12, -20)
+  t.goto(-12, -20)
+  t.goto(-12, -60)
+segitseg: A fal felső sarkai a (-50, 20) és az (50, 20) pont (−60 + 80 = 20). Előbb a falat rajzold körbe, utána a tetőt, végül az ajtót.

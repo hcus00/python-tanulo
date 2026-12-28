@@ -1,0 +1,157 @@
+# Színek, toll és kitöltés
+
+## Színek és vonalvastagság
+A teknős tollának színét a <code>t.color("red")</code>, a vonal vastagságát a <code>t.pensize(5)</code> állítja be. A színt angol névvel adhatod meg (<code>"red"</code>, <code>"blue"</code>, <code>"green"</code>, <code>"orange"</code>, <code>"purple"</code>, <code>"gold"</code>, <code>"black"</code>…), vagy <code>"#ff8800"</code> alakú kóddal. A beállítás onnantól érvényes, amíg át nem állítod.
+```python
+import turtle
+
+t = turtle.Turtle()
+t.pensize(4)
+t.color("red")
+t.forward(80)
+t.color("blue")
+t.left(90)
+t.forward(80)
+```
+
+## Toll fel, toll le
+Ha a teknősnek úgy kell átmennie valahová, hogy ne húzzon vonalat, emeld fel a tollat: <code>t.penup()</code>. Rajzolás előtt tedd vissza: <code>t.pendown()</code>.
+```python
+import turtle
+
+t = turtle.Turtle()
+for i in range(5):
+    t.forward(20)
+    t.penup()
+    t.forward(20)
+    t.pendown()
+```
+
+## Kitöltött alakzatok
+A kitöltés színét a <code>t.fillcolor("yellow")</code> adja meg. A kitöltendő alakzat rajzolása előtt <code>t.begin_fill()</code>, utána <code>t.end_fill()</code> kell: a kettő között bejárt területet festi ki a teknős.
+```python
+import turtle
+
+t = turtle.Turtle()
+t.color("black")
+t.fillcolor("gold")
+t.begin_fill()
+for i in range(4):
+    t.forward(80)
+    t.left(90)
+t.end_fill()
+```
+
+## Színek listából
+A színeket listába is teheted, és a ciklusban az <code>i</code>-edik elemet használhatod. A <code>%</code> (maradék) segít, hogy a lista végén elölről kezdje.
+```python
+import turtle
+
+t = turtle.Turtle()
+szinek = ["red", "orange", "green", "blue"]
+t.pensize(3)
+for i in range(8):
+    t.color(szinek[i % 4])
+    t.forward(50)
+    t.left(45)
+```
+
+## Összefoglalás
+- <code>t.color(szín)</code>: a toll színe; <code>t.pensize(szám)</code>: a vonal vastagsága.
+- <code>t.penup()</code> / <code>t.pendown()</code>: mozgás vonal nélkül / újra rajzolás.
+- Kitöltés: <code>t.fillcolor(szín)</code>, <code>t.begin_fill()</code>, az alakzat, <code>t.end_fill()</code>.
+- Színlista ismétlése: <code>szinek[i % len(szinek)]</code>.
+
+### teszt
+id: 1
+kerdes: Mit csinál a <code>t.penup()</code>?
+valaszok:
+- felemeli a tollat: a teknős mozog, de nem rajzol
+- törli az eddigi rajzot
+- a teknőst a vászon tetejére viszi
+- vastagabbra állítja a vonalat
+jo: 0
+
+### teszt
+id: 2
+kerdes: Melyik sorrend jó egy kitöltött négyzethez?
+valaszok:
+- <code>begin_fill()</code>, a négyzet megrajzolása, <code>end_fill()</code>
+- a négyzet megrajzolása, <code>begin_fill()</code>, <code>end_fill()</code>
+- <code>end_fill()</code>, a négyzet megrajzolása, <code>begin_fill()</code>
+- <code>fillcolor()</code> önmagában kitölti
+jo: 0
+
+### beiros
+id: 3
+kerdes: A <code>szinek = ["red", "green", "blue"]</code> listánál milyen színt ad a <code>szinek[7 % 3]</code>?
+elfogad:
+- green
+- "green"
+segitseg: 7 % 3 = 1, és az 1-es indexű elem a második.
+
+### rajz
+id: 4
+kerdes: Rajzolj egy <b>piros</b> (<code>"red"</code>) színnel kitöltött, fekete keretes egyenlő oldalú háromszöget, 100 hosszú oldalakkal, balra fordulva.
+kezdokod: |
+  import turtle
+
+  t = turtle.Turtle()
+megoldas: |
+  import turtle
+
+  t = turtle.Turtle()
+  t.color("black")
+  t.fillcolor("red")
+  t.begin_fill()
+  for i in range(3):
+      t.forward(100)
+      t.left(120)
+  t.end_fill()
+segitseg: A kitöltés színe <code>fillcolor</code>, a háromszög csúcsaiban 120 fokot kell fordulni.
+
+### rajz
+id: 5
+kerdes: Rajzolj szaggatott vonalat: 6 darab 15 hosszú vonaldarab, köztük 10 hosszú szünet (az utolsó darab után is legyen szünet), <code>"blue"</code> színnel.
+kezdokod: |
+  import turtle
+
+  t = turtle.Turtle()
+megoldas: |
+  import turtle
+
+  t = turtle.Turtle()
+  t.color("blue")
+  for i in range(6):
+      t.pendown()
+      t.forward(15)
+      t.penup()
+      t.forward(10)
+segitseg: A ciklusban: toll le, előre 15, toll fel, előre 10.
+
+### rajz
+id: 6
+fofeladat: igen
+kerdes: <b>Színes zászlósor.</b> Rajzolj egymás mellé négy kitöltött négyzetet (40 × 40), köztük 10 egység hellyel. A kitöltés színei sorban: <code>"red"</code>, <code>"gold"</code>, <code>"green"</code>, <code>"blue"</code> (egy listából), a keret mindegyiknél fekete. A négyzeteket balra fordulva rajzold, a következő négyzetre toll nélkül lépj át.
+kezdokod: |
+  import turtle
+
+  t = turtle.Turtle()
+  szinek = ["red", "gold", "green", "blue"]
+megoldas: |
+  import turtle
+
+  t = turtle.Turtle()
+  szinek = ["red", "gold", "green", "blue"]
+  t.color("black")
+  for szin in szinek:
+      t.fillcolor(szin)
+      t.begin_fill()
+      for i in range(4):
+          t.forward(40)
+          t.left(90)
+      t.end_fill()
+      t.penup()
+      t.forward(50)
+      t.pendown()
+segitseg: Egy négyzet után a teknős a kiindulási helyén áll, jobbra nézve: toll fel, előre 50 (40 a négyzet + 10 hely), toll le.

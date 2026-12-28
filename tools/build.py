@@ -247,6 +247,28 @@ def run_try(code, stdin, seed=None, timeout=2, disp=False, files=None, wr=None):
     return res[0], res[1]
 
 
+def turtle_module():
+    """A böngészős turtle modul Python-kódja (js/turtle.js, PY_TURTLE), hogy a build is le tudja futtatni a rajzoló programokat."""
+    s = open(os.path.join(ROOT, 'js', 'turtle.js'), encoding='utf-8').read()
+    a = s.index('String.raw`') + len('String.raw`')
+    return 'class _Stop(Exception):\n    pass\n' + s[a:s.index('`;', a)] + '\n'
+
+
+def run_turtle(code, where):
+    """Egy teknőcös program futtatása: a rajz {bg, ops} alakban (a koordináták egy tizedesre kerekítve)."""
+    mark = '@@TUR@@'
+    out = run_sol(turtle_module() + code + '\nprint(%r + _tur_dump())\n' % mark, '')
+    if mark not in out:
+        raise BuildError('%s: a rajzoló program nem futott le' % where)
+    js = out[out.rindex(mark) + len(mark):].strip()
+    if not js:
+        return None
+    d = json.loads(js)
+    def r1(v): return round(v, 1) if isinstance(v, float) else [r1(x) for x in v] if isinstance(v, list) else v
+    d['ops'] = [r1(o) for o in d['ops']]
+    return d
+
+
 def run_sol(code, stdin, seed=None, disp=False, files=None, wr=None):
     out, err = run_try(code, stdin, seed, 5, disp, files, wr)
     if out is None:
@@ -464,7 +486,18 @@ def build_task(kind, f, where):
     elif kind == 'beiros':
         need(f, ['kerdes', 'elfogad'], where)
         copy('kerdes', 'q'); copy('abra', 'g'); copy('kod', 'c'); t['i'] = f['elfogad']; copy('segitseg', 'h')
-    elif kind in ('kod', 'hiba'):
+    elif kind == 'rajz':
+        # teknőcös rajzfeladat: a mintamegoldás rajzát (a műveletek listáját) a build számolja ki, a böngésző a diák rajzát
+        # képpontonként hasonlítja hozzá (js/turtle.js: turCompare)
+        need(f, ['kerdes', 'kezdokod', 'megoldas'], where)
+        sol = f['megoldas']
+        dr = run_turtle(sol, where)
+        if not dr or not dr.get('ops'):
+            raise BuildError('%s: a rajzfeladat mintamegoldása nem rajzol semmit' % where)
+        copy('kerdes', 'q'); t['k'] = 1; t['st'] = f['kezdokod'] + '\n'; t['m'] = sol; t['dr'] = dr; t['hs'] = make_hints('kod', f, sol)
+        if isinstance(f.get('segitseg'), str): t['h'] = f['segitseg']
+        if str(f.get('fofeladat', '')).strip() == 'igen': t['fo'] = 1
+    elif kind in ('kod', 'hiba', 'fofeladat'):
         need(f, ['kerdes', 'kezdokod', 'megoldas', 'tesztek'], where)
         sol, tests = f['megoldas'], parse_tests(f['tesztek'], where)
         files = parse_files(f['fajlok'], where) if 'fajlok' in f else None
@@ -482,6 +515,7 @@ def build_task(kind, f, where):
         if isinstance(f.get('segitseg'), str): t['h'] = f['segitseg']
         if files: t['fl'] = files
         if kind == 'hiba': t['bug'] = 1
+        if kind == 'fofeladat': t['fo'] = 1   # témazáró főfeladat: a lecke végén külön kártyán, 40 XP
         if 'lepcso' in f:
             if not re.match(r'^[1-3]/[2-3]$', str(f['lepcso']).strip()):
                 raise BuildError('%s: a „lepcso” értéke „2/3” alakú legyen (a lépcső sorszáma / a lépcsők száma)' % where)
@@ -719,12 +753,13 @@ def js_val(v):
     if v is None: return 'null'
     if isinstance(v, bool): return 'true' if v else 'false'
     if isinstance(v, int): return str(v)
+    if isinstance(v, float): return str(int(v)) if v == int(v) else repr(v)
     if isinstance(v, list): return '[' + ','.join(js_val(x) for x in v) + ']'
     if isinstance(v, dict): return '{' + ','.join((k if re.match(r'^[A-Za-z_]\w*$', k) else js_str(k)) + ':' + js_val(x) for k, x in v.items()) + '}'
     raise TypeError(v)
 
 
-TASK_KEYS = ['id', 'q', 'g', 'c', 'o', 'a', 'e', 'i', 'h', 'k', 'st', 'ts', 'm', 'bug', 'hs', 'pz', 'tr', 'oc', 'fl', 'sb', 'bm', 'lp']
+TASK_KEYS = ['id', 'q', 'g', 'c', 'o', 'a', 'e', 'i', 'h', 'k', 'st', 'ts', 'm', 'bug', 'hs', 'pz', 'tr', 'oc', 'fl', 'sb', 'bm', 'lp', 'dr', 'fo']
 
 
 def js_task(t):
@@ -748,7 +783,7 @@ HEADER = ('/* GENERÁLT FÁJL – ne ezt szerkeszd! A forrás: tananyag/%s/ (lá
 
 
 GRADES = [('9', '9', '9. évfolyam'), ('10', '10', '10. évfolyam'), ('11', '11', '11. évfolyam'),
-          ('emelt', '12', 'Emelt szintű fakultáció')]   # (mappa, azonosító a kulcsokban, név)
+          ('emelt', '12', 'Emelt szintű fakultáció'), ('teknoc', '13', 'Teknőcgrafika')]   # (mappa, azonosító a kulcsokban, név)
 
 
 def topic_slug(fn):

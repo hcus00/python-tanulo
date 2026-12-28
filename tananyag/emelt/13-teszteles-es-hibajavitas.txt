@@ -355,3 +355,64 @@ tesztek:
 - 2000
 - 2023
 segitseg: A szabálynak három része van. Teszteld a 1900-at és a 2000-et is!
+
+### fofeladat
+id: 16
+kerdes: <b>Hibavadászat: osztályzatok.</b> A <code>jegy(pont)</code> függvény a 0–100 pontból jegyet ad (90-től 5, 75-től 4, 60-tól 3, 40-től 2, alatta 1), a <code>statisztika(pontok)</code> pedig visszaadja a jegyek átlagát és a legjobb pontszámot. A program beolvassa a pontokat egy sorban, és kiírja az eredményt. A kódban <b>négy hiba</b> van (határeset, kezdőérték, visszatérési érték, típus). Teszteld határesetekkel, és javítsd mindet!
+kezdokod: |
+  def jegy(pont):
+      if pont > 90:
+          return 5
+      elif pont >= 75:
+          return 4
+      elif pont >= 60:
+          return 3
+      elif pont >= 40:
+          return 2
+      return 1
+
+  def statisztika(pontok):
+      osszeg = 0
+      legjobb = 100
+      for p in pontok:
+          osszeg += jegy(p)
+          if p > legjobb:
+              legjobb = p
+      print(osszeg / len(pontok))
+
+  pontok = input().split()
+  atl, leg = statisztika(pontok)
+  print("Jegyek átlaga:", round(atl, 2))
+  print("Legjobb pont:", leg)
+megoldas: |
+  def jegy(pont):
+      if pont >= 90:
+          return 5
+      elif pont >= 75:
+          return 4
+      elif pont >= 60:
+          return 3
+      elif pont >= 40:
+          return 2
+      return 1
+
+  def statisztika(pontok):
+      osszeg = 0
+      legjobb = pontok[0]
+      for p in pontok:
+          osszeg += jegy(p)
+          if p > legjobb:
+              legjobb = p
+      return osszeg / len(pontok), legjobb
+
+  pontok = []
+  for x in input().split():
+      pontok.append(int(x))
+  atl, leg = statisztika(pontok)
+  print("Jegyek átlaga:", round(atl, 2))
+  print("Legjobb pont:", leg)
+tesztek:
+- 90 75 59 40 39
+- 100
+- 12 60 89
+segitseg: Próbáld ki a 90, 75, 60, 40 pontos határeseteket! Nézd meg a <code>legjobb</code> kezdőértékét, a függvény végét (kiír vagy visszaad?), és hogy a beolvasott pontok számok-e.

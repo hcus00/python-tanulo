@@ -272,3 +272,26 @@ tesztek:
 - 1\n5
 - 5\n1\n2\n3\n4\n5
 segitseg: Építsd fel a listát <code>append</code>-del, majd a <code>print(*l, sep=", ")</code> kiírja az elemeket a megadott elválasztóval.
+
+### fofeladat
+id: 16
+kerdes: <b>Dobogó.</b> Az <code>eredmenyek</code> lista a versenyzők nevét tartalmazza a helyezésük sorrendjében. Írd ki a dobogósokat (<code>1. hely: Anna</code> … <code>3. hely: Cili</code>). Utána olvass be két helyezést (két sorban), és cseréld meg a két versenyzőt a listában (óvás után átírták az eredményt). Írd ki a módosított listát, végül az utolsó helyezettet (<code>Utolsó: Ede</code>).
+kezdokod: |
+  eredmenyek = ["Anna", "Béla", "Cili", "Dani", "Ede"]
+megoldas: |
+  eredmenyek = ["Anna", "Béla", "Cili", "Dani", "Ede"]
+  print("1. hely:", eredmenyek[0])
+  print("2. hely:", eredmenyek[1])
+  print("3. hely:", eredmenyek[2])
+  a = int(input())
+  b = int(input())
+  csere = eredmenyek[a - 1]
+  eredmenyek[a - 1] = eredmenyek[b - 1]
+  eredmenyek[b - 1] = csere
+  print(eredmenyek)
+  print("Utolsó:", eredmenyek[-1])
+tesztek:
+- 2\n3
+- 1\n5
+- 4\n4
+segitseg: A helyezés eggyel nagyobb, mint az index: az <code>a</code>. helyezett a <code>eredmenyek[a - 1]</code>. A cseréhez segédváltozó kell.

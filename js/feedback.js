@@ -13,7 +13,7 @@ function fbWhere(key) {
   var m;
   if ((m = /^(\d+)-(\d+)-(\d+)$/.exec(key)) && TOPICS[m[1] + "-" + m[2]] && TOPICS[m[1] + "-" + m[2]].t[m[3]]) {
     var e = TOPICS[m[1] + "-" + m[2]], q = e.t[m[3]];
-    return { t: GRADE_NAME[m[1]] + " › " + e.n + " › " + (+m[3] + 1) + ". feladat (azonosító: " + key +
+    return { t: (GRADE_NAME[m[1]] || "PyTanuló") + " › " + e.n + " › " + (+m[3] + 1) + ". feladat (azonosító: " + key +
         ")", q: (q.q || "").replace(/<[^>]*>/g, "").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").slice(0, 160), code: ".rn textarea" };
   }
   if ((m = /^(\d+)-(\d+)$/.exec(key)) && TOPICS[key]) return { t: GRADE_NAME[m[1]] + " › " + TOPICS[key].n + " (lecke)", q: "", code: null };

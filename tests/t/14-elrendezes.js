@@ -40,7 +40,7 @@ module.exports = async function (T) {
           return { over: document.documentElement.scrollWidth - innerWidth,
             lay: lay ? cs(lay).display : null, side: side ? side.getBoundingClientRect().width : null, tocShown: toc ? cs(toc).display !== 'none' : null,
             split: sp ? cs(sp).display : null, cols: grid ? cs(grid).gridTemplateColumns.split(' ').length : null,
-            mainW: (q('#v>.card') || q('#v')).getBoundingClientRect().width, backLeft: q('#v.sub>.pgb') ? q('#v>.pgb').getBoundingClientRect().right <= q('#v>.card').getBoundingClientRect().left : null };
+            mainW: (q('#v>.card') || q('#v')).getBoundingClientRect().width, backFloat: q('#v.sub>.pgb') ? getComputedStyle(q('#v>.pgb')).position === 'fixed' && q('#v>.pgb').getBoundingClientRect().bottom > innerHeight - 90 : null };
         });
         const id = w + 'px, ' + name + ': ';
         if (r.over > 1) bad('elrendezés', id + 'vízszintes görgetés (' + r.over + 'px)');
@@ -52,7 +52,8 @@ module.exports = async function (T) {
         if (name === 'témalista' && w >= 640 && r.cols < 2) bad('elrendezés', id + 'a témák nem két oszlopban vannak (' + r.cols + ')');
         if (name === 'témalista' && w < 640 && r.cols !== 1) bad('elrendezés', id + 'a témák telefonon nem egy oszlopban vannak (' + r.cols + ')');
         if (name === 'érettségi feladat' && (w >= 1000) !== (r.split === 'grid')) bad('elrendezés', id + 'a feladat és a szerkesztő elrendezése hibás: ' + r.split);
-        if (name === 'eredmények' && (w >= 960) !== !!r.backLeft) bad('elrendezés', id + 'a Vissza gomb ' + (w >= 960 ? 'nem a tartalom mellett, balra van' : 'nem a tartalom fölött van'));
+        if (name === 'eredmények' && !r.backFloat) bad('elrendezés', id + 'a Vissza gomb nem lent lebeg');
+        if (name === 'lecke' && r.tocShown && !(await page.evaluate(() => { const b = document.querySelector('.fnav .fnb.hm'); return b && b.offsetParent && !document.querySelector('.toc .back'); }))) bad('elrendezés', id + 'az Összes téma gomb nem a lebegő lapozón van');
         if (name === 'eredmények' && r.mainW > 981) bad('elrendezés', id + 'az eredmények oldal túl széles: ' + r.mainW);
       }
     }

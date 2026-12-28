@@ -269,3 +269,29 @@ kod: |
 ### mikiir
 id: 15
 kod: print("-".join(["x", "y"]))
+
+### fofeladat
+id: 16
+kerdes: <b>Mondat-elemző.</b> Olvass be egy mondatot (a szavakat egy-egy szóköz választja el, írásjel nincs). Írd ki: a szavak számát (<code>Szavak: 5</code>), a leghosszabb szót (<code>Leghosszabb: programozás</code>, egyenlőségnél az elsőt), a mondatot fordított szósorrendben, az első három szót kötőjellel összefűzve (<code>Eleje: a-python-programozás</code>; ha háromnál kevesebb szó van, annyit, amennyi van), végül minden szó első betűjét összefűzve (<code>Kezdőbetűk: apnjd</code>).
+kezdokod: |
+  mondat = input()
+megoldas: |
+  mondat = input()
+  szavak = mondat.split(" ")
+  print("Szavak:", len(szavak))
+  leg = szavak[0]
+  for sz in szavak:
+      if len(sz) > len(leg):
+          leg = sz
+  print("Leghosszabb:", leg)
+  print(" ".join(szavak[::-1]))
+  print("Eleje: " + "-".join(szavak[:3]))
+  kezd = ""
+  for sz in szavak:
+      kezd += sz[0]
+  print("Kezdőbetűk: " + kezd)
+tesztek:
+- a python programozás nagyon jó dolog
+- szia világ
+- egyetlen
+segitseg: A <code>split(" ")</code> listát ad, a <code>szavak[::-1]</code> megfordítja, a <code>szavak[:3]</code> az első hármat adja, a <code>"-".join()</code> összefűz.

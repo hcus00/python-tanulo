@@ -188,3 +188,30 @@ id: 11
 kod: |
   l = [1, 2, 2, 3, 2]
   print(l.count(2), 5 in l)
+
+### fofeladat
+id: 12
+kerdes: <b>Osztálytitkár-választás.</b> A <code>szavazatok</code> lista a leadott szavazatokat tartalmazza (a jelöltek betűjele). A jelöltek: <code>A</code>, <code>B</code>, <code>C</code>. Írd ki jelöltenként a szavazatok számát (<code>A: 4</code>, a <code>count()</code> metódussal), a győztest (<code>Győztes: A</code>; egyenlőségnél az ábécében elsőt), hogy volt-e érvénytelen szavazat, azaz <code>X</code> (<code>Volt érvénytelen</code> / <code>Nem volt érvénytelen</code>, az <code>in</code> operátorral), és hányadik szavazat volt az első <code>C</code> (<code>Első C: 3.</code>, az <code>index()</code> metódussal; ha nincs C: <code>Nincs C szavazat</code>).
+kezdokod: |
+  szavazatok = ["A", "B", "C", "A", "X", "B", "A", "C", "A"]
+megoldas: |
+  szavazatok = ["A", "B", "C", "A", "X", "B", "A", "C", "A"]
+  gyoztes = "A"
+  for j in ["A", "B", "C"]:
+      print(j + ":", szavazatok.count(j))
+      if szavazatok.count(j) > szavazatok.count(gyoztes):
+          gyoztes = j
+  print("Győztes:", gyoztes)
+  if "X" in szavazatok:
+      print("Volt érvénytelen")
+  else:
+      print("Nem volt érvénytelen")
+  if "C" in szavazatok:
+      print("Első C: " + str(szavazatok.index("C") + 1) + ".")
+  else:
+      print("Nincs C szavazat")
+tesztek:
+-
+- || pre: szavazatok = ["B", "B", "A"]
+- || pre: szavazatok = ["C", "X", "B", "C", "B"]
+segitseg: Az <code>index()</code> hibát dob, ha nincs ilyen elem, ezért előtte az <code>in</code> operátorral ellenőrizd.

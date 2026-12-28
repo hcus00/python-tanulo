@@ -5,13 +5,13 @@ module.exports = async function (T) {
   /* ---------- 2. minden feladat megoldása a felületen ---------- */
   const solved = {}, overflow = [];
   section('Feladatok végigkattintása');
-  for (const y of [9, 10, 11, 12]) {
+  for (const y of [9, 10, 11, 12, 13]) {
     const n = await page.evaluate(y => { curGrade = y; home(); return topics(y).length; }, y);
     for (let i = 0; i < n; i++) {
       await page.evaluate(i => lesson(i), i);
       const w = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
       if (w[0] > w[1]) overflow.push(y + '-' + i);
-      const tasks = await page.evaluate(([y, i]) => TOPICS[y + '-' + i].t.map(t => ({ k: !!t.k, bug: !!t.bug, pz: !!t.pz, tr: !!t.tr, oc: !!t.oc, o: !!t.o })), [y, i]);
+      const tasks = await page.evaluate(([y, i]) => TOPICS[y + '-' + i].t.map(t => ({ fo: !!t.fo, dr: !!t.dr, k: !!t.k, bug: !!t.bug, pz: !!t.pz, tr: !!t.tr, oc: !!t.oc, o: !!t.o })), [y, i]);
       for (let j = 0; j < tasks.length; j++) {
         const t = tasks[j], key = y + '-' + i;
         const r = await page.evaluate(async ([key, j, t]) => {
@@ -28,7 +28,7 @@ module.exports = async function (T) {
           if (t.k) {
             const rn = wrap.querySelector('.rn'); rn.querySelector('textarea').value = q.m; rnSync(rn.id); rnCheck(rn.id);
             for (let k = 0; k < 300; k++) { await new Promise(r => setTimeout(r, 100)); if (rn.querySelector('.rres').textContent) break; }
-            return /Mind a/.test(rn.querySelector('.rres').textContent) ? 'ok' : 'a mintamegoldás nem megy át: ' + rn.querySelector('.rres').textContent.slice(0, 120);
+            return (q.dr ? /megegyezik a mintával/ : /Mind a/).test(rn.querySelector('.rres').textContent) ? 'ok' : 'a mintamegoldás nem megy át: ' + rn.querySelector('.rres').textContent.slice(0, 120);
           }
           if (t.pz) {
             const ol = wrap.querySelector('ol.pz'), lis = [...ol.children], used = new Set();
@@ -42,7 +42,7 @@ module.exports = async function (T) {
           document.getElementById('in_' + id).value = q.i[0]; wrap.querySelector('button.btn').click();
           return State.t[sid] ? 'ok' : 'beírós: ' + box.textContent;
         }, [key, j, t]);
-        const kind = t.k ? (t.bug ? 'hibakereső' : 'kódolós') : t.pz ? 'sorbarendezős' : t.tr ? 'nyomkövetés' : t.oc ? 'ábra–kód' : t.o ? 'teszt' : 'beírós';
+        const kind = t.fo ? 'főfeladat' : t.dr ? 'rajz' : t.k ? (t.bug ? 'hibakereső' : 'kódolós') : t.pz ? 'sorbarendezős' : t.tr ? 'nyomkövetés' : t.oc ? 'ábra–kód' : t.o ? 'teszt' : 'beírós';
         if (r === 'ok') solved[kind] = (solved[kind] || 0) + 1; else bad(key + ' ' + (j + 1) + '. feladat (' + kind + '):', r);
       }
       if (!(await page.evaluate(k => isDone(k), y + '-' + i))) bad(y + '-' + i, 'a téma nem teljesíthető');

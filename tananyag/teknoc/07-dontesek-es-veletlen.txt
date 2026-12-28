@@ -1,0 +1,137 @@
+# Döntések és véletlen a rajzban
+
+## Elágazás a ciklusban
+A ciklus belsejében egy <code>if</code> eldöntheti, mit csináljon a teknős az adott lépésben. A <code>%</code> (maradék) segít a váltakozásban: <code>i % 2 == 0</code> minden második lépésnél igaz.
+```python
+import turtle
+
+t = turtle.Turtle()
+t.pensize(6)
+for i in range(10):
+    if i % 2 == 0:
+        t.color("red")
+    else:
+        t.color("blue")
+    t.forward(25)
+```
+
+## Véletlen rajzok
+A <code>random</code> modullal minden futtatáskor más lesz a rajz. A <code>random.randint(a, b)</code> egy véletlen egész számot ad <code>a</code> és <code>b</code> között, a <code>random.choice(lista)</code> egy véletlen elemet a listából.
+```python
+import turtle
+import random
+
+t = turtle.Turtle()
+t.penup()
+szinek = ["red", "gold", "green", "blue", "purple"]
+for i in range(30):
+    t.goto(random.randint(-200, 200), random.randint(-150, 150))
+    t.dot(random.randint(8, 30), random.choice(szinek))
+```
+Futtasd többször egymás után: mindig más lesz!
+
+## Bolyongás
+A „részeg teknős” minden lépésben véletlenül balra vagy jobbra fordul. Ha kimenne a vászonról, a feltétel visszafordítja.
+```python
+import turtle
+import random
+
+t = turtle.Turtle()
+for i in range(200):
+    t.forward(10)
+    t.left(random.choice([90, -90]))
+    if abs(t.xcor()) > 180 or abs(t.ycor()) > 140:
+        t.left(180)
+```
+A <code>t.xcor()</code> és a <code>t.ycor()</code> a teknős aktuális x és y koordinátáját adja.
+
+## Összefoglalás
+- A ciklusban az <code>if</code> lépésenként dönt; a <code>i % 2</code> a váltakozáshoz jó.
+- <code>random.randint(a, b)</code>, <code>random.choice(lista)</code>: véletlen szám és elem.
+- <code>t.xcor()</code>, <code>t.ycor()</code>: a teknős helye, a feltételekben is használható.
+
+### teszt
+id: 1
+kerdes: Hányszor lesz piros a vonal a váltakozó színű példában (<code>range(10)</code>, páros <code>i</code>-nél piros)?
+valaszok:
+- 5
+- 4
+- 6
+- 10
+jo: 0
+magyarazat: A 0, 2, 4, 6, 8 öt páros szám.
+
+### teszt
+id: 2
+kerdes: Mit ad vissza a <code>random.choice(["red", "blue"])</code>?
+valaszok:
+- véletlenül a <code>"red"</code> vagy a <code>"blue"</code> szöveget
+- mindig a <code>"red"</code>-et
+- egy véletlen számot 0 és 1 között
+- a két szín keverékét
+jo: 0
+
+### rajz
+id: 3
+kerdes: Rajzolj 12 egymás melletti, 20 × 20-as kitöltött négyzetet egy sorban (köztük nincs hely, a teknős balra fordulva rajzolja őket, a végén 20-at lép előre). A kitöltés színe minden harmadik négyzetnél (<code>i % 3 == 0</code>) <code>"green"</code>, a többinél <code>"lightgray"</code>; a keret fekete.
+kezdokod: |
+  import turtle
+
+  t = turtle.Turtle()
+  t.color("black")
+megoldas: |
+  import turtle
+
+  t = turtle.Turtle()
+  t.color("black")
+  for i in range(12):
+      if i % 3 == 0:
+          t.fillcolor("green")
+      else:
+          t.fillcolor("lightgray")
+      t.begin_fill()
+      for k in range(4):
+          t.forward(20)
+          t.left(90)
+      t.end_fill()
+      t.forward(20)
+segitseg: A külső ciklusban előbb a színt döntsd el, aztán rajzold a négyzetet, végül lépj 20-at előre.
+
+### rajz
+id: 4
+fofeladat: igen
+kerdes: <b>Hőtérkép.</b> A <code>homerseklet</code> lista egy hét napjainak hőmérsékletét tartalmazza. Rajzolj oszlopdiagramot: minden nap egy 30 széles, kitöltött téglalap, amelynek magassága a hőmérséklet ötszöröse (a negatív hőmérséklet lefelé mutat). Az oszlopok alja az y = 0 vonalon van, az első bal alsó sarka a (-140, 0) pontban, az oszlopok között 10 hely van. A szín: 0 fok alatt <code>"blue"</code>, 0-tól 15 fokig <code>"orange"</code>, 15 fok fölött <code>"red"</code>; a keret fekete. Minden oszlopot a bal alsó sarkából, jobbra nézve, balra fordulva rajzolj (a negatív oszlopnál a magasság negatív, a teknős tehát lefelé megy: <code>t.left(90)</code>, <code>t.forward(magassag)</code> akkor is működik).
+kezdokod: |
+  import turtle
+
+  t = turtle.Turtle()
+  homerseklet = [4, -3, 10, 18, 22, 15, -1]
+megoldas: |
+  import turtle
+
+  t = turtle.Turtle()
+  homerseklet = [4, -3, 10, 18, 22, 15, -1]
+  t.color("black")
+  x = -140
+  for h in homerseklet:
+      if h < 0:
+          t.fillcolor("blue")
+      elif h <= 15:
+          t.fillcolor("orange")
+      else:
+          t.fillcolor("red")
+      t.penup()
+      t.goto(x, 0)
+      t.setheading(0)
+      t.pendown()
+      t.begin_fill()
+      t.forward(30)
+      t.left(90)
+      t.forward(h * 5)
+      t.left(90)
+      t.forward(30)
+      t.left(90)
+      t.forward(h * 5)
+      t.end_fill()
+      x = x + 40
+segitseg: Minden oszlop előtt: szín kiválasztása (<code>if–elif–else</code>), ugrás a bal alsó sarokba, <code>setheading(0)</code>. Egy oszlop: 30 jobbra, fel <code>h * 5</code>, 30 balra, le <code>h * 5</code>.

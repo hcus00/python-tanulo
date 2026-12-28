@@ -82,3 +82,35 @@ valaszok:
 - összegzés
 jo: 2
 magyarazat: Az elemeket összeadjuk, ez az összegzés.
+
+### fofeladat
+id: 5
+kerdes: <b>Négy tétel egy programban.</b> A <code>jegyek</code> lista egy diák jegyeit tartalmazza. Írd ki: az átlagot két tizedesre (összegzés), az ötösök számát (megszámlálás), hogy van-e egyes (<code>Van egyes</code> / <code>Nincs egyes</code>, eldöntés), és a legjobb jegyet (szélsőérték), mind saját ciklussal, a <code>sum</code>, <code>count</code>, <code>max</code> és <code>in</code> használata nélkül.
+kezdokod: |
+  jegyek = [4, 5, 3, 5, 2, 4]
+megoldas: |
+  jegyek = [4, 5, 3, 5, 2, 4]
+  osszeg = 0
+  otos = 0
+  van1 = False
+  legjobb = jegyek[0]
+  for j in jegyek:
+      osszeg += j
+      if j == 5:
+          otos += 1
+      if j == 1:
+          van1 = True
+      if j > legjobb:
+          legjobb = j
+  print("Átlag:", round(osszeg / len(jegyek), 2))
+  print("Ötösök:", otos)
+  if van1:
+      print("Van egyes")
+  else:
+      print("Nincs egyes")
+  print("Legjobb:", legjobb)
+tesztek:
+-
+- || pre: jegyek = [1, 2, 1]
+- || pre: jegyek = [5]
+segitseg: Egyetlen bejárás is elég: minden elemnél frissítsd az összeget, a számlálót, a logikai változót és a maximumot.

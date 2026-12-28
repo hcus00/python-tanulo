@@ -167,3 +167,21 @@ kod: |
 ### mikiir
 id: 11
 kod: print(len("Python") + len("hu"))
+
+### fofeladat
+id: 12
+kerdes: <b>Születésnapi kód.</b> Olvass be egy nevet és egy életkort (két sorban). Írd ki: 1) a név első betűjét és az életkort egymás mellé írva (<code>Anna</code>, <code>15</code> → <code>A15</code>), 2) hány év múlva lesz 18 éves (negatív is lehet), 3) a nevet háromszor egymás után kötőjelekkel elválasztva (<code>Anna-Anna-Anna</code>).
+kezdokod: |
+  nev = input()
+  kor = input()
+megoldas: |
+  nev = input()
+  kor = input()
+  print(nev[0] + kor)
+  print(18 - int(kor))
+  print(nev + "-" + nev + "-" + nev)
+tesztek:
+- Anna\n15
+- Bence\n18
+- Zoé\n21
+segitseg: Az első sorhoz a <code>kor</code> szövegként kell, a másodikhoz számként (<code>int()</code>).

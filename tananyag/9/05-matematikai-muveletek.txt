@@ -244,3 +244,23 @@ kod: print(0.1 + 0.2 == 0.3)
 elfogad:
 - False
 segitseg: A tizedestörtek tárolása pontatlan, a 0.1 + 0.2 értéke 0.30000000000000004.
+
+### fofeladat
+id: 17
+kerdes: <b>Időátváltó.</b> Olvass be egy egész számot: másodpercben megadott időtartamot. Írd ki óra, perc, másodperc alakban, pontosan így: <code>3725 mp = 1 óra 2 perc 5 mp</code>. Utána egy új sorban írd ki, hány teljes nap van benne, és egy harmadik sorban az időt percben, két tizedesre kerekítve.
+kezdokod: |
+  mp = int(input())
+megoldas: |
+  mp = int(input())
+  ora = mp // 3600
+  perc = mp % 3600 // 60
+  masodperc = mp % 60
+  print(mp, "mp =", ora, "óra", perc, "perc", masodperc, "mp")
+  print("Teljes napok:", mp // 86400)
+  print("Percben:", round(mp / 60, 2))
+tesztek:
+- 3725
+- 59
+- 90061
+- 7200
+segitseg: Az óra az egész osztás (<code>//</code>) eredménye, a maradékból (<code>%</code>) jön a perc és a másodperc.

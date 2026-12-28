@@ -339,3 +339,39 @@ tesztek:
 -
 - || files: nevek.txt=Zoli\nÉva
 segitseg: Melyik móddal lehet olvasni egy fájlt? A másik mód ráadásul törli a tartalmát.
+
+### fofeladat
+id: 16
+kerdes: <b>Időjárás-állomás.</b> A <code>meres.txt</code> fájl minden sora <code>nap;hőmérséklet;csapadék</code> alakú (a hőmérséklet egész fok, a csapadék egész mm). Olvasd be a fájlt, és írd ki: a napok számát (<code>Napok: 5</code>), az átlaghőmérsékletet egy tizedesre (<code>Átlag: 3.4 fok</code>), a legmelegebb napot (<code>Legmelegebb: péntek (9 fok)</code>), az összes csapadékot (<code>Csapadék: 17 mm</code>), és a csapadékos (0 mm-nél több) napok nevét egy sorban szóközzel (<code>Esős napok: kedd szerda péntek</code>).
+fajlok:
+- meres.txt || hétfő;2;0\nkedd;-1;5\nszerda;3;8\ncsütörtök;4;0\npéntek;9;4
+kezdokod: |
+  # Olvasd be a meres.txt fájlt
+megoldas: |
+  napok = []
+  fok = []
+  mm = []
+  with open("meres.txt", encoding="utf-8") as f:
+      for sor in f:
+          adat = sor.strip().split(";")
+          napok.append(adat[0])
+          fok.append(int(adat[1]))
+          mm.append(int(adat[2]))
+  print("Napok:", len(napok))
+  print("Átlag:", round(sum(fok) / len(fok), 1), "fok")
+  m = 0
+  for i in range(len(fok)):
+      if fok[i] > fok[m]:
+          m = i
+  print("Legmelegebb: " + napok[m] + " (" + str(fok[m]) + " fok)")
+  print("Csapadék:", sum(mm), "mm")
+  esos = []
+  for i in range(len(mm)):
+      if mm[i] > 0:
+          esos.append(napok[i])
+  print("Esős napok: " + " ".join(esos))
+tesztek:
+- || files: meres.txt=hétfő;2;0\nkedd;-1;5\nszerda;3;8\ncsütörtök;4;0\npéntek;9;4
+- || files: meres.txt=szombat;12;1
+- || files: meres.txt=a;-5;0\nb;-2;0\nc;-8;3
+segitseg: Soronként: <code>strip()</code>, <code>split(";")</code>, és a számokat <code>int()</code>-tel alakítsd. Érdemes három listába gyűjteni az oszlopokat.

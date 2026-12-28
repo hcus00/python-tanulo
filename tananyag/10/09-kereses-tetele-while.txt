@@ -254,3 +254,29 @@ kod: |
   while index < len(l) and l[index] < 8:
       index += 1
   print(index + 1)
+
+### fofeladat
+id: 13
+kerdes: <b>Spórolás a biciklire.</b> A <code>napi</code> lista azt tartalmazza, ki mennyit tett félre egy-egy nap. Olvasd be a célösszeget. Keresd meg <b>while ciklussal</b> az első napot, amelyen a félretett összeg összesen eléri a célt: <code>A cél a(z) 4. napon teljesült (6500 Ft).</code> Ha soha, akkor: <code>Nem gyűlt össze, hiányzik 700 Ft.</code>
+kezdokod: |
+  napi = [1500, 2000, 500, 2500, 1000]
+  cel = int(input())
+megoldas: |
+  napi = [1500, 2000, 500, 2500, 1000]
+  cel = int(input())
+  i = 0
+  ossz = 0
+  while i < len(napi) and ossz + napi[i] < cel:
+      ossz += napi[i]
+      i += 1
+  if i < len(napi):
+      ossz += napi[i]
+      print("A cél a(z) " + str(i + 1) + ". napon teljesült (" + str(ossz) + " Ft).")
+  else:
+      print("Nem gyűlt össze, hiányzik " + str(cel - ossz) + " Ft.")
+tesztek:
+- 6500
+- 1000
+- 8200
+- 7500
+segitseg: A ciklus addig fut, amíg van még nap, és a mai nappal együtt sem éri el a célt. A ciklus után az <code>i</code> megmondja, talált-e.

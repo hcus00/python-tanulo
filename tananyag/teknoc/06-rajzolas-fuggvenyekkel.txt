@@ -1,0 +1,141 @@
+# Rajzolás függvényekkel
+
+## Saját utasítás: függvény
+Ha egy alakzatot sokszor rajzolsz, érdemes saját utasítást (függvényt) készíteni hozzá a <code>def</code> szóval. A függvény neve után zárójelben a <b>paraméterek</b> állnak: ezekkel mondod meg, mekkora (milyen színű…) legyen az alakzat.
+```python
+import turtle
+
+t = turtle.Turtle()
+
+def negyzet(meret):
+    for i in range(4):
+        t.forward(meret)
+        t.left(90)
+
+negyzet(30)
+negyzet(60)
+negyzet(90)
+```
+
+## Több paraméter
+A függvénynek több paramétere is lehet. A <code>sokszog(n, oldal)</code> bármilyen szabályos sokszöget meg tud rajzolni.
+```python
+import turtle
+
+t = turtle.Turtle()
+
+def sokszog(n, oldal):
+    for i in range(n):
+        t.forward(oldal)
+        t.left(360 / n)
+
+for n in range(3, 9):
+    sokszog(n, 40)
+```
+
+## Függvény a függvényben
+Egy függvényből egy másik függvényt is meghívhatsz: a virág például szirmokból áll, a szirom pedig két körívből.
+```python
+import turtle
+
+t = turtle.Turtle()
+
+def szirom(r):
+    t.circle(r, 90)
+    t.left(90)
+    t.circle(r, 90)
+    t.left(90)
+
+def virag(db, r):
+    for i in range(db):
+        szirom(r)
+        t.left(360 / db)
+
+t.color("purple")
+virag(8, 70)
+```
+
+## Összefoglalás
+- <code>def nev(paraméterek):</code> és a behúzott törzs: saját utasítás.
+- A függvény csak akkor fut le, ha meghívod: <code>negyzet(50)</code>.
+- A paraméterekkel ugyanaz a függvény különböző méretű, színű alakzatot rajzolhat.
+
+### teszt
+id: 1
+kerdes: Mi történik, ha a programban csak definiálod a <code>negyzet</code> függvényt, de nem hívod meg?
+valaszok:
+- nem rajzol semmit
+- egyszer megrajzolja a négyzetet
+- hibaüzenetet ad
+- négyszer rajzolja meg
+jo: 0
+
+### teszt
+id: 2
+kerdes: A <code>sokszog(n, oldal)</code> függvénnyel melyik hívás rajzol egy 50 oldalú négyzetet?
+valaszok:
+- <code>sokszog(4, 50)</code>
+- <code>sokszog(50, 4)</code>
+- <code>sokszog(90, 50)</code>
+- <code>sokszog(4)</code>
+jo: 0
+
+### rajz
+id: 3
+kerdes: Írj <code>haromszog(meret)</code> függvényt, amely egyenlő oldalú háromszöget rajzol balra fordulva, és rajzolj vele három háromszöget ugyanabból a pontból: 40, 80 és 120 mérettel.
+kezdokod: |
+  import turtle
+
+  t = turtle.Turtle()
+
+  def haromszog(meret):
+      pass
+megoldas: |
+  import turtle
+
+  t = turtle.Turtle()
+
+  def haromszog(meret):
+      for i in range(3):
+          t.forward(meret)
+          t.left(120)
+
+  haromszog(40)
+  haromszog(80)
+  haromszog(120)
+segitseg: A <code>pass</code> helyére jön a ciklus; utána háromszor hívd meg a függvényt.
+
+### rajz
+id: 4
+fofeladat: igen
+kerdes: <b>Csillagos ég.</b> Írj <code>csillag(x, y, meret, szin)</code> függvényt, amely a teknőst toll nélkül az (x, y) pontba viszi, jobbra fordítja (<code>t.setheading(0)</code>), majd kitöltött ötágú csillagot rajzol a megadott mérettel és színnel (a keret is ilyen színű legyen; a csúcsokban 144 fokot fordul jobbra). Rajzolj vele négy csillagot: (-120, 40, 60, "gold"), (0, 80, 40, "orange"), (60, -40, 80, "red"), (-60, -80, 30, "purple").
+kezdokod: |
+  import turtle
+
+  t = turtle.Turtle()
+
+  def csillag(x, y, meret, szin):
+      pass
+megoldas: |
+  import turtle
+
+  t = turtle.Turtle()
+
+  def csillag(x, y, meret, szin):
+      t.penup()
+      t.goto(x, y)
+      t.setheading(0)
+      t.pendown()
+      t.color(szin)
+      t.fillcolor(szin)
+      t.begin_fill()
+      for i in range(5):
+          t.forward(meret)
+          t.right(144)
+      t.end_fill()
+
+  csillag(-120, 40, 60, "gold")
+  csillag(0, 80, 40, "orange")
+  csillag(60, -40, 80, "red")
+  csillag(-60, -80, 30, "purple")
+segitseg: A függvény törzse: toll fel, <code>goto</code>, <code>setheading(0)</code>, toll le, a két szín beállítása, és a kitöltés közé a csillag ciklusa.

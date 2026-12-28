@@ -258,3 +258,39 @@ tesztek:
 - 2 2\n1 2\n3 4
 - 1 3\n10 11 10
 segitseg: Számlálót használj: a ciklusok előtt 0, az if belsejében növeld.
+
+### fofeladat
+id: 12
+kerdes: <b>Jegynapló.</b> A <code>nevek</code> lista a diákok nevét, a <code>jegyek</code> kétdimenziós lista soronként az egyes diákok jegyeit tartalmazza. Írd ki diákonként a nevet és az átlagot két tizedesre (<code>Anna: 4.33</code>), az osztály összes jegyének átlagát (<code>Osztályátlag: 3.73</code>), az ötösök számát az egész osztályban (<code>Ötösök: 5</code>), végül hány diáknak van legalább egy egyese (<code>Egyest kapott: 1 diák</code>).
+kezdokod: |
+  nevek = ["Anna", "Béla", "Cili"]
+  jegyek = [[5, 4, 4], [3, 1, 4, 2], [5, 5, 4, 5]]
+megoldas: |
+  nevek = ["Anna", "Béla", "Cili"]
+  jegyek = [[5, 4, 4], [3, 1, 4, 2], [5, 5, 4, 5]]
+  ossz = 0
+  db = 0
+  otos = 0
+  egyes = 0
+  for i in range(len(nevek)):
+      s = 0
+      van1 = False
+      for j in jegyek[i]:
+          s += j
+          if j == 5:
+              otos += 1
+          if j == 1:
+              van1 = True
+      print(nevek[i] + ":", round(s / len(jegyek[i]), 2))
+      ossz += s
+      db += len(jegyek[i])
+      if van1:
+          egyes += 1
+  print("Osztályátlag:", round(ossz / db, 2))
+  print("Ötösök:", otos)
+  print("Egyest kapott:", egyes, "diák")
+tesztek:
+-
+- || pre: nevek = ["Zoli"]\njegyek = [[1, 1]]
+- || pre: nevek = ["Kata", "Lili"]\njegyek = [[5], [4, 3]]
+segitseg: Az osztályátlaghoz ne a diákok átlagainak átlagát vedd, hanem az összes jegy összegét oszd az összes jegy számával.

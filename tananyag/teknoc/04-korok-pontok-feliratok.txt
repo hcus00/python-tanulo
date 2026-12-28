@@ -1,0 +1,125 @@
+# Körök, pontok és feliratok
+
+## Kör rajzolása
+A <code>t.circle(50)</code> egy 50 sugarú kört rajzol. Fontos: a kör <b>nem a teknős körül</b> van, hanem a teknős attól a ponttól indul, ahol áll, és balra kanyarodva megy körbe, a kör középpontja tehát 50 egységgel a teknős bal oldalán van. A kör végén a teknős visszaér a kiindulópontba.
+```python
+import turtle
+
+t = turtle.Turtle()
+t.circle(50)
+t.circle(30)
+t.circle(10)
+```
+Ha a sugár negatív (<code>t.circle(-40)</code>), jobbra kanyarodva rajzolja a kört.
+
+## Körív
+A második szám a körív szöge: a <code>t.circle(60, 180)</code> félkört rajzol. Ilyenkor a teknős a körív végén áll meg, és az iránya is megváltozik.
+```python
+import turtle
+
+t = turtle.Turtle()
+t.circle(60, 180)
+t.forward(120)
+```
+
+## Pont és felirat
+A <code>t.dot(20, "red")</code> egy 20 átmérőjű, piros pöttyöt tesz oda, ahol a teknős áll. A <code>t.write("Szia")</code> szöveget ír a teknős helyére.
+```python
+import turtle
+
+t = turtle.Turtle()
+for i in range(5):
+    t.dot(10 + i * 6, "purple")
+    t.penup()
+    t.forward(50)
+t.write("Pöttyök")
+```
+
+## Összefoglalás
+- <code>t.circle(r)</code>: <code>r</code> sugarú kör, a középpont a teknős bal oldalán; a teknős a kiindulópontba ér vissza.
+- <code>t.circle(r, szög)</code>: körív; negatív sugár: jobbra kanyarodik.
+- <code>t.dot(átmérő, szín)</code>: pötty; <code>t.write(szöveg)</code>: felirat.
+
+### teszt
+id: 1
+kerdes: Hol van a <code>t.circle(50)</code> által rajzolt kör középpontja, ha a teknős a (0, 0) pontban áll és jobbra néz?
+valaszok:
+- a (0, 0) pontban
+- a (0, 50) pontban
+- az (50, 0) pontban
+- a (0, -50) pontban
+jo: 1
+magyarazat: A középpont a teknős bal oldalán van, a sugárnyi távolságban; jobbra nézve a bal oldal felfelé van.
+
+### teszt
+id: 2
+kerdes: Mit rajzol a <code>t.circle(40, 90)</code>?
+valaszok:
+- negyed kört
+- félkört
+- 90 sugarú kört
+- 40 oldalú sokszöget
+jo: 0
+
+### rajz
+id: 3
+kerdes: Rajzolj három, egymást érintő kört egy sorban: 30 sugarúakat, a teknős minden kör után menjen előre 60-at (vonallal!), és ott rajzolja a következőt. A három kör után nem kell már előre mennie.
+kezdokod: |
+  import turtle
+
+  t = turtle.Turtle()
+megoldas: |
+  import turtle
+
+  t = turtle.Turtle()
+  for i in range(3):
+      t.circle(30)
+      if i < 2:
+          t.forward(60)
+segitseg: Ha nem tudod, hogyan hagyd ki az utolsó lépést, rajzold meg a köröket ciklus nélkül is.
+
+### rajz
+id: 4
+kerdes: Rajzolj célkeresztet: 4 egyre kisebb, közös középpontú kört 80, 60, 40 és 20 sugárral. Mivel a kör középpontja a teknős fölött van, minden kör előtt a teknőst a megfelelő helyre kell vinni: a 80-as kört a (0, -80) pontból kell indítani, a 60-ast a (0, -60) pontból… (toll fel, <code>t.goto(0, -r)</code>, toll le).
+kezdokod: |
+  import turtle
+
+  t = turtle.Turtle()
+megoldas: |
+  import turtle
+
+  t = turtle.Turtle()
+  for r in [80, 60, 40, 20]:
+      t.penup()
+      t.goto(0, -r)
+      t.pendown()
+      t.circle(r)
+segitseg: A sugarakon menj végig egy listával: <code>for r in [80, 60, 40, 20]:</code>.
+
+### rajz
+id: 5
+fofeladat: igen
+kerdes: <b>Hóember.</b> Rajzolj hóembert három, egymásra állított körből: az alsó 50, a középső 35, a felső 20 sugarú, a körök érintsék egymást, és mindegyik alja a középvonalon (x = 0) legyen. Az alsó kör a (0, -100) pontból induljon. A fejre tegyél két szemet: 6-os fekete pöttyöt a (-7, 95) és a (7, 95) pontba, a középső körre három gombot: 8-as piros pöttyöt a (0, 55), (0, 35) és (0, 15) pontba.
+kezdokod: |
+  import turtle
+
+  t = turtle.Turtle()
+megoldas: |
+  import turtle
+
+  t = turtle.Turtle()
+  y = -100
+  for r in [50, 35, 20]:
+      t.penup()
+      t.goto(0, y)
+      t.pendown()
+      t.circle(r)
+      y = y + 2 * r
+  t.penup()
+  for x in [-7, 7]:
+      t.goto(x, 95)
+      t.dot(6, "black")
+  for y in [55, 35, 15]:
+      t.goto(0, y)
+      t.dot(8, "red")
+segitseg: Egy kör alja után a következő kör alja <code>2 * r</code>-rel feljebb van. A szemek és a gombok előtt emeld fel a tollat, hogy ne húzzon vonalat.

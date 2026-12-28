@@ -349,3 +349,34 @@ tesztek:
 - 3 4
 - 0 0
 segitseg: Az n-es nem módosítható. Készíts helyette új n-est az új koordinátákkal.
+
+### fofeladat
+id: 20
+kerdes: <b>Szógyakoriság.</b> Olvass be egy szöveget (kisbetűs szavak, szóközzel elválasztva). Számold meg szótárral, melyik szó hányszor szerepel. Írd ki a különböző szavak számát (<code>Különböző szavak: 6</code>), majd a szavakat gyakoriság szerint csökkenő, azonos gyakoriságnál ábécérendben, <code>szó: db</code> alakban, de legfeljebb az első hármat. Végül írd ki az egyszer előforduló szavak számát (<code>Egyszer előforduló: 4</code>).
+kezdokod: |
+  szoveg = input()
+megoldas: |
+  szoveg = input()
+  db = {}
+  for sz in szoveg.split():
+      if sz in db:
+          db[sz] += 1
+      else:
+          db[sz] = 1
+  print("Különböző szavak:", len(db))
+  parok = []
+  for sz in db:
+      parok.append([-db[sz], sz])
+  parok.sort()
+  for p in parok[:3]:
+      print(p[1] + ":", -p[0])
+  egy = 0
+  for sz in db:
+      if db[sz] == 1:
+          egy += 1
+  print("Egyszer előforduló:", egy)
+tesztek:
+- a kutya és a macska és a hal meg a madár
+- egy egy egy
+- b a c b a
+segitseg: A rendezéshez készíts <code>[-darab, szó]</code> párokat: a negatív darabszám miatt a <code>sort()</code> a gyakoribbat teszi előre, egyenlőségnél pedig a szó szerint rendez.

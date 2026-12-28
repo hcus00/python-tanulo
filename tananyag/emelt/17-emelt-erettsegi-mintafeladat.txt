@@ -514,3 +514,50 @@ tesztek:
 - || files: homero.txt=3\nX 4 7\nY 4 7\nZ 5 3
 - || files: homero.txt=6\nA 1 -3\nA 2 -8\nB 1 -3\nB 2 -1\nC 3 -1\nC 4 -9
 segitseg: A fájl első sora a darabszám, ezt külön olvasd el a ciklus előtt. A maximumkiválasztásnál szigorú nagyobbat használj, hogy az első maradjon meg.
+
+### fofeladat
+id: 17
+kerdes: <b>Kölcsönzés (érettségi típusú).</b> A <code>kolcsonzes.txt</code> fájl első sora a fejléc (<code>nev;cim;nap</code>), utána minden sor egy kölcsönzés: olvasó neve, könyv címe, hány napig volt kint. Írd ki: 1) a kölcsönzések számát (<code>1. feladat: 6 kölcsönzés</code>), 2) a leghosszabb kölcsönzést (<code>2. feladat: Anna, A Pál utcai fiúk (35 nap)</code>, egyenlőségnél az elsőt), 3) olvasónként a kölcsönzések számát ábécérendben (<code>Anna: 2</code>), 4) a késedelmes (21 napnál hosszabb) kölcsönzések díját: minden késedelmes nap 50 Ft, összesen (<code>4. feladat: késedelmi díj 1250 Ft</code>), 5) azokat a könyveket ábécérendben, amelyeket legalább ketten kölcsönöztek (<code>5. feladat: Egri csillagok</code>, vesszővel; ha nincs: <code>5. feladat: nincs</code>).
+fajlok:
+- kolcsonzes.txt || nev;cim;nap\nAnna;A Pál utcai fiúk;35\nBéla;Egri csillagok;14\nCili;Egri csillagok;22\nAnna;Légy jó mindhalálig;10\nDani;Az ember tragédiája;30\nBéla;Egri csillagok;7
+kezdokod: |
+  # Olvasd be a kolcsonzes.txt fájlt
+megoldas: |
+  adatok = []
+  with open("kolcsonzes.txt", encoding="utf-8") as f:
+      f.readline()
+      for sor in f:
+          r = sor.strip().split(";")
+          adatok.append([r[0], r[1], int(r[2])])
+  print("1. feladat:", len(adatok), "kölcsönzés")
+  m = 0
+  for i in range(len(adatok)):
+      if adatok[i][2] > adatok[m][2]:
+          m = i
+  print("2. feladat: " + adatok[m][0] + ", " + adatok[m][1] + " (" + str(adatok[m][2]) + " nap)")
+  print("3. feladat:")
+  db = {}
+  for a in adatok:
+      db[a[0]] = db.get(a[0], 0) + 1
+  for nev in sorted(db):
+      print(nev + ":", db[nev])
+  dij = 0
+  for a in adatok:
+      if a[2] > 21:
+          dij += (a[2] - 21) * 50
+  print("4. feladat: késedelmi díj", dij, "Ft")
+  olvasok = {}
+  for a in adatok:
+      if a[1] not in olvasok:
+          olvasok[a[1]] = set()
+      olvasok[a[1]].add(a[0])
+  nepszeru = sorted([c for c in olvasok if len(olvasok[c]) >= 2])
+  if nepszeru:
+      print("5. feladat: " + ", ".join(nepszeru))
+  else:
+      print("5. feladat: nincs")
+tesztek:
+- || files: kolcsonzes.txt=nev;cim;nap\nAnna;A Pál utcai fiúk;35\nBéla;Egri csillagok;14\nCili;Egri csillagok;22\nAnna;Légy jó mindhalálig;10\nDani;Az ember tragédiája;30\nBéla;Egri csillagok;7
+- || files: kolcsonzes.txt=nev;cim;nap\nZoli;Abigél;21
+- || files: kolcsonzes.txt=nev;cim;nap\nKata;X;40\nLili;X;40\nKata;Y;1
+segitseg: Az első sort a <code>readline()</code> olvassa át. A 3. részhez szótár kell (olvasó → darab), az 5.-hez könyvenként az olvasók halmaza, hogy egy olvasó kétszeri kölcsönzése egynek számítson.
