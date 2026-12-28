@@ -213,7 +213,7 @@ segitseg: A random.shuffle a listát helyben módosítja, és None-t ad vissza. 
 
 ### fofeladat
 id: 11
-kerdes: <b>Ranglista két szempont szerint.</b> Az <code>eredmenyek</code> lista elemei <code>[név, pont, idő]</code> hármasok (az idő másodpercben). Rendezd a listát pont szerint csökkenő, azonos pontnál idő szerint növekvő sorrendbe (a lambda helyett írj saját kulcsfüggvényt, amely <code>[-pont, idő]</code> listát ad vissza). Írd ki a helyezéseket <code>1. Béla 95 pont (310 mp)</code> alakban, majd a nevek ábécérendjét egy sorban (<code>Ábécében: Anna, Béla, ...</code>, a <code>sorted()</code>-del).
+kerdes: <b>Ranglista két szempont szerint.</b> Az <code>eredmenyek</code> lista elemei <code>[név, pont, idő]</code> hármasok (az idő másodpercben). Rendezd a listát pont szerint csökkenő, azonos pontnál idő szerint növekvő sorrendbe (írj saját kulcsfüggvényt, amely <code>[-pont, idő]</code> listát ad vissza). Írd ki a helyezéseket <code>1. Béla 95 pont (310 mp)</code> alakban, majd a nevek ábécérendjét egy sorban (<code>Ábécében: Anna, Béla, ...</code>, a <code>sorted()</code>-del).
 kezdokod: |
   eredmenyek = [["Anna", 80, 300], ["Béla", 95, 310], ["Cili", 95, 290], ["Dani", 60, 250], ["Ede", 80, 280]]
 megoldas: |
