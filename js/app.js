@@ -95,6 +95,8 @@ function setV(html, cls) {
   /* sub: aloldal (a tartalom a Vissza gombbal kezdődik), asztali gépen a gomb a tartalom mellé, balra kerül */
   v.className = (cls || "") + (/^<div class="pgb noprint">/.test(html) ? " sub" : ""); v.innerHTML = html;
   document.body.classList.remove("typing");
+  /* az előző oldal lebegő „+XP” feliratai ne maradjanak az új oldalon */
+  document.querySelectorAll(".xpf").forEach(function (x) { x.remove(); });
   /* a digitális feladatlapon a fejlécben csak a téma váltó gomb marad, a logó nem visz el a lapról */
   document.body.classList.toggle("lapmode", lm);
   if (lg) { lg.tabIndex = lm ? -1 : 0; if (lm) lg.setAttribute("aria-disabled", "true"); else lg.removeAttribute("aria-disabled"); }
@@ -227,8 +229,8 @@ function home() {
     (nx >= 0 ? '<button class="btn go" onclick="lesson(' + nx + ')">▶ ' + (n ? "Folytatás" : "Kezdés") + ": " + (nx + 1) + ". " + L[nx].n + "</button>" : "") +
     '<button class="btn dzb' + (dz ? " d" : "") + '" onclick="daily()">🧠 Napi rejtvény' + (dz ? ' <span class="dzk">✓ kész</span>' : dzStreak() ? ' <span class="dzk">🔥 ' + dzStreak() + "</span>" : "") + "</button>" +
     '<div class="tools">' + btnHtml("⌨️ Kódszerkesztő", "play()", "gh") + btnHtml("🤖 Robot-labirintus", "robots()", "gh") + btnHtml("🧩 Mini-projektek", "projects()", "gh") +
-      btnHtml("🎓 Érettségi mód", "exams()", "gh") + btnHtml("🧾 Puska", "cheat()", "gh") +
-    (mk ? '<button class="btn gh" onclick="review()">🔁 Ismétlő (' + mk + ")</button>" : "") + "</div></div></aside>" +
+      btnHtml("🎓 Érettségi mód", "exams()", "gh") + btnHtml("🧾 Puska", "cheat()", "gh pk") +
+    (mk ? '<button class="btn gh rv" onclick="review()">🔁 Ismétlő (' + mk + ")</button>" : "") + "</div></div></aside>" +
     '<div class="mn"><div class="mhr"><h2 class="mh">' + GRADE_NAME[curGrade] + "</h2>" +
       '<div class="tabs vsw" role="group" aria-label="Nézet"><button class="' + (hv === "list" ? "on" : "") + '" aria-pressed="' + (hv === "list") +
         '" onclick="setHomeView(\'list\')">☰ Lista</button><button class="' + (hv === "map" ? "on" : "") + '" aria-pressed="' + (hv === "map") +

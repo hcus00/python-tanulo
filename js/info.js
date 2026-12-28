@@ -11,7 +11,8 @@ var NEWS = [
     "🧠 <b>Napi rejtvény</b> a kezdőlapon: minden nap új feladat, ugyanaz az egész osztálynak; sorozatot építhetsz.",
     "🗺️ <b>Tanulási térkép</b>: a témalista helyett ösvényként is láthatod, hol tartasz.",
     "📽️ <b>Kivetítős kvíz</b> tanároknak (☰ menü): nagy betűs kérdések kivetítőre, időzítővel.",
-    "🔊 Bekapcsolható <b>hangeffektek</b> (☰ menü)."
+    "🔊 Bekapcsolható <b>hangeffektek</b> (☰ menü).",
+    "📱 Telefonon a <b>Napi rejtvény</b> és a <b>Puska</b> a fejlécbe, a napi cél mellé került (piros pötty jelzi, ha a mai rejtvény még vár rád)."
   ] },
   { v: "2026.12.27", d: "2026. december 27.", t: "Egyszer beadható feladatok, egységes ikonok", i: [
     "✅ Egy feladatot <b>csak egyszer lehet sikeresen beadni</b>: a megoldott feladat lezárul, és a helyes válasz látszik rajta. Az <b>🔁 Ismétlőben</b> a korábban elrontott feladat egyszer még megoldható (+5 XP), utána ott is lezárul.",

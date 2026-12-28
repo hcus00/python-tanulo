@@ -212,6 +212,13 @@ function updateHeader() {
   ge.classList.toggle("ok", !!d.got);
   if (lastGoal !== null && n > lastGoal && !reduced()) { ge.classList.remove("bump"); void ge.offsetWidth; ge.classList.add("bump"); setTimeout(function () { ge.classList.remove("bump"); }, 700); }
   lastGoal = n;
+  /* telefonon a fejlécben: a napi rejtvény gombján piros pötty, amíg a mai nincs megoldva */
+  var hz = $("hdz");
+  if (hz && typeof dzSolvedToday === "function") {
+    var zd = dzSolvedToday();
+    hz.classList.toggle("nw", !zd);
+    hz.setAttribute("aria-label", "Napi rejtvény" + (zd ? " (ma kész)" : " (ma még nincs megoldva)"));
+  }
   var k = streak();
   $("sk").textContent = k ? "🔥 " + k : "";
   $("sk").style.display = k ? "" : "none";

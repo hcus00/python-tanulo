@@ -105,6 +105,19 @@ module.exports = async function (T) {
     if (ro[0] > ro[1]) bad('robot: vízszintes görgetés ' + w + ' px szélesen');
   }
   await page.evaluate(() => setHomeView('list'));
+  /* telefonon a napi rejtvény és a Puska a fejlécben van (pöttyel, amíg a mai rejtvény nincs kész), az oldalsávban nem */
+  for (const w of [390, 1280]) {
+    await page.setViewportSize({ width: w, height: 900 });
+    const hd = await page.evaluate(() => {
+      State.dz = { d: '', n: 0, st: 0, best: 0, wd: '', y: 9 }; updateHeader(); home();
+      const vis = e => !!(e && e.offsetParent), hz = document.getElementById('hdz');
+      return JSON.stringify({ hdr: vis(hz) && vis(document.getElementById('hpk')), dot: hz.classList.contains('nw'), side: vis(document.querySelector('.side .dzb')) && vis(document.querySelector('.side .pk')),
+        row: Math.abs(hz.getBoundingClientRect().top - document.getElementById('xp').getBoundingClientRect().top) < 2 });
+    });
+    const want = w < 560 ? '{"hdr":true,"dot":true,"side":false,"row":true}' : '{"hdr":false,"dot":true,"side":true,"row":false}';
+    if (hd !== want) bad('fejléc (' + w + ' px): a napi rejtvény / Puska gombok helye hibás: ' + hd);
+  }
+  await page.setViewportSize({ width: 1280, height: 900 });
 
   /* teknőc-fejezet: külön fül, rajzfeladatnál a rossz rajz nem fogadható el */
   const tk = await page.evaluate(async () => {
