@@ -105,18 +105,31 @@ module.exports = async function (T) {
     if (ro[0] > ro[1]) bad('robot: vízszintes görgetés ' + w + ' px szélesen');
   }
   await page.evaluate(() => setHomeView('list'));
-  /* telefonon a napi rejtvény és a Puska a fejlécben van (pöttyel, amíg a mai rejtvény nincs kész), az oldalsávban nem */
+  /* fejléc: a napi rejtvény (pöttyel, amíg a mai nincs kész) és a hang gomb mindig a fejlécben; telefonon a logó és a szintjelző egy sorban,
+     a lista/térkép váltó egyetlen gomb a kereső mellett */
   for (const w of [390, 1280]) {
     await page.setViewportSize({ width: w, height: 900 });
     const hd = await page.evaluate(() => {
       State.dz = { d: '', n: 0, st: 0, best: 0, wd: '', y: 9 }; updateHeader(); home();
-      const vis = e => !!(e && e.offsetParent), hz = document.getElementById('hdz');
-      return JSON.stringify({ hdr: vis(hz) && vis(document.getElementById('hpk')), dot: hz.classList.contains('nw'), side: vis(document.querySelector('.side .dzb')) && vis(document.querySelector('.side .pk')),
-        row: Math.abs(hz.getBoundingClientRect().top - document.getElementById('xp').getBoundingClientRect().top) < 2 });
+      const vis = e => !!(e && e.offsetParent), hz = document.getElementById('hdz'), top = id => Math.round(document.querySelector(id).getBoundingClientRect().top);
+      const lg = document.getElementById('logo').getBoundingClientRect(), lv = document.getElementById('lv').getBoundingClientRect();
+      return JSON.stringify({ hdr: vis(hz) && vis(document.getElementById('snd')), dot: hz.classList.contains('nw'), side: !!document.querySelector('.side .dzb, .side .pk'),
+        row: Math.abs((lg.top + lg.bottom) / 2 - (lv.top + lv.bottom) / 2) < 6, vtg: vis(document.querySelector('.vtg')), vsw: vis(document.querySelector('.vsw')) });
     });
-    const want = w < 560 ? '{"hdr":true,"dot":true,"side":false,"row":true}' : '{"hdr":false,"dot":true,"side":true,"row":false}';
-    if (hd !== want) bad('fejléc (' + w + ' px): a napi rejtvény / Puska gombok helye hibás: ' + hd);
+    const want = '{"hdr":true,"dot":true,"side":false,"row":true,"vtg":' + (w < 560) + ',"vsw":' + (w >= 560) + '}';
+    if (hd !== want) bad('fejléc (' + w + ' px): a gombok helye hibás: ' + hd);
   }
+  /* hang gomb: az állapotot mutatja, kapcsol */
+  const sb = await page.evaluate(() => { const b = document.getElementById('snd'), a = b.getAttribute('aria-pressed'); b.click(); const c = b.getAttribute('aria-pressed'); b.click(); return a + c + b.getAttribute('aria-pressed'); });
+  if (sb !== 'falsetruefalse') bad('hang gomb: hibás állapot: ' + sb);
+  /* a lista/térkép gomb vált */
+  await page.setViewportSize({ width: 390, height: 900 });
+  const vt = await page.evaluate(() => { setHomeView('list'); document.querySelector('.vtg').click(); const a = !!document.querySelector('.map'); document.querySelector('.vtg').click(); return a + ',' + !document.querySelector('.map'); });
+  if (vt !== 'true,true') bad('lista/térkép gomb: nem vált: ' + vt);
+  /* Segédletek: három bejárat, a Vissza gomb oda vezet vissza */
+  const rf = await page.evaluate(() => { refs(); const n = document.querySelectorAll('.rfi').length; document.querySelectorAll('.rfi')[2].click(); const pk = /Puska/.test(document.querySelector('#v h2').textContent);
+    const back = document.querySelector('.pgb button, .pgb .pback'); back.click(); return n + ',' + pk + ',' + /Segédletek/.test(document.querySelector('#v h2').textContent); });
+  if (rf !== '3,true,true') bad('Segédletek: hibás: ' + rf);
   await page.setViewportSize({ width: 1280, height: 900 });
 
   /* teknőc-fejezet: külön fül, rajzfeladatnál a rossz rajz nem fogadható el */

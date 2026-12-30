@@ -254,9 +254,9 @@ function rnHtml(code, opt) {
     (opt.check ? '<button class="btn ck" onclick="rnCheck(\'' + id + '\')">✔ Ellenőrzés</button>' : "") +
     (opt.notrace ? "" : '<button class="btn gh" onclick="rnTrace(\'' + id + '\')">🔍 Lépésenként</button>') +
     '<button class="btn gh" onclick="rnReset(\'' + id + '\')">↺ Eredeti kód</button>' +
-    '<button class="btn gh" onclick="rnSave(\'' + id + '\')">💾 Mentés .py fájlba</button>' +
+    '<button class="btn gh" onclick="rnSave(\'' + id + '\')" title="A program letöltése .py fájlként">💾 Letöltés</button>' +
     (opt.share ? '<button class="btn gh" onclick="rnShare(\'' + id + '\')">🔗 Megosztás linkkel</button>' : "") +
-    (opt.file ? '<label class="btn gh fl">📎 .py betöltése<input type="file" accept=".py,.txt,text/plain" onchange="rnFile(event,\'' + id + '\')" hidden></label>' : "") +
+    (opt.file ? '<label class="btn gh fl" title="Saját .py fájl feltöltése a szerkesztőbe">📎 Feltöltés<input type="file" accept=".py,.txt,text/plain" onchange="rnFile(event,\'' + id + '\')" hidden></label>' : "") +
     '</div><pre class="rout" aria-live="polite"></pre><div class="rres"></div><div class="rtr"></div></div>';
 }
 
@@ -482,7 +482,7 @@ function b64d(t) {
 function rnShare(id) {
   var r = $(id), code = r.querySelector("textarea").value, i = r.querySelector(".rin");
   var url = location.href.split("#")[0] + "#k=" + b64e(JSON.stringify({ c: code, i: i ? i.value : "" }));
-  if (url.length > 7000) { toast("A program túl hosszú ahhoz, hogy linkbe férjen. Mentsd .py fájlba (💾), és úgy küldd el."); return; }
+  if (url.length > 7000) { toast("A program túl hosszú ahhoz, hogy linkbe férjen. Töltsd le (💾 Letöltés), és a fájlt küldd el."); return; }
   var done = function () { toast("A link a vágólapra került. Aki megnyitja, a Kódszerkesztőben látja a programodat."); };
   var fb = function () {
     var box = r.querySelector(".rres");

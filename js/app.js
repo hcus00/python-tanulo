@@ -218,18 +218,20 @@ function home() {
   reviewMode = false;
   updateHeader();
   var L = topics(curGrade), n = L.filter(function (_, i) { return isDone(curGrade + "-" + i); }).length, mk = mistakes().length;
-  var nx = -1, hv = homeView(), dz = dzSolvedToday();
+  var nx = -1, hv = homeView();
   L.forEach(function (_, i) { if (nx < 0 && !isDone(curGrade + "-" + i)) nx = i; });
   setV('<div class="layout"><aside class="side" id="side" aria-label="Keresés, évfolyamok és eszközök">' +
-    '<input id="sq" class="o sq" type="search" aria-label="Keresés a tananyagban" placeholder="Keresés a tananyagban…" oninput="srch(this.value)" autocomplete="off">' +
+    '<div class="sqr"><input id="sq" class="o sq" type="search" aria-label="Keresés a tananyagban" placeholder="Keresés a tananyagban…" oninput="srch(this.value)" autocomplete="off">' +
+      /* telefonon egyetlen gomb vált a lista és a térkép között (a kereső mellett) */
+      '<button class="btn gh vtg" onclick="setHomeView(\'' + (hv === "map" ? "list" : "map") + '\')" aria-label="' + (hv === "map" ? "Lista nézet" : "Térkép nézet") +
+        '" title="' + (hv === "map" ? "Váltás lista nézetre" : "Váltás térkép nézetre") + '">' + (hv === "map" ? "☰" : "🗺️") + "</button></div>" +
     '<div class="sx"><div class="tabs">' + GRADES.map(function (y) { return '<button class="' + (y == curGrade ? "on" : "") +
       '" aria-label="' + GRADE_NAME[y] + '" aria-pressed="' + (y == curGrade) + '" onclick="curGrade=' + y + ';home()">' + GRADE_SHORT[y] + "</button>"; }).join("") + "</div>" +
     '<div class="prog"><span>' + GRADE_NAME[curGrade] + "</span><span>" + n + "/" + L.length + " téma kész</span></div>" +
     '<div class="bar"><i style="width:' + n / L.length * 100 + '%"></i></div>' +
     (nx >= 0 ? '<button class="btn go" onclick="lesson(' + nx + ')">▶ ' + (n ? "Folytatás" : "Kezdés") + ": " + (nx + 1) + ". " + L[nx].n + "</button>" : "") +
-    '<button class="btn dzb' + (dz ? " d" : "") + '" onclick="daily()">🧠 Napi rejtvény' + (dz ? ' <span class="dzk">✓ kész</span>' : dzStreak() ? ' <span class="dzk">🔥 ' + dzStreak() + "</span>" : "") + "</button>" +
     '<div class="tools">' + btnHtml("⌨️ Kódszerkesztő", "play()", "gh") + btnHtml("🤖 Robot-labirintus", "robots()", "gh") + btnHtml("🧩 Mini-projektek", "projects()", "gh") +
-      btnHtml("🎓 Érettségi mód", "exams()", "gh") + btnHtml("🧾 Puska", "cheat()", "gh pk") +
+      btnHtml("🎓 Érettségi mód", "exams()", "gh") +
     (mk ? '<button class="btn gh rv" onclick="review()">🔁 Ismétlő (' + mk + ")</button>" : "") + "</div></div></aside>" +
     '<div class="mn"><div class="mhr"><h2 class="mh">' + GRADE_NAME[curGrade] + "</h2>" +
       '<div class="tabs vsw" role="group" aria-label="Nézet"><button class="' + (hv === "list" ? "on" : "") + '" aria-pressed="' + (hv === "list") +
@@ -720,10 +722,8 @@ function fixScroll() {
 
 /* ---- fejléc-menü: Eredmények, Szószedet, Puska, Információ ---- */
 /* [ikon, felirat, onclick, data-i]; az ikon és a felirat függvény is lehet (például a hangok kapcsolója) */
-var MENU = [["🏅", "Eredmények", "awards()"], ["📖", "Szószedet és hibakártyák", "gloss()"], ["📝", "Feladatlap generátor", "sheet()"],
-  ["📽️", "Kivetítős kvíz (tanároknak)", "quiz()"],
-  [function () { return SND.on ? "🔊" : "🔇"; }, function () { return "Hangok: " + (SND.on ? "be" : "ki"); }, "sndToggle()", "snd"],
-  ["ℹ️", "Információ", "info()", "inf"]];
+var MENU = [["📚", "Szószedet, hibakártyák, puska", "refs()"], ["📝", "Feladatlap generátor", "sheet()"],
+  ["📽️", "Kivetítős kvíz (tanároknak)", "quiz()"], ["ℹ️", "Információ", "info()", "inf"]];
 function menuDot() {
   var n = false; try { n = infoNew(); } catch (e) {}
   var b = $("mnb"); if (b) b.classList.toggle("nw", n);
@@ -789,4 +789,5 @@ if (CANSW) navigator.serviceWorker.register("sw.js").catch(function () {});
 })();
 
 menuDot();
+sndBtn();
 if (!route()) home();

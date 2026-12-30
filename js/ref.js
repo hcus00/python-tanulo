@@ -21,11 +21,24 @@ function refCards() {
 }
 
 var REFT = [["sz", "📖 Szószedet"], ["hk", "⚠️ Hibakártyák"]];
+/* Segédletek: a szószedet, a hibakártyák és a puska közös kiindulópontja (a ☰ menüből) */
+function refs() {
+  reviewMode = false;
+  scrollTo(0, 0);
+  var C = [["📖", "Szószedet", "A Python és a programozás fogalmai röviden, példákkal, kereshetően.", "gloss('sz')"],
+    ["🃏", "Hibakártyák", "A gyakori hibaüzenetek jelentése, okai és javítása.", "gloss('hk')"],
+    ["🧾", "Puska", "A leckék kulcsgondolatai évfolyamonként, nyomtatható formában.", "cheat()"]];
+  setV(pgCard("", "📚 Segédletek", "home()", "Összes téma") +
+    '<p class="mut">Ha elakadsz, vagy ismételni szeretnél, itt mindent egy helyen megtalálsz.</p><div class="rfc">' +
+    C.map(function (c) {
+      return '<button class="rfi" onclick="' + c[3] + '"><span class="rfe" aria-hidden="true">' + c[0] + '</span><span><b>' + c[1] + "</b><br><span class=\"mut\">" + c[2] + "</span></span></button>";
+    }).join("") + "</div></div>", "nar");
+}
 function gloss(tab) {
   reviewMode = false;
   scrollTo(0, 0);
   var cur = tab || "sz";
-  setV(pgCard("info", "📖 Szószedet és hibakártyák", "home()", "Összes téma") +
+  setV(pgCard("info", "📖 Szószedet és hibakártyák", "refs()", "Segédletek") +
     '<div class="tabs itabs" role="group" aria-label="A szószedet lapjai">' + REFT.map(function (t) {
       return '<button id="rt_' + t[0] + '" class="' + (t[0] === cur ? "on" : "") + '" aria-pressed="' + (t[0] === cur) +
           '" onclick="glTab(\'' + t[0] + '\')">' + t[1] + "</button>";
@@ -73,7 +86,7 @@ function cheat(y) {
   reviewMode = false;
   scrollTo(0, 0);
   if (y) cheatGrade = y;
-  var h = pgCard("cheat", "🧾 Puska", "home()", "Összes téma", hdBtn("🖨", "Nyomtatás", "print()", "Nyomtatás vagy mentés PDF-ként")) +
+  var h = pgCard("cheat", "🧾 Puska", "refs()", "Segédletek", hdBtn("🖨", "Nyomtatás", "print()", "Nyomtatás vagy mentés PDF-ként")) +
       '<p class="mut noprint">A leckék kulcsgondolataiból és összefoglalásaiból készül, évfolyamonként. A <b>Nyomtatás</b> gombbal papírra vagy PDF-be mentheted.</p>' +
     '<div class="tabs itabs noprint" role="group" aria-label="Évfolyam">' + GRADES.map(function (g) {
       return '<button class="' + (g == cheatGrade ? "on" : "") + '" aria-pressed="' + (g == cheatGrade) + '" onclick="cheat(' + g + ')">' + GRADE_SHORT[g] + "</button>";

@@ -13,7 +13,10 @@ footer.site b{color:var(--tx);font-weight:600}
 h1{font-size:22px;margin:0}
 .st>span,.st button{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:4px 12px;color:var(--tx);font:inherit}
 .st button{cursor:pointer}
-.st>.hph{display:none}
+.st>.hph{display:inline-flex;position:relative;min-width:var(--hc);padding:0 12px;font-size:16px}
+.st>.hph.nw::after{top:4px;right:4px}
+.hdl{display:none;font-size:14px}
+@media(min-width:1100px){.hdl{display:inline}}
 .tabs button{flex:1;padding:10px;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--tx);font:inherit;font-weight:600;cursor:pointer}
 .tabs button.on{background:var(--ac);color:var(--onac);border-color:var(--ac)}
 .bar{height:8px;background:var(--bd);border-radius:8px;overflow:hidden;margin-bottom:12px}
@@ -191,6 +194,8 @@ ul.exl pre{margin:4px 0 8px;white-space:pre-wrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:3px solid var(--ac);outline-offset:2px}
 .ed textarea:focus-visible{outline:none}
+/* szövegmezők: a fókuszkeret a mezőn belül van, így nem ér össze az alatta lévő gombbal */
+input.o:focus-visible,textarea.o:focus-visible,select.o:focus-visible,.rin:focus-visible,.sq:focus-visible{outline:none;border-color:var(--ac);box-shadow:inset 0 0 0 2px var(--ac)}
 .ed:focus-within{border-color:var(--ac);box-shadow:0 0 0 3px var(--ac)}
 .kbh{margin:4px 0 0;font-size:13px;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -683,17 +688,15 @@ select.o,input.o{min-height:var(--h)}
 
 /* telefon */
 @media(max-width:560px){
-  header{flex-direction:column;align-items:stretch;gap:8px}
-  /* telefonon a szint saját, teljes szélességű sort kap (hosszú sáv), alatta a sorozat, a napi cél, a menü és a téma */
-  .st{justify-content:flex-start;flex-wrap:wrap;row-gap:8px}
-  .st>#lv{flex:1 1 100%;order:-1;min-width:0}
-  .st>.mw{margin-left:auto}
-  /* telefonon a napi rejtvény és a Puska a fejlécbe kerül, az oldalsávból eltűnik */
-  .st>.hph{display:inline-flex;position:relative;min-width:var(--hc);padding:0 12px;font-size:16px}
-  .st>.hph.nw::after{top:4px;right:4px}
-  .side .dzb,.side .tools .pk{display:none}
-  .side .tools .btn:last-child:nth-child(odd){grid-column:auto}
-  .side .tools .rv:nth-child(6){grid-column:1/-1}
+  /* telefonon az első sor: a logó és mellette a szintjelző; a második sor: sorozat, napi cél, napi rejtvény, majd jobbra a hang, a menü és a téma */
+  header{gap:8px}
+  .st{display:contents}
+  header>h1{order:0;flex:none}
+  .st>#lv{order:1;flex:1 1 0;min-width:0}
+  header::after{content:"";order:1;flex-basis:100%;height:0}
+  .st>:not(#lv){order:2}
+  .st>#snd{margin-left:auto}
+  .lvx{display:none}
   .rb,.trys,.acts,.shui .shact{gap:8px}
   .rb .btn,.trys .btn,.acts .btn,.shui .shact .btn{flex:1 1 calc(50% - 4px);padding:0 10px;font-size:14px}
   .pgt{font-size:22px}
@@ -744,6 +747,7 @@ input.tc.no{border-color:var(--bad);border:0;background:color-mix(in srgb,var(--
 /* ---- digitális feladatlap ---- */
 body.lapmode .st>:not(#th){display:none}
 body.lapmode header{flex-direction:row;align-items:center;flex-wrap:nowrap}
+body.lapmode header::after{display:none}
 body.lapmode #logo{pointer-events:none;cursor:default}
 .lapnf .rb .btn.ck,.lapnf button[onclick^="checkInput("],.lapnf button[onclick^="trCheck("],.lapnf button[onclick^="pzCheck("],.lapnf button[onclick^="lapKim("]{display:none}
 .o.sel{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--bg));font-weight:600}
@@ -838,6 +842,15 @@ body.lapmode #logo{pointer-events:none;cursor:default}
 .rbhelp summary{font-weight:700;cursor:pointer}
 
 /* ---- tanulási térkép ---- */
+.sqr{display:flex;gap:8px;align-items:stretch;margin-top:12px}
+@media(min-width:960px){.side .sqr{margin-top:0}}
+.sqr .sq{flex:1;min-width:0;margin-top:0}
+.vtg{display:none;margin-top:0;flex:none;min-width:var(--h);padding:0 12px}
+@media(max-width:560px){.vtg{display:inline-flex;align-items:center;justify-content:center}.vsw{display:none}}
+.rfc{display:grid;gap:10px;margin-top:12px}
+.rfi{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border:1px solid var(--bd);border-radius:var(--r);background:var(--card);color:var(--tx);font:inherit;text-align:left;cursor:pointer}
+.rfi:hover{border-color:var(--ac)}
+.rfe{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--ac) 10%,var(--card));font-size:22px}
 .mhr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin-bottom:12px}
 .mhr .mh{margin:0}
 .vsw{margin:0}

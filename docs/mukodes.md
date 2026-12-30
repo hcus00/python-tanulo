@@ -25,7 +25,7 @@ A `State` mezőinek rövid nevei (`State.t`, `State.dg`…) szándékosan maradt
 - A **Futtatás** a beolvasott értéket is kiírja a kérdés után, új sorban, mint egy valódi konzol; az ellenőrzések és az érettségi pontozás viszont a valódi Python kimenetével (echo nélkül, `live=False`) hasonlítanak.
 - A leckék kódpéldái alatt **▶ Kipróbálom** gomb nyitja meg a szerkesztőt (színezett kód, `Tab` / `Shift+Tab` behúzás, `Ctrl+Enter` futtat). Az `input()` a konzolból (vagy az előre megadott bemenetből) olvas.
 - A **💻 Programozz!** feladatoknál az **✔ Ellenőrzés** gomb több tesztadattal lefuttatja a programot, és összehasonlítja a kimenetet a várttal (a sorvégi szóköz és az utolsó üres sor nem számít). Siker esetén 15 XP jár, a téma teljesítéséhez nem kötelezők.
-- A **📎 .py betöltése** gombbal a tanuló a saját gépén (például Thonnyban) megírt fájlt is betöltheti. A **⌨️ Kódszerkesztő** (a témalistán) szabad programozásra való: bármilyen programot megírhatsz és futtathatsz benne.
+- A **📎 Feltöltés** gombbal a tanuló a saját gépén (például Thonnyban) megírt fájlt is betöltheti. A **⌨️ Kódszerkesztő** (a témalistán) szabad programozásra való: bármilyen programot megírhatsz és futtathatsz benne.
 - A **🔍 Lépésenként** gomb (Python Tutor-szerűen) soronként végigköveti a programot: kiemeli a következő sort, mutatja a változókat (a most megváltozottak kiemelve) és az addig kiírt szöveget. 400 lépés után megáll.
 - Ha a futtatás hibával áll le, a `js/hibak.js` szabálylistája **magyarul elmagyarázza** a hibaüzenetet, kiemeli a hibás sort, elírt változónévnél javaslatot is tesz. Új szabály: az `ERROR_CARDS` tömbbe vegyél fel egy `[reguláris kifejezés, függvény(találat, kód) → [jelentés, tanács]]` elemet.
 - A futtatás a [Pyodide](https://pyodide.org) (a böngészőben futó CPython) segítségével történik, első használatkor tölti le (kb. 10 MB). A végtelen ciklus 5 másodperc után leáll, a túl hosszú kimenet is.
@@ -64,7 +64,7 @@ Az emojik minden eszközön (Windows, Android, iOS, Linux) másképp néznek ki,
 
 ## Segédletek, rajzolás, projektek, megosztás
 
-- **Menü** (`js/app.js`, `menu()`): a fejléc ☰ gombja nyitja (Eredmények, Szószedet és hibakártyák, Feladatlap generátor, Információ; a Puska a kezdőlapon van). Billentyűzettel is kezelhető (nyilak, Esc), kívülre kattintva bezáródik; az „új” jelzést az `infoNew()` adja (`menuDot()`).
+- **Menü** (`js/app.js`, `menu()`): a fejléc ☰ gombja nyitja (Segédletek, Feladatlap generátor, Kivetítős kvíz, Információ). A **Segédletek** (`refs()`, js/ref.js) a Szószedet, a hibakártyák és a Puska közös kiindulópontja, ezek Vissza gombja ide vezet. Az Eredmények a fejléc szintjelzőjéről nyílik. Billentyűzettel is kezelhető (nyilak, Esc), kívülre kattintva bezáródik; az „új” jelzést az `infoNew()` adja (`menuDot()`).
 - **Szószedet, hibakártyák, puska** (`js/ref.js`): a `GLOS` (js/data/szotar.js) és a leckék `s[4]` doboztartalma alapján; a Puska a „Összefoglalás” (vagy „Ellenőrzőlista”) szakaszokat és a Kulcsgondolatokat gyűjti évfolyamonként, és nyomtatásra van felkészítve (`@media print`, `.noprint`).
 - **🔮 Előbb tippelek** (`js/runner.js`: `predOk`, `rnPredict`, `predGo`): csak olyan példára kínálja fel, amely nem olvas bemenetet, nem véletlen, és kiír valamit. A sor végi megjegyzéseket elrejti (`predCode`). A jó tipp példánként egyszer 3 XP (`State.pk`), a számlálók `State.pg` (tippek) és `State.pc` (találatok); jelvény: Jós (5), Látnok (25).
 - **Változódobozok** (`rnTr`): a nyomkövető a változókat dobozokban mutatja; a típust az érték szöveges alakjából a `vtype()` találja ki.
@@ -94,17 +94,17 @@ A fejléc ☰ menüjének „📝 Feladatlap generátor” eleme nyitja. A beál
 - **Keresés** a témalista tetején: ékezetfüggetlenül keres a témák és szakaszok szövegében. Egy találatra kattintva a lecke megnyílik, és rögtön a keresett alcímhez ugrik (`openL(év, lecke, szakasz)`).
 - **Lebegő lépegetés**: a leckék között a képernyő alján lebegő „← Előző / Következő →” gombok léptetnek (`nav()`, `.fnav`), gépelés közben elbújnak.
 - **Ugrás a leckén belül**: asztali nézetben az aktív lecke alatt az oldalsávban megjelenik az alcímek listája (`.toc .sub`, a görgetést követi: `scrollSpy()`), mobilon a lecke tetején egy lenyitható „☰ Ugrás a lecke részeihez” lista (`details.jump`). Az utolsó két elem a „Gyakorló feladatok” és a „💻 Programozz!” blokkra ugrik. A szakaszok azonosítója `sec-<sorszám>`, az ugrást a `jump(id)` végzi, a `lesson(i, goto)` függvény második paramétere pedig egy szakaszra ugrik betöltéskor.
-- **💾 Mentés .py fájlba**: minden szerkesztő eszköztárában van (`rnSave(id)`), a fájl neve `program.py`, feladatnál `feladat_<téma>_<sorszám>.py`.
+- **💾 Letöltés**: minden szerkesztő eszköztárában van (`rnSave(id)`), a fájl neve `program.py`, feladatnál `feladat_<téma>_<sorszám>.py`.
 
 ## Kalandok: hangok, főfeladat, robot, napi rejtvény, kvíz, térkép
 
-- **Hangeffektek** (`js/sound.js`): alapból kikapcsolva, a ☰ menüből kapcsolható (`sndToggle()`, `pyt-snd`). A hangokat a Web Audio API állítja elő (`SFX` tábla, `sfx("ok")`), hangfájl nincs. Jó / rossz válasz, jelvény, szintlépés, robotlépés, falnak ütközés, kvízóra.
+- **Hangeffektek** (`js/sound.js`): alapból kikapcsolva, a fejléc 🔊 gombjával kapcsolható (`sndToggle()`, `sndBtn()`, `pyt-snd`). iOS-en az első érintésnél „feloldja” az AudioContextet (`sndUnlock()`: folytatás + néma hangminta), bekapcsolt hangoknál a `navigator.audioSession.type` „playback”, így a némító kapcsoló sem némítja el (Safari 17+). A hangokat a Web Audio API állítja elő (`SFX` tábla, `sfx("ok")`), hangfájl nincs. Jó / rossz válasz, jelvény, szintlépés, robotlépés, falnak ütközés, kvízóra.
 - **Témazáró főfeladat** (`fofeladat` típus vagy `rajz` + `fofeladat: igen`, a feladatban `fo: 1`): a lecke `#fofel` kártyáján, 40 XP, jelvények: Bajnok, Hős, Legendás hős.
 - **Teknőcgrafika fejezet** (13-as „évfolyam”): rajzfeladatok (`dr` a mintarajz), ellenőrzés `rnCheckDraw()` → `turCompare()` (js/turtle.js: közös léptékű, 200×150-es raszter, a vonalak lefedettsége 2 képpontos tűréssel, színnel együtt).
 - **Robot-labirintus** (`js/robot.js`): `PY_ROBOT` a Python-oldali robot (`elore`, `balra`, `fal_elotte`, `celban`, `felvesz`…), első futtatáskor töltődik be. A `ROBOT_LEVELS` pályái `{id, t, dir, map | maps, d, code, m, tip}`: a térkép sorai `#` fal, `S` start, `G` cél, `*` gyémánt; a `maps` több változat, a programnak mindegyiken célba kell érnie. A `m` mintamegoldás sorainak száma a 3 csillag határa (≤ +3 sor: 2 csillag). Csillagonként 10 XP (`State.rb`), jelvények: Robotpilóta, Labirintusmester, Tökéletes robot. A teszt minden pálya mintamegoldását lefuttatja.
 - **Napi rejtvény** (`js/daily.js`): a dátum és az évfolyam hasítójából sorsolt, nem kódolós feladat (mindenkinek ugyanaz). A virtuális `TOPICS["0-1"]` témában jelenik meg; az `onCorrect()`/`bad()` a `dzOk()`/`dzBad()` függvényhez ágazik. 20 XP, elsőre +10; `State.dz` a sorozat. Jelvények: Fejtörő, Rejtvényfejtő, Rejtvénymester.
 - **Kivetítős kvíz** (`js/quiz.js`, ☰ menü): tanári, projektoros nézet a teszt- és rövid beírós feladatokból. Beállítás (`pyt-qz`): évfolyam, témák, kérdésszám, időkorlát. Billentyűk: Szóköz/→ megoldás és tovább, ← vissza, F teljes képernyő, Esc kilépés. Eredményt nem tárol.
-- **Tanulási térkép** (`js/map.js`): a kezdőlapon Lista / Térkép nézet (`pyt-view`). Kanyargó ösvény (SVG), kész, aktuális („Itt tartasz”) és mérföldkő (minden 4.) állomásokkal; a feliratok szélessége konténer-egységgel (`cqw`) igazodik.
+- **Tanulási térkép** (`js/map.js`): a kezdőlapon Lista / Térkép nézet (`pyt-view`; telefonon egyetlen `.vtg` gomb a kereső mellett). Kanyargó ösvény (SVG), kész, aktuális („Itt tartasz”) és mérföldkő (minden 4.) állomásokkal; a feliratok szélessége konténer-egységgel (`cqw`) igazodik.
 
 ## Lábléc
 
