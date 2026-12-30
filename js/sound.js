@@ -1,4 +1,4 @@
-/* Hangeffektek (alapból kikapcsolva; a fejléc ☰ menüjében kapcsolható, a beállítás a böngészőben marad: pyt-snd).
+/* Hangeffektek (alapból kikapcsolva; a fejléc hang gombjával kapcsolható, a beállítás a böngészőben marad: pyt-snd).
    Nincs hangfájl: a hangokat a Web Audio API állítja elő (rövid szinuszos / háromszög hangok), így offline is működnek. */
 var SND = { on: false, ctx: null };
 try { SND.on = localStorage.getItem("pyt-snd") === "1"; } catch (e) {}
@@ -13,11 +13,34 @@ var SFX = {
   bump: [[120, 0, .18, "square"]],
   tick: [[1200, 0, .03, "square"]]
 };
+/* iOS (Safari): a hang csak akkor szól, ha az AudioContext egy érintés / kattintás közben indult el, ezért az első
+   felhasználói műveletnél „feloldjuk” (folytatjuk, és lejátszunk egy néma hangmintát). Az audioSession „playback”
+   típusa mellett a némító kapcsoló sem némítja el (Safari 17+); csak bekapcsolt hangoknál állítjuk át. */
+function sndCtx() {
+  if (!SND.ctx) { var A = window.AudioContext || window.webkitAudioContext; if (!A) return null; SND.ctx = new A(); }
+  return SND.ctx;
+}
+function sndSession() {
+  try { if (navigator.audioSession) navigator.audioSession.type = SND.on ? "playback" : "auto"; } catch (e) {}
+}
+function sndUnlock() {
+  if (!SND.on) return;
+  try {
+    var C = sndCtx();
+    if (!C) return;
+    sndSession();
+    if (C.state !== "running") C.resume();
+    var b = C.createBuffer(1, 1, 22050), s = C.createBufferSource();
+    s.buffer = b; s.connect(C.destination); s.start(0);
+  } catch (e) {}
+}
+["pointerdown", "touchend", "keydown"].forEach(function (ev) { addEventListener(ev, sndUnlock, { passive: true, capture: true }); });
 function sfx(k) {
   if (!SND.on || !SFX[k]) return;
   try {
-    var C = SND.ctx || (SND.ctx = new (window.AudioContext || window.webkitAudioContext)());
-    if (C.state === "suspended") C.resume();
+    var C = sndCtx();
+    if (!C) return;
+    if (C.state !== "running") C.resume();
     var t0 = C.currentTime + .01;
     SFX[k].forEach(function (n) {
       var o = C.createOscillator(), g = C.createGain();
@@ -34,6 +57,16 @@ function sfx(k) {
 function sndToggle() {
   SND.on = !SND.on;
   try { localStorage.setItem("pyt-snd", SND.on ? "1" : "0"); } catch (e) {}
-  if (SND.on) sfx("ok");
+  sndSession();
+  if (SND.on) { sndUnlock(); sfx("ok"); }
+  sndBtn();
   toast(SND.on ? "🔊 Hangok bekapcsolva" : "🔇 Hangok kikapcsolva");
+}
+/* a fejléc hang gombja: az ikon és a felirat az állapotot mutatja */
+function sndBtn() {
+  var b = $("snd");
+  if (!b) return;
+  b.innerHTML = SND.on ? "🔊" : "🔇";
+  b.setAttribute("aria-pressed", SND.on);
+  b.title = SND.on ? "Hangok: be (kattints a kikapcsoláshoz)" : "Hangok: ki (kattints a bekapcsoláshoz)";
 }

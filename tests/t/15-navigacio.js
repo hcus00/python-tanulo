@@ -58,7 +58,7 @@ module.exports = async function (T) {
   if (/évf/.test(tabs.split(',').map(x => x.split('|')[0]).join(','))) bad('az évfolyamgombokon még szerepel az „évf.” felirat: ' + tabs);
   /* .py mentése */
   await page.evaluate(() => play());
-  const [textHtml] = await Promise.all([page.waitForEvent('download'), page.click('text=Mentés .py fájlba')]);
+  const [textHtml] = await Promise.all([page.waitForEvent('download'), page.click('text=Letöltés')]);
   if (textHtml.suggestedFilename() !== 'program.py') bad('mentés: a fájl neve ' + textHtml.suggestedFilename());
   const txt = fs.readFileSync(await textHtml.path(), 'utf8');
   if (!/input\(/.test(txt) || !txt.endsWith('\n')) bad('mentés: a letöltött fájl tartalma hibás: ' + JSON.stringify(txt.slice(0, 60)));

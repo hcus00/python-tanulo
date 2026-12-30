@@ -9,13 +9,13 @@ module.exports = async function (T) {
     await page.reload(); await page.waitForSelector('.side .tools');
     /* kezdőlap és fejléc-menü */
     const hb = await page.$$eval('.side .tools .btn', e => e.map(x => x.textContent.trim()));
-    if (hb.length > 5 || hb.some(t => /Eredmények|Információ|Offline|generátor/.test(t)) || !hb.some(t => /Puska/.test(t))) bad('kezdőlap: túl sok vagy nem oda való gomb:', hb.join(' | '));
+    if (hb.length > 5 || hb.some(t => /Eredmények|Információ|Offline|generátor/.test(t)) || hb.some(t => /Puska/.test(t))) bad('kezdőlap: túl sok vagy nem oda való gomb:', hb.join(' | '));
     await page.click('#mnb');
     const mi = await page.$$eval('#mnl button', e => e.map(x => x.textContent.trim()));
-    if (mi.length !== 6 || !(await page.$eval('#mnb', e => e.getAttribute('aria-expanded') === 'true'))) bad('menü: elemek / aria-expanded', mi.join('|'));
+    if (mi.length !== 4 || !(await page.$eval('#mnb', e => e.getAttribute('aria-expanded') === 'true'))) bad('menü: elemek / aria-expanded', mi.join('|'));
     await page.keyboard.press('Escape');
     if (!(await page.$eval('#mnl', e => e.hidden)) || (await page.evaluate(() => document.activeElement.id)) !== 'mnb') bad('menü: az Esc nem zárja be / nem ad vissza fókuszt');
-    for (const [i, re] of [[0, /Eredmények|Jelvény|Szint/], [1, /Szószedet/], [2, /Feladatlap generátor/], [3, /Kivetítős kvíz/], [5, /Információ/]]) {
+    for (const [i, re] of [[0, /Segédletek/], [1, /Feladatlap generátor/], [2, /Kivetítős kvíz/], [3, /Információ/]]) {
       await page.click('#mnb'); await page.click('#mnl button:nth-child(' + (i + 1) + ')');
       const h = await page.$eval('#v h2', e => e.textContent).catch(() => '');
       if (!re.test(h)) bad('menü: a(z) ' + (i + 1) + '. elem rossz oldalt nyit:', h);
