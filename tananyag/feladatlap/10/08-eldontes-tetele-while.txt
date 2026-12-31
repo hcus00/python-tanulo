@@ -72,20 +72,22 @@ tesztek:
 - 2\n10\n10
 
 ### kod
-kerdes: Olvass be egy szót. Döntsd el, hogy van-e benne magánhangzó az <code>a, e, i, o, u</code> betűk közül (csak kisbetűket vizsgálj). Írd ki: <code>van</code> vagy <code>nincs</code>.
+kerdes: A <code>jegyek</code> lista egy tanuló jegyeit tartalmazza. Döntsd el <b>while ciklussal</b>, hogy van-e köztük elégtelen (1-es). Írd ki: <code>van</code> vagy <code>nincs</code>. Az első sort ne módosítsd.
 kezdokod: |
-  szo = input()
+  jegyek = [4, 5, 3, 1, 4]
 megoldas: |
-  szo = input()
+  jegyek = [4, 5, 3, 1, 4]
   i = 0
-  while i < len(szo) and szo[i] not in "aeiou":
+  while i < len(jegyek) and jegyek[i] != 1:
       i += 1
-  if i < len(szo):
+  if i < len(jegyek):
       print("van")
   else:
       print("nincs")
 tesztek:
-- python
-- brr
-- alma
-- krt
+- |
+     || pre: jegyek = [4, 5, 3, 1, 4]
+- |
+     || pre: jegyek = [5, 5, 4]
+- |
+     || pre: jegyek = [1]

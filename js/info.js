@@ -4,6 +4,13 @@
  * és ettől látják a diákok a „új” jelzést az Információ gombon, amíg meg nem nyitják az Újdonságok lapot).
  */
 var NEWS = [
+  { v: "2026.12.31", d: "2026. december 31.", t: "Feladatcsere, folyamatábrák, átdolgozott 9. évfolyamos lecke", i: [
+    "📝 Feladatlap generátor: egy-egy feladat külön is lecserélhető (🔄 gomb az előnézetben), a többi marad. Beállítható, hogy legyen-e folyamatábrás feladat.",
+    "📖 A szöveg hosszát és a karakterek indexelését a 9. évfolyam 4. leckéje helyett a 11. évfolyam <b>Szövegek és listák</b> leckéje tanítja; a 9. és 10. évfolyam feladatai nem építenek rá.",
+    "📽️ A kivetítős kvíz teljes képernyőn csak a kvízfelületet mutatja.",
+    "⌨️ Javítás: a Shift+Tab (és telefonon a ⇤ gomb) a sor elején maradt kurzorral csak a behúzást veszi el, nem ugrik az előző sor végére.",
+    "🔊 A hang és a téma gomb egymás mellé került a fejlécben."
+  ] },
   { v: "2026.12.30", d: "2026. december 30.", t: "Rendezettebb fejléc és menü", i: [
     "🧠 A <b>Napi rejtvény</b> és a <b>🔊 hang</b> gomb a fejlécbe, a szintjelző mellé került (gépen és telefonon is). Telefonon a logó és a szintjelző egy sorban van.",
     "📚 Új <b>Segédletek</b> oldal a ☰ menüben: a Szószedet, a hibakártyák és a Puska egy helyen. Az Eredményeket a szintjelzőre kattintva éred el.",
@@ -17,7 +24,7 @@ var NEWS = [
     "⚔️ Minden téma végén <b>témazáró főfeladat</b>: nehezebb, többrészes program, 40 XP és új jelvények.",
     "🧠 <b>Napi rejtvény</b> a kezdőlapon: minden nap új feladat, ugyanaz az egész osztálynak; sorozatot építhetsz.",
     "🗺️ <b>Tanulási térkép</b>: a témalista helyett ösvényként is láthatod, hol tartasz.",
-    "📽️ <b>Kivetítős kvíz</b> tanároknak (☰ menü): nagy betűs kérdések kivetítőre, időzítővel.",
+    "📽️ <b>Kivetítős kvíz</b> (☰ menü): nagy betűs kérdések kivetítőre, időzítővel.",
     "🔊 Bekapcsolható <b>hangeffektek</b> (☰ menü).",
     "📱 Telefonon a <b>Napi rejtvény</b> és a <b>Puska</b> a fejlécbe, a napi cél mellé került (piros pötty jelzi, ha a mai rejtvény még vár rád)."
   ] },

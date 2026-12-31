@@ -94,6 +94,29 @@ module.exports = async function (T) {
     if (!/Jelölj be legalább egy témát/.test(r.none) || !/\|0$/.test(r.none)) bad('feladatlap: téma nélkül hibás a viselkedés', r.none);
     if (r.emelt < 1) bad('feladatlap: az évfolyam jelölőnégyzete nem jelöli a témákat');
     if (r.miss.length) bad('feladatlap: a bank egyes feladatai nem rajzolhatók ki:', JSON.stringify(r.miss));
+    /* egy feladat cseréje: csak az a feladat változik, a B csoport párja is; a digitális link viszi a cserét; folyamatábrás feladat: legalább egy / ne legyen */
+    const rr = await page.evaluate(() => {
+      sheetCfg = null; curGrade = 9; sheet();
+      document.querySelectorAll('input[data-k]').forEach(e => { e.checked = /^9-/.test(e.dataset.k); });
+      document.getElementById('shsd').value = 'CSERE1'; document.querySelector('input[name="shgrp"][value="2"]').click(); shUpd();
+      const ids = g => sheetDoc.groups[g].L.map(x => x.it.id);
+      const a0 = ids(0), b0 = ids(1), btn = document.querySelectorAll('#shdoc .shrr');
+      const o = { btns: btn.length === a0.length };
+      btn[1].click();
+      const a1 = ids(0), b1 = ids(1);
+      o.one = a1.filter((x, i) => x !== a0[i]).length === 1 && a1[1] !== a0[1];
+      o.bOne = b1.filter((x, i) => x !== b0[i]).length <= 1;
+      const lk = JSON.parse(b64d(lapLink(0).split('#lap=')[1])); o.link = JSON.stringify(lk.rr) === JSON.stringify(sheetCfg.rr) && Object.keys(lk.rr).length === 1;
+      document.getElementById('shsd').value = 'CSERE2'; shUpd(); o.reset = Object.keys(sheetCfg.rr).length === 0;
+      const fc = () => sheetDoc.groups[0].L.filter(x => shIsFc(x.it.q)).length;
+      document.querySelector('input[name="shfcm"][value="none"]').click(); o.none = fc() === 0;
+      let mins = 0;
+      for (const sd of ['F1', 'F2', 'F3', 'F4', 'F5']) { document.getElementById('shsd').value = sd; document.querySelector('input[name="shfcm"][value="min"]').click(); shUpd(); if (fc() >= 1) mins++; }
+      o.min = mins === 5;
+      document.querySelector('input[name="shfcm"][value="any"]').click();
+      return JSON.stringify(o);
+    });
+    if (rr !== '{"btns":true,"one":true,"bOne":true,"link":true,"reset":true,"none":true,"min":true}') bad('feladatlap: feladatcsere / folyamatábra-beállítás hibás: ' + rr);
     console.log('  a bankból kirajzolható feladat: ' + r.n + ' (ebből feladatlap-bank: ' + r.nWB + ')');
     if (r.nWB < 300) bad('feladatlap: kevés a feladatlap-bank feladata', r.nWB);
     /* nyomtatási nézet: csak a lap látszik, nem lóg ki */

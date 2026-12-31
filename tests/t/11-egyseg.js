@@ -4,7 +4,7 @@ module.exports = async function (T) {
   const { page, ctx, browser, base, bad, section, AXE, fs, path, ROOT } = T;
   /* ---------- 4f2. egységes felület: oldalfej, Vissza gomb, méretek ---------- */
     section('Egységes felület (Vissza gomb, címek, gombméretek, túlcsordulás)');
-    const VIEWS = [['awards()', 'home()'], ['info()', 'home()'], ['gloss()', 'home()'], ['cheat()', 'home()'], ['projects()', 'home()'], ["project('kocka')", 'projects()'], ['play()', 'home()'], ['exams()', 'home()'], ['exSetup(0)', 'exams()'], ['review()', 'home()']];
+    const VIEWS = [['awards()', 'home()'], ['info()', 'home()'], ['gloss()', 'refs()'], ['cheat()', 'refs()'], ['refs()', 'home()'], ['projects()', 'home()'], ["project('kocka')", 'projects()'], ['play()', 'home()'], ['exams()', 'home()'], ['exSetup(0)', 'exams()'], ['review()', 'home()']];
     for (const [w, h] of [[1280, 800], [768, 900], [390, 844]]) {
       await page.setViewportSize({ width: w, height: h });
       for (const [js, back] of VIEWS) {

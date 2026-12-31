@@ -276,38 +276,46 @@ kod: |
 
 ### fofeladat
 id: 14
-kerdes: <b>Jelszó-ellenőrző.</b> Olvass be egy jelszót. Három szabály: legalább 8 karakter, van benne számjegy, van benne nagybetű. Minden szabályra írd ki: <code>Hossz: rendben</code> / <code>Hossz: rövid</code>, <code>Számjegy: van</code> / <code>Számjegy: nincs</code>, <code>Nagybetű: van</code> / <code>Nagybetű: nincs</code>. Az utolsó sor: <code>Erős jelszó</code>, ha mindhárom teljesül, különben <code>Gyenge jelszó</code>. A számjegyet és a nagybetűt <b>while ciklussal</b> keresd (eldöntés), amely megáll, amint talált egyet.
+kerdes: <b>Hőmérséklet-figyelő.</b> A <code>meresek</code> lista egy hét napi hőmérsékleteit tartalmazza (egész számok, °C). Három kérdésre válaszolj, mindegyiket <b>while ciklussal</b> (eldöntés), amely megáll, amint eldőlt a válasz: volt-e fagy (0 alatti érték: <code>Fagy: volt</code> / <code>Fagy: nem volt</code>), volt-e hőség (35 fölötti érték: <code>Hőség: volt</code> / <code>Hőség: nem volt</code>), és minden mérés hihető-e, azaz -30 és 50 között van-e (<code>Adatok: rendben</code> / <code>Adatok: hibás</code>). Az utolsó sor: <code>Kellemes hét</code>, ha nem volt se fagy, se hőség, és az adatok rendben vannak, különben <code>Szélsőséges hét</code>. <b>Az első sort ne módosítsd.</b>
 kezdokod: |
-  jelszo = input()
+  meresek = [12, 15, 18, 21, 19, 16, 14]
 megoldas: |
-  jelszo = input()
-  if len(jelszo) >= 8:
-      print("Hossz: rendben")
-  else:
-      print("Hossz: rövid")
+  meresek = [12, 15, 18, 21, 19, 16, 14]
   i = 0
-  while i < len(jelszo) and not ("0" <= jelszo[i] <= "9"):
+  while i < len(meresek) and not (meresek[i] < 0):
       i += 1
-  szam = i < len(jelszo)
-  if szam:
-      print("Számjegy: van")
+  fagy = i < len(meresek)
+  if fagy:
+      print("Fagy: volt")
   else:
-      print("Számjegy: nincs")
+      print("Fagy: nem volt")
   i = 0
-  while i < len(jelszo) and not ("A" <= jelszo[i] <= "Z"):
+  while i < len(meresek) and not (meresek[i] > 35):
       i += 1
-  nagy = i < len(jelszo)
-  if nagy:
-      print("Nagybetű: van")
+  hoseg = i < len(meresek)
+  if hoseg:
+      print("Hőség: volt")
   else:
-      print("Nagybetű: nincs")
-  if len(jelszo) >= 8 and szam and nagy:
-      print("Erős jelszó")
+      print("Hőség: nem volt")
+  i = 0
+  while i < len(meresek) and -30 <= meresek[i] <= 50:
+      i += 1
+  rendben = i == len(meresek)
+  if rendben:
+      print("Adatok: rendben")
   else:
-      print("Gyenge jelszó")
+      print("Adatok: hibás")
+  if not fagy and not hoseg and rendben:
+      print("Kellemes hét")
+  else:
+      print("Szélsőséges hét")
 tesztek:
-- Titok2024
-- alma
-- hosszujelszo1
-- NAGYBETUS
-segitseg: Az eldöntés mintája: <code>while i &lt; len(jelszo) and not (feltétel): i += 1</code>, utána a válasz <code>i &lt; len(jelszo)</code>.
+- |
+     || pre: meresek = [12, 15, 18, 21, 19, 16, 14]
+- |
+     || pre: meresek = [-3, 2, 5, 38, 30, 20, 10]
+- |
+     || pre: meresek = [10, 12, 99, 14, 15, 16, 17]
+- |
+     || pre: meresek = [-35, 0, 0, 0, 0, 0, 0]
+segitseg: Mindhárom kérdés eldöntés: az index addig nő, amíg a lista végére nem érünk, és még nem találtunk megfelelő (illetve a harmadiknál hibás) elemet. A ciklus után az <code>i < len(meresek)</code> mondja meg, találtunk-e.

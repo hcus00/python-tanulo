@@ -95,6 +95,8 @@ function setV(html, cls) {
   /* sub: aloldal (a tartalom a Vissza gombbal kezdődik), asztali gépen a gomb a tartalom mellé, balra kerül */
   v.className = (cls || "") + (/^<div class="pgb noprint">/.test(html) ? " sub" : ""); v.innerHTML = html;
   document.body.classList.remove("typing");
+  /* a kvíz teljes képernyős nézetéből más oldalra lépve kilépünk a teljes képernyőből */
+  if (document.fullscreenElement === v && cls !== "qzm") document.exitFullscreen().catch(function () {});
   /* az előző oldal lebegő „+XP” feliratai ne maradjanak az új oldalon */
   document.querySelectorAll(".xpf").forEach(function (x) { x.remove(); });
   /* a digitális feladatlapon a fejlécben csak a téma váltó gomb marad, a logó nem visz el a lapról */
@@ -723,7 +725,7 @@ function fixScroll() {
 /* ---- fejléc-menü: Eredmények, Szószedet, Puska, Információ ---- */
 /* [ikon, felirat, onclick, data-i]; az ikon és a felirat függvény is lehet (például a hangok kapcsolója) */
 var MENU = [["📚", "Szószedet, hibakártyák, puska", "refs()"], ["📝", "Feladatlap generátor", "sheet()"],
-  ["📽️", "Kivetítős kvíz (tanároknak)", "quiz()"], ["ℹ️", "Információ", "info()", "inf"]];
+  ["📽️", "Kivetítős kvíz", "quiz()"], ["ℹ️", "Információ", "info()", "inf"]];
 function menuDot() {
   var n = false; try { n = infoNew(); } catch (e) {}
   var b = $("mnb"); if (b) b.classList.toggle("nw", n);

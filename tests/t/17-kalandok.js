@@ -8,6 +8,15 @@ module.exports = async function (T) {
   await page.evaluate(() => { localStorage.clear(); });
   await page.reload();
 
+  /* Shift+Tab / a ⇤ gomb: a sor elejéről csak a szóközöket veszi el, a kurzor a sorban marad (nem ugrik az előző sor végére) */
+  const ut = await page.evaluate(() => {
+    play(); const e = document.querySelector('.rn textarea'), id = e.closest('.rn').id, R = [];
+    [['if x:\n    y = 1', 15], ['if x:\n    ', 10], ['a\nb', 3], ['a\n  b', 5], ['\n    x', 3]].forEach(([t, p]) => {
+      e.value = t; e.focus(); e.setSelectionRange(p, p); rnQuick(id, 1); R.push(JSON.stringify([e.value, e.selectionStart]));
+    });
+    return R.join('|');
+  });
+  if (ut !== '["if x:\\ny = 1",11]|["if x:\\n",6]|["a\\nb",3]|["a\\nb",3]|["\\nx",1]') bad('visszaléptetés: hibás eredmény: ' + ut);
   /* hangok: alapból kikapcsolva, a menüből kapcsolható, a beállítás megmarad */
   const snd = await page.evaluate(() => { const a = SND.on; sndToggle(); const b = SND.on, c = localStorage.getItem('pyt-snd'); sndToggle(); sfx('ok'); return [a, b, c, SND.on]; });
   if (JSON.stringify(snd) !== '[false,true,"1",false]') bad('hangok: a kapcsoló hibás: ' + JSON.stringify(snd));
