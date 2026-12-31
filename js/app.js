@@ -6,7 +6,9 @@ var State = { xp: 0, done: {}, t: {}, w: {}, b: {}, st: 0, sd: "", best: 0, rc: 
    State.ex: érettségi feladatsorok eredményei {id: {b: legjobb pont, tot: összpont, n: próbák}}
    Játékosítás (js/game.js): State.ft: elsőre megoldott feladatok, State.pt: hibátlan témák, State.cb / State.cbm: elsőre helyes kombó (jelenlegi / legjobb),
    State.dg: a mai nap {d, n, got}, State.gl: napi cél (feladat), State.gc: teljesített napi célok, State.dmx: legtöbb feladat egy nap alatt,
-   State.ow / State.ea: éjjel / korán megoldott feladat, State.sv: mentett .py fájlok, State.tr: lépésenkénti futtatások */
+   State.ow / State.ea: éjjel / korán megoldott feladat, State.sv: mentett .py fájlok, State.tr: lépésenkénti futtatások
+   Kabala és XP-bolt (js/mascot.js): State.so: vásárlások {o, e, sp}, State.sb: vásárlások száma, State.fz / State.fzu: sorozatmentők (meglévő / elhasznált),
+   State.mo: kabala kikapcsolva, State.mn: a kabala neve */
 var curGrade = 9;      /* a kiválasztott évfolyam */
 /* A tananyag „évfolyamai”: a 12-es azonosító az emelt szintű fakultáció (nem külön évfolyam). */
 /* A 13-as azonosító a Teknőcgrafika fejezet (tananyag/teknoc): évfolyamtól független, a 9. évfolyam ciklusai után ajánlott. */
@@ -21,6 +23,7 @@ try { var th = localStorage.getItem("pyt-th"); if (th) document.documentElement.
 var save = function () { try { localStorage.setItem("pyt", JSON.stringify(State)); } catch (e) {} };
 
 migrate();   /* js/migrate.js */
+accApply();  /* a boltban vett felületszín (js/mascot.js) */
 
 /* A témák címei és sorrendje a TOPICS kulcsaiból jön: TOPICS["<évfolyam>-<sorszám>"]. */
 function topics(y) {
@@ -110,11 +113,22 @@ function today(d) {
   return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 }
 function yday() { var d = new Date(); d.setDate(d.getDate() - 1); return today(d); }
-function streak() { return (State.sd === today() || State.sd === yday()) ? State.st : 0; }
+/* a sorozat él, ha ma vagy tegnap gyakoroltál, vagy ha a kihagyott napokat fedezik a sorozatmentők (js/mascot.js, XP-bolt) */
+function streak() {
+  if (State.sd === today() || State.sd === yday()) return State.st;
+  var need = fzNeed();
+  return need > 0 && need <= (State.fz || 0) ? State.st : 0;
+}
 function touch() {
   var t = today();
   if (State.sd === t) return;
-  State.st = State.sd === yday() ? State.st + 1 : 1;
+  var need = State.sd === yday() ? 0 : fzNeed();
+  if (need > 0 && need <= (State.fz || 0)) {
+    State.fz -= need; State.fzu = (State.fzu || 0) + need;
+    celebrate({ i: "🛡️", t: "A sorozatmentő megvédte a sorozatodat", s: need + " kihagyott nap · " + (State.st + 1) + " napos sorozat" });
+    need = 0;
+  }
+  State.st = need === 0 && State.sd ? State.st + 1 : 1;
   State.sd = t;
   if (State.st > State.best) State.best = State.st;
 }
@@ -159,7 +173,7 @@ function code(c) {
     tryCodes.push(d);
     var n = tryCodes.length - 1;
     b += '<div class="trys"><button class="btn gh try" onclick="rnTry(this,tryCodes[' + n + '])">▶ Kipróbálom</button>' +
-      (predOk(d) ? '<button class="btn gh try" onclick="rnPredict(this,tryCodes[' + n + '])">🔮 Előbb tippelek</button>' : "") + '</div><div class="rnbox"></div>';
+      '</div><div class="rnbox"></div>';
   }
   return b;
 }
@@ -231,6 +245,7 @@ function home() {
       '" aria-label="' + GRADE_NAME[y] + '" aria-pressed="' + (y == curGrade) + '" onclick="curGrade=' + y + ';home()">' + GRADE_SHORT[y] + "</button>"; }).join("") + "</div>" +
     '<div class="prog"><span>' + GRADE_NAME[curGrade] + "</span><span>" + n + "/" + L.length + " téma kész</span></div>" +
     '<div class="bar"><i style="width:' + n / L.length * 100 + '%"></i></div>' +
+    mscHome() +
     (nx >= 0 ? '<button class="btn go" onclick="lesson(' + nx + ')">▶ ' + (n ? "Folytatás" : "Kezdés") + ": " + (nx + 1) + ". " + L[nx].n + "</button>" : "") +
     '<div class="tools">' + btnHtml("⌨️ Kódszerkesztő", "play()", "gh") + btnHtml("🤖 Robot-labirintus", "robots()", "gh") + btnHtml("🧩 Mini-projektek", "projects()", "gh") +
       btnHtml("🎓 Érettségi mód", "exams()", "gh") +
@@ -529,7 +544,7 @@ function review() {
 }
 
 /* ---- eredmények ---- */
-function awards() {
+function awards(at) {
   reviewMode = false;
   scrollTo(0, 0);
   var solved = countSolved(one), total = 0, li = lvInfo(), d = dayState(), g = goalN();
@@ -560,9 +575,11 @@ function awards() {
       '</b><span>kész téma</span></div><div><b>' + Object.keys(State.ft || {}).length + '</b><span>elsőre megoldva</span></div>' +
     '<div><b>' + (State.cbm || 0) + '</b><span>legjobb kombó</span></div><div><b>' + (State.gc || 0) +
       '</b><span>teljesített napi cél</span></div><div><b>' + Object.keys(State.pt || {}).length + '</b><span>hibátlan téma</span></div></div>' +
+    mscCard() +
     (nxt.length ? '<h3>Ezek vannak legközelebb</h3><div class="bdg">' + nxt.map(badge).join("") + "</div>" : "") +
     '<h3>Jelvények (' + n + "/" + BADGES.length + ')</h3><div class="bdg">' + BADGES.map(badge).join("") +
     '</div>' + exSummary() + '</div>', "nar");
+  if (at && $(at)) $(at).scrollIntoView({ block: "start" });
 }
 
 /* ---- kódszerkesztő (szabad programozás) ---- */
@@ -628,7 +645,7 @@ function bad(p, j) {
   if (p === DZQ) return dzBad();
   var k = qkey(p, j);
   State.w[k] = (State.w[k] || 0) + 1; State.cb = 0; save();
-  sfx("bad");
+  sfx("bad"); mscWrong(State.w[k]);
   var b = $("f_" + elemId(p, j));
   if (b) fxTask(b.parentNode, "shk");
 }
@@ -679,6 +696,7 @@ function onCorrect(p, j) {
     else box.innerHTML = m + (q.e ? '<br><span style="font-weight:400">' + q.e + "</span>" : "");
     if (tot) floatTxt(box, "+" + tot + " XP");
     fxTask(host, "win");
+    if (base) mscCorrect(bonus);
   }
   lockTask(p, j, true);
   if (State.done[tk] && $("fb")) $("fb").innerHTML = '🏆 A téma kész! ' + btnHtml("Vissza a témákhoz", "home()");

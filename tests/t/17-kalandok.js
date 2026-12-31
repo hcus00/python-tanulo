@@ -153,4 +153,32 @@ module.exports = async function (T) {
     return JSON.stringify(o);
   });
   if (tk !== '{"tab":true,"n":9,"tdr":true,"bad":true}') bad('teknőc: hibás működés: ' + tk);
+
+  /* kabala és XP-bolt: a vásárlás nem csökkenti a szintet, a felület színe vált, a sorozatmentő megvédi a sorozatot */
+  const sh = await page.evaluate(() => {
+    const keep = JSON.stringify(State), o = {};
+    State.xp = 900; State.so = {}; State.fz = 0; delete State.mo; save();
+    const L0 = level(State.xp);
+    shop(); o.items = document.querySelectorAll('.sit').length === SHOP.length;
+    shopBuy('hat:sapka'); o.coins = coins(); o.wear = shopSt().e.hat === 'sapka' && level(State.xp) === L0 && State.xp === 900;
+    shopBuy('hat:korona'); o.poor = !shopOwned('hat:korona') && coins() === 780;
+    shopBuy('acc:lila'); o.acc = document.documentElement.dataset.acc === 'lila';
+    shopWear('acc:lila', 0); o.accOff = !document.documentElement.dataset.acc;
+    /* sorozatmentő: egy kihagyott nap után a sorozat megmarad, a mentő elfogy */
+    shopBuy('use:fz'); const d = new Date(); d.setDate(d.getDate() - 2); State.sd = today(d); State.st = 5;
+    o.alive = streak() === 5; touch(); o.fz = State.st === 6 && State.fz === 0 && State.sd === today();
+    State.sd = today(d); State.st = 5; o.dead = streak() === 0;
+    /* kabala: a kezdőlapon köszön, az Eredményeknél beállítható, kikapcsolható */
+    home(); o.home = !!document.querySelector('.mhome svg.msc');
+    awards(); o.card = !!document.querySelector('#msc svg.msc') && !!document.querySelector('#msc button[onclick="shop()"]');
+    mscToggle(false); home(); o.off = !document.querySelector('.mhome');
+    o.stages = [1, 3, 6, 10].map(L => mscStage(L)).join('');
+    const k = JSON.parse(keep); Object.keys(State).forEach(x => delete State[x]); Object.assign(State, k); save(); accApply();
+    return JSON.stringify(o);
+  });
+  if (sh !== '{"items":true,"coins":780,"wear":true,"poor":true,"acc":true,"accOff":true,"alive":true,"fz":true,"dead":true,"home":true,"card":true,"off":true,"stages":"0123"}')
+    bad('kabala / XP-bolt: hibás működés: ' + sh);
+  /* puska nyomtatás: kézzel összerakott oldalak, minden blokk pontosan egyszer */
+  const ch = await page.evaluate(() => { cheat(12); cheatLayout(); const n = document.querySelectorAll('.cheat .chg .chs').length, m = document.querySelectorAll('#chp .chs').length, p = document.querySelectorAll('#chp .chpp').length; return n + ',' + (m === n) + ',' + (p >= 2); });
+  if (!/^\d+,true,true$/.test(ch)) bad('puska nyomtatás: hibás oldalak: ' + ch);
 };

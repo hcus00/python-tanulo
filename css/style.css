@@ -554,28 +554,30 @@ input.shnum{width:100%;padding:8px;text-align:center}
 .chs .tx{font-size:14px}
 .chs .tx p{margin:4px 0}
 .chk{display:flex;gap:8px;align-items:flex-start;cursor:pointer;margin:4px 0;padding-left:0;list-style:none;font-size:14px}
-.chk li{margin:3px 0}
+.chkl{margin:4px 0;padding:0;list-style:none;font-size:14px}
+.chkl li{margin:3px 0}.chkl p{margin:0}
 @media print{
   .noprint{display:none!important}
   .cheat{--bg:#fff;--card:#fff;--tx:#000;--mut:#333;--bd:#999;--ac:#000;border:0;padding:0;margin:0;box-shadow:none;font-size:9.5pt}
-  .cheat .chg{column-count:2;column-width:auto}
-  /* a blokkok ne törjenek két lapra: a hasábokban a break-inside-ot nem minden böngésző tartja be nyomtatáskor (Firefox,
-     egyes Chrome-változatok), az inline-block elemet viszont egyik sem vágja ketté */
-  .cheat .chs{display:inline-block;width:100%;vertical-align:top;box-sizing:border-box;border-radius:6px;background:#fff;margin-bottom:8px;padding:6px 8px;break-inside:avoid;page-break-inside:avoid}
-  .cheat code{background:#eee!important;color:#000}
+  /* a nyomtatott puska a kézzel összerakott oldalakból áll (#chp, js/ref.js: cheatLayout) */
+  .cheat>*:not(#chp){display:none!important}
+  #chp.chpw{display:block;position:static;visibility:visible}
+  .chpp{break-after:page;page-break-after:always}
+  .chpp:last-child{break-after:auto;page-break-after:auto}
+  .chpw code{background:#eee!important;color:#000}
 }
+/* nyomtatási méretű oldalak (a mérőtároló a képernyőn láthatatlan) */
+.chpw{display:none;--bg:#fff;--card:#fff;--tx:#000;--mut:#333;--bd:#999;--ac:#000;color:#000;background:#fff;font-size:9.5pt;line-height:1.4}
+.chpw.chm{display:block;position:absolute;left:-10000px;top:0;visibility:hidden;width:180mm}
+.chpt{margin:0 0 3mm;font-size:15pt}
+.chpcs{display:flex;gap:6mm;align-items:flex-start}
+.chpc{flex:0 0 calc((180mm - 6mm) / 2);width:calc((180mm - 6mm) / 2);min-width:0}
+.chpw .chs{display:block;box-sizing:border-box;margin:0 0 8px;padding:6px 8px;border:1px solid #999;border-radius:6px;background:#fff;break-inside:avoid;page-break-inside:avoid}
+.chpw .chs h4{font-size:10.5pt}.chpw .chs .tx,.chpw .chkl{font-size:9.5pt}
 
 /* ---- tippelés futtatás előtt, változódobozok ---- */
 .trys{display:flex;flex-wrap:wrap;gap:8px}
 .trys .btn{margin-top:14px}
-.pred{margin-top:10px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg)}
-.pred>p:first-child{margin:0 0 4px}
-.pred .rl{display:block;margin:8px 0 4px;font-size:14px}
-.pred .rin{width:100%}
-.pcmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:6px}
-.pcmp pre{margin:4px 0 8px;min-height:2.4em}
-.pcmp pre.er{color:#ffb4b4}
-.pok{color:var(--ok)}.pno{color:var(--fire)}
 .vbx{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:6px}
 .vb{display:grid;gap:2px;padding:6px 8px 7px;border:2px solid var(--bd);border-radius:10px;background:var(--card);min-width:0}
 .vb .vn{font:600 13px ui-monospace,Consolas,monospace;color:var(--mut)}
@@ -850,9 +852,12 @@ body.lapmode #logo{pointer-events:none;cursor:default}
 .vtg{display:none;margin-top:0;flex:none;min-width:var(--h);padding:0 12px}
 @media(max-width:560px){.vtg{display:inline-flex;align-items:center;justify-content:center}.vsw{display:none}}
 .shtw{position:relative}
-.shrr{position:absolute;top:-2px;left:-30px;display:grid;place-items:center;width:26px;height:26px;padding:0;border:1px solid var(--bd);border-radius:999px;background:var(--card);color:var(--ac);font-size:14px;cursor:pointer;opacity:.5;transition:opacity .15s}
-.shrr .ic{width:14px;height:14px}
-.shtw:hover .shrr,.shrr:focus-visible{opacity:1}
+/* a csere gombja a lap bal margóján, saját sávban (csak a képernyőn; nyomtatáskor nincs ott) */
+@media screen{.shp:has(.shrr){padding-left:64px}}
+.shrr{position:absolute;top:-5px;left:-50px;display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid #c9d0e0;border-radius:999px;background:#fff;color:#2f5bdc;cursor:pointer;transition:background .15s,border-color .15s}
+.shrr .ic{width:16px;height:16px}
+.shrr:hover,.shrr:focus-visible{background:#eef2ff;border-color:#2f5bdc}
+@media(max-width:700px){.shp:has(.shrr){padding-left:52px}.shrr{left:-42px}}
 .rfc{display:grid;gap:10px;margin-top:12px}
 .rfi{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border:1px solid var(--bd);border-radius:var(--r);background:var(--card);color:var(--tx);font:inherit;text-align:left;cursor:pointer}
 .rfi:hover{border-color:var(--ac)}
@@ -929,4 +934,42 @@ body.lapmode #logo{pointer-events:none;cursor:default}
 .qzend{align-items:center;justify-content:center;text-align:center}
 .btn[hidden]{display:none}
 .rbq.w{background:color-mix(in srgb,var(--tx) 62%,var(--bg)) linear-gradient(135deg,rgba(255,255,255,.08) 25%,transparent 25% 50%,rgba(255,255,255,.08) 50% 75%,transparent 75%) 0 0/12px 12px}
-@media(max-width:700px){.shrr{left:auto;right:-6px;top:22px}}
+/* ---- kabala és XP-bolt (js/mascot.js) ---- */
+/* a boltban vett felületszín: a JS a <html> elemre teszi a világos (--acl) és a sötét (--acd) árnyalatot */
+:root[data-acc]{--ac:var(--acl)}
+:root[data-theme="dark"][data-acc]{--ac:var(--acd)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"])[data-acc]{--ac:var(--acd)}}
+.msc{display:block;width:56px;height:62px;flex:none;overflow:visible}
+.msc.big{width:150px;height:166px}
+.mhome{display:flex;align-items:center;gap:10px;width:100%;margin:12px 0 4px;padding:8px 12px 8px 6px;border:1px solid var(--bd);border-radius:var(--r);background:var(--card);color:var(--tx);font:inherit;font-size:14px;line-height:1.35;text-align:left;cursor:pointer}
+.mhome:hover{border-color:var(--ac)}
+.mhome b{display:block;font-size:13px;color:var(--mut)}
+@media(max-width:560px){.mhome{display:none}}
+#mscb{position:fixed;left:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:flex-end;gap:4px;max-width:min(330px,calc(100vw - 24px));pointer-events:none;opacity:0;transform:translateY(16px);transition:opacity .25s,transform .25s}
+#mscb.show{opacity:1;transform:none}
+#mscb span{margin-bottom:34px;padding:8px 12px;border:1px solid var(--bd);border-radius:14px 14px 14px 4px;background:var(--card);color:var(--tx);font-size:14px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.14)}
+#mscb.show .msc{animation:mhop .5s ease}
+@keyframes mhop{0%{transform:translateY(10px)}50%{transform:translateY(-6px)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){#mscb{transition:none}#mscb.show .msc{animation:none}}
+@media print{#mscb{display:none!important}}
+.mcard{display:flex;gap:18px;align-items:center;margin:16px 0;padding:14px 16px;border:1px solid var(--bd);border-radius:var(--r);background:var(--bg)}
+.mcard h3{margin:0 0 4px}.mcard h3 small{font-size:14px;font-weight:600;color:var(--mut)}
+.mcard p{margin:0 0 8px}.mtx{flex:1;min-width:0}
+.mrow{display:flex;align-items:center;gap:10px;margin:6px 0}.mrow input{max-width:220px}
+.msw{margin:8px 0}
+.mact{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:10px 0 0!important}
+@media(max-width:560px){.mcard{flex-direction:column;text-align:center}.mrow{justify-content:center}.mact{justify-content:center}}
+.shead{display:flex;gap:18px;align-items:center;margin:6px 0 10px}
+.sbal{font-size:20px;margin:0 0 6px}
+@media(max-width:560px){.shead{flex-direction:column;text-align:center}}
+.shc{margin:22px 0 10px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.sit{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px;border:1px solid var(--bd);border-radius:var(--r);background:var(--card);text-align:center}
+.sit.on{border-color:var(--ac);box-shadow:0 0 0 2px var(--ac) inset}
+.sit small{font-size:13px;line-height:1.35;color:var(--mut)}
+.sit .btn{margin-top:auto;width:100%}
+.accsw{display:flex;gap:4px}.accsw i{width:30px;height:46px;border-radius:10px;background:var(--a)}.accsw i+i{background:var(--b)}
+.usei{font-size:40px}.usei .ic{width:44px;height:44px}
+.spr{font-size:14px;font-weight:700;color:var(--ac)}.spr.own{color:var(--ok)}
+.sip{display:grid;place-items:center;height:86px}
+.sip .msc{width:72px;height:80px}

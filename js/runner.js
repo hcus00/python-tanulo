@@ -508,7 +508,7 @@ function rnShare(id) {
 
 function rnTry(btn, code) {
   var w = btn.parentNode, box = w.nextElementSibling;
-  var open = box.innerHTML && box.dataset.m !== "p";
+  var open = !!box.innerHTML;
   rnClose(w, box);
   if (open) return;
   box.dataset.m = "r";
@@ -519,78 +519,6 @@ function rnClose(w, box) {
   box.innerHTML = ""; box.dataset.m = "";
   var b = w.querySelectorAll("button");
   b[0].textContent = "▶ Kipróbálom";
-  if (b[1]) b[1].textContent = "🔮 Előbb tippelek";
-}
-
-/* ---- Jóslás futtatás előtt: a diák megtippeli a kimenetet, aztán a program lefut, és összevetjük ---- */
-/* Csak olyan példára, amelynek kimenete determinisztikus, nincs bemenete, és kiír valamit. */
-function predOk(c) { return /\bprint\(/.test(c) && !/input\(|random|time|open\(/.test(c) && c.split("\n").length <= 14; }
-/* A sor végi megjegyzések (amelyek gyakran az eredményt írják) a tippelés idejére elrejtődnek. */
-function predCode(c) {
-  return c.split("\n").map(function (l) {
-    var i = l.indexOf("#");
-    if (i <= 0 || /^\s*#/.test(l)) return l;
-    var a = l.slice(0, i);
-    return (a.split('"').length % 2 === 1 && a.split("'").length % 2 === 1) ? a.replace(/\s+$/, "") : l;
-  }).join("\n");
-}
-function predKey(c) { var h = 0; for (var i = 0; i < c.length; i++) h = (h * 31 + c.charCodeAt(i)) | 0; return "p" + h; }
-function rnPredict(btn, code) {
-  var w = btn.parentNode, box = w.nextElementSibling;
-  var open = box.innerHTML && box.dataset.m === "p";
-  rnClose(w, box);
-  if (open) return;
-  var id = "pr" + (++RN_N);
-  box.dataset.m = "p";
-  box.innerHTML = '<div class="pred" id="' + id +
-      '"><p><b>Mit ír ki a program?</b> Előbb írd le a tippedet, aztán futtasd, és hasonlítsd össze a kettőt. A sor végi megjegyzéseket most elrejtettük.</p>' +
-    "<pre>" + highlight(dblQuotes(predCode(code))) + '</pre><label class="rl" for="' + id +
-      'g">Szerinted mit ír ki? (soronként egy kiírás; ha hibát vársz, írd le a hiba nevét)</label>' +
-    '<textarea class="rin" id="' + id + 'g" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>' +
-    '<div class="rb"><button class="btn" onclick="predGo(\'' + id + '\')">▶ Futtatás és összevetés</button></div>' +
-    '<div class="pres" aria-live="polite"></div></div>';
-  editors[id] = { code: code };
-  btn.textContent = "✕ Bezárás";
-  $(id + "g").focus();
-}
-function predGo(id) {
-  var r = $(id), code = editors[id].code, g = $(id + "g").value, res = r.querySelector(".pres");
-  if (g.trim() === "") { res.innerHTML = '<p class="fb">Írj be egy tippet, mielőtt lefuttatod: ettől lesz belőle gyakorlás.</p>'; $(id + "g").focus(); return; }
-  res.textContent = pyState.fn ? "Fut…" : "A Python betöltődik… (az első alkalommal pár másodpercig tart)";
-  pyRun(code, "", null, false, false, null).then(function (x) {
-    var ok, want;
-    if (x.err) {
-      var m = /(\w*Error)[^\n]*$/.exec(x.err.trim());
-      want = x.err.trim().split("\n").pop();
-      ok = !!m && g.toLowerCase().indexOf(m[1].toLowerCase()) >= 0;
-    } else {
-      want = x.out;
-      ok = rnNorm(g) === rnNorm(x.out);
-    }
-    State.pg = (State.pg || 0) + 1;
-    var key = predKey(code), xp = 0;
-    if (ok) {
-      State.pc = (State.pc || 0) + 1;
-      State.pk = State.pk || {};
-      if (!State.pk[key]) { State.pk[key] = 1; xp = gain(3); touch(); }
-    }
-    checkBadges(); save(); updateHeader();
-    var cmp = '<div class="pcmp"><div><b>A te tipped</b><pre>' + (esc(g) || " ") + "</pre></div><div><b>" +
-        (x.err ? "A program hibával áll le" : "A program kimenete") + "</b><pre" + (x.err ? ' class="er"' : "") + ">" +
-        (esc(want) || "(nem írt ki semmit)") + "</pre></div></div>";
-    res.innerHTML = '<p class="fb ' + (ok ? "pok" : "pno") + '">' + (ok ? "🎯 Eltaláltad!" + (xp ? " +" + xp +
-        " XP" : "") : "Nem egészen. A különbségből tanulsz a legtöbbet.") + "</p>" + cmp +
-      (ok ? "" : '<button class="btn gh" onclick="predStep(\'' + id + '\')">🔍 Nézzük lépésenként</button>') + '<div class="pst"></div>';
-    if (ok && !reduced()) fxTask(r, "win");
-  }).catch(function () { res.textContent = "Nem sikerült betölteni a Python-futtatót. Internetkapcsolat kell hozzá."; });
-}
-/* Ha a tipp nem jött be: ugyanaz a példa lépésenkénti nyomkövetéssel */
-function predStep(id) {
-  var st = $(id).querySelector(".pst");
-  st.innerHTML = rnHtml(editors[id].code, { input: false });
-  var n = st.querySelector(".rn");
-  rnInit(st);
-  rnTrace(n.id);
 }
 
 /* Futtatható-e a kódrészlet? (a pszeudokód, hibaüzenet, mintakimenet nem az) */

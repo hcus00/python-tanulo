@@ -42,30 +42,15 @@ module.exports = async function (T) {
     if (gl.n !== gl.glos || !(gl.f > 0 && gl.f < gl.n) || !(gl.e > 0 && gl.e < gl.n) || gl.cards !== gl.all || gl.zd < 1 || !gl.lesson) bad('szószedet / hibakártyák', JSON.stringify(gl));
     /* puska */
     for (const y of [9, 10, 11, 12]) {
-      const n = await page.evaluate(y => { cheat(y); return [document.querySelectorAll('.chs').length, document.querySelectorAll('.chs .chk li').length]; }, y);
+      const n = await page.evaluate(y => { cheat(y); return [document.querySelectorAll('.chs').length, document.querySelectorAll('.chs .chkl li').length]; }, y);
       if (n[0] < 4 || n[1] < 2) bad('puska: kevés tartalom a(z) ' + y + '. évfolyamnál', JSON.stringify(n));
     }
     /* lépcsős feladatok */
     const lp = await page.evaluate(() => { const o = []; for (const y of [9, 10]) for (let i = 0; TOPICS[y + '-' + i]; i++) { const L = TOPICS[y + '-' + i].t.filter(q => q.lp); if (L.length) o.push([y + '-' + i, L.map(q => q.lp).join(',')]); } curGrade = 9; lesson(7); return [o, document.querySelectorAll('.lpill').length]; });
     if (lp[0].length !== 7 || lp[0].some(x => x[1] !== '1/3,2/3,3/3') || lp[1] !== 3) bad('lépcsős feladatok', JSON.stringify(lp));
-    /* tippelés futtatás előtt */
-    await page.evaluate(() => { curGrade = 9; lesson(5); });
-    const pb = await page.$$('button:has-text("Előbb tippelek")');
-    if (pb.length < 3) bad('tippelés: kevés példánál van gomb', pb.length);
-    await pb[0].click();
-    const shown = await page.$eval('.pred pre', e => e.textContent);
-    if (/#\s*\d/.test(shown)) bad('tippelés: a megjegyzés (a megoldás) látszik', shown);
-    await page.fill('.pred textarea', 'ez biztosan rossz'); await page.click('.pred .rb .btn');
-    await page.waitForSelector('.pres .pcmp', { timeout: 30000 }).catch(() => bad('tippelés: nincs összevetés'));
-    if (!(await page.$('.pres button:has-text("lépésenként")'))) bad('tippelés: rossz tippnél nincs lépésenkénti gomb');
-    const want0 = await page.$$eval('.pcmp pre', e => e[1].textContent);
-    await page.fill('.pred textarea', want0.trim()); await page.click('.pred .rb .btn');
-    await page.waitForFunction(() => /Eltaláltad/.test(document.querySelector('.pres').textContent), null, { timeout: 30000 }).catch(() => bad('tippelés: a jó tipp nem kapott elismerést'));
-    const pc = await page.evaluate(() => [State.pc, State.pg, Object.keys(State.pk || {}).length]);
-    if (pc[0] !== 1 || pc[1] !== 2 || pc[2] !== 1) bad('tippelés: számlálók', JSON.stringify(pc));
-    await page.click('.pres + * , .pred .rb .btn').catch(() => {});
-    const noP = await page.evaluate(() => { curGrade = 9; lesson(4); return predOk('x = input()\nprint(x)'); });
-    if (noP) bad('tippelés: input-os példánál nem lehet tippelni');
+    /* az „Előbb tippelek” gomb megszűnt (a kódpéldák megjegyzései úgyis mutatják a kimenetet) */
+    const pb = await page.evaluate(() => { curGrade = 9; lesson(5); return [document.querySelectorAll('.trys button').length, /Előbb tippelek/.test(document.getElementById('v').textContent)]; });
+    if (!pb[0] || pb[1]) bad('kipróbálás: hiányzik a Kipróbálom gomb, vagy maradt Előbb tippelek gomb', JSON.stringify(pb));
     /* változódobozok a nyomkövetőben */
     await page.evaluate(() => play('a = 5\na += 2\nszoveg = "alma"\nprint(a)\n', '', false));
     await page.click('button:has-text("Lépésenként")'); await page.waitForSelector('.rtr .vbx, .rtr .tr', { timeout: 30000 });

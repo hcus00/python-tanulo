@@ -48,13 +48,13 @@ module.exports = async function (T) {
       curGrade = 9; lesson(2); const fb = document.querySelector('#v .card .pgh h2.lt + .hact');
       const fbRow = fb && Math.abs(fb.getBoundingClientRect().top - document.querySelector('#v .card .pgh h2').getBoundingClientRect().top) < 20;
       cheat(); const pr = document.querySelector('#v .card .pgh .hact');
-      return { floating, gap: Math.round(gap), fb: !!fb, fbRow, fbOld: !!document.querySelector('.fbp'), pr: !!pr && /print/.test(pr.getAttribute('onclick')) };
+      return { floating, gap: Math.round(gap), fb: !!fb, fbRow, fbOld: !!document.querySelector('.fbp'), pr: !!pr && /print/i.test(pr.getAttribute('onclick')) };
     });
     if (!hd.floating || hd.gap < 12 || !hd.fb || !hd.fbRow || hd.fbOld || !hd.pr) bad('egységes felület: fejléc-távolság / cím melletti gombok hibásak', JSON.stringify(hd));
     /* az emojik helyén színes SVG ikonok vannak; színes gombon az ikon a gomb szövegszínét kapja */
     const ic = await page.evaluate(async () => {
       cheat(); await new Promise(r => setTimeout(r, 50));
-      const t = document.querySelector('#v h2.pgt svg.ic.emo'), b = document.querySelector('#v .chk svg.ic.emo'), bulb = b && getComputedStyle(b).color;
+      const t = document.querySelector('#v h2.pgt svg.ic.emo'), b = document.querySelector('#v .chkl svg.ic.emo'), bulb = b && getComputedStyle(b).color;
       home(); await new Promise(r => setTimeout(r, 50));
       const go = document.querySelector('#v .btn:not(.gh) svg.ic'), gb = go && go.closest('.btn');
       return { title: !!t, bulb, text: getComputedStyle(document.body).color,
