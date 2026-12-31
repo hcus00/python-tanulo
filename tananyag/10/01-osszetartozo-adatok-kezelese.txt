@@ -23,8 +23,8 @@ A <b>lista</b> több összetartozó adatot egyetlen néven tárol. Szögletes z�
 @kulcs A lista összetartozó adatok rendezett gyűjteménye egyetlen változó alatt: az elemek sorrendje számít.
 ```python
 jegyek = [4, 5, 3, 5, 4]
-print(jegyek)        # [4, 5, 3, 5, 4]
-print(len(jegyek))   # 5
+print(jegyek)
+print(len(jegyek))
 
 nevek = ["Anna", "Bence", "Csilla"]
 vegyes = ["Dani", 16, True]

@@ -42,7 +42,7 @@ module.exports = async function (T) {
     if (gl.n !== gl.glos || !(gl.f > 0 && gl.f < gl.n) || !(gl.e > 0 && gl.e < gl.n) || gl.cards !== gl.all || gl.zd < 1 || !gl.lesson) bad('szószedet / hibakártyák', JSON.stringify(gl));
     /* puska */
     for (const y of [9, 10, 11, 12]) {
-      const n = await page.evaluate(y => { cheat(y); return [document.querySelectorAll('.chs').length, document.querySelectorAll('.chs .chk li').length]; }, y);
+      const n = await page.evaluate(y => { cheat(y); return [document.querySelectorAll('.chs').length, document.querySelectorAll('.chs .chkl li').length]; }, y);
       if (n[0] < 4 || n[1] < 2) bad('puska: kevés tartalom a(z) ' + y + '. évfolyamnál', JSON.stringify(n));
     }
     /* lépcsős feladatok */

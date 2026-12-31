@@ -21,7 +21,7 @@ db = 0
 for jegy in jegyek:
     if jegy == 5:
         db += 1
-print("Ötösök száma:", db)   # 3
+print("Ötösök száma:", db)
 ```
 
 ## Különbség az összegzéstől
@@ -39,7 +39,7 @@ db = 0
 for szam in szamok:
     if szam % 3 == 0 and szam > 10:
         db += 1
-print(db)   # 3, ezek: 12, 18, 30
+print(db)
 ```
 
 ## Arány és százalék
@@ -50,7 +50,7 @@ db = 0
 for jegy in jegyek:
     if jegy == 5:
         db += 1
-print(db / len(jegyek) * 100, "%")   # 50.0 %
+print(db / len(jegyek) * 100, "%")
 ```
 
 ## Gyakori hibák

@@ -19,8 +19,8 @@ for jegy in jegyek:
     osszeg += jegy
     if jegy == 5:
         otos += 1
-print("Átlag:", round(osszeg / len(jegyek), 2))   # 3.33
-print("Ötösök száma:", otos)                     # 2
+print("Átlag:", round(osszeg / len(jegyek), 2))
+print("Ötösök száma:", otos)
 ```
 
 ## Megszámlálás és keresés együtt
@@ -31,13 +31,13 @@ fagyos = 0
 for ho in homerseklet:
     if ho < 0:
         fagyos += 1
-print("Fagyos napok száma:", fagyos)   # 2
+print("Fagyos napok száma:", fagyos)
 
 index = 0
 while index < len(homerseklet) and homerseklet[index] >= 0:
     index += 1
 if index < len(homerseklet):
-    print("Az első fagyos nap sorszáma:", index + 1)   # 3
+    print("Az első fagyos nap sorszáma:", index + 1)
 else:
     print("Nem volt fagyos nap.")
 ```

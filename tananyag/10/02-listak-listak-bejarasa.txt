@@ -23,7 +23,7 @@ for nev in nevek:
     sorszam += 1
 
 for nev in nevek:
-    print(nev, end=" ")   # Anna Bence Csilla
+    print(nev, end=" ")
 ```
 
 ## Válogatás bejárás közben
@@ -42,7 +42,7 @@ jegyek = [4, 5, 3, 5, 4]
 osszeg = 0
 for jegy in jegyek:
     osszeg += jegy
-print(osszeg)   # 21
+print(osszeg)
 ```
 
 ## Szövegek bejárása
@@ -59,7 +59,7 @@ Bejárás közben a ciklusváltozó az elem <b>másolatát</b> kapja meg. Ha meg
 l = [1, 2, 3]
 for x in l:
     x = x * 2
-print(l)        # [1, 2, 3], a lista nem változott
+print(l)        # a lista nem változott
 ```
 
 ## Összefoglalás

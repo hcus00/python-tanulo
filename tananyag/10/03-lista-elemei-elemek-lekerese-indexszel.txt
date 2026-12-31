@@ -7,16 +7,16 @@ A lista minden eleméhez tartozik egy sorszám, az <b>index</b>, amellyel az ele
 ```python
 nevek = ["Anna", "Bence", "Csilla", "Dani"]
 #          0        1         2        3
-print(nevek[0])    # Anna
-print(nevek[2])    # Csilla
+print(nevek[0])
+print(nevek[2])
 ```
 
 ## Negatív index
 A negatív index hátulról számol: a <code>-1</code> az utolsó, a <code>-2</code> az utolsó előtti elem. Így az utolsó elemet akkor is elérheted, ha nem tudod, hány eleme van a listának.
 ```python
 nevek = ["Anna", "Bence", "Csilla", "Dani"]
-print(nevek[-1])   # Dani
-print(nevek[-2])   # Csilla
+print(nevek[-1])
+print(nevek[-2])
 ```
 
 ## Indexek előre és hátra
@@ -27,9 +27,9 @@ Ugyanaz a lista kétféleképpen indexelhető: elölről <code>0</code>-tól, h�
 Ha a listának <code>n</code> eleme van, az érvényes indexek 0-tól n-1-ig terjednek, a negatív indexek pedig -1-től -n-ig. Az utolsó elem indexe tehát <code>len(lista) - 1</code>, ez ugyanaz az elem, mint a <code>lista[-1]</code>.
 ```python
 l = [10, 20, 30]
-print(len(l))          # 3
-print(l[len(l) - 1])   # 30
-print(l[-1])           # 30
+print(len(l))
+print(l[len(l) - 1])
+print(l[-1])
 ```
 
 ## Elem módosítása
@@ -37,11 +37,11 @@ A lista <b>módosítható</b>: egy elemét az index megadásával átírhatod, e
 ```python
 nevek = ["Anna", "Bence", "Csilla"]
 nevek[1] = "Balázs"
-print(nevek)      # ["Anna", "Balázs", "Csilla"]
+print(nevek)
 
 szamok = [4, 9, 2]
 szamok[0] = szamok[1] + 1
-print(szamok)     # [10, 9, 2]
+print(szamok)
 ```
 
 ## Kicsomagolás: a lista elemei külön változókba
@@ -49,15 +49,15 @@ Ha tudod, hány eleme van a listának, az elemeit egyetlen értékadással szét
 ```python
 pont = [3, 8]
 x, y = pont
-print(x, y)               # 3 8
+print(x, y)
 
 nevek = ["Anna", "Bence", "Csilla"]
 elso, masodik, harmadik = nevek
-print(masodik)            # Bence
+print(masodik)
 
-print(nevek)              # ['Anna', 'Bence', 'Csilla']
-print(*nevek)             # Anna Bence Csilla
-print(*nevek, sep=", ")   # Anna, Bence, Csilla
+print(nevek)
+print(*nevek)
+print(*nevek, sep=", ")
 ```
 @abra kicsomagolas
 
@@ -66,10 +66,10 @@ Ha olyan indexet adsz meg, amilyen elem nincs a listában, a Python <code>IndexE
 @hiba IndexError: list index out of range | Olyan indexet kértél, amilyen sorszámú elem nincs a listában. | Az érvényes indexek 0-tól <code>len(lista) - 1</code>-ig tartanak.
 ```python
 l = [1, 2, 3]
-print(l[3])    # IndexError: az utolsó index 2
+print(l[3])
 
 ures = []
-print(ures[0]) # IndexError: nincs elem
+print(ures[0])
 ```
 
 ## Összefoglalás

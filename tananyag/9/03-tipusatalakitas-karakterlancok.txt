@@ -7,33 +7,33 @@ A Python nem keveri a típusokat: egy szöveghez nem adhatsz hozzá számot. Ily
 szam = int("42")      # szöveg → egész: 42
 ar = float("2.5")     # szöveg → tizedes tört: 2.5
 szoveg = str(7)       # szám → szöveg: "7"
-print(int(3.9))       # 3, a tizedes rész levágódik, nem kerekít!
-print(float(5))       # 5.0
+print(int(3.9))       # a tizedes rész levágódik, nem kerekít!
+print(float(5))
 ```
 
 ## Mikor nem sikerül az átalakítás?
 Ha a szöveg nem számot tartalmaz, <code>ValueError</code> keletkezik: az <code>int("abc")</code> hibás. A tizedes törtet tartalmazó szöveget sem lehet közvetlenül egésszé alakítani, ilyenkor előbb <code>float()</code>, utána <code>int()</code> kell.
 @hiba ValueError: invalid literal for int() with base 10: 'alma' | Az <code>int()</code> olyan szöveget kapott, amelyből nem lehet egész számot csinálni. | Az átalakítandó szövegben csak számjegyek (és esetleg egy mínusz jel) lehetnek.
 ```python
-print(int(float("2.5")))   # 2
+print(int(float("2.5")))
 ```
 
 ## Karakterláncok
 A <b>karakterlánc</b> (str) karakterek sorozata. A példáinkban dupla idézőjellel adjuk meg, az üres szöveg <code>""</code>. A <code>"5"</code> szöveg, az <code>5</code> szám, ezért <code>"5" + "3"</code> összefűz (53), az <code>5 + 3</code> összead (8). A <code>+</code> szövegeket fűz össze, a <code>*</code> ismétel.
 ```python
 nev = "Anna"
-print("Szia, " + nev + "!")   # Szia, Anna!
-print("ha" * 3)                # hahaha
-print("5" + "3")               # 53
-print(5 + 3)                   # 8
+print("Szia, " + nev + "!")
+print("ha" * 3)
+print("5" + "3")
+print(5 + 3)
 ```
 
 ## Szöveg és szám együtt
 A <code>print("Kor: " + 16)</code> TypeError-t ad, mert szöveghez számot adtunk. Két jó megoldás: átalakítjuk a számot, vagy vesszővel külön adjuk át.
 @hiba TypeError: can only concatenate str (not "int") to str | A <code>+</code> jel szöveget és számot nem tud összefűzni. | Alakítsd szöveggé a számot: <code>str(szam)</code>, vagy a <code>print</code>-ben vesszővel válaszd el a részeket.
 ```python
-print("Kor: " + str(16))   # Kor: 16
-print("Kor:", 16)          # Kor: 16
+print("Kor: " + str(16))
+print("Kor:", 16)
 ```
 
 ## Összefoglalás

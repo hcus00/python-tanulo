@@ -21,7 +21,7 @@ szamok = [3, 5, 2, 7]
 osszeg = 0
 for szam in szamok:
     osszeg += szam
-print("Összeg:", osszeg)   # 17
+print("Összeg:", osszeg)
 ```
 
 ## Nyomkövetés
@@ -52,12 +52,12 @@ paros_osszeg = 0
 for szam in szamok:
     if szam % 2 == 0:
         paros_osszeg += szam
-print(paros_osszeg)   # 10
+print(paros_osszeg)
 
 osszeg = 0
 for szam in szamok:
     osszeg += szam
-print("Átlag:", osszeg / len(szamok))   # 4.5
+print("Átlag:", osszeg / len(szamok))
 ```
 
 ## Nem csak összeadás
@@ -67,19 +67,19 @@ szamok = [2, 3, 4]
 szorzat = 1
 for szam in szamok:
     szorzat *= szam
-print(szorzat)    # 24
+print(szorzat)
 
 kiadasok = [1200, 800, 500]
 egyenleg = 10000
 for kiadas in kiadasok:
     egyenleg -= kiadas
-print(egyenleg)   # 7500
+print(egyenleg)
 
 nevek = ["Anna", "Bence", "Csilla"]
 szoveg = ""
 for nev in nevek:
     szoveg += nev + " "
-print(szoveg)     # Anna Bence Csilla
+print(szoveg)
 ```
 
 ## Összefoglalás

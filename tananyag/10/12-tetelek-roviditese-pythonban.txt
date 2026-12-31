@@ -8,23 +8,23 @@ A Python sok gyakori tételt egyetlen függvénnyel vagy művelettel megold. Eze
 A <code>sum(lista)</code> a lista elemeinek összegét adja.
 ```python
 szamok = [3, 5, 2, 7]
-print(sum(szamok))   # 17
+print(sum(szamok))
 ```
 
 ## Megszámlálás: count
 A <code>lista.count(x)</code> megadja, hányszor szerepel az x érték a listában. Ez csak adott <b>értékre</b> működik: ha feltétel alapján kell számolni (például „10-nél nagyobb”), marad a ciklus.
 ```python
 jegyek = [5, 3, 4, 5, 2, 5]
-print(jegyek.count(5))   # 3
+print(jegyek.count(5))
 ```
 
 ## Eldöntés: in
 Az <code>x in lista</code> logikai értéket ad: <code>True</code>, ha az x szerepel a listában. A tagadása az <code>x not in lista</code>.
 ```python
 jegyek = [5, 4, 1, 3]
-print(1 in jegyek)       # True
-print(2 in jegyek)       # False
-print(2 not in jegyek)   # True
+print(1 in jegyek)
+print(2 in jegyek)
+print(2 not in jegyek)
 ```
 
 ## Keresés és kiválasztás: index
@@ -32,8 +32,8 @@ A <code>lista.index(x)</code> az x érték <b>első</b> előfordulásának index
 ```python
 jegyek = [5, 4, 1, 3, 1]
 if 1 in jegyek:
-    print("Indexe:", jegyek.index(1))     # 2
-    print("Sorszáma:", jegyek.index(1) + 1)   # 3
+    print("Indexe:", jegyek.index(1))
+    print("Sorszáma:", jegyek.index(1) + 1)
 else:
     print("Nincs elégtelen jegy.")
 ```
@@ -42,7 +42,7 @@ else:
 A legnagyobb és a legkisebb elemet a <code>max(lista)</code> és a <code>min(lista)</code> adja. Ezek hátterét, vagyis a szélsőérték-kiválasztás tételét a 11. évfolyamon tanuljuk meg.
 ```python
 szamok = [3, 8, 1, 8]
-print(min(szamok), max(szamok))   # 1 8
+print(min(szamok), max(szamok))
 ```
 
 ## Összefoglaló táblázat

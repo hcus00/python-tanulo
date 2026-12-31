@@ -26,7 +26,7 @@ szamok = [3, 8, 12, 5, 20]   # biztosan van 10-nél nagyobb
 index = 0
 while szamok[index] <= 10:
     index += 1
-print("Indexe:", index)      # 2
+print("Indexe:", index)
 ```
 
 ## Index, sorszám vagy érték?
@@ -35,9 +35,9 @@ A keresésnél tanultakhoz hasonlóan itt is a feladat dönt:
 - sorszám („hányadik”): <code>index + 1</code>
 - az elem értéke: <code>szamok[index]</code>
 ```python
-print("Indexe:", index)                    # 2
-print("Sorszáma:", index + 1)              # 3
-print("Az elem értéke:", szamok[index])    # 12
+print("Indexe:", index)
+print("Sorszáma:", index + 1)
+print("Az elem értéke:", szamok[index])
 ```
 
 ## Mikor veszélyes?

@@ -124,7 +124,9 @@ var BADGES = [
   { id: "ex1", i: "📝", n: "Érettségiző", d: "Adj be egy érettségi feladatsort.", t: 1, m: 1, v: function () { return exCount(); } },
   { id: "ex80", i: "📈", n: "Jeles érettségi", d: "Érj el legalább 80%-ot egy érettségi feladatsoron.", t: 2, m: 1, v: function () { return exBest(0.8) ? 1 : 0; } },
   { id: "ex100", i: "💎", n: "Hibátlan érettségi", d: "Szerezd meg a teljes pontszámot egy érettségi feladatsoron.", t: 3, m: 1, v: function () { return exBest(1) ? 1 : 0; } },
-  { id: "gy", i: "🎖️", n: "Gyűjtő", d: "Szerezz 20 másik jelvényt.", t: 3, m: 20, v: function () { return Object.keys(State.b).filter(function (k) { return k !== "gy"; }).length; } }
+  { id: "gy", i: "🎖️", n: "Gyűjtő", d: "Szerezz 20 másik jelvényt.", t: 3, m: 20, v: function () { return Object.keys(State.b).filter(function (k) { return k !== "gy"; }).length; } },
+  { id: "bolt", i: "🛍️", n: "Vásárló", d: "Vegyél valamit az XP-boltban.", t: 1, m: 1, v: function () { return State.sb || 0; } },
+  { id: "bolt2", i: "👑", n: "Stílusos", d: "Legyen 8 tárgyad az XP-boltból.", t: 2, m: 8, v: function () { return shopNOwned(); } }
 ];
 var badgeGoal = function (b) { return typeof b.m === "function" ? b.m() : b.m; };
 /* Az új jelvények megkeresése és megünneplése. */

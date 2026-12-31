@@ -61,7 +61,7 @@ A ciklus addig fut, amíg a keresett tulajdonság <b>nem</b> igaz, ezért a cikl
 A válasz közvetlenül is megadható logikai változóként. Az <code>index &lt; len(l)</code> kifejezés <code>True</code>, ha találtunk megfelelő elemet.
 ```python
 van = index < len(jegyek)
-print(van)   # True
+print(van)
 ```
 
 ## Összefoglalás

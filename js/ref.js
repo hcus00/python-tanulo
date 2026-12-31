@@ -86,10 +86,10 @@ function cheat(y) {
   reviewMode = false;
   scrollTo(0, 0);
   if (y) cheatGrade = y;
-  var h = pgCard("cheat", "🧾 Puska", "refs()", "Segédletek", hdBtn("🖨", "Nyomtatás", "print()", "Nyomtatás vagy mentés PDF-ként")) +
+  var h = pgCard("cheat", "🧾 Puska", "refs()", "Segédletek", hdBtn("🖨", "Nyomtatás", "cheatPrint()", "Nyomtatás vagy mentés PDF-ként")) +
       '<p class="mut noprint">A leckék kulcsgondolataiból és összefoglalásaiból készül, évfolyamonként. A <b>Nyomtatás</b> gombbal papírra vagy PDF-be mentheted.</p>' +
     '<div class="tabs itabs noprint" role="group" aria-label="Évfolyam">' + GRADES.map(function (g) {
-      return '<button class="' + (g == cheatGrade ? "on" : "") + '" aria-pressed="' + (g == cheatGrade) + '" onclick="cheat(' + g + ')">' + GRADE_SHORT[g] + "</button>";
+      return '<button class="' + (g == cheatGrade ? "on" : "") + '" aria-label="' + GRADE_NAME[g] + '" aria-pressed="' + (g == cheatGrade) + '" onclick="cheat(' + g + ')">' + GRADE_SHORT[g] + "</button>";
     }).join("") + '</div><h3 class="chh">' + GRADE_NAME[cheatGrade] + '</h3><div class="chg">';
   topics(cheatGrade).forEach(function (e, i) {
     var K = [], S2 = null;
@@ -99,9 +99,45 @@ function cheat(y) {
     });
     if (!K.length && !S2) return;
     h += '<section class="chs"><h4>' + (i + 1) + ". " + esc(e.n) + "</h4>" +
-      (K.length ? "<ul class=\"chk\">" + K.map(function (x) { return "<li>💡 " + textHtml(x) + "</li>"; }).join("") + "</ul>" : "") +
+      (K.length ? "<ul class=\"chkl\">" + K.map(function (x) { return "<li>" + textHtml(x).replace(/^<p>/, "<p>💡 ") + "</li>"; }).join("") + "</ul>" : "") +
       (S2 ? '<div class="tx">' + textHtml(S2[1]) + "</div>" : "") + "</section>";
   });
-  h += '</div></div>';
+  h += '</div><div id="chp" class="chpw" aria-hidden="true"></div></div>';
   setV(h, "nar");
 }
+/* Nyomtatás: a blokkokat mi osztjuk A4-es oldalakra, oldalanként két hasábba. A böngészők a hasábos (column) elrendezést
+   nyomtatáskor különbözően tördelik, és némelyik (Safari, Firefox) egy blokkot két oldalra vág; a kézzel összerakott oldalakon
+   minden blokk egészben marad. A méreteket egy láthatatlan, nyomtatási méretű tárolóban mérjük le (lásd .chpw a CSS-ben). */
+var CH_PAGE_MM = 297 - 28, CH_MM = 96 / 25.4;
+function cheatLayout() {
+  var out = $("chp"), src = document.querySelector(".cheat .chg");
+  if (!out || !src) return;
+  var secs = [].slice.call(src.querySelectorAll(".chs"));
+  var m = document.createElement("div");
+  m.className = "chpw chm";
+  m.innerHTML = '<div class="chpp"><h2 class="chpt">🧾 Puska · ' + esc(GRADE_NAME[cheatGrade]) + '</h2><div class="chpcs"><div class="chpc"></div></div></div>';
+  document.body.appendChild(m);
+  var col = m.querySelector(".chpc"), title = m.querySelector(".chpt");
+  var H = CH_PAGE_MM * CH_MM * 0.97, first = H - title.getBoundingClientRect().height - 8;
+  var hs = secs.map(function (s) { col.innerHTML = s.outerHTML; return col.firstChild.getBoundingClientRect().height + 8; });
+  m.remove();
+  /* mohó kitöltés: oldalanként előbb a bal, aztán a jobb hasáb */
+  var pages = [], cur = null, avail = first;
+  var newCol = function () {
+    if (!cur || cur.length === 2) { cur = []; pages.push(cur); avail = pages.length === 1 ? first : H; }
+    cur.push({ h: 0, s: [] });
+  };
+  newCol();
+  secs.forEach(function (s, i) {
+    var c = cur[cur.length - 1];
+    if (c.s.length && c.h + hs[i] > avail) { newCol(); c = cur[cur.length - 1]; }
+    c.s.push(s.outerHTML); c.h += hs[i];
+  });
+  out.innerHTML = pages.map(function (p, i) {
+    return '<div class="chpp">' + (i ? "" : '<h2 class="chpt">🧾 Puska · ' + esc(GRADE_NAME[cheatGrade]) + "</h2>") + '<div class="chpcs">' +
+        p.map(function (c) { return '<div class="chpc">' + c.s.join("") + "</div>"; }).join("") + "</div></div>";
+  }).join("");
+}
+function cheatPrint() { cheatLayout(); print(); }
+/* a böngésző saját nyomtatás parancsánál (Ctrl+P) is */
+window.addEventListener("beforeprint", function () { if ($("chp")) cheatLayout(); });

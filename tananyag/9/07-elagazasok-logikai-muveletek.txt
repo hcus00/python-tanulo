@@ -22,21 +22,21 @@ Ugyanez az elágazás folyamatábrán. A rombusz két kimenete az <code>if</code
 A feltétel mindig logikai értéket (<code>True</code> vagy <code>False</code>) ad. Az összehasonlító operátorok: <code>==</code> (egyenlő), <code>!=</code> (nem egyenlő), <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>. Ne keverd össze az <code>=</code> jelet (értékadás) a <code>==</code> jellel (összehasonlítás)!
 @hiba TypeError: '>' not supported between instances of 'str' and 'int' | Szöveget hasonlítottál számhoz: az <code>input()</code> értéke szöveg maradt. | Alakítsd át az értéket: <code>szam = int(input())</code>, és csak utána hasonlítsd.
 ```python
-print(5 == 5)             # True
-print(5 != 5)             # False
-print(3 < 2)              # False
-print(4 >= 4)             # True
-print("alma" == "alma")   # True
+print(5 == 5)
+print(5 != 5)
+print(3 < 2)
+print(4 >= 4)
+print("alma" == "alma")
 ```
 
 ## Logikai műveletek
 Több feltételt összekapcsolhatsz. Az <code>and</code> (és) akkor igaz, ha mindkét feltétel igaz. Az <code>or</code> (vagy) akkor igaz, ha legalább az egyik igaz. A <code>not</code> megfordítja az értéket. A kiértékelés sorrendje: <code>not</code>, majd <code>and</code>, majd <code>or</code>, zárójellel ez módosítható.
 ```python
 kor = 15
-print(kor >= 12 and kor <= 18)   # True, mindkettő igaz
-print(kor < 10 or kor > 14)      # True, az egyik igaz
-print(not kor > 20)              # True, a tagadás
-print(12 <= kor <= 18)           # True, rövidebb alak
+print(kor >= 12 and kor <= 18)   # mindkettő igaz
+print(kor < 10 or kor > 14)      # az egyik igaz
+print(not kor > 20)              # a tagadás
+print(12 <= kor <= 18)           # rövidebb alak
 ```
 
 ## Gyakori hibák

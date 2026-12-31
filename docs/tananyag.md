@@ -41,6 +41,8 @@ for i in range(5):
 ## Megoldás: valami
 A „Megoldás” szóval kezdődő szakasz lenyitható blokk lesz.
 
+A kódpéldákban **ne írd megjegyzésbe a kimenetet** (`print(len(szo))   # 6`): a példákat a tanulók a 🔮 Előbb tippelek gombbal megtippelhetik, és a ▶ Kipróbálom gombbal úgyis látják az eredményt. Magyarázó megjegyzés maradhat (`# az utolsó számjegy`), és az is, ahol a megjegyzés maga a tanulság (például egy hibás példánál: `# a 6 benne maradt!`).
+
 ### teszt
 id: 1
 kerdes: Hányszor ír ki valamit a program?
