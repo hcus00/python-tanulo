@@ -1,18 +1,36 @@
 # Szövegek és listák: szeletelés, split, join
 
 ## A szöveg is sorozat
-A szöveg karakterek sorozata, ezért sok minden úgy működik rajta, mint a listán:
-- a <code>len(s)</code> a karakterek számát adja
-- az indexelés 0-tól indul, a negatív index hátulról számol
-- a <code>for betu in s</code> bejárja a karaktereket
-- az <code>x in s</code> azt mondja meg, szerepel-e az x karakter vagy részszöveg
+A szöveg karakterek sorozata, ezért sok minden úgy működik rajta, mint a listán: a <code>for betu in s</code> bejárja a karaktereket, az <code>x in s</code> pedig azt mondja meg, szerepel-e benne az x karakter vagy részszöveg.
 ```python
 szo = "program"
-print(len(szo))          # 7
-print(szo[0], szo[-1])   # p m
 print("gram" in szo)     # True
 for betu in "abc":
     print(betu)
+```
+
+## Hossz és karakterek elérése
+A <code>len()</code> a szövegnél is a hosszt adja: a karakterek számát (a szóköz is karakter). Az egyes karakterek a listaelemekhez hasonlóan <b>index</b> szerint érhetők el: az index 0-tól indul, a negatív index hátulról számol.
+@kulcs Egy n hosszú szöveg első karaktere <code>s[0]</code>, utolsó karaktere <code>s[n-1]</code>, vagyis <code>s[-1]</code>.
+@hiba IndexError: string index out of range | Olyan karaktert kértél, amilyen sorszámú nincs a szövegben. | A szöveg utolsó indexe <code>len(szoveg) - 1</code>; az utolsó karakter a <code>szoveg[-1]</code>.
+```python
+szo = "Python"
+print(len(szo))     # 6
+print(szo[0])       # P
+print(szo[-1])      # n
+print(szo[1] + szo[-2])   # yo
+```
+
+## Az indexek képen
+A szöveg karaktereit a Python <b>0-tól</b> kezdve sorszámozza. A negatív index hátulról számol: a <code>-1</code> az utolsó karakter. Egy <code>n</code> hosszú szövegnél az érvényes indexek <code>0</code>-tól <code>n-1</code>-ig, illetve <code>-n</code>-től <code>-1</code>-ig tartanak.
+@abra szo_index
+
+## Bejárás index szerint
+Ha a karakter mellett a helyére is szükség van, az indexeken megyünk végig a <code>range(len(s))</code> segítségével, pontosan úgy, mint a listáknál.
+```python
+szo = "alma"
+for i in range(len(szo)):
+    print(i, szo[i])
 ```
 
 ## Szeletelés
@@ -269,6 +287,54 @@ kod: |
 ### mikiir
 id: 15
 kod: print("-".join(["x", "y"]))
+
+### kod
+id: 17
+kerdes: Olvass be egy szót, és írd ki az első és az utolsó betűjét egymás mellett, szóköz nélkül. Például <code>Python</code> → <code>Pn</code>.
+kezdokod: |
+  szo = input()
+
+megoldas: |
+  szo = input()
+  print(szo[0] + szo[-1])
+tesztek:
+- Python
+- alma
+- kutya
+- ab
+
+### beiros
+id: 18
+kerdes: Mit ír ki a <code>print(szo[-2] + szo[1])</code>, ha a <code>szo</code> értéke <code>"Python"</code>? (A kimenetet írd be, idézőjelek nélkül.)
+abra: szo_index
+elfogad:
+- oy
+segitseg: Az ábráról olvasd le a -2 és az 1 indexű betűt.
+
+### mikiir
+id: 19
+kod: |
+  szo = "alma"
+  print(len(szo), szo[1] + szo[-1])
+
+### mikiir
+id: 20
+kod: print(len("Python") + len("hu"))
+
+### kod
+id: 21
+kerdes: Olvass be egy szót, és írd ki a betűit soronként, mindegyik elé a sorszámát (indexét) írva, szóközzel elválasztva. Például <code>ab</code> → <code>0 a</code>, <code>1 b</code>.
+kezdokod: |
+  szo = input()
+
+megoldas: |
+  szo = input()
+  for i in range(len(szo)):
+      print(i, szo[i])
+tesztek:
+- ab
+- alma
+- x
 
 ### fofeladat
 id: 16

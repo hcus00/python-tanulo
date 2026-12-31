@@ -85,7 +85,7 @@ function shDefault() {
   var n = {}, p = {};
   SHEET_TYPES.forEach(function (t) { n[t.k] = t.c; p[t.k] = t.p; });
   return { title: "Python gyakorló feladatlap", sub: "", g: g, n: n, p: p, name: true, tag: false, pts: true, bands: true, band: [40, 55, 70, 85],
-    grp: 1, order: "tipus", key: "sep", space: "m", size: "m", bw: false, nofb: false, fcap: true, seed: shSeed() };
+    grp: 1, order: "tipus", key: "sep", space: "m", size: "m", bw: false, nofb: false, fcap: true, fc: "any", rr: {}, seed: shSeed() };
 }
 function shLoadCfg() {
   var d = shDefault(), s = null;
@@ -98,16 +98,26 @@ function shLoadCfg() {
     });
     d.g = (d.g || []).filter(function (k) { return TOPICS[k]; });
     if (!Array.isArray(d.band) || d.band.length !== 4) d.band = [40, 55, 70, 85];
+    d.rr = shRrClean(d.rr);
+    if (["any", "min", "none"].indexOf(d.fc) < 0) d.fc = "any";
   }
   return d;
 }
+/* egy-egy feladat cseréje: rr = {"típus:sorszám": hányszor cserélték}; csak kis egész értékeket fogadunk el (a linkből is jöhet) */
+function shRrClean(o) {
+  var r = {};
+  if (o && typeof o === "object") Object.keys(o).forEach(function (k) { var n = +o[k]; if (/^[a-z]+:\d{1,2}$/.test(k) && n >= 1 && n <= 99) r[k] = Math.floor(n); });
+  return r;
+}
+/* folyamatábrás feladat: az ábrája a folyamatábrák közül való */
+function shIsFc(q) { return !!(q.g && FLOWCHARTS[q.g]); }
 function shSave() { try { localStorage.setItem("pyt-lap", JSON.stringify(sheetCfg)); } catch (e) {} }
 
 /* ---- feladatok összegyűjtése és kiválasztása ---- */
-function shPool(keys) {
-  var P = [];
+function shPool(keys, c) {
+  var P = [], noFc = c && c.fc === "none";
   keys.slice().sort(function (a, b) { return shKeyOrd(a) - shKeyOrd(b); }).forEach(function (k) {
-    var add = function (q, id) { if (shOk(q)) P.push({ id: id, q: q, kind: shKind(q), topic: k, sb: q.sb || "" }); };
+    var add = function (q, id) { if (shOk(q) && !(noFc && shIsFc(q))) P.push({ id: id, q: q, kind: shKind(q), topic: k, sb: q.sb || "" }); };
     if (TOPICS[k]) TOPICS[k].t.forEach(function (q, j) { add(q, "L" + k + "-" + j); });
     if (typeof WB !== "undefined" && WB[k]) WB[k].forEach(function (q, j) { add(q, "W" + k + "-" + j); });
   });
@@ -151,7 +161,7 @@ function shPick(pool, c, prev, used, warn) {
       if (o === it && !(it.sb && !cand.length)) warn.push("Nincs elég különböző „" +
           SHEET_TYPES.filter(function (t) { return t.k === it.kind; })[0].n.toLowerCase() + "” feladat, ezért az egyik feladat mindkét csoportban ugyanaz.");
       used[o.id] = 1; sbUsed[o.sb || o.id] = 1;
-      chosen.push(shPrep(o, rb));
+      var xb = shPrep(o, rb); xb.slot = x.slot; chosen.push(xb);
     });
     return chosen;
   }
@@ -177,8 +187,29 @@ function shPick(pool, c, prev, used, warn) {
       if (!any) break;
     }
     if (got.length < n) warn.push(t.n + ": csak " + got.length + " feladat érhető el a választott témákból (" + n + " kellett volna).");
-    got.forEach(function (it) { chosen.push(shPrep(it, shRng(c.seed + "|P|" + it.id))); });
+    /* a tanár által lecserélt feladatok: a hely új feladatot kap (a régi nem jön vissza) */
+    var tko = got.map(function (it) { return shKeyOrd(it.topic); });
+    got.forEach(function (it, i) {
+      var r = (c.rr || {})[t.k + ":" + i];
+      if (!r) return;
+      var rest = byKind[t.k].filter(function (o) { return !used[o.id] && !sbUsed[o.sb || o.id]; });
+      if (!rest.length) { warn.push(t.n + ": a(z) " + (i + 1) + ". feladat helyett nincs másik a választott témákban."); return; }
+      var rr = shRng(c.seed + "|csere|" + t.k + "|" + i + "|" + r), o = rest[Math.floor(rr() * rest.length)];
+      used[o.id] = 1; sbUsed[o.sb || o.id] = 1; got[i] = o;
+    });
+    /* tk: a sorrendhez használt témaszám az eredeti feladaté, így a lecserélt feladat a helyén marad */
+    got.forEach(function (it, i) { var x = shPrep(it, shRng(c.seed + "|P|" + it.id)); x.slot = t.k + ":" + i; x.tk = tko[i]; chosen.push(x); });
   });
+  /* legalább egy folyamatábrás feladat: ha nem jött, egy ábrás feladat kerül egy azonos típusú helyére */
+  if (c.fc === "min" && chosen.length && !chosen.some(function (x) { return shIsFc(x.it.q); })) {
+    var fcs = pool.filter(function (o) { return shIsFc(o.q) && !used[o.id] && !sbUsed[o.sb || o.id] && chosen.some(function (x) { return x.it.kind === o.kind; }); });
+    if (fcs.length) {
+      var o = fcs[Math.floor(shRng(c.seed + "|abra")() * fcs.length)], j = -1;
+      chosen.forEach(function (x, k) { if (x.it.kind === o.kind) j = k; });
+      used[o.id] = 1;
+      var x2 = shPrep(o, shRng(c.seed + "|P|" + o.id)); x2.slot = chosen[j].slot; x2.tk = chosen[j].tk; chosen[j] = x2;
+    } else warn.push("A választott témákban és típusokban nincs folyamatábrás feladat.");
+  }
   return chosen;
 }
 function shSort(L, c) {
@@ -186,14 +217,14 @@ function shSort(L, c) {
   var ko = {};
   SHEET_TYPES.forEach(function (t, i) { ko[t.k] = i; });
   return L.slice().sort(function (a, b) {
-    var ta = shKeyOrd(a.it.topic), tb = shKeyOrd(b.it.topic);
+    var ta = a.tk != null ? a.tk : shKeyOrd(a.it.topic), tb = b.tk != null ? b.tk : shKeyOrd(b.it.topic);
     if (c.order === "tema") return ta - tb || ko[a.it.kind] - ko[b.it.kind];
     return ko[a.it.kind] - ko[b.it.kind] || ta - tb;
   });
 }
 /* A teljes lap: csoportok, pontok, figyelmeztetések. A B csoport sorrendje az A csoportéhoz igazodik, így az i. feladat az i. feladatnak felel meg. */
 function shBuild(c) {
-  var pool = shPool(c.g), warn = [], used = {}, groups = [];
+  var pool = shPool(c.g, c), warn = [], used = {}, groups = [];
   var A = shSort(shPick(pool, c, null, used, warn), c);
   groups.push({ n: c.grp > 1 ? "A" : "", L: A });
   if (c.grp > 1) {
@@ -281,7 +312,12 @@ function shHead(c, g, total, key) {
 }
 function shSheet(c, g, total) {
   var n = 0;
-  return '<section class="shp">' + shHead(c, g, total, false) + g.L.map(function (x) { return shTask(x, ++n, c); }).join("") +
+  return '<section class="shp">' + shHead(c, g, total, false) + g.L.map(function (x) {
+    var h = shTask(x, ++n, c);
+    /* csere gomb csak az előnézetben (nyomtatáskor nem látszik), az A csoportnál; a B csoport párhuzamos feladata vele együtt változik */
+    return g.n === "B" || !x.slot ? h : '<div class="shtw">' + h + '<button class="shrr noprint" onclick="shReroll(\'' + x.slot +
+        '\')" title="Csak ezt a feladatot cseréli le egy másikra" aria-label="A(z) ' + n + '. feladat cseréje">' + ico("refresh-cw") + "</button></div>";
+  }).join("") +
     '<div class="shfoot">' + (c.bands ? shBands(c, total) : "") + '<div class="shid">Azonosító: ' + shEsc(c.seed) + (g.n ? "-" +
         g.n : "") + " · PyTanuló</div></div></section>";
 }
@@ -418,6 +454,7 @@ function shUi() {
   h += '<section class="card shset" aria-labelledby="shh4"><h3 class="shh3" id="shh4"><span class="shnb">4</span> Beállítások</h3>' +
     shRow("shgrp", "Csoportok", "az A és B lap párhuzamos feladatokból áll, más számokkal", shSeg("shgrp", c.grp, [["1", "Egy változat"], ["2", "A és B csoport"]])) +
     shRow("shord", "A feladatok sorrendje", "", shSeg("shord", c.order, [["tipus", "Típusonként"], ["tema", "Témánként"], ["veletlen", "Véletlen"]])) +
+    shRow("shfcm", "Folyamatábrás feladat", "a folyamatábrát értelmező vagy kiegészítő feladatok", shSeg("shfcm", c.fc, [["any", "Mindegy"], ["min", "Legalább egy"], ["none", "Ne legyen"]])) +
     shRow("shkey", "Megoldókulcs", "", shSeg("shkey", c.key, [["sep", "A lap után"], ["none", "Nem kell"], ["only", "Csak a kulcs"]])) +
     shRow("shsp", "Írásterület", "programírásnál és hibakeresésnél", shSeg("shsp", c.space, S3)) +
     shRow("shsz", "Betűméret", "", shSeg("shsz", c.size, S3)) +
@@ -454,6 +491,17 @@ function shRead() {
   c.name = $("shnm").checked; c.pts = $("shpts").checked; c.tag = $("shtg").checked; c.bw = $("shbw").checked; c.bands = $("shbd").checked; c.nofb = $("shnf").checked; c.fcap = $("shfc").checked;
   c.band = [0, 1, 2, 3].map(function (i) { return num("shb" + i, c.band[i], 1, 100); });
   c.seed = ($("shsd").value || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase() || c.seed;
+  c.fc = shRv("shfcm", "any");
+  /* ha a témák, a darabszámok vagy az azonosító megváltozik, a korábbi cserék érvényüket vesztik */
+  var sig = c.seed + "|" + c.g.join(",") + "|" + JSON.stringify(c.n) + "|" + c.fc;
+  if (c.rrs !== undefined && c.rrs !== sig) c.rr = {};
+  c.rrs = sig;
+}
+function shReroll(slot) {
+  sheetCfg.rr = sheetCfg.rr || {};
+  sheetCfg.rr[slot] = (sheetCfg.rr[slot] || 0) + 1;
+  shSave(); shUpd();
+  toast("A feladat lecserélve. A többi feladat nem változott.");
 }
 function shUpd() {
   shRead();

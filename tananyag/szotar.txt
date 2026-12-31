@@ -17,7 +17,7 @@ str | Szöveg (karakterlánc) adattípusa. | 9/valtozok-es-tipusok
 bool | Logikai adattípus, értéke True vagy False. | 9/valtozok-es-tipusok
 típusátalakítás | Egy érték átváltása másik típusra, például int("12") vagy str(5). | 9/tipusatalakitas-karakterlancok
 karakterlánc | Karakterek sorozata, a Pythonban a szöveg; idézőjelek között írjuk. | 9/tipusatalakitas-karakterlancok
-index | Egy elem helye a sorozatban (szövegben, listában); 0-tól számozzuk. | 9/tipusatalakitas-karakterlancok
+index | Egy elem helye a sorozatban (listában, szövegben); 0-tól számozzuk. | 10/lista-elemei-elemek-lekerese-indexszel
 összefűzés | Két szöveg egymás után illesztése a + művelettel. | 9/tipusatalakitas-karakterlancok
 print | Beépített függvény, amely kiírja az argumentumait a kimenetre. | 9/kiiratas-es-adatbekeres
 input | Beépített függvény, amely beolvas egy sort a bemenetről; mindig szöveget ad vissza. | 9/kiiratas-es-adatbekeres

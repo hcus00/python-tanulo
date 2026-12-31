@@ -75,22 +75,22 @@ tesztek:
 - 1\n51
 
 ### kod
-kerdes: Olvass be egy szót és egy betűt (külön sorban). Írd ki, hogy a betű a szó hányadik helyén fordul elő először (az első betű sorszáma 0), vagy a <code>-1</code> értéket, ha a szóban nincs ilyen betű.
+kerdes: A <code>nevek</code> lista egy osztály névsora. Olvass be egy nevet, és írd ki, hányadik indexen szerepel először a listában (az első elem indexe 0), vagy a <code>-1</code> értéket, ha nincs benne. <b>While ciklussal</b> keress. Az első sort ne módosítsd.
 kezdokod: |
-  szo = input()
-  betu = input()
+  nevek = ["Anna", "Bence", "Csilla", "Dani", "Bence"]
+  nev = input()
 megoldas: |
-  szo = input()
-  betu = input()
+  nevek = ["Anna", "Bence", "Csilla", "Dani", "Bence"]
+  nev = input()
   i = 0
-  while i < len(szo) and szo[i] != betu:
+  while i < len(nevek) and nevek[i] != nev:
       i += 1
-  if i < len(szo):
+  if i < len(nevek):
       print(i)
   else:
       print(-1)
 tesztek:
-- alma\nm
-- python\nz
-- banán\nn
-- kiscica\nk
+- Bence
+- Zoli
+- Anna
+- Dani

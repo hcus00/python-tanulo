@@ -84,18 +84,20 @@ tesztek:
 - 4\n6\n12\n9\n30
 
 ### kod
-kerdes: Olvass be egy szót. Írd ki, hány betűje azonos az első betűjével (az első betűt is beleszámolva). Például az <code>alma</code> szóra <code>2</code> az eredmény.
+kerdes: Olvass be egy szót és egy betűt (külön sorban). Írd ki, hányszor szerepel a betű a szóban. Például az <code>alma</code> szóban az <code>a</code> betű <code>2</code>-szer.
 kezdokod: |
   szo = input()
+  keresett = input()
 megoldas: |
   szo = input()
+  keresett = input()
   db = 0
   for betu in szo:
-      if betu == szo[0]:
+      if betu == keresett:
           db += 1
   print(db)
 tesztek:
-- alma
-- python
-- bababa
-- x
+- alma\na
+- python\nz
+- bababa\nb
+- x\nx

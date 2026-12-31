@@ -9,7 +9,7 @@ var LAPQ = "0-0";
 
 /* ---- tanári oldal: link készítése ---- */
 function lapLink(gi) {
-  var c = sheetCfg, o = { t: c.title, s: c.sub, g: c.g, n: c.n, p: c.p, grp: c.grp, ord: c.order, seed: c.seed, b: c.band, bd: c.bands, gi: gi || 0, pl: sheetDoc ? sheetDoc.pool.length : 0, nf: c.nofb ? 1 : 0, nc: c.fcap === false ? 1 : 0 };
+  var c = sheetCfg, o = { t: c.title, s: c.sub, g: c.g, n: c.n, p: c.p, grp: c.grp, ord: c.order, seed: c.seed, b: c.band, bd: c.bands, gi: gi || 0, pl: sheetDoc ? sheetDoc.pool.length : 0, nf: c.nofb ? 1 : 0, nc: c.fcap === false ? 1 : 0, fc: c.fc, rr: c.rr };
   return location.href.split("#")[0] + "#lap=" + b64e(JSON.stringify(o));
 }
 function lapCopy(gi) {
@@ -55,6 +55,7 @@ function lapStart(o, gi) {
   c.grp = o.grp > 1 ? 2 : 1; c.order = o.ord || "tipus"; c.seed = String(o.seed || c.seed).replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 12);
   if (Array.isArray(o.b) && o.b.length === 4) c.band = o.b.map(function (x) { return Math.max(1, Math.min(100, +x || 50)); });
   c.bands = o.bd !== false; c.fcap = !o.nc;
+  c.fc = ["min", "none"].indexOf(o.fc) >= 0 ? o.fc : "any"; c.rr = shRrClean(o.rr);
   var D = shBuild(c);
   gi = gi == null ? (o.gi | 0) : gi;
   if (!D.groups[gi]) gi = 0;

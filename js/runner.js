@@ -315,7 +315,20 @@ function rnPut(t, s, a, b) {
 function rnIndent(id, dir) {
   var t = $(id).querySelector("textarea"), v = t.value, a = t.selectionStart, b = t.selectionEnd, I = "    ";
   if (dir > 0 && a === b) { rnPut(t, I); return; }
-  var ls = v.lastIndexOf("\n", a - 1) + 1, e2 = b > a && v.charAt(b - 1) === "\n" ? b - 1 : b, le = v.indexOf("\n", e2);
+  var ls = a > 0 ? v.lastIndexOf("\n", a - 1) + 1 : 0, e2 = b > a && v.charAt(b - 1) === "\n" ? b - 1 : b, le = v.indexOf("\n", e2);
+  /* egy sor visszaléptetése: csak a sor eleji szóközöket töröljük (üres szöveg beszúrása helyett, ami Safariban és
+     telefonon a kurzort az előző sor végére tehette), majd a kurzort kifejezetten visszatesszük */
+  if (dir < 0 && (le < 0 ? v.length : le) >= b && v.slice(ls, Math.max(b, ls)).indexOf("\n") < 0) {
+    var n = /^ {0,4}/.exec(v.slice(ls))[0].length;
+    if (!n) { t.focus({ preventScroll: true }); t.setSelectionRange(a, b); return; }
+    t.focus({ preventScroll: true });
+    t.setSelectionRange(ls, ls + n);
+    var ok = false;
+    try { ok = document.execCommand("delete"); } catch (x) {}
+    if (!ok || t.value.length !== v.length - n) { t.value = v; t.setRangeText("", ls, ls + n, "start"); t.dispatchEvent(new Event("input", { bubbles: true })); }
+    t.setSelectionRange(Math.max(ls, a - n), Math.max(ls, b - n));
+    return;
+  }
   if (le < 0) le = v.length;
   var out = v.slice(ls, le).split("\n").map(function (l) { return dir > 0 ? I + l : l.replace(/^ {1,4}/, ""); }).join("\n");
   rnPut(t, out, ls, le);

@@ -189,25 +189,25 @@ tesztek:
      || pre: lista = [2]
 
 ### kod
-id: 9
-kerdes: Számold meg, hány szó kezdődik <code>a</code> betűvel (kisbetűvel). <b>Az első sort ne módosítsd.</b>
+id: 18
+kerdes: Számold meg, hányszor szerepel az <code>alma</code> szó a listában. <b>Az első sort ne módosítsd.</b>
 kezdokod: |
-  szavak = ["alma", "körte", "ananász", "barack"]
+  szavak = ["alma", "körte", "alma", "barack"]
 
 megoldas: |
-  szavak = ["alma", "körte", "ananász", "barack"]
+  szavak = ["alma", "körte", "alma", "barack"]
   db = 0
   for szo in szavak:
-      if szo[0] == "a":
+      if szo == "alma":
           db += 1
   print(db)
 tesztek:
 - |
-     || pre: szavak = ["alma", "körte", "ananász", "barack"]
+     || pre: szavak = ["alma", "körte", "alma", "barack"]
 - |
      || pre: szavak = ["béka"]
 - |
-     || pre: szavak = ["a", "a", "a"]
+     || pre: szavak = ["alma", "alma", "alma"]
 
 ### kod
 id: 10

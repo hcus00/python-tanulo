@@ -32,7 +32,7 @@ EMO = {
     '🌀': 'orbit', '🌸': 'flower-2', '♟': 'chess-pawn', '🌲': 'tree-pine',
     # főfeladat, robot, napi rejtvény, kvíz, térkép, hangok
     '⚔': 'swords', '🛡': 'shield', '🐉': 'castle', '📽': 'presentation', '🔊': 'volume-2', '🔇': 'volume-x', '🤖': 'bot',
-    '🏁': 'flag', '🎨': 'palette', '🖌': 'brush', '🦄': 'brain-circuit', '⛳': 'flag-triangle-right', '⛶': 'maximize', '🔒': 'lock', '🃏': 'square-stack',
+    '🏁': 'flag', '🎨': 'palette', '🖌': 'brush', '🦄': 'brain-circuit', '⛳': 'flag-triangle-right', '⛶': 'maximize', '🔒': 'lock', '🃏': 'square-stack', '🔄': 'refresh-cw',
 }
 
 

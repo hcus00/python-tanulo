@@ -1,5 +1,5 @@
 /*
- * Kivetítős kvíz (tanároknak): a tananyag teszt- és beírós feladataiból véletlen kérdéssor, nagy betűkkel, projektorra.
+ * Kivetítős kvíz (elsősorban tanároknak, órai közös játékhoz): a tananyag teszt- és beírós feladataiból véletlen kérdéssor, nagy betűkkel, projektorra.
  * A diákok kézfeltartással, papíron vagy szóban válaszolnak; a tanár mutatja meg a megoldást (és a magyarázatot).
  * Billentyűk: Szóköz / Enter / → : megoldás, majd a következő kérdés; ← : előző kérdés; F: teljes képernyő; Esc: vissza a beállításokhoz.
  * A beállítások a böngészőben maradnak (pyt-qz). Pontot, eredményt az oldal nem tárol.
@@ -24,6 +24,7 @@ function quiz() {
   reviewMode = false;
   scrollTo(0, 0);
   QZ.on = false; clearInterval(QZ.tick);
+  qzExitFull();
   var c = qzCfg(), L = topics(c.y);
   setV(pgCard("", "📽️ Kivetítős kvíz", "home()", "Összes téma") +
     "<p>Óra eleji bemelegítéshez vagy ismétléshez: a kiválasztott témák feladataiból véletlen kérdéssor, nagy betűkkel, kivetítőre. " +
@@ -115,11 +116,15 @@ function qzNext() {
   confetti(120);
 }
 function qzPrev() { if (QZ.i > 0) { QZ.i--; qzShow(); } }
+/* teljes képernyő: csak a tartalomterület (#v) kerül teljes képernyőre, így a fejléc és a lábléc nem látszik.
+   A #v elem a kérdések váltásakor is megmarad (csak a tartalma cserélődik), ezért a teljes képernyő nem szakad meg. */
 function qzFull() {
-  var d = document.documentElement;
-  if (document.fullscreenElement) document.exitFullscreen();
+  var d = $("v");
+  if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
   else if (d.requestFullscreen) d.requestFullscreen().catch(function () {});
+  else if (d.webkitRequestFullscreen) d.webkitRequestFullscreen();
 }
+function qzExitFull() { if (document.fullscreenElement) document.exitFullscreen().catch(function () {}); }
 addEventListener("keydown", function (e) {
   var tg = e.target && e.target.closest ? e.target : null;
   if (!$("qzv") || (tg && tg.closest("input,select,textarea")) || e.ctrlKey || e.altKey || e.metaKey) return;

@@ -28,20 +28,6 @@ print("5" + "3")               # 53
 print(5 + 3)                   # 8
 ```
 
-## Hossz és karakterek elérése
-A <code>len()</code> megadja a karakterlánc hosszát. Az egyes karakterek <b>index</b> szerint érhetők el, az index 0-tól indul, a negatív index hátulról számol.
-@hiba IndexError: string index out of range | Olyan karaktert kértél, amilyen sorszámú nincs a szövegben. | A szöveg utolsó indexe <code>len(szoveg) - 1</code>; az utolsó karakter a <code>szoveg[-1]</code>.
-```python
-szo = "Python"
-print(len(szo))   # 6
-print(szo[0])     # P
-print(szo[-1])    # n
-```
-
-## Az indexek képen
-A szöveg karaktereit a Python <b>0-tól</b> kezdve sorszámozza. A negatív index hátulról számol: a <code>-1</code> az utolsó karakter. Egy <code>n</code> hosszú szövegnél az érvényes indexek <code>0</code>-tól <code>n-1</code>-ig, illetve <code>-n</code>-től <code>-1</code>-ig tartanak.
-@abra szo_index
-
 ## Szöveg és szám együtt
 A <code>print("Kor: " + 16)</code> TypeError-t ad, mert szöveghez számot adtunk. Két jó megoldás: átalakítjuk a számot, vagy vesszővel külön adjuk át.
 @hiba TypeError: can only concatenate str (not "int") to str | A <code>+</code> jel szöveget és számot nem tud összefűzni. | Alakítsd szöveggé a számot: <code>str(szam)</code>, vagy a <code>print</code>-ben vesszővel válaszd el a részeket.
@@ -51,7 +37,7 @@ print("Kor:", 16)          # Kor: 16
 ```
 
 ## Összefoglalás
-Az int(), float(), str() átalakít. Az int() levág, nem kerekít. A + szöveget fűz, a * ismétel. A len() a hosszt adja, az index 0-tól indul. Szöveget és számot nem lehet közvetlenül összeadni.
+Az int(), float(), str() átalakít. Az int() levág, nem kerekít. A + szöveget fűz, a * ismétel. Szöveget és számot nem lehet közvetlenül összeadni.
 
 ### teszt
 id: 1
@@ -83,14 +69,15 @@ elfogad:
 segitseg: Először a szorzás (ismétlés) fut le, utána az összefűzés.
 
 ### beiros
-id: 4
+id: 13
 kerdes: Mit ír ki? (A kimenetet írd be.)
 kod: |
-  szo = "alma"
-  print(len(szo), szo[1])
+  a = "3"
+  b = "4"
+  print(a + b, int(a) + int(b))
 elfogad:
-- 4 l
-segitseg: Az index 0-tól indul, tehát az 1-es index a második karakter.
+- 34 7
+segitseg: Az első kifejezésben két szöveget fűzünk össze, a másodikban két számot adunk össze.
 
 ### kod
 id: 5
@@ -107,19 +94,20 @@ tesztek:
 - Python
 
 ### kod
-id: 6
-kerdes: Olvass be egy szót, és írd ki az első és az utolsó betűjét egymás mellett, szóköz nélkül. Például <code>Python</code> → <code>Pn</code>.
+id: 14
+kerdes: Olvass be két szót (két sorban), és írd ki őket kötőjellel összefűzve, szóközök nélkül. Például <code>alma</code> és <code>körte</code> → <code>alma-körte</code>.
 kezdokod: |
-  szo = input()
+  elso = input()
+  masodik = input()
 
 megoldas: |
-  szo = input()
-  print(szo[0] + szo[-1])
+  elso = input()
+  masodik = input()
+  print(elso + "-" + masodik)
 tesztek:
-- Python
-- alma
-- kutya
-- ab
+- alma\nkörte
+- Buda\nPest
+- a\nb
 
 ### kod
 id: 7
@@ -151,33 +139,32 @@ tesztek:
 segitseg: Az <code>input()</code> mindig szöveget ad vissza. Mit kell tenni, mielőtt számolsz vele?
 
 ### beiros
-id: 9
-kerdes: Mit ír ki a <code>print(szo[-2] + szo[1])</code>, ha a <code>szo</code> értéke <code>"Python"</code>? (A kimenetet írd be, idézőjelek nélkül.)
-abra: szo_index
+id: 15
+kerdes: Mit ír ki a <code>print(str(12) + str(3))</code>? (A kimenetet írd be.)
 elfogad:
-- oy
-segitseg: Az ábráról olvasd le a -2 és az 1 indexű betűt.
+- 123
+segitseg: A <code>str()</code> szöveggé alakít, a szövegeket a <code>+</code> összefűzi.
 
 ### mikiir
-id: 10
+id: 16
 kod: |
-  szo = "alma"
-  print(szo[1] + szo[-1])
+  x = "5"
+  print(x * 3)
 
 ### mikiir
-id: 11
-kod: print(len("Python") + len("hu"))
+id: 17
+kod: print(int("12") + int(3.9))
 
 ### fofeladat
 id: 12
-kerdes: <b>Születésnapi kód.</b> Olvass be egy nevet és egy életkort (két sorban). Írd ki: 1) a név első betűjét és az életkort egymás mellé írva (<code>Anna</code>, <code>15</code> → <code>A15</code>), 2) hány év múlva lesz 18 éves (negatív is lehet), 3) a nevet háromszor egymás után kötőjelekkel elválasztva (<code>Anna-Anna-Anna</code>).
+kerdes: <b>Születésnapi kód.</b> Olvass be egy nevet és egy életkort (két sorban). Írd ki: 1) a nevet és az életkort egymás mellé írva, szóköz nélkül (<code>Anna</code>, <code>15</code> → <code>Anna15</code>), 2) hány év múlva lesz 18 éves (negatív is lehet), 3) a nevet háromszor egymás után kötőjelekkel elválasztva (<code>Anna-Anna-Anna</code>).
 kezdokod: |
   nev = input()
   kor = input()
 megoldas: |
   nev = input()
   kor = input()
-  print(nev[0] + kor)
+  print(nev + kor)
   print(18 - int(kor))
   print(nev + "-" + nev + "-" + nev)
 tesztek:
