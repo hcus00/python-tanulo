@@ -6,9 +6,9 @@ A szövegeknek is vannak metódusai, ezeket is a szöveg neve után, ponttal hí
 ```python
 s = "Alma"
 s.upper()
-print(s)      # Alma, nem változott
+print(s)      # nem változott
 s = s.upper()
-print(s)      # ALMA
+print(s)
 ```
 
 ## Kis- és nagybetűk
@@ -19,18 +19,18 @@ Néhány gyakran használt metódus:
 - <code>title()</code> minden szó első betűjét nagybetűvel írja
 A <code>lower()</code> összehasonlításnál hasznos: így a kis- és nagybetű eltérése nem számít.
 ```python
-print("hello VILÁG".upper())        # HELLO VILÁG
-print("Hello VILÁG".lower())        # hello világ
-print("hello világ".capitalize())   # Hello világ
-print("hello világ".title())        # Hello Világ
-print("Igen".lower() == "igen")     # True
+print("hello VILÁG".upper())
+print("Hello VILÁG".lower())
+print("hello világ".capitalize())
+print("hello világ".title())
+print("Igen".lower() == "igen")
 ```
 
 ## Szóközök eltávolítása
 A <code>strip()</code> eltávolítja a szöveg elejéről és végéről a szóközöket (és a sortörést), az <code>lstrip()</code> csak az elejéről, az <code>rstrip()</code> csak a végéről. A felhasználótól beolvasott adatok tisztításánál hasznos.
 ```python
-print("  szia  ".strip() + "!")    # szia!
-print("  szia  ".lstrip() + "|")   # szia  |
+print("  szia  ".strip() + "!")
+print("  szia  ".lstrip() + "|")
 ```
 
 ## Keresés a szövegben
@@ -42,21 +42,21 @@ A részszövegek kereséséhez ezek a műveletek valók:
 - <code>s.startswith(x)</code> és <code>s.endswith(x)</code> azt vizsgálja, hogy az s x-szel kezdődik, illetve végződik-e
 ```python
 s = "banana"
-print("nan" in s)          # True
-print(s.find("an"))        # 1
-print(s.find("x"))         # -1
-print(s.count("an"))       # 2
-print(s.startswith("ba"))  # True
-print(s.endswith("na"))    # True
+print("nan" in s)
+print(s.find("an"))
+print(s.find("x"))
+print(s.count("an"))
+print(s.startswith("ba"))
+print(s.endswith("na"))
 ```
 
 ## Csere
 Az <code>s.replace(régi, új)</code> minden előfordulást lecserél. Harmadik paraméterként megadható, legfeljebb hányat cseréljen. A csere nem módosítja az eredeti szöveget, hanem újat ad vissza. Törlésre is jó: ha az új szöveg üres, a régi részszöveg eltűnik.
 ```python
 s = "alma a fa alatt"
-print(s.replace("a", "o"))       # olmo o fo olott
-print(s.replace("a", "o", 2))    # olmo a fa alatt
-print(s.replace(" ", ""))        # almaafaalatt
+print(s.replace("a", "o"))
+print(s.replace("a", "o", 2))
+print(s.replace(" ", ""))
 ```
 
 ## Karakterek vizsgálata
@@ -78,9 +78,9 @@ else:
 Minden karakternek van egy egész számú kódja. Az <code>ord(betu)</code> a karakter kódját adja, a <code>chr(kod)</code> a kódhoz tartozó karaktert. Az angol ábécé kisbetűi egymás után következő kódokat kapnak, ezért a betűkkel „számolni” is lehet. Ez az eltolásos (Caesar-féle) titkosítás alapja. Az ékezetes betűk az angol ábécén kívül esnek, ezért a titkosításnál ezekre külön figyelni kell.
 @hiba TypeError: ord() expected a character, but string of length 2 found | Az <code>ord()</code> egyetlen karaktert vár, te egy hosszabb szöveget adtál neki. | Járd be a szöveget karakterenként: <code>for betu in szoveg: ord(betu)</code>.
 ```python
-print(ord("a"))             # 97
-print(chr(98))              # b
-print(chr(ord("a") + 2))    # c
+print(ord("a"))
+print(chr(98))
+print(chr(ord("a") + 2))
 
 # minden betű 3 hellyel odébb
 szoveg = "alma"
@@ -88,7 +88,7 @@ kod = ""
 for betu in szoveg:
     uj = (ord(betu) - ord("a") + 3) % 26
     kod += chr(uj + ord("a"))
-print(kod)    # dopd
+print(kod)
 ```
 
 ## Tipikus szövegfeladatok
@@ -109,8 +109,8 @@ db = 0
 for betu in mondat.lower():
     if betu in "aáeéiíoóöőuúüű":
         db += 1
-print(db)                     # 5
-print(len(mondat.split()))    # 3
+print(db)
+print(len(mondat.split()))
 ```
 
 ## Összefoglalás

@@ -173,7 +173,7 @@ function code(c) {
     tryCodes.push(d);
     var n = tryCodes.length - 1;
     b += '<div class="trys"><button class="btn gh try" onclick="rnTry(this,tryCodes[' + n + '])">▶ Kipróbálom</button>' +
-      '</div><div class="rnbox"></div>';
+      (predOk(d) ? '<button class="btn gh try" onclick="rnPredict(this,tryCodes[' + n + '])">🔮 Előbb tippelek</button>' : "") + '</div><div class="rnbox"></div>';
   }
   return b;
 }

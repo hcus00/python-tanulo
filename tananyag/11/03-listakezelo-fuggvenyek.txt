@@ -11,11 +11,11 @@ Három lehetőség van:
 ```python
 l = [10, 20, 30]
 l.append(40)
-print(l)          # [10, 20, 30, 40]
+print(l)
 l.insert(1, 15)
-print(l)          # [10, 15, 20, 30, 40]
+print(l)
 l.extend([50, 60])
-print(l)          # [10, 15, 20, 30, 40, 50, 60]
+print(l)
 ```
 @abra lista_muveletek
 
@@ -30,11 +30,11 @@ Törlésre több módszer van:
 ```python
 l = [5, 8, 5, 3, 9]
 l.remove(5)        # az első 5-öst törli
-print(l)           # [8, 5, 3, 9]
+print(l)
 utolso = l.pop()
-print(utolso, l)   # 9 [8, 5, 3]
+print(utolso, l)
 del l[0]
-print(l)           # [5, 3]
+print(l)
 ```
 
 ## Rendezés
@@ -45,20 +45,20 @@ A rendezéshez több lehetőség van:
 ```python
 l = [4, 9, 1, 7]
 uj = sorted(l)
-print(uj, l)       # [1, 4, 7, 9] [4, 9, 1, 7]
+print(uj, l)
 l.sort()
-print(l)           # [1, 4, 7, 9]
+print(l)
 l.sort(reverse=True)
-print(l)           # [9, 7, 4, 1]
+print(l)
 l.reverse()
-print(l)           # [1, 4, 7, 9]
+print(l)
 ```
 
 ## Szövegek rendezése
 Szövegek listája karakterkód szerint rendeződik, ezért a nagybetűs szavak a kisbetűsek előtt állnak, az ékezetes betűk pedig az ábécé végére kerülnek. Ezt a magyar ábécé szerinti rendezésnél figyelembe kell venni.
 ```python
 nevek = ["Csilla", "anna", "Bence"]
-print(sorted(nevek))   # Bence, Csilla, anna sorrendben
+print(sorted(nevek))   # a nagybetűk a kisbetűk előtt állnak
 ```
 
 ## Másolás: az = nem másol
@@ -68,12 +68,12 @@ Ha egy listát egyszerűen egy másik változónak adsz értékül (<code>m = l<
 l = [1, 2, 3]
 m = l            # ugyanaz a lista, két névvel
 m.append(4)
-print(l)         # [1, 2, 3, 4]
+print(l)
 
 k = l.copy()     # önálló másolat
 k.append(5)
-print(l)         # [1, 2, 3, 4]
-print(k)         # [1, 2, 3, 4, 5]
+print(l)
+print(k)
 ```
 
 ## Listák összefűzése és létrehozása
@@ -81,9 +81,9 @@ A <code>+</code> két lista elemeiből új listát készít, a <code>*</code> is
 ```python
 a = [1, 2]
 b = [3, 4]
-print(a + b)               # [1, 2, 3, 4]
-print([0] * 5)             # [0, 0, 0, 0, 0]
-print(list(range(1, 6)))   # [1, 2, 3, 4, 5]
+print(a + b)
+print([0] * 5)
+print(list(range(1, 6)))
 ```
 
 ## Gyakori hibák
@@ -97,7 +97,7 @@ Ezekre figyelj:
 ```python
 l = [3, 1, 2]
 l = l.sort()
-print(l)    # None
+print(l)
 ```
 
 ## Összefoglaló

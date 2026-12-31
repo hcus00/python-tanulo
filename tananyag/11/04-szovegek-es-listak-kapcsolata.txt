@@ -4,7 +4,7 @@
 A szöveg karakterek sorozata, ezért sok minden úgy működik rajta, mint a listán: a <code>for betu in s</code> bejárja a karaktereket, az <code>x in s</code> pedig azt mondja meg, szerepel-e benne az x karakter vagy részszöveg.
 ```python
 szo = "program"
-print("gram" in szo)     # True
+print("gram" in szo)
 for betu in "abc":
     print(betu)
 ```
@@ -15,10 +15,10 @@ A <code>len()</code> a szövegnél is a hosszt adja: a karakterek számát (a sz
 @hiba IndexError: string index out of range | Olyan karaktert kértél, amilyen sorszámú nincs a szövegben. | A szöveg utolsó indexe <code>len(szoveg) - 1</code>; az utolsó karakter a <code>szoveg[-1]</code>.
 ```python
 szo = "Python"
-print(len(szo))     # 6
-print(szo[0])       # P
-print(szo[-1])      # n
-print(szo[1] + szo[-2])   # yo
+print(len(szo))
+print(szo[0])
+print(szo[-1])
+print(szo[1] + szo[-2])
 ```
 
 ## Az indexek képen
@@ -38,12 +38,12 @@ A <b>szeletelés</b> a sorozat egy részét adja vissza. Az <code>s[a:b]</code> 
 @kulcs A <code>[a:b]</code> szelet az a. indextől a b. indexig tart, de a b. elem már nincs benne.
 ```python
 szo = "programozas"
-print(szo[0:4])    # prog
-print(szo[:4])     # prog
-print(szo[4:])     # ramozas
-print(szo[-3:])    # zas
-print(szo[::2])    # pormzs
-print(szo[::-1])   # sazomargorp
+print(szo[0:4])
+print(szo[:4])
+print(szo[4:])
+print(szo[-3:])
+print(szo[::2])
+print(szo[::-1])
 ```
 
 ## A szeletek határai
@@ -54,10 +54,10 @@ A szeletelésnél az indexeket a karakterek <b>közötti határoknak</b> képzel
 A szeletelés listákra is ugyanígy működik, és új listát ad vissza.
 ```python
 l = [10, 20, 30, 40, 50]
-print(l[1:3])    # [20, 30]
-print(l[:2])     # [10, 20]
-print(l[-2:])    # [40, 50]
-print(l[::-1])   # [50, 40, 30, 20, 10]
+print(l[1:3])
+print(l[:2])
+print(l[-2:])
+print(l[::-1])
 ```
 
 ## A szöveg nem módosítható
@@ -67,7 +67,7 @@ A lista elemei átírhatók, a szöveg karakterei <b>nem</b>. Ha megpróbálod, 
 szo = "alma"
 # szo[0] = "e"     # TypeError: a szöveg nem módosítható
 szo = "e" + szo[1:]
-print(szo)         # elma
+print(szo)
 ```
 
 ## Szövegből lista
@@ -76,24 +76,24 @@ Két gyakori mód van:
 - <code>s.split()</code> a szöveget szavakra bontja a szóközök mentén; az <code>s.split(";")</code> a megadott elválasztónál vág szét
 Az eredmény mindig <b>szövegekből álló lista</b>, a számokat tartalmazó elemeket át kell alakítani. A Python a lista szövegeit kiíráskor aposztróffal mutatja, a példák megjegyzéseiben a megszokott dupla idézőjelet írtuk.
 ```python
-print(list("alma"))             # ["a", "l", "m", "a"]
-print("a b  c".split())         # ["a", "b", "c"]
-print("Anna;16;5".split(";"))   # ["Anna", "16", "5"]
+print(list("alma"))
+print("a b  c".split())
+print("Anna;16;5".split(";"))
 ```
 
 ## Listából szöveg
 A <code>"elválasztó".join(lista)</code> a lista elemeit fűzi össze egyetlen szöveggé, a megadott elválasztóval. Csak <b>szövegekből</b> álló listára működik: számok esetén <code>TypeError</code> keletkezik, ezért előbb át kell alakítani őket <code>str()</code>-rel.
 ```python
 szavak = ["alma", "körte", "szilva"]
-print(" ".join(szavak))      # alma körte szilva
-print("-".join(szavak))      # alma-körte-szilva
-print("".join(["a", "b"]))   # ab
+print(" ".join(szavak))
+print("-".join(szavak))
+print("".join(["a", "b"]))
 
 szamok = [3, 5, 8]
 szovegek = []
 for szam in szamok:
     szovegek.append(str(szam))
-print(", ".join(szovegek))   # 3, 5, 8
+print(", ".join(szovegek))
 ```
 @abra split_join
 
@@ -105,7 +105,7 @@ adatok = sor.split(";")
 nev = adatok[0]
 kor = int(adatok[1])
 jegy = int(adatok[2])
-print(nev, "jövőre", kor + 1, "éves.")   # Anna jövőre 17 éves.
+print(nev, "jövőre", kor + 1, "éves.")
 ```
 
 ## Tételek szövegeken: a leghosszabb szó
@@ -117,8 +117,8 @@ leghosszabb = szavak[0]
 for szo in szavak:
     if len(szo) > len(leghosszabb):
         leghosszabb = szo
-print(leghosszabb)       # programozas
-print(len(szavak))       # 4, a szavak száma
+print(leghosszabb)
+print(len(szavak))       # a szavak száma
 ```
 
 ## Összefoglalás

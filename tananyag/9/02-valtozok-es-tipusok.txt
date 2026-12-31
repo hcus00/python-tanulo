@@ -4,9 +4,9 @@
 A változó egy névvel ellátott tárolóhely a memóriában. Képzelj el egy dobozt, amelyre ráírtad a nevét, és belerakhatsz egy értéket. Az <code>=</code> jel itt nem egyenlőséget jelent, hanem <b>értékadást</b>: a jobb oldalon lévő kifejezést kiszámolja, és az eredményt eltárolja a bal oldali nevű változóban.
 ```python
 kor = 16
-print(kor)       # 16
+print(kor)
 kor = kor + 1    # jobb oldal: 16 + 1 = 17
-print(kor)       # 17
+print(kor)
 ```
 
 ## A változó mint doboz
@@ -28,7 +28,7 @@ db = 3          # int
 ar = 2.5        # float (tizedespont!)
 nev = 'Anna'    # str
 kesz = True     # bool
-print(type(db)) # <class 'int'>
+print(type(db))
 ```
 
 ## Gyakori hibák
@@ -39,7 +39,7 @@ Ha olyan változót használsz, amelynek még nem adtál értéket (vagy elírta
 @hiba NameError: name 'szam' is not defined | A Python nem találja a(z) <code>szam</code> nevű változót: még nem kapott értéket, vagy elírtad a nevét. | Adj neki értéket, mielőtt használod, és nézd meg a kis- és nagybetűket is.
 ```python
 pont = 7
-print(pontt)   # elírtuk a nevet: NameError
+print(pontt)   # elírtuk a nevet
 ```
 
 ## Összefoglalás

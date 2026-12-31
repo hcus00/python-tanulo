@@ -26,9 +26,9 @@ A függvénynek több paramétere is lehet, a hívásnál ugyanabban a sorrendbe
 def hatvany(alap, kitevo=2):
     return alap ** kitevo
 
-print(hatvany(3))          # 9
-print(hatvany(2, 10))      # 1024
-print(hatvany(kitevo=3, alap=2))   # 8
+print(hatvany(3))
+print(hatvany(2, 10))
+print(hatvany(kitevo=3, alap=2))
 ```
 
 ## Visszatérési érték
@@ -93,8 +93,8 @@ def kiserlet():
     x = 5          # ez egy másik, lokális x
     return x
 
-print(kiserlet())  # 5
-print(x)           # 1: a külső x nem változott
+print(kiserlet())
+print(x)           # a külső x nem változott
 ```
 
 ## Összefoglalás

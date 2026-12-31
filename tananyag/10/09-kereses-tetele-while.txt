@@ -21,7 +21,7 @@ index = 0
 while index < len(jegyek) and jegyek[index] != 1:
     index += 1
 if index < len(jegyek):
-    print("Az első elégtelen jegy indexe:", index)   # 2
+    print("Az első elégtelen jegy indexe:", index)
 else:
     print("Nincs elégtelen jegy.")
 ```
@@ -34,8 +34,8 @@ A feladat szövege dönti el, mit kell kiírni:
 - ha azt kérdezi, „hányadik elem”, az <code>index + 1</code> kell
 @kulcs Az index 0-tól, a sorszám 1-től számol: sorszám = index + 1.
 ```python
-print("Indexe:", index)           # 2
-print("Sorszáma:", index + 1)     # 3
+print("Indexe:", index)
+print("Sorszáma:", index + 1)
 ```
 
 ## Index, sorszám, érték egy képen
@@ -50,9 +50,9 @@ index = 0
 while index < len(szamok) and szamok[index] <= 10:
     index += 1
 if index < len(szamok):
-    print("Az első 10-nél nagyobb szám:", szamok[index])   # 15
-    print("Indexe:", index)                                # 2
-    print("Sorszáma:", index + 1)                          # 3
+    print("Az első 10-nél nagyobb szám:", szamok[index])
+    print("Indexe:", index)
+    print("Sorszáma:", index + 1)
 else:
     print("Nincs ilyen szám.")
 ```

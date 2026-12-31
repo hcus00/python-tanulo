@@ -22,7 +22,7 @@ legnagyobb = szamok[0]
 for szam in szamok:
     if szam > legnagyobb:
         legnagyobb = szam
-print("A legnagyobb:", legnagyobb)   # 27
+print("A legnagyobb:", legnagyobb)
 ```
 
 ## Nyomkövetés
@@ -48,7 +48,7 @@ legnagyobb = 0                 # hibás kezdőérték
 for szam in szamok:
     if szam > legnagyobb:
         legnagyobb = szam
-print(legnagyobb)              # 0, pedig a helyes válasz: -2
+print(legnagyobb)
 ```
 
 ## A minimum
@@ -59,7 +59,7 @@ legkisebb = szamok[0]
 for szam in szamok:
     if szam < legkisebb:
         legkisebb = szam
-print("A legkisebb:", legkisebb)   # 3
+print("A legkisebb:", legkisebb)
 ```
 
 ## A szélsőérték helye
@@ -70,9 +70,9 @@ max_index = 0
 for i in range(1, len(szamok)):
     if szamok[i] > szamok[max_index]:
         max_index = i
-print("Indexe:", max_index)               # 2
-print("Sorszáma:", max_index + 1)         # 3
-print("Értéke:", szamok[max_index])       # 27
+print("Indexe:", max_index)
+print("Sorszáma:", max_index + 1)
+print("Értéke:", szamok[max_index])
 ```
 
 ## Első vagy utolsó előfordulás?
@@ -88,7 +88,7 @@ for i in range(1, len(szamok)):
         elso = i
     if szamok[i] >= szamok[utolso]:
         utolso = i
-print(elso, utolso)   # 1 3
+print(elso, utolso)
 ```
 
 ## Szélsőérték feltétellel
@@ -103,7 +103,7 @@ for szam in szamok:
             legnagyobb = szam
             van = True
 if van:
-    print("A legnagyobb páros szám:", legnagyobb)   # 20
+    print("A legnagyobb páros szám:", legnagyobb)
 else:
     print("Nincs páros szám.")
 ```
@@ -112,10 +112,10 @@ else:
 A legnagyobb és a legkisebb elemet a <code>max(lista)</code> és a <code>min(lista)</code> függvény adja. A helyét az <code>index</code> segítségével kapod meg, ez az <b>első</b> előfordulás helye. A <code>count</code> a darabszámot adja. A feltételes szélsőértékhez továbbra is ciklus kell.
 ```python
 szamok = [5, 9, 2, 9]
-print(max(szamok))                   # 9
-print(min(szamok))                   # 2
-print(szamok.index(max(szamok)))     # 1
-print(szamok.count(max(szamok)))     # 2
+print(max(szamok))
+print(min(szamok))
+print(szamok.index(max(szamok)))
+print(szamok.count(max(szamok)))
 ```
 
 ## Üres lista

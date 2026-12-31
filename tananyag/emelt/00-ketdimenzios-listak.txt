@@ -9,8 +9,8 @@ Az alábbi tábla 3 sorból és 4 oszlopból áll. Figyeld meg, hogy a külső l
 tabla = [[1, 2, 3, 4],
          [5, 6, 7, 8],
          [9, 10, 11, 12]]
-print(tabla[0])      # az első sor: [1, 2, 3, 4]
-print(len(tabla))    # a sorok száma: 3
+print(tabla[0])      # az első sor
+print(len(tabla))    # a sorok száma
 ```
 
 ## Sor és oszlop: két index
@@ -20,9 +20,9 @@ Egy elemet két indexszel érsz el: először a <b>sor</b> indexét, utána az <
 tabla = [[1, 2, 3, 4],
          [5, 6, 7, 8],
          [9, 10, 11, 12]]
-print(tabla[1][2])         # 7: a 2. sor 3. eleme
-print(tabla[2][0])         # 9: a 3. sor első eleme
-print(len(tabla[0]))       # 4 oszlop
+print(tabla[1][2])         # a 2. sor 3. eleme
+print(tabla[2][0])         # a 3. sor első eleme
+print(len(tabla[0]))       # az oszlopok száma
 tabla[0][0] = 100          # módosítás
 print(tabla[0])
 ```

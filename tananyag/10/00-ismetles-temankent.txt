@@ -44,7 +44,7 @@ osszeg = 0
 for i in range(1, 11):
     if i % 2 == 1:
         osszeg += i
-print(osszeg)       # 25, az 1 és 10 közötti páratlan számok összege
+print(osszeg)       # az 1 és 10 közötti páratlan számok összege
 ```
 
 ## Ellenőrzőlista: gyakori hibák

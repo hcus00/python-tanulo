@@ -85,6 +85,8 @@ var BADGES = [
   { id: "ism", i: "🔁", n: "Kitartó", d: "Javíts ki 5 korábban elrontott feladatot az Ismétlőben.", t: 2, m: 5, v: function () { return State.rc || 0; } },
   { id: "pl", i: "🧪", n: "Kísérletező", d: "Próbáld ki a Kódszerkesztőt.", t: 1, m: 1, v: function () { return State.pl || 0; } },
   { id: "sv", i: "💾", n: "Mentő", d: "Mentsd el egy programodat .py fájlba.", t: 1, m: 1, v: function () { return State.sv || 0; } },
+  { id: "jos", i: "🔮", n: "Jós", d: "Találd el 5 példa kimenetét futtatás előtt (🔮 Előbb tippelek).", t: 1, m: 5, v: function () { return State.pc || 0; } },
+  { id: "jos2", i: "🧙", n: "Látnok", d: "Találd el 25 példa kimenetét futtatás előtt.", t: 3, m: 25, v: function () { return State.pc || 0; } },
   { id: "alk", i: "🧩", n: "Alkotó", d: "Bővíts ki egy mini-projektet.", t: 1, m: 1, v: function () { return projCount(); } },
   { id: "alk5", i: "🛠️", n: "Műhelymester", d: "Bővíts ki 5 mini-projektet.", t: 3, m: 5, v: function () { return projCount(); } },
   { id: "lep", i: "🕵️", n: "Nyomozó", d: "Használd 5-ször a 🔍 Lépésenként gombot.", t: 2, m: 5, v: function () { return State.tr || 0; } },
